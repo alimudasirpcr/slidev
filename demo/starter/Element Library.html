@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Explainer — Element Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c0e;--bg-2:#161619;--bg-3:#1f1f24;
+    --ink:#f4f1ec;--ink-2:#a8a6a0;--ink-3:#6f6e69;
+    --accent:#ff5c38;--accent-2:#ffc857;--success:#34d399;
+    --line:rgba(255,255,255,.10);--line-2:rgba(255,255,255,.18);
+    --type-display:132px;--type-title:76px;--type-subtitle:40px;
+    --type-body:32px;--type-small:25px;--type-kicker:24px;
+    --pad-x:120px;--pad-top:88px;--pad-bottom:80px;
+    --gap-title:36px;--gap-item:26px;--radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);}
+  deck-stage:not(:defined){visibility:hidden;}
+  deck-stage{background:var(--bg);}
+
+  section{font-family:'Archivo',system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(120% 90% at 88% -10%, rgba(255,92,56,.10), transparent 55%),var(--bg);overflow:hidden;}
+  section.dark-2{background:radial-gradient(100% 80% at 10% 110%, rgba(255,200,87,.08), transparent 55%),var(--bg);}
+
+  .frame{position:absolute;inset:0;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column;}
+
+  /* ---- type ---- */
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:var(--type-kicker);font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:16px;}
+  .kicker .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);}
+  .kicker.amber{color:var(--accent-2);}
+  .kicker.amber .dot{background:var(--accent-2);}
+  h1.title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:var(--type-title);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance;}
+  .display{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:var(--type-display);line-height:.96;letter-spacing:-.03em;margin:0;text-wrap:balance;}
+  .subtitle{font-size:var(--type-subtitle);line-height:1.25;color:var(--ink-2);margin:0;font-weight:400;}
+  .body{font-size:var(--type-body);line-height:1.4;color:var(--ink-2);margin:0;font-weight:400;}
+  .small{font-size:var(--type-small);line-height:1.4;color:var(--ink-2);}
+  .hl{color:var(--ink);font-weight:600;}
+  .hl-accent{color:var(--accent);}
+  .hl-amber{color:var(--accent-2);}
+
+  /* ---- tokens ---- */
+  .token{font-family:'JetBrains Mono',monospace;font-size:var(--type-small);font-weight:500;padding:14px 18px;border-radius:12px;background:var(--bg-3);border:1px solid var(--line-2);color:var(--ink);display:inline-flex;flex-direction:column;align-items:center;gap:6px;line-height:1;}
+  .token .id{font-size:24px;color:var(--ink-3);font-weight:400;}
+
+  /* ---- prob bars ---- */
+  .bars{display:flex;flex-direction:column;gap:18px;width:100%;}
+  .bar-row{display:flex;align-items:center;gap:22px;}
+  .bar-word{font-family:'JetBrains Mono',monospace;font-size:var(--type-body);width:150px;text-align:right;color:var(--ink);flex:none;}
+  .bar-track{flex:1;height:44px;background:var(--bg-3);border-radius:10px;overflow:hidden;position:relative;}
+  .bar-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#ff7a52,var(--accent));}
+  .bar-fill.dim{background:var(--bg-2);border:1px solid var(--line-2);}
+  .bar-pct{font-family:'JetBrains Mono',monospace;font-size:var(--type-small);width:84px;color:var(--ink-2);flex:none;}
+
+  /* ---- panels ---- */
+  .panel{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:34px 38px;}
+
+  /* ---- pause cue ---- */
+  .cue{display:inline-flex;align-items:center;gap:16px;padding:16px 26px 16px 20px;border-radius:999px;background:rgba(255,200,87,.10);border:1px solid rgba(255,200,87,.35);color:var(--accent-2);font-family:'JetBrains Mono',monospace;font-size:var(--type-small);font-weight:500;letter-spacing:.04em;}
+  .cue.accent{background:rgba(255,92,56,.08);border-color:rgba(255,92,56,.3);color:var(--accent);}
+  .cue .ico{width:36px;height:36px;border-radius:50%;flex:none;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;position:relative;}
+  .cue .ico::before,.cue .ico::after{content:"";position:absolute;width:5px;height:15px;border-radius:2px;background:currentColor;}
+  .cue .ico::before{transform:translateX(-4px);}
+  .cue .ico::after{transform:translateX(4px);}
+
+  /* ---- comment challenge ---- */
+  .challenge{background:linear-gradient(180deg, rgba(255,92,56,.14), rgba(255,92,56,.05));border:1px solid rgba(255,92,56,.45);border-radius:var(--radius);padding:32px 38px;}
+  .challenge .tag{font-family:'JetBrains Mono',monospace;font-size:var(--type-small);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .challenge .tag .arrow{width:30px;height:30px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;}
+
+  /* ---- quiz ---- */
+  .quiz-opt{font-family:'Archivo',sans-serif;font-size:var(--type-body);text-align:left;color:var(--ink);background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;padding:22px 26px;cursor:pointer;display:flex;align-items:center;gap:22px;transition:border-color .18s,background .18s,transform .12s;}
+  .quiz-opt:hover{background:var(--bg-3);transform:translateX(4px);}
+  .quiz-opt .key{font-family:'JetBrains Mono',monospace;width:46px;height:46px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--bg-3);border:1px solid var(--line-2);color:var(--ink-2);font-size:24px;font-weight:500;}
+  .quiz-opt.correct{border-color:var(--success);background:rgba(52,211,153,.12);}
+  .quiz-opt.correct .key{background:var(--success);border-color:var(--success);color:#06281c;}
+  .quiz-opt.wrong{border-color:var(--accent);background:rgba(255,92,56,.10);opacity:.85;}
+  .quiz-opt.wrong .key{background:var(--accent);border-color:var(--accent);color:#2a0d06;}
+  .quiz-opt.locked{pointer-events:none;}
+  .quiz-opt.locked:not(.correct):not(.wrong){opacity:.4;}
+
+  /* ---- play chip ---- */
+  .play-chip{display:inline-flex;align-items:center;gap:16px;font-family:'JetBrains Mono',monospace;font-size:var(--type-small);color:var(--ink-2);}
+  .play-chip .tri{width:52px;height:52px;border-radius:50%;background:var(--accent);flex:none;display:flex;align-items:center;justify-content:center;}
+  .play-chip .tri::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;}
+
+  /* ---- static progress rail sample ---- */
+  .rail-demo{display:flex;align-items:center;gap:20px;}
+  .rail-demo .ticks{display:flex;align-items:center;gap:10px;}
+  .rail-demo .tick{width:34px;height:6px;border-radius:3px;background:var(--bg-3);}
+  .rail-demo .tick.done{background:var(--ink-3);}
+  .rail-demo .tick.now{background:var(--accent);width:48px;}
+  .rail-demo .label{font-family:'JetBrains Mono',monospace;font-size:var(--type-small);color:var(--ink-2);letter-spacing:.06em;}
+  .rail-demo .label b{color:var(--ink);font-weight:700;}
+
+  /* ---- swatches ---- */
+  .swatch{display:flex;flex-direction:column;gap:14px;}
+  .swatch .chip{height:120px;border-radius:14px;border:1px solid var(--line);}
+  .swatch .nm{font-family:'JetBrains Mono',monospace;font-size:var(--type-small);color:var(--ink);}
+  .swatch .hex{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--ink-3);}
+
+  /* ======= NEW ELEMENTS ======= */
+
+  /* ---- section divider ---- */
+  .divider{display:flex;flex-direction:column;gap:20px;}
+  .divider .part{font-family:'JetBrains Mono',monospace;font-size:var(--type-kicker);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);}
+  .divider .idx{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:180px;line-height:.82;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--accent);}
+  .divider .d-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:64px;letter-spacing:-.02em;}
+  .divider .d-rule{width:120px;height:5px;border-radius:3px;background:var(--accent);}
+
+  /* ---- process flow / nodes ---- */
+  .flow{display:flex;align-items:stretch;}
+  .node{flex:1;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:30px 30px;display:flex;flex-direction:column;gap:14px;}
+  .node .n-step{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--accent);letter-spacing:.1em;}
+  .node .n-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:34px;color:var(--ink);}
+  .node .n-desc{font-size:24px;color:var(--ink-2);line-height:1.35;}
+  .flow-arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:46px;flex:none;padding:0 22px;}
+
+  /* ---- comparison cards ---- */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:34px;}
+  .compare-card{border-radius:var(--radius);padding:34px 38px;border:1px solid var(--line);background:var(--bg-2);display:flex;flex-direction:column;gap:18px;}
+  .compare-card.no{border-color:rgba(255,92,56,.4);background:rgba(255,92,56,.06);}
+  .compare-card.yes{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.07);}
+  .compare-card .badge{display:inline-flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:24px;letter-spacing:.12em;text-transform:uppercase;}
+  .compare-card.no .badge{color:var(--accent);}
+  .compare-card.yes .badge{color:var(--success);}
+  .compare-card .mk{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;color:#0c0c0e;font-weight:700;}
+  .compare-card.no .mk{background:var(--accent);}
+  .compare-card.yes .mk{background:var(--success);}
+
+  /* ---- stat strip ---- */
+  .stat-strip{display:flex;align-items:stretch;}
+  .stat-cell{flex:1;display:flex;flex-direction:column;gap:10px;padding:6px 44px;}
+  .stat-cell + .stat-cell{border-left:1px solid var(--line);}
+  .stat-cell .fig{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:74px;line-height:1;color:var(--accent-2);letter-spacing:-.02em;}
+  .stat-cell .cap{font-size:25px;color:var(--ink-2);line-height:1.3;}
+
+  /* ---- meter ---- */
+  .meter{display:flex;flex-direction:column;gap:14px;}
+  .meter .m-head{display:flex;justify-content:space-between;align-items:baseline;font-family:'JetBrains Mono',monospace;font-size:25px;color:var(--ink);}
+  .meter .m-head .v{color:var(--accent);}
+  .meter-track{height:18px;background:var(--bg-3);border-radius:999px;overflow:hidden;}
+  .meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff7a52,var(--accent));}
+
+  /* ---- pull quote ---- */
+  .quote{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:58px;line-height:1.14;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;}
+  .quote .mark{color:var(--accent);}
+  .quote-by{font-family:'JetBrains Mono',monospace;font-size:25px;color:var(--ink-2);letter-spacing:.06em;margin-top:30px;}
+
+  /* ---- callout / tip ---- */
+  .callout{display:flex;gap:24px;align-items:flex-start;background:var(--bg-2);border:1px solid var(--line-2);border-radius:var(--radius);padding:28px 34px;}
+  .callout .c-ico{width:50px;height:50px;border-radius:13px;background:rgba(255,200,87,.14);color:var(--accent-2);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;flex:none;}
+  .callout .c-body{font-size:30px;line-height:1.4;color:var(--ink);}
+  .callout .c-body b{color:var(--accent-2);font-weight:600;}
+
+  /* ---- media placeholder ---- */
+  .media{border:1px dashed var(--line-2);border-radius:var(--radius);background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 16px,transparent 16px 32px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--ink-3);min-height:200px;}
+  .media .m-ico{width:56px;height:56px;border-radius:12px;border:2px solid var(--ink-3);position:relative;}
+  .media .m-ico::before{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--ink-3);top:11px;left:11px;}
+  .media .m-ico::after{content:"";position:absolute;left:8px;right:8px;bottom:9px;height:14px;background:var(--ink-3);clip-path:polygon(0 100%, 35% 35%, 60% 70%, 80% 45%, 100% 100%);}
+  .media .m-label{font-family:'JetBrains Mono',monospace;font-size:24px;letter-spacing:.12em;text-transform:uppercase;}
+
+  /* ---- lower third ---- */
+  .lower-third{display:inline-flex;align-items:stretch;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);}
+  .lower-third .lt-bar{width:8px;background:var(--accent);flex:none;}
+  .lower-third .lt-body{background:rgba(22,22,25,.96);padding:22px 32px;display:flex;flex-direction:column;gap:6px;}
+  .lower-third .lt-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:38px;color:var(--ink);}
+  .lower-third .lt-role{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;}
+
+  /* ---- pills & glossary ---- */
+  .pill{display:inline-flex;align-items:center;gap:10px;padding:11px 22px;border-radius:999px;background:var(--bg-3);border:1px solid var(--line-2);font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--ink-2);}
+  .pill.accent{color:var(--accent);border-color:rgba(255,92,56,.4);background:rgba(255,92,56,.08);}
+  .pill.amber{color:var(--accent-2);border-color:rgba(255,200,87,.4);background:rgba(255,200,87,.08);}
+  .term{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:26px 30px;display:flex;flex-direction:column;gap:10px;}
+  .term .t-word{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;color:var(--accent);}
+  .term .t-def{font-size:25px;color:var(--ink-2);line-height:1.35;}
+
+  /* ---- bar / column chart (pure CSS) ---- */
+  .chart{display:flex;align-items:flex-end;gap:30px;height:320px;border-bottom:2px solid var(--line-2);}
+  .chart .col-item{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;}
+  .chart .col-bar{width:100%;max-width:108px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#ff7a52,var(--accent));position:relative;}
+  .chart .col-bar.amber{background:linear-gradient(180deg,#ffd98a,var(--accent-2));}
+  .chart .col-bar .val{position:absolute;top:-40px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--ink);white-space:nowrap;}
+  .chart-x{display:flex;gap:30px;margin-top:16px;}
+  .chart-x span{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--ink-2);}
+
+  /* ---- area / line chart (pure CSS) ---- */
+  .area{position:relative;height:300px;border-left:2px solid var(--line-2);border-bottom:2px solid var(--line-2);background:repeating-linear-gradient(to top, transparent 0 59px, var(--line) 59px 60px);}
+  .area .fill{position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,92,56,.45), rgba(255,92,56,.02));clip-path:polygon(0% 78%,14% 62%,28% 68%,42% 44%,57% 50%,71% 26%,85% 32%,100% 10%,100% 100%,0% 100%);}
+  .area .dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);transform:translate(-50%,-50%);}
+
+  /* ---- donut / gauge (pure CSS conic-gradient) ---- */
+  .donut{width:248px;height:248px;border-radius:50%;position:relative;background:conic-gradient(var(--accent) 0 62%, var(--accent-2) 62% 84%, var(--bg-3) 84% 100%);}
+  .donut::after{content:"";position:absolute;inset:34px;border-radius:50%;background:var(--bg);}
+  .donut .d-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;}
+  .donut .d-center .big{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:52px;color:var(--ink);}
+  .donut .d-center .lbl{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--ink-2);}
+  .ring{width:224px;height:224px;border-radius:50%;position:relative;background:conic-gradient(var(--accent) 0 72%, var(--bg-3) 0);}
+  .ring::after{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--bg);}
+  .ring .r-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:54px;color:var(--accent);}
+  .legend{display:flex;flex-direction:column;gap:16px;}
+  .legend.row-legend{flex-direction:row;gap:34px;flex-wrap:wrap;}
+  .legend .lg{display:flex;align-items:center;gap:14px;font-size:25px;color:var(--ink-2);white-space:nowrap;}
+  .legend .sw{width:22px;height:22px;border-radius:6px;flex:none;}
+  .stack{display:flex;height:56px;border-radius:12px;overflow:hidden;}
+  .stack .seg{display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:600;color:#0c0c0e;}
+
+  /* ---- architecture: layer stack ---- */
+  .arch-stack{display:flex;flex-direction:column;gap:10px;width:560px;}
+  .arch-layer{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:20px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;}
+  .arch-layer.accent{border-color:rgba(255,92,56,.5);background:rgba(255,92,56,.09);}
+  .arch-layer .a-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:29px;color:var(--ink);}
+  .arch-layer .a-tag{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--ink-2);}
+  .arch-up{display:flex;justify-content:center;color:var(--ink-3);font-size:26px;line-height:.6;}
+
+  /* ---- architecture: transformer block ---- */
+  .arch-block{border:1px solid rgba(255,92,56,.45);background:rgba(255,92,56,.05);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;width:480px;}
+  .arch-sub{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:18px 22px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px;color:var(--ink);text-align:center;}
+  .arch-sub.soft{background:var(--bg-3);font-family:'JetBrains Mono',monospace;font-weight:400;font-size:24px;color:var(--ink-2);}
+
+  /* ---- architecture: pipeline ---- */
+  .arch-flow{display:flex;align-items:center;justify-content:center;}
+  .arch-box{flex:none;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;min-width:158px;}
+  .arch-box.accent{border-color:rgba(255,92,56,.5);background:rgba(255,92,56,.09);}
+  .arch-box .ab-t{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:27px;color:var(--ink);}
+  .arch-box .ab-s{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--ink-2);}
+  .arch-link{flex:none;width:40px;height:2px;background:var(--accent);position:relative;}
+  .arch-link::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:9px solid var(--accent);border-top:6px solid transparent;border-bottom:6px solid transparent;}
+
+  /* ---- timeline (pure CSS) ---- */
+  .timeline{position:relative;display:flex;justify-content:space-between;gap:30px;}
+  .timeline::before{content:"";position:absolute;left:11px;right:11px;top:11px;height:3px;background:var(--line-2);}
+  .tl-item{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;}
+  .tl-dot{width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid var(--bg);position:relative;z-index:1;}
+  .tl-dot.now{background:var(--accent-2);box-shadow:0 0 0 6px rgba(255,200,87,.18);}
+  .tl-year{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;color:var(--accent);}
+  .tl-label{font-size:25px;color:var(--ink-2);line-height:1.3;max-width:24ch;}
+
+  /* ---- catalog scaffolding ---- */
+  .cat{font-family:'JetBrains Mono',monospace;font-size:var(--type-kicker);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:14px;}
+  .cat .num{color:var(--ink-3);}
+  .lib-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:54px;letter-spacing:-.02em;margin:18px 0 0;}
+  .spec-label{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .spec-label .cls{color:var(--ink-2);background:var(--bg-3);border:1px solid var(--line);padding:5px 13px;border-radius:8px;font-size:24px;letter-spacing:0;text-transform:none;}
+  .spec-item{display:flex;flex-direction:column;gap:18px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 40px;}
+  .type-row{display:grid;grid-template-columns:300px 1fr;align-items:baseline;gap:48px;padding:22px 0;border-bottom:1px solid var(--line);}
+  .type-row:last-child{border-bottom:none;}
+  .row{display:flex;}.col{display:flex;flex-direction:column;}.grow{flex:1;}
+  .between{justify-content:space-between;}.center{align-items:center;}.wrap{flex-wrap:wrap;}
+
+  @media (prefers-reduced-motion:no-preference){
+    [data-deck-active] .anim{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;}
+    [data-deck-active] .anim2{animation:rise .5s .07s cubic-bezier(.2,.7,.2,1) both;}
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+  @media print{.anim,.anim2{animation:none !important;opacity:1 !important;transform:none !important;}}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- ===== COVER ===== -->
+  <section data-label="Cover">
+    <div class="frame">
+      <div class="row between center anim">
+        <div class="kicker"><span class="dot"></span>The Explainer · Design System</div>
+        <div class="small" style="font-family:'JetBrains Mono',monospace;letter-spacing:.1em;">v2 · REUSABLE BLOCKS</div>
+      </div>
+      <div class="grow col" style="justify-content:center;gap:30px;">
+        <div class="kicker amber anim"><span class="dot"></span>Reference Deck</div>
+        <h1 class="display anim2" style="font-size:120px;">Element<br><span class="hl-accent">Library</span></h1>
+        <p class="subtitle anim2" style="max-width:34ch;">Every building block for an episode — names, looks, and copy-paste markup. Drop any block into a new deck.</p>
+      </div>
+      <div class="row between center anim2">
+        <div class="play-chip"><span class="tri"></span>19 element families · one system</div>
+        <div class="small" style="font-family:'JetBrains Mono',monospace;color:var(--ink-3);">snippets live in scratchpad.md</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 1 · TYPE SCALE ===== -->
+  <section data-label="Type scale">
+    <div class="frame">
+      <div class="cat anim"><span class="num">01 / 18</span> · Typography</div>
+      <h2 class="lib-title anim">Type scale</h2>
+      <div class="col grow" style="justify-content:center;margin-top:8px;">
+        <div class="type-row anim2"><div class="spec-label"><span class="cls">.display</span>132px · 700</div><div class="display" style="font-size:88px;">Aa Bb Cc</div></div>
+        <div class="type-row anim2"><div class="spec-label"><span class="cls">.title</span>76px · 700</div><h1 class="title">Slide title goes here</h1></div>
+        <div class="type-row anim2"><div class="spec-label"><span class="cls">.subtitle</span>40px · 400</div><div class="subtitle">Supporting subtitle line</div></div>
+        <div class="type-row anim2"><div class="spec-label"><span class="cls">.body</span>32px · 400</div><div class="body">Body copy with a <span class="hl">bold highlight</span> and <span class="hl-accent">accent word</span>.</div></div>
+        <div class="type-row anim2"><div class="spec-label"><span class="cls">.small</span>25px · 400</div><div class="small">Caption / stat label text</div></div>
+        <div class="type-row anim2"><div class="spec-label"><span class="cls">.kicker</span>24px · mono</div><div class="kicker"><span class="dot"></span>Eyebrow label</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2 · COLOR ===== -->
+  <section data-label="Color">
+    <div class="frame">
+      <div class="cat anim"><span class="num">02 / 18</span> · Color</div>
+      <h2 class="lib-title anim">Palette &amp; surfaces</h2>
+      <div class="grid-4 grow anim2" style="align-content:center;">
+        <div class="swatch"><div class="chip" style="background:#0c0c0e;"></div><div class="nm">Background</div><div class="hex">#0C0C0E</div></div>
+        <div class="swatch"><div class="chip" style="background:#161619;"></div><div class="nm">Panel</div><div class="hex">#161619</div></div>
+        <div class="swatch"><div class="chip" style="background:#1f1f24;"></div><div class="nm">Raised</div><div class="hex">#1F1F24</div></div>
+        <div class="swatch"><div class="chip" style="background:#ff5c38;"></div><div class="nm">Accent</div><div class="hex">#FF5C38</div></div>
+        <div class="swatch"><div class="chip" style="background:#ffc857;"></div><div class="nm">Amber</div><div class="hex">#FFC857</div></div>
+        <div class="swatch"><div class="chip" style="background:#34d399;"></div><div class="nm">Success</div><div class="hex">#34D399</div></div>
+        <div class="swatch"><div class="chip" style="background:#f4f1ec;"></div><div class="nm">Ink</div><div class="hex">#F4F1EC</div></div>
+        <div class="swatch"><div class="chip" style="background:#a8a6a0;"></div><div class="nm">Ink muted</div><div class="hex">#A8A6A0</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3 · LABELS, CHIPS & STATS ===== -->
+  <section data-label="Labels & chips">
+    <div class="frame">
+      <div class="cat anim"><span class="num">03 / 18</span> · Labels, chips &amp; highlights</div>
+      <h2 class="lib-title anim">Eyebrows, chips &amp; figures</h2>
+      <div class="grid-2 grow anim2" style="align-content:center;">
+        <div class="spec-item"><div class="spec-label"><span class="cls">.kicker</span>/<span class="cls">.kicker.amber</span></div>
+          <div class="col" style="gap:18px;"><div class="kicker"><span class="dot"></span>Step 1 / 3 · Tokens</div><div class="kicker amber"><span class="dot"></span>Today's concept</div></div></div>
+        <div class="spec-item"><div class="spec-label"><span class="cls">.play-chip</span></div>
+          <div class="play-chip"><span class="tri"></span>Watch time · 6 min</div></div>
+        <div class="spec-item"><div class="spec-label">Big stat figure</div>
+          <div class="col" style="gap:4px;"><div class="display" style="font-size:84px;color:var(--accent-2);">175B+</div><div class="small">parameters — the "dials"</div></div></div>
+        <div class="spec-item"><div class="spec-label">Inline highlights</div>
+          <div class="body" style="font-size:34px;">Use <span class="hl">.hl</span>, <span class="hl-accent">.hl-accent</span>, <span class="hl-amber">.hl-amber</span> inside text.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4 · SECTION DIVIDER ===== -->
+  <section data-label="Section divider" class="dark-2">
+    <div class="frame">
+      <div class="cat amber anim" style="color:var(--accent-2);"><span class="num" style="color:var(--ink-3);">04 / 18</span> · Layout</div>
+      <h2 class="lib-title anim">Section divider</h2>
+      <div class="col grow anim2" style="justify-content:center;">
+        <div class="spec-label" style="margin-bottom:30px;"><span class="cls">.divider</span> full-bleed chapter break</div>
+        <div class="divider">
+          <div class="part">Part 02 · Mechanism</div>
+          <div class="idx">02</div>
+          <div class="d-title">How training works</div>
+          <div class="d-rule"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5 · PROCESS FLOW ===== -->
+  <section data-label="Process flow">
+    <div class="frame">
+      <div class="cat anim"><span class="num">05 / 18</span> · Diagrams</div>
+      <h2 class="lib-title anim">Process flow &amp; nodes</h2>
+      <div class="col grow anim2" style="justify-content:center;">
+        <div class="spec-label" style="margin-bottom:30px;"><span class="cls">.flow</span>·<span class="cls">.node</span>·<span class="cls">.flow-arrow</span></div>
+        <div class="flow">
+          <div class="node"><div class="n-step">01</div><div class="n-title">Predict</div><div class="n-desc">Guess the next token from the context so far.</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="node"><div class="n-step">02</div><div class="n-title">Measure</div><div class="n-desc">Compare the guess to the real next word.</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="node"><div class="n-step">03</div><div class="n-title">Adjust</div><div class="n-desc">Nudge the parameters, then repeat ↺</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6 · COMPARISON ===== -->
+  <section data-label="Comparison">
+    <div class="frame">
+      <div class="cat anim"><span class="num">06 / 18</span> · Contrast</div>
+      <h2 class="lib-title anim">Comparison cards</h2>
+      <div class="col grow anim2" style="justify-content:center;">
+        <div class="spec-label" style="margin-bottom:30px;"><span class="cls">.compare</span>·<span class="cls">.compare-card.no / .yes</span></div>
+        <div class="compare">
+          <div class="compare-card no"><div class="badge"><span class="mk">✕</span>Myth</div><div class="body" style="color:var(--ink);font-size:34px;">An LLM looks up answers in a giant database.</div></div>
+          <div class="compare-card yes"><div class="badge"><span class="mk">✓</span>Reality</div><div class="body" style="color:var(--ink);font-size:34px;">It predicts the next token from learned probabilities.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7 · TOKENS & BARS ===== -->
+  <section data-label="Tokens & bars">
+    <div class="frame">
+      <div class="cat anim"><span class="num">07 / 18</span> · Data viz</div>
+      <h2 class="lib-title anim">Token chips &amp; probability bars</h2>
+      <div class="col grow" style="justify-content:center;gap:56px;margin-top:8px;">
+        <div class="spec-item anim2"><div class="spec-label"><span class="cls">.token</span>word-piece + ID</div>
+          <div class="row wrap" style="gap:16px;"><div class="token">Explain<span class="id">9542</span></div><div class="token">ing<span class="id">278</span></div><div class="token"> AI<span class="id">15592</span></div><div class="token"> is<span class="id">318</span></div><div class="token"> fun<span class="id">1257</span></div></div></div>
+        <div class="spec-item anim2"><div class="spec-label"><span class="cls">.bars</span>·<span class="cls">.bar-row</span>·<span class="cls">.bar-fill.dim</span></div>
+          <div class="bars" style="max-width:1100px;">
+            <div class="bar-row"><div class="bar-word">mat</div><div class="bar-track"><div class="bar-fill" style="width:82%;"></div></div><div class="bar-pct">0.41</div></div>
+            <div class="bar-row"><div class="bar-word">floor</div><div class="bar-track"><div class="bar-fill" style="width:42%;"></div></div><div class="bar-pct">0.18</div></div>
+            <div class="bar-row"><div class="bar-word">rug</div><div class="bar-track"><div class="bar-fill dim" style="width:28%;"></div></div><div class="bar-pct">0.12</div></div>
+          </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8 · STAT STRIP & METERS ===== -->
+  <section data-label="Stats & meters" class="dark-2">
+    <div class="frame">
+      <div class="cat amber anim" style="color:var(--accent-2);"><span class="num" style="color:var(--ink-3);">08 / 18</span> · Numbers</div>
+      <h2 class="lib-title anim">Stat strips &amp; meters</h2>
+      <div class="col grow anim2" style="justify-content:center;gap:70px;">
+        <div class="spec-item"><div class="spec-label"><span class="cls">.stat-strip</span>·<span class="cls">.stat-cell</span></div>
+          <div class="stat-strip">
+            <div class="stat-cell" style="padding-left:0;"><div class="fig">100k+</div><div class="cap">vocabulary tokens</div></div>
+            <div class="stat-cell"><div class="fig">175B</div><div class="cap">tunable parameters</div></div>
+            <div class="stat-cell"><div class="fig">~4</div><div class="cap">characters per token</div></div>
+          </div></div>
+        <div class="spec-item"><div class="spec-label"><span class="cls">.meter</span>labeled progress bar</div>
+          <div class="meter" style="max-width:980px;"><div class="m-head"><span>Training progress</span><span class="v">72%</span></div><div class="meter-track"><div class="meter-fill" style="width:72%;"></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9 · PANELS & CARDS ===== -->
+  <section data-label="Panels & cards">
+    <div class="frame">
+      <div class="cat anim"><span class="num">09 / 18</span> · Containers</div>
+      <h2 class="lib-title anim">Panels &amp; comment cards</h2>
+      <div class="grid-2 grow anim2" style="align-items:stretch;align-content:center;">
+        <div class="spec-item"><div class="spec-label"><span class="cls">.panel</span>neutral surface</div>
+          <div class="panel grow" style="display:flex;flex-direction:column;justify-content:center;gap:18px;">
+            <div class="small" style="font-family:'JetBrains Mono',monospace;color:var(--ink-3);letter-spacing:.1em;">LABEL</div>
+            <div class="body" style="color:var(--ink);">Any demo, figure, or list lives in a panel.</div></div></div>
+        <div class="spec-item"><div class="spec-label"><span class="cls">.challenge</span>accent prompt card</div>
+          <div class="challenge grow" style="display:flex;flex-direction:column;justify-content:center;">
+            <div class="tag"><span class="arrow">↓</span>Comment Challenge</div>
+            <div class="body" style="color:var(--ink);font-weight:500;">Pose a question and ask viewers to reply in the comments.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 10 · QUOTE & CALLOUT ===== -->
+  <section data-label="Quote & callout">
+    <div class="frame">
+      <div class="cat anim"><span class="num">10 / 18</span> · Emphasis</div>
+      <h2 class="lib-title anim">Pull quotes &amp; callouts</h2>
+      <div class="col grow anim2" style="justify-content:center;gap:60px;">
+        <div class="spec-item"><div class="spec-label"><span class="cls">.quote</span>pull quote</div>
+          <div><div class="quote" style="max-width:24ch;"><span class="mark">“</span>A model doesn't know facts — it knows what usually comes <span class="hl-accent">next</span>.<span class="mark">”</span></div><div class="quote-by">— The Explainer</div></div></div>
+        <div class="spec-item"><div class="spec-label"><span class="cls">.callout</span>tip / note</div>
+          <div class="callout" style="max-width:1160px;"><div class="c-ico">!</div><div class="c-body"><b>Pro tip:</b> use a callout when one line deserves emphasis — icon + tint, no left-border boxes.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 11 · MEDIA & LOWER-THIRD ===== -->
+  <section data-label="Media & name plate" class="dark-2">
+    <div class="frame">
+      <div class="cat amber anim" style="color:var(--accent-2);"><span class="num" style="color:var(--ink-3);">11 / 18</span> · Imagery</div>
+      <h2 class="lib-title anim">Image slots &amp; name plate</h2>
+      <div class="grid-2 grow anim2" style="align-content:center;align-items:center;">
+        <div class="spec-item"><div class="spec-label"><span class="cls">.media</span>drop-in image placeholder</div>
+          <div class="media" style="height:300px;"><div class="m-ico"></div><div class="m-label">Product shot / B-roll</div></div></div>
+        <div class="spec-item"><div class="spec-label"><span class="cls">.lower-third</span>YouTube name plate</div>
+          <div class="lower-third"><div class="lt-bar"></div><div class="lt-body"><div class="lt-name">Alex Rivera</div><div class="lt-role">Host · The Explainer</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 12 · TAGS & GLOSSARY ===== -->
+  <section data-label="Tags & glossary">
+    <div class="frame">
+      <div class="cat anim"><span class="num">12 / 18</span> · Reference</div>
+      <h2 class="lib-title anim">Tags &amp; glossary cards</h2>
+      <div class="col grow anim2" style="justify-content:center;gap:58px;">
+        <div class="spec-item"><div class="spec-label"><span class="cls">.pill</span>·<span class="cls">.pill.accent</span>·<span class="cls">.pill.amber</span></div>
+          <div class="row wrap" style="gap:16px;"><span class="pill accent">Tokens</span><span class="pill">Embeddings</span><span class="pill amber">Attention</span><span class="pill">Parameters</span><span class="pill">Inference</span></div></div>
+        <div class="spec-item"><div class="spec-label"><span class="cls">.term</span>glossary card</div>
+          <div class="grid-3"><div class="term"><div class="t-word">Token</div><div class="t-def">A word or word-piece the model reads as a number.</div></div><div class="term"><div class="t-word">Parameter</div><div class="t-def">One of billions of tunable "dials" set during training.</div></div><div class="term"><div class="t-word">Inference</div><div class="t-def">Running the trained model to generate new text.</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 13 · ENGAGEMENT HOOKS ===== -->
+  <section data-label="Engagement">
+    <div class="frame">
+      <div class="cat anim"><span class="num">13 / 18</span> · Engagement hooks</div>
+      <h2 class="lib-title anim">Pause cues &amp; progress rail</h2>
+      <div class="col grow anim2" style="justify-content:center;gap:54px;">
+        <div class="spec-item"><div class="spec-label"><span class="cls">.cue</span>·<span class="cls">.cue.accent</span>pause-and-think</div>
+          <div class="row wrap" style="gap:22px;"><div class="cue"><span class="ico"></span>Pause &amp; think — what could go wrong here?</div><div class="cue accent"><span class="ico"></span>Just probabilities, one token at a time.</div></div></div>
+        <div class="spec-item"><div class="spec-label"><span class="cls">.rail</span>"you are here" tracker (auto-updates per slide)</div>
+          <div class="rail-demo"><div class="ticks"><span class="tick done"></span><span class="tick done"></span><span class="tick now"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span></div><div class="label"><b>03</b> / 6 &nbsp;·&nbsp; Tokens</div></div></div>
+        <div class="spec-item"><div class="spec-label">Safe-zone overlay — toggle button checks YouTube chrome</div>
+          <div class="small">Title-safe 90% · player timeline (bottom 96px) · watermark (BR) · cards (TR). Built in as a fixed toggle.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 14 · INTERACTIVE QUIZ ===== -->
+  <section data-label="Quiz" class="dark-2">
+    <div class="frame">
+      <div class="cat amber anim" style="color:var(--accent-2);"><span class="num" style="color:var(--ink-3);">14 / 18</span> · Interactive</div>
+      <h2 class="lib-title anim">Click-to-reveal quiz</h2>
+      <p class="small anim" style="margin-top:14px;">Click an option — correct turns <span style="color:var(--success);">green</span>, others dim. <span class="cls" style="font-family:'JetBrains Mono',monospace;background:var(--bg-3);border:1px solid var(--line);padding:4px 12px;border-radius:8px;">data-correct="true"</span> marks the answer.</p>
+      <div class="col grow anim2" style="justify-content:center;max-width:1200px;gap:18px;" id="quiz">
+        <button class="quiz-opt" data-correct="false"><span class="key">A</span><span>A distractor option</span></button>
+        <button class="quiz-opt" data-correct="true"><span class="key">B</span><span>The correct answer (click any to reveal)</span></button>
+        <button class="quiz-opt" data-correct="false"><span class="key">C</span><span>Another distractor option</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 15 · CHARTS I ===== -->
+  <section data-label="Charts I">
+    <div class="frame">
+      <div class="cat anim"><span class="num">15 / 18</span> · Graphs</div>
+      <h2 class="lib-title anim">Bar &amp; area charts <span style="font-size:26px;color:var(--ink-3);font-family:'JetBrains Mono',monospace;">· pure CSS</span></h2>
+      <div class="grid-2 grow anim2" style="align-content:center;align-items:end;">
+        <div class="spec-item"><div class="spec-label"><span class="cls">.chart</span>·<span class="cls">.col-bar</span></div>
+          <div>
+            <div class="chart">
+              <div class="col-item"><div class="col-bar" style="height:30%;"><span class="val">117M</span></div></div>
+              <div class="col-item"><div class="col-bar" style="height:50%;"><span class="val">1.5B</span></div></div>
+              <div class="col-item"><div class="col-bar" style="height:72%;"><span class="val">175B</span></div></div>
+              <div class="col-item"><div class="col-bar amber" style="height:94%;"><span class="val">1.8T</span></div></div>
+            </div>
+            <div class="chart-x"><span>GPT-1</span><span>GPT-2</span><span>GPT-3</span><span>GPT-4</span></div>
+          </div></div>
+        <div class="spec-item"><div class="spec-label"><span class="cls">.area</span>·<span class="cls">.fill</span>·<span class="cls">.dot</span></div>
+          <div>
+            <div class="area">
+              <div class="fill"></div>
+              <div class="dot" style="left:1.5%;top:78%;"></div>
+              <div class="dot" style="left:14%;top:62%;"></div>
+              <div class="dot" style="left:28%;top:68%;"></div>
+              <div class="dot" style="left:42%;top:44%;"></div>
+              <div class="dot" style="left:57%;top:50%;"></div>
+              <div class="dot" style="left:71%;top:26%;"></div>
+              <div class="dot" style="left:85%;top:32%;"></div>
+              <div class="dot" style="left:98.5%;top:10%;"></div>
+            </div>
+            <div class="chart-x"><span>Mon</span><span>Wed</span><span>Fri</span><span>Sun</span></div>
+          </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 16 · CHARTS II ===== -->
+  <section data-label="Charts II" class="dark-2">
+    <div class="frame">
+      <div class="cat amber anim" style="color:var(--accent-2);"><span class="num" style="color:var(--ink-3);">16 / 18</span> · Graphs</div>
+      <h2 class="lib-title anim">Donuts, gauges &amp; stacks <span style="font-size:26px;color:var(--ink-3);font-family:'JetBrains Mono',monospace;">· pure CSS</span></h2>
+      <div class="col grow anim2" style="justify-content:center;gap:54px;">
+        <div class="row" style="gap:110px;align-items:center;">
+          <div class="spec-item"><div class="spec-label"><span class="cls">.donut</span></div>
+            <div class="row center" style="gap:36px;">
+              <div class="donut"><div class="d-center"><div class="big">62%</div><div class="lbl">tokens</div></div></div>
+              <div class="legend">
+                <div class="lg"><span class="sw" style="background:var(--accent);"></span>Training</div>
+                <div class="lg"><span class="sw" style="background:var(--accent-2);"></span>Validation</div>
+                <div class="lg"><span class="sw" style="background:var(--bg-3);"></span>Held-out</div>
+              </div>
+            </div></div>
+          <div class="spec-item"><div class="spec-label"><span class="cls">.ring</span>gauge</div>
+            <div class="ring"><div class="r-center">72%</div></div></div>
+        </div>
+        <div class="spec-item"><div class="spec-label"><span class="cls">.stack</span>·<span class="cls">.seg</span></div>
+          <div style="max-width:1200px;">
+            <div class="stack">
+              <div class="seg" style="width:48%;background:var(--accent);">48%</div>
+              <div class="seg" style="width:30%;background:var(--accent-2);">30%</div>
+              <div class="seg" style="width:22%;background:var(--success);">22%</div>
+            </div>
+            <div class="legend row-legend" style="margin-top:18px;">
+              <div class="lg"><span class="sw" style="background:var(--accent);"></span>Web text</div>
+              <div class="lg"><span class="sw" style="background:var(--accent-2);"></span>Code</div>
+              <div class="lg"><span class="sw" style="background:var(--success);"></span>Books</div>
+            </div>
+          </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 17 · ARCHITECTURE STACK ===== -->
+  <section data-label="Model stack">
+    <div class="frame">
+      <div class="cat anim"><span class="num">17 / 18</span> · Architecture</div>
+      <h2 class="lib-title anim">Model layer stack</h2>
+      <div class="row grow anim2" style="gap:96px;justify-content:center;align-items:center;">
+        <div class="spec-item"><div class="spec-label"><span class="cls">.arch-stack</span>·<span class="cls">.arch-layer</span></div>
+          <div class="arch-stack">
+            <div class="arch-layer"><span class="a-name">Output probabilities</span><span class="a-tag">softmax</span></div>
+            <div class="arch-up">↑</div>
+            <div class="arch-layer"><span class="a-name">Linear head</span><span class="a-tag">→ vocab</span></div>
+            <div class="arch-up">↑</div>
+            <div class="arch-layer accent"><span class="a-name">Transformer block</span><span class="a-tag" style="color:var(--accent);">× 12</span></div>
+            <div class="arch-up">↑</div>
+            <div class="arch-layer"><span class="a-name">Embeddings + position</span><span class="a-tag">+ pos</span></div>
+            <div class="arch-up">↑</div>
+            <div class="arch-layer"><span class="a-name">Input tokens</span><span class="a-tag">ids</span></div>
+          </div></div>
+        <div class="spec-item"><div class="spec-label"><span class="cls">.arch-block</span>·<span class="cls">.arch-sub</span></div>
+          <div class="arch-block">
+            <div class="arch-sub">Multi-Head Attention</div>
+            <div class="arch-sub soft">Add &amp; Norm</div>
+            <div class="arch-sub">Feed-Forward</div>
+            <div class="arch-sub soft">Add &amp; Norm</div>
+          </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 18 · INFERENCE PIPELINE ===== -->
+  <section data-label="Pipeline" class="dark-2">
+    <div class="frame">
+      <div class="cat amber anim" style="color:var(--accent-2);"><span class="num" style="color:var(--ink-3);">18 / 18</span> · Architecture</div>
+      <h2 class="lib-title anim">Inference pipeline</h2>
+      <div class="col grow anim2" style="justify-content:center;gap:44px;">
+        <div class="spec-label"><span class="cls">.arch-flow</span>·<span class="cls">.arch-box</span>·<span class="cls">.arch-link</span></div>
+        <div class="arch-flow">
+          <div class="arch-box"><span class="ab-t">Input text</span><span class="ab-s">"Once upon"</span></div>
+          <div class="arch-link"></div>
+          <div class="arch-box"><span class="ab-t">Tokenizer</span><span class="ab-s">→ ids</span></div>
+          <div class="arch-link"></div>
+          <div class="arch-box"><span class="ab-t">Embeddings</span><span class="ab-s">vectors</span></div>
+          <div class="arch-link"></div>
+          <div class="arch-box accent"><span class="ab-t">Transformer</span><span class="ab-s">× 12</span></div>
+          <div class="arch-link"></div>
+          <div class="arch-box"><span class="ab-t">Softmax</span><span class="ab-s">probs</span></div>
+          <div class="arch-link"></div>
+          <div class="arch-box"><span class="ab-t">Next token</span><span class="ab-s">"a"</span></div>
+        </div>
+        <p class="small" style="text-align:center;max-width:60ch;align-self:center;">Each predicted token is appended to the input and the pipeline runs again — autoregression.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 19 · TIMELINE ===== -->
+  <section data-label="Timeline">
+    <div class="frame">
+      <div class="cat anim"><span class="num">19 / 19</span> · History</div>
+      <h2 class="lib-title anim">Timeline</h2>
+      <div class="col grow anim2" style="justify-content:center;">
+        <div class="spec-label" style="margin-bottom:52px;"><span class="cls">.timeline</span>·<span class="cls">.tl-item</span>·<span class="cls">.tl-dot</span></div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2017</div><div class="tl-label">Transformer architecture introduced</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2018</div><div class="tl-label">BERT &amp; GPT-1 pretrain on web text</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2020</div><div class="tl-label">GPT-3 — 175B parameters</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2022</div><div class="tl-label">ChatGPT brings LLMs mainstream</div></div>
+          <div class="tl-item"><div class="tl-dot now"></div><div class="tl-year" style="color:var(--accent-2);">2024</div><div class="tl-label">Multimodal models go real-time</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== USAGE ===== -->
+  <section data-label="How to use">
+    <div class="frame">
+      <div class="cat anim"><span class="num">→</span> How to use</div>
+      <h2 class="lib-title anim">Building a new episode</h2>
+      <div class="col grow anim2" style="justify-content:center;gap:34px;max-width:1340px;">
+        <div class="row center" style="gap:24px;"><span class="play-chip" style="font-size:30px;color:var(--accent);">01</span><span class="body" style="color:var(--ink);">Copy the <span class="hl-accent">&lt;style&gt;</span> block + <span class="hl-accent">deck-stage.js</span> from <span class="hl">How LLMs Work.html</span>.</span></div>
+        <div class="row center" style="gap:24px;"><span class="play-chip" style="font-size:30px;color:var(--accent);">02</span><span class="body" style="color:var(--ink);">Add one <span class="hl-accent">&lt;section data-label&gt;</span> per slide; paste blocks from <span class="hl">scratchpad.md</span>.</span></div>
+        <div class="row center" style="gap:24px;"><span class="play-chip" style="font-size:30px;color:var(--accent);">03</span><span class="body" style="color:var(--ink);">Keep the rail + safe-zone + quiz <span class="hl-accent">&lt;script&gt;</span> at the end — they wire up automatically.</span></div>
+        <div class="row center" style="gap:24px;"><span class="play-chip" style="font-size:30px;color:var(--accent);">04</span><span class="body" style="color:var(--ink);">Stay on the type scale &amp; palette. One accent + amber per deck, nothing below 24px.</span></div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<button id="safe-toggle" style="position:fixed;right:18px;bottom:18px;z-index:9999;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:rgba(22,22,25,.92);border:1px solid var(--line-2);border-radius:999px;padding:10px 18px;cursor:pointer;">Reference deck</button>
+
+<script src="deck-stage.js"></script>
+<script>
+(function(){
+  var quiz = document.getElementById('quiz');
+  quiz.addEventListener('click', function(e){
+    var btn = e.target.closest('.quiz-opt');
+    if(!btn || quiz.classList.contains('answered')) return;
+    quiz.classList.add('answered');
+    quiz.querySelectorAll('.quiz-opt').forEach(function(o){
+      o.classList.add('locked');
+      if(o.dataset.correct === 'true') o.classList.add('correct');
+    });
+    if(btn.dataset.correct !== 'true') btn.classList.add('wrong');
+  });
+})();
+</script>
+</body>
+</html>

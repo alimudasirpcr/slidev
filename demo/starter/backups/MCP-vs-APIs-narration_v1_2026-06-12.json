@@ -1,0 +1,216 @@
+{
+  "title": "MCP vs APIs — Explained With a Drawer Full of Chargers",
+  "note": "One entry per exported frame from `slidev export ./mcp-vs-api.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — the AI mess first (10 apps × 50 tools)",
+      "narration_text": "Right now, AI developers are building a massive mess. If you want ten AI apps to talk to fifty software tools…"
+    },
+    {
+      "index": 1,
+      "label": "Hook — 500 hand-built connections",
+      "narration_text": "…that's five hundred custom connections. Five hundred — every single one hand-built. It's exhausting."
+    },
+    {
+      "index": 2,
+      "label": "Hook — dump the drawer (Nokia, mini-USB, micro-USB, Lightning)",
+      "narration_text": "And it's exactly like something in your house. THIS drawer. Nokia pin… mini-USB… micro-USB… Lightning. You know this drawer."
+    },
+    {
+      "index": 3,
+      "label": "Hook — every charger fits ONE device",
+      "narration_text": "Every one of these chargers works. And every one fits exactly ONE device."
+    },
+    {
+      "index": 4,
+      "label": "Hook — title reveal",
+      "narration_text": "Welcome to the internet's new junk-drawer problem: MCP versus APIs — explained with a drawer full of chargers."
+    },
+    {
+      "index": 5,
+      "label": "Cast — device + port = app + API",
+      "narration_text": "Four pieces. A device and its port — that's an app and its API. The port is the way in."
+    },
+    {
+      "index": 6,
+      "label": "Cast — one-off cable = custom integration",
+      "narration_text": "The one-off cable — a custom integration, hand-built to fit exactly one port."
+    },
+    {
+      "index": 7,
+      "label": "Cast — the standard plug = MCP",
+      "narration_text": "The standard plug — that's MCP. Hold that thought."
+    },
+    {
+      "index": 8,
+      "label": "Cast — the laptop = the host",
+      "narration_text": "And the laptop — the host. The AI that wants to use all these tools. Today, that's Claude."
+    },
+    {
+      "index": 9,
+      "label": "Cast — the rule: nothing is shared",
+      "narration_text": "One thing to notice before we start: the problem was never bad chargers. Every charger worked. The problem is that nothing is SHARED."
+    },
+    {
+      "index": 10,
+      "label": "API — every app has a port",
+      "narration_text": "Start with the port. Every app on the internet has one — a way in. GitHub has a port. So does Slack. So does your database, your calendar, your CRM."
+    },
+    {
+      "index": 11,
+      "label": "API — three apps, three shapes",
+      "narration_text": "But look at the shapes. GitHub chose one shape. Slack chose another. Postgres — another. Three apps, three shapes, zero compatibility."
+    },
+    {
+      "index": 12,
+      "label": "API — the shape of the plug",
+      "narration_text": "That's all an API is: the shape of the plug. The rules for talking to ONE specific app."
+    },
+    {
+      "index": 13,
+      "label": "API — restaurant callback (Video 3)",
+      "narration_text": "And if you saw the restaurant video, you've met this idea before — every waiter was trained for exactly one kitchen. Same thing. Different shapes."
+    },
+    {
+      "index": 14,
+      "label": "N×M — 10 × 50 = 500",
+      "narration_text": "Now scale it. Ten AI apps on one side. Fifty tools on the other. Every AI needs every tool — ten times fifty: five hundred custom cables."
+    },
+    {
+      "index": 15,
+      "label": "N×M — written, tested, maintained by hand",
+      "narration_text": "Each one written by hand, tested by hand, maintained by hand."
+    },
+    {
+      "index": 16,
+      "label": "N×M — POE pause: ONE tool changes its API…",
+      "narration_text": "But here's the question that matters — and actually pause and guess: ONE tool changes its API. Just one. How many cables do you have to redesign?"
+    },
+    {
+      "index": 17,
+      "label": "N×M — POE payoff: ten apps break overnight",
+      "narration_text": "Every cable that touched it. All ten apps connected to that tool break overnight. THAT's the real cost. Not building the cables — REBUILDING them. Forever."
+    },
+    {
+      "index": 18,
+      "label": "MCP — what if everyone agreed on one plug?",
+      "narration_text": "So the AI world tried the thing the phone world finally did: what if everyone — every tool, every AI — agreed on ONE plug?"
+    },
+    {
+      "index": 19,
+      "label": "MCP — the USB-C of AI",
+      "narration_text": "That plug is MCP. The Model Context Protocol — the USB-C of AI."
+    },
+    {
+      "index": 20,
+      "label": "MCP — any AI, same plug, any tool",
+      "narration_text": "Any AI, any tool, same connector — both directions."
+    },
+    {
+      "index": 21,
+      "label": "MCP — the math collapses: 10 + 50 = 60",
+      "narration_text": "And watch the math collapse: not ten TIMES fifty — ten PLUS fifty. Sixty plugs instead of five hundred cables. And when tool number fifty-one shows up? It ships one plug — and every AI in the world can use it instantly."
+    },
+    {
+      "index": 22,
+      "label": "Adapter — GitHub's API, built 2008",
+      "narration_text": "But wait — GitHub's API has existed since two thousand eight. It's battle-tested. Nobody is rebuilding that — and they don't have to."
+    },
+    {
+      "index": 23,
+      "label": "Adapter — the MCP wrapper snaps on",
+      "narration_text": "You snap an adapter on top: an MCP server. A small wrapper that fits over the old port."
+    },
+    {
+      "index": 24,
+      "label": "Adapter — the API still does all the work",
+      "narration_text": "Inside, the same old API still does ALL the work. The wrapper just standardizes the plug on the front."
+    },
+    {
+      "index": 25,
+      "label": "Adapter — myth-bust: wraps, not replaces",
+      "narration_text": "Which kills the biggest myth in this whole debate: MCP doesn't replace APIs. It WRAPS them."
+    },
+    {
+      "index": 26,
+      "label": "Discovery — slide the tool into the host",
+      "narration_text": "Now the part that feels like magic. Slide a tool into the host…"
+    },
+    {
+      "index": 27,
+      "label": "Discovery — 'hi, I'm GitHub, I can…'",
+      "narration_text": "…and it introduces itself. \"Hi — I'm GitHub. Here's what I can do: list repositories, create pull requests, read issues.\""
+    },
+    {
+      "index": 28,
+      "label": "Discovery — capability discovery, the killer difference",
+      "narration_text": "No documentation hunt. No guessing. The tool DESCRIBES itself the moment you plug it in. That's capability discovery — the single biggest difference between MCP and a raw API."
+    },
+    {
+      "index": 29,
+      "label": "Discovery — mid-video comment prompt",
+      "narration_text": "Quick one for the comments while we're here: what's the FIRST tool you would plug into your AI? I read every one."
+    },
+    {
+      "index": 30,
+      "label": "Layers — so which one wins?",
+      "narration_text": "So… MCP versus API — which one wins? Wrong question."
+    },
+    {
+      "index": 31,
+      "label": "Layers — API exposes, MCP connects",
+      "narration_text": "An API is how one app exposes itself — still essential, not going anywhere. MCP is how AIs and tools agree to CONNECT — the shared plug on the front."
+    },
+    {
+      "index": 32,
+      "label": "Layers — not rivals, layers",
+      "narration_text": "They're not rivals. They're layers. Every MCP server you'll ever use has an API doing the real work inside."
+    },
+    {
+      "index": 33,
+      "label": "Decoder ring — row 1 (API, integration, N×M, MCP)",
+      "narration_text": "Decoder ring — screenshot as it fills in. The charging port is an API, the one-off cable is a custom integration, the junk drawer is the N-times-M problem, and USB-C is MCP."
+    },
+    {
+      "index": 34,
+      "label": "Decoder ring — row 2 (MCP server, discovery, host, interop)",
+      "narration_text": "The adapter on an old plug is an MCP server, \"hi, here's what I can do\" is capability discovery, the laptop is the host, and one-slot-any-tool is interoperability."
+    },
+    {
+      "index": 35,
+      "label": "Decoder ring — row 3 (wrapper myth-bust + 10 moves tease)",
+      "narration_text": "Last row: MCP is a wrapper, not a replacement… and the ten best moves to make with it? That video already exists on this channel. Bonus first."
+    },
+    {
+      "index": 36,
+      "label": "Bonus — claude mcp add github",
+      "narration_text": "One more for the people who stayed — because you can do this today, in one line. claude mcp add github."
+    },
+    {
+      "index": 37,
+      "label": "Bonus — connected, discovering capabilities",
+      "narration_text": "Connected — and immediately: discovering capabilities…"
+    },
+    {
+      "index": 38,
+      "label": "Bonus — the tools list announces itself",
+      "narration_text": "And there they are. List repos. Create P-Rs. Read issues. Nobody typed those in. Nobody read a single page of documentation. The tool announced itself."
+    },
+    {
+      "index": 39,
+      "label": "Bonus — one command, new skill",
+      "narration_text": "One command — and your AI just grew a new skill. That's what a standard plug buys you."
+    },
+    {
+      "index": 40,
+      "label": "Outro — stop building cables, agree on the plug",
+      "narration_text": "So that's the whole story. Every app has a port — APIs are the shapes. And MCP is everyone finally agreeing on the plug. Stop building cables. Agree on the plug."
+    },
+    {
+      "index": 41,
+      "label": "Outro — comments CTA + 10 MCP Moves funnel",
+      "narration_text": "Drop a comment with the first tool YOU would plug into your AI — I read every one. And if you want to see the plug do tricks: ten MCP moves, already live on this channel. See you there."
+    }
+  ]
+}

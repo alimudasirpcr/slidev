@@ -1,0 +1,322 @@
+/* add any global style here */
+
+/* ===========================================================
+   Claude Code "terminal" tips deck — all selectors namespaced
+   under .cc-* / .cc-deck so they only affect claude-tips.md
+   =========================================================== */
+.slidev-layout.cc-deck {
+  background: #1b1a18;
+  color: #e9e6df;
+  font-family: 'Fira Code', ui-monospace, 'SFMono-Regular', monospace;
+  padding: 2.1rem 2.6rem;
+}
+.cc-deck h1 {
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: #e9e6df;
+  margin: 0 0 .2rem;
+  border: none;
+}
+.cc-deck h1 code,
+.cc-deck h2 code { color: #d97757; background: transparent; padding: 0; }
+.cc-deck code {
+  color: #e2a98c;
+  background: rgba(217, 119, 87, .12);
+  border-radius: 5px;
+  padding: .05em .4em;
+  font-size: .92em;
+}
+.cc-deck b { color: #f1eee7; }
+
+/* window chrome */
+.cc-term {
+  background: #211f1d;
+  border: 1px solid #3a3733;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  overflow: hidden;
+  line-height: 1.75;
+  font-size: .95rem;
+  /* kill Fira Code ligatures so "--flag" and "../path" render literally,
+     not fused into a single long dash — devs read these char-for-char */
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+.cc-bar {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .55rem .8rem;
+  background: #2a2825;
+  border-bottom: 1px solid #3a3733;
+}
+.cc-dot { width: 12px; height: 12px; border-radius: 50%; }
+.cc-dot.r { background: #ff5f56; }
+.cc-dot.y { background: #ffbd2e; }
+.cc-dot.g { background: #27c93f; }
+.cc-title { margin-left: .55rem; color: #8c887f; font-size: .78rem; }
+.cc-body { padding: 1.05rem 1.3rem; }
+
+/* semantic colors */
+.cc-coral  { color: #d97757; }
+.cc-muted  { color: #8c887f; }
+.cc-green  { color: #8bb58b; }
+.cc-blue   { color: #7fb4d6; }
+.cc-yellow { color: #d8b25c; }
+
+/* conversation lines */
+.cc-user { color: #f1eee7; }
+.cc-user::before { content: "> "; color: #d97757; font-weight: 700; }
+.cc-asst::before { content: "⏺ "; color: #d97757; }
+.cc-tool { color: #8bb58b; }
+.cc-tool::before { content: "⏺ "; color: #8bb58b; }
+.cc-tree { color: #8c887f; padding-left: .3rem; }
+.cc-tree::before { content: "⎿  "; color: #6f6b63; }
+
+/* boxes / callouts */
+.cc-box {
+  border: 1px solid #3a3733;
+  border-radius: 9px;
+  padding: .8rem 1rem;
+  background: #262320;
+}
+.cc-box.coral { border-color: rgba(217, 119, 87, .45); background: rgba(217, 119, 87, .08); }
+
+/* fake input bar */
+.cc-input {
+  margin-top: 1rem;
+  border: 1px solid #4a463f;
+  border-radius: 11px;
+  padding: .6rem .85rem;
+  background: #1c1b19;
+  color: #cfccc4;
+  display: flex; align-items: center; gap: .55rem;
+}
+.cc-input::before { content: "›"; color: #d97757; font-weight: 700; }
+
+/* blinking cursor */
+.cc-cursor {
+  display: inline-block;
+  width: .55ch; height: 1.05em;
+  background: #d97757;
+  vertical-align: -2px;
+  animation: cc-blink 1.05s steps(1) infinite;
+}
+@keyframes cc-blink { 50% { opacity: 0; } }
+
+/* ===========================================================
+   MCP deck (video #2) additions — namespaced under .mcp-deck,
+   used as `class: cc-deck mcp-deck` so video #1 is untouched.
+   2026 aesthetic: film grain + vignette, warm CRT glow on coral,
+   one kinetic type moment, diagram chips to break the grid.
+   =========================================================== */
+
+/* film grain + vignette overlay on the slide background */
+.slidev-layout.mcp-deck { position: relative; }
+.slidev-layout.mcp-deck::before {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .42) 100%);
+  z-index: 1;
+}
+.slidev-layout.mcp-deck::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .05;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+/* keep content above the overlays */
+.slidev-layout.mcp-deck > * { position: relative; z-index: 2; }
+
+/* warm CRT glow on coral headings/accents */
+.mcp-deck h1, .mcp-deck h1 code { text-shadow: 0 0 14px rgba(217, 119, 87, .25); }
+.mcp-deck .cc-glow { text-shadow: 0 0 12px rgba(217, 119, 87, .45); }
+
+/* kinetic type moment — title reveal slides up & settles */
+.mcp-deck .cc-kinetic {
+  animation: cc-rise .7s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes cc-rise {
+  from { opacity: 0; transform: translateY(26px) scale(.96); letter-spacing: .06em; }
+  to   { opacity: 1; transform: translateY(0)    scale(1);   letter-spacing: 0; }
+}
+
+/* MCP architecture diagram — node + server chips */
+.cc-node {
+  display: inline-block;
+  border: 1px solid rgba(217, 119, 87, .55);
+  border-radius: 10px;
+  padding: .55rem 1.1rem;
+  background: rgba(217, 119, 87, .10);
+  color: #f1eee7;
+  box-shadow: 0 0 22px rgba(217, 119, 87, .18);
+}
+.cc-chip {
+  display: inline-flex; align-items: center; gap: .45rem;
+  border: 1px solid #3a3733;
+  border-radius: 9px;
+  padding: .4rem .8rem;
+  background: #262320;
+  color: #cfccc4;
+  font-size: .82rem;
+}
+.cc-link-line {
+  width: 1px; height: 1.1rem;
+  margin: 0 auto;
+  background: linear-gradient(to bottom, rgba(217, 119, 87, .6), transparent);
+}
+
+/* ===========================================================
+   API deck (video #3) — namespaced under .api-deck, used as
+   `class: cc-deck mcp-deck api-deck` (inherits terminal base +
+   grain/vignette). Visual-object styles: actors, tickets,
+   arrows, status badges, speech bubbles. No mermaid — all divs.
+   =========================================================== */
+
+/* big emoji actor with a small label underneath */
+.api-actor { display: inline-flex; flex-direction: column; align-items: center; gap: .45rem; }
+.api-actor .e { font-size: 3.6rem; line-height: 1; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45)); }
+.api-actor .l { font-size: .78rem; color: #8c887f; letter-spacing: .08em; }
+.api-actor .l b { color: #d97757; font-weight: 600; }
+
+/* horizontal flow row + animated travelling arrow */
+.api-flow { display: flex; align-items: center; justify-content: center; gap: 1.4rem; }
+.api-arrow {
+  position: relative;
+  width: 90px; height: 2px;
+  background: repeating-linear-gradient(to right, #4a463f 0 8px, transparent 8px 14px);
+}
+.api-arrow::after {
+  content: "▸";
+  position: absolute; right: -7px; top: 50%;
+  transform: translateY(-52%);
+  color: #d97757; font-size: 1rem;
+}
+.api-arrow .dot {
+  position: absolute; top: -3px; left: 0;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #d97757;
+  box-shadow: 0 0 10px rgba(217,119,87,.8);
+  animation: api-travel 1.6s linear infinite;
+}
+@keyframes api-travel { from { left: 0; } to { left: calc(100% - 8px); } }
+.api-arrow.back { transform: scaleX(-1); }
+
+/* order ticket / receipt — light paper card, slightly tilted */
+.api-ticket {
+  display: inline-block;
+  background: #efe9dd;
+  color: #2a2825;
+  border-radius: 8px;
+  padding: .85rem 1.15rem;
+  font-size: .85rem;
+  line-height: 1.65;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 14px 34px rgba(0,0,0,.5);
+  text-align: left;
+}
+.api-ticket .h {
+  border-bottom: 1px dashed #b9b1a2;
+  margin-bottom: .4rem; padding-bottom: .3rem;
+  font-weight: 700; letter-spacing: .1em; font-size: .72rem; color: #8a8274;
+}
+.api-ticket .k { color: #b05c3e; font-weight: 600; }
+
+/* HTTP method chips */
+.api-method {
+  display: inline-flex; align-items: center; gap: .6rem;
+  border-radius: 9px; padding: .55rem .95rem;
+  font-size: .9rem; font-weight: 600;
+  border: 1px solid #3a3733; background: #262320; color: #e9e6df;
+}
+.api-method .tag { border-radius: 6px; padding: .06rem .55rem; font-size: .78rem; color: #1b1a18; }
+.api-method.get    .tag { background: #8bb58b; }
+.api-method.post   .tag { background: #7fb4d6; }
+.api-method.put    .tag { background: #d8b25c; }
+.api-method.delete .tag { background: #d97757; }
+.api-method .hint { color: #8c887f; font-weight: 400; font-size: .8rem; }
+
+/* status code badges */
+.api-badge {
+  display: inline-flex; align-items: center; gap: .7rem;
+  border-radius: 9px; padding: .5rem .9rem;
+  background: #262320; border: 1px solid #3a3733;
+  font-size: .9rem;
+}
+.api-badge .code { font-weight: 700; letter-spacing: .05em; }
+.api-badge.ok   .code { color: #8bb58b; }
+.api-badge.warn .code { color: #d8b25c; }
+.api-badge.err  .code { color: #ff5f56; }
+.api-badge .say { color: #cfccc4; }
+
+/* speech bubble */
+.api-bubble {
+  position: relative;
+  display: inline-block;
+  background: #262320; border: 1px solid #3a3733;
+  border-radius: 11px; padding: .45rem .85rem;
+  color: #cfccc4; font-size: .82rem;
+}
+.api-bubble::after {
+  content: ""; position: absolute; bottom: -7px; left: 18px;
+  width: 12px; height: 12px;
+  background: #262320; border-right: 1px solid #3a3733; border-bottom: 1px solid #3a3733;
+  transform: rotate(45deg);
+}
+
+/* closed kitchen door — abstraction visual */
+.api-door {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 110px; height: 150px;
+  border: 2px solid #4a463f; border-radius: 10px 10px 0 0;
+  background: linear-gradient(#2a2825, #211f1d);
+  color: #8c887f; font-size: .7rem; letter-spacing: .12em;
+  gap: .5rem;
+}
+.api-door .knob { width: 9px; height: 9px; border-radius: 50%; background: #d8b25c; align-self: flex-end; margin-right: .8rem; }
+
+/* redacted agenda items — tease #4 and #10, don't give them away */
+.cc-redact {
+  filter: blur(5px);
+  color: #cfccc4;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cc-lock { color: #d97757; font-size: .85em; }
+
+/* progress indicator (top-right of every tip slide) */
+.cc-progress {
+  position: absolute;
+  top: 1.4rem; right: 2.0rem;
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .92rem;
+  letter-spacing: .12em;
+  color: #8c887f;
+  z-index: 10;
+}
+.cc-progress b { color: #d97757; font-weight: 700; }
+.cc-prog-track {
+  display: inline-block;
+  width: 72px; height: 5px;
+  border-radius: 99px;
+  background: #3a3733;
+  overflow: hidden;
+}
+.cc-prog-fill {
+  display: block; height: 100%;
+  background: #d97757;
+  border-radius: 99px;
+}
+
+/* keycaps */
+.cc-kbd {
+  border: 1px solid #4a463f;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: .03rem .45rem;
+  background: #2a2825;
+  color: #f1eee7;
+  font-size: .82rem;
+}

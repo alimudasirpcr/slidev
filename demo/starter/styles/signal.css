@@ -1,0 +1,244 @@
+/* ===========================================================
+   SIGNAL theme (.signal-deck) — bold & punchy, YouTube-native
+   dark product deck. Near-black base, signal-orange accent,
+   amber secondary, mint success. Editorial left-aligned layout
+   with generous margins. Built for canvasWidth: 1920 so the
+   px type scale (display 132 / title 76 / sub 40 / body 32 /
+   small 25 / kicker 24) maps 1:1.
+   Standalone theme (do NOT combine with other deck classes).
+   Fonts: 'Space Grotesk' (display) · 'Archivo' (body) ·
+   'JetBrains Mono' (labels/tokens).
+   =========================================================== */
+.slidev-layout.signal-deck {
+  --sig-bg:    #0c0c0e;
+  --sig-panel: #161619;
+  --sig-deep:  #1f1f24;
+  --sig-ink:   #f4f1ec;
+  --sig-orange:#ff5c38;
+  --sig-amber: #ffc857;
+  --sig-good:  #34d399;
+  --sig-bad:   #f87171;
+  --sig-dim:   #8a8a93;
+  --sig-line:  rgba(244,241,236,.12);
+  /* element library mapping */
+  --el-bg:      var(--sig-bg);
+  --el-panel:   var(--sig-panel);
+  --el-raised:  var(--sig-deep);
+  --el-ink:     var(--sig-ink);
+  --el-ink-2:   #a8a6a0;
+  --el-ink-3:   #6f6e69;
+  --el-accent:  var(--sig-orange);
+  --el-accent-2:var(--sig-amber);
+  --el-good:    var(--sig-good);
+  --el-bad:     var(--sig-bad);
+  --el-dim:     var(--sig-dim);
+  --el-line:    var(--sig-line);
+  --el-line-2:  rgba(244,241,236,.18);
+  --el-radius:  18px;
+  background:
+    radial-gradient(ellipse 900px 560px at 82% -8%, rgba(255,92,56,.10), transparent 60%),
+    radial-gradient(ellipse 760px 520px at 4% 108%, rgba(255,200,87,.05), transparent 60%),
+    var(--sig-bg);
+  color: var(--sig-ink);
+  font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  font-size: 32px;
+  line-height: 1.5;
+  padding: 96px 120px;
+  position: relative;
+  text-align: left;
+}
+/* hairline floor rule — the editorial baseline */
+.slidev-layout.signal-deck::after {
+  content: "";
+  position: absolute; left: 120px; right: 120px; bottom: 56px;
+  height: 1px; background: var(--sig-line);
+}
+.slidev-layout.signal-deck.center { text-align: center; }
+.slidev-layout.signal-deck.center::after { display: none; }
+.slidev-layout.signal-deck > * { position: relative; z-index: 2; }
+
+.signal-deck h1 {
+  font-family: 'Space Grotesk', ui-sans-serif, sans-serif;
+  font-size: 76px; font-weight: 700; letter-spacing: -.02em; line-height: 1.04;
+  color: var(--sig-ink); border: none; margin: 0 0 14px;
+}
+.signal-deck h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 40px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 10px;
+}
+.signal-deck p, .signal-deck li { font-size: 32px; }
+.signal-deck strong, .signal-deck b { color: var(--sig-ink); font-weight: 700; }
+.signal-deck em { color: var(--sig-amber); font-style: normal; }
+.signal-deck code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .86em;
+  color: var(--sig-amber);
+  background: var(--sig-deep);
+  border: 1px solid var(--sig-line);
+  border-radius: 7px;
+  padding: .06em .42em;
+}
+.signal-deck .pi,
+.signal-deck [class^="i-"],
+.signal-deck [class^="ph-"] { display: inline-block; vertical-align: -0.16em; }
+
+/* ---- type accents -------------------------------------------------- */
+.sig-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 132px; font-weight: 700; letter-spacing: -.03em; line-height: .98;
+}
+.sig-sub    { font-size: 40px; color: var(--sig-dim); font-weight: 400; }
+.sig-small  { font-size: 25px; }
+.sig-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--sig-orange); font-weight: 600;
+}
+.sig-orange { color: var(--sig-orange); }
+.sig-amber  { color: var(--sig-amber); }
+.sig-good   { color: var(--sig-good); }
+.sig-bad    { color: var(--sig-bad); }
+.sig-dim    { color: var(--sig-dim); }
+.sig-mono   { font-family: 'JetBrains Mono', monospace; }
+
+/* ---- panels -------------------------------------------------------- */
+.sig-card {
+  background: var(--sig-panel);
+  border: 1px solid var(--sig-line);
+  border-radius: 18px;
+  padding: 26px 30px;
+  text-align: left;
+}
+.sig-card.deep   { background: var(--sig-deep); }
+.sig-card.hot    { border-color: rgba(255,92,56,.55); box-shadow: 0 0 0 1px rgba(255,92,56,.12), 0 22px 60px rgba(0,0,0,.5); }
+.sig-card.warm   { border-color: rgba(255,200,87,.45); }
+.sig-card.good   { border-color: rgba(52,211,153,.45); }
+.sig-card.bad    { border-color: rgba(248,113,113,.40); }
+.sig-card .hd {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px; font-weight: 600; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+/* ---- chips / pills ------------------------------------------------- */
+.sig-chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  background: var(--sig-deep);
+  border: 1px solid var(--sig-line);
+  border-radius: 999px;
+  padding: 8px 20px; color: var(--sig-dim);
+}
+.sig-chip.hot  { color: var(--sig-orange); border-color: rgba(255,92,56,.5); }
+.sig-chip.warm { color: var(--sig-amber);  border-color: rgba(255,200,87,.5); }
+.sig-chip.good { color: var(--sig-good);   border-color: rgba(52,211,153,.5); }
+
+/* numbered step badge */
+.sig-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px;
+  background: var(--sig-orange); color: #0c0c0e;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px;
+}
+.sig-badge.ghost { background: var(--sig-deep); color: var(--sig-orange); border: 1px solid rgba(255,92,56,.5); }
+
+/* ---- hero stat ----------------------------------------------------- */
+.sig-stat {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 110px; line-height: 1; color: var(--sig-orange); letter-spacing: -.02em;
+}
+
+/* ---- actor: role tile + label ------------------------------------- */
+.sig-actor { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; max-width: 260px; }
+.sig-actor .e {
+  display: flex; align-items: center; justify-content: center;
+  width: 116px; height: 116px; font-size: 52px;
+  color: var(--sig-orange);
+  background: var(--sig-panel);
+  border: 1px solid var(--sig-line);
+  border-radius: 22px;
+}
+.sig-actor.warm .e { color: var(--sig-amber); }
+.sig-actor.good .e { color: var(--sig-good); }
+.sig-actor.dim  .e { color: var(--sig-dim); }
+.sig-actor .l { font-size: 25px; color: var(--sig-dim); text-align: center; line-height: 1.3; }
+.sig-actor .l b { color: var(--sig-ink); display: block; }
+
+/* ---- flow row + connector ----------------------------------------- */
+.sig-flow { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.sig-arrow {
+  position: relative; width: 70px; height: 2px; flex-shrink: 0;
+  background: linear-gradient(90deg, rgba(255,92,56,.25), var(--sig-orange));
+}
+.sig-arrow::after {
+  content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 11px solid var(--sig-orange);
+  border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+}
+
+/* ---- checklist lists ---------------------------------------------- */
+.sig-list { list-style: none; padding: 0; margin: 0; }
+.sig-list li {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 9px 0; font-size: 29px; line-height: 1.35;
+  border-bottom: 1px solid rgba(244,241,236,.06);
+}
+.sig-list li:last-child { border-bottom: none; }
+.sig-list .i-ok { color: var(--sig-good); flex-shrink: 0; margin-top: 6px; }
+.sig-list .i-no { color: var(--sig-bad);  flex-shrink: 0; margin-top: 6px; }
+.sig-list .i-be { color: var(--sig-amber);flex-shrink: 0; margin-top: 6px; }
+.sig-list .i-do { color: var(--sig-orange);flex-shrink: 0; margin-top: 6px; }
+.sig-list.tight li { padding: 6px 0; font-size: 26px; }
+
+/* ---- value-band / generic table ----------------------------------- */
+.sig-table { width: 100%; border-collapse: collapse; font-size: 28px; }
+.sig-table th {
+  font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--sig-dim); text-align: left;
+  padding: 12px 18px; border-bottom: 1px solid var(--sig-line);
+}
+.sig-table td { padding: 16px 18px; border-bottom: 1px solid rgba(244,241,236,.06); }
+.sig-table tr:last-child td { border-bottom: none; }
+.sig-table .band { font-family: 'JetBrains Mono', monospace; color: var(--sig-amber); }
+.sig-table .who  { color: var(--sig-ink); font-weight: 600; }
+
+/* ---- HITL toggle mock --------------------------------------------- */
+.sig-toggle {
+  display: inline-flex; align-items: center; gap: 16px;
+  background: var(--sig-deep); border: 1px solid var(--sig-line);
+  border-radius: 999px; padding: 10px 16px;
+}
+.sig-toggle .track {
+  width: 84px; height: 42px; border-radius: 999px; position: relative;
+  background: var(--sig-panel); border: 1px solid var(--sig-line);
+}
+.sig-toggle .track .knob {
+  position: absolute; top: 4px; left: 4px; width: 32px; height: 32px;
+  border-radius: 50%; background: var(--sig-dim); transition: all .25s;
+}
+.sig-toggle.on .track { background: rgba(255,92,56,.25); border-color: var(--sig-orange); }
+.sig-toggle.on .track .knob { left: 46px; background: var(--sig-orange); }
+.sig-toggle .lbl { font-family: 'JetBrains Mono', monospace; font-size: 24px; color: var(--sig-dim); }
+.sig-toggle.on .lbl { color: var(--sig-orange); }
+
+/* ---- settings row -------------------------------------------------- */
+.sig-set-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 22px; background: var(--sig-panel);
+  border: 1px solid var(--sig-line); border-radius: 14px; margin-bottom: 12px;
+}
+.sig-set-row .k { font-size: 27px; }
+.sig-set-row .k small { display: block; font-size: 21px; color: var(--sig-dim); }
+
+/* ---- entrance ------------------------------------------------------ */
+.sig-rise { animation: sig-rise .6s cubic-bezier(.16,1,.3,1) both; }
+@keyframes sig-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.sig-pop { animation: sig-pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes sig-pop {
+  from { opacity: 0; transform: scale(.85); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  to   { opacity: 1; transform: scale(1); }
+}

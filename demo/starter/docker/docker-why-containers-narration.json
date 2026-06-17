@@ -1,0 +1,321 @@
+{
+  "title": "Why Containers Exist — Explained With Cargo Before the Box",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 63 frames total = 16 slides + 47 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: #deploy chat (works on my machine)",
+      "narration_text": "It's 4:58 on a Friday. The developer ships it — works on my machine. Ops deploys it to the server, and it crashes on startup. Every developer alive has lived this exact moment."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 25x stat appears",
+      "narration_text": "Here's the strange part. The fix isn't a smarter server. It's the same idea that, in 1956, made global shipping twenty-five times cheaper."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: 1956 sub appears",
+      "narration_text": "One standardized steel box did that — to the entire world's shipping."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: title reveal (crane lift)",
+      "narration_text": "Software just had its own 1956 moment, and it's called Docker. Today we explain why containers exist — with cargo, before the box."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: Video 1 label appears",
+      "narration_text": "Welcome to Docker Explained — Video 1. No prior knowledge needed; every term gets explained the moment it appears."
+    },
+    {
+      "index": 5,
+      "label": "S1 — Hook: teaser line appears",
+      "narration_text": "And stick around for stop number four — it's the one most people get completely backwards."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stops 1+2 visible",
+      "narration_text": "Here's the route: six stops, one shipping port. First, the old dock — why loose cargo was a nightmare. Second, the box — the one standard that changed everything."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 3 myth appears",
+      "narration_text": "Stop three — the myth. The thing almost everyone believes about where Docker came from."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 4 locked appears",
+      "narration_text": "Stop four is locked for now. It's the real answer — and it's the payoff of this whole video. We'll earn it together."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 5 cheat sheet appears",
+      "narration_text": "Stop five — the cheat sheet. Your decoder ring mapping the old dock to Docker, and we build on it every single video."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: stop 6 bonus appears",
+      "narration_text": "And stop six — the bonus. We open your very first box, live in the terminal."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: one-analogy sub appears",
+      "narration_text": "One analogy the whole way. One shipping port — every idea in this video maps to an object on the dock. Nothing outside it."
+    },
+    {
+      "index": 12,
+      "label": "S2 — Agenda: stop-4-locked note appears",
+      "narration_text": "Keep an eye on stop four — it stays locked until we've earned the answer."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Old dock: heading visible",
+      "narration_text": "Stop one — the old dock. Picture a working harbor in 1955, before anything was standardized."
+    },
+    {
+      "index": 14,
+      "label": "S3 — Old dock: barrels appear",
+      "narration_text": "There are barrels."
+    },
+    {
+      "index": 15,
+      "label": "S3 — Old dock: sacks appear",
+      "narration_text": "Sacks of grain and coffee."
+    },
+    {
+      "index": 16,
+      "label": "S3 — Old dock: crates appear",
+      "narration_text": "Wooden crates."
+    },
+    {
+      "index": 17,
+      "label": "S3 — Old dock: odd lots appear",
+      "narration_text": "And odd lots of every shape and weight you can imagine."
+    },
+    {
+      "index": 18,
+      "label": "S3 — Old dock: re-rigged caption appears",
+      "narration_text": "Every shipment was a different shape, so every shipment was hand-loaded, hand-counted, and re-rigged from scratch at every port it touched. Nothing fit together, because nothing was the same shape twice."
+    },
+    {
+      "index": 19,
+      "label": "S4 — Cost: heading visible",
+      "narration_text": "And that mess had a staggering cost — loading a ship cost more than the cargo itself."
+    },
+    {
+      "index": 20,
+      "label": "S4 — Cost: card appears",
+      "narration_text": "A ship could sit idle in port for days while dockhands loaded it piece by piece. Things got dropped, broken, and conveniently lost. And the labor to load it often cost more than the goods inside."
+    },
+    {
+      "index": 21,
+      "label": "S4 — Cost: bottleneck chip appears",
+      "narration_text": "Here's the insight that matters: the bottleneck was never the ship. The ship was fine. The bottleneck was the packing."
+    },
+    {
+      "index": 22,
+      "label": "S5 — Software: heading visible",
+      "narration_text": "Now hold that thought, because software ships in exactly the same way."
+    },
+    {
+      "index": 23,
+      "label": "S5 — Software: on-your-machine card appears",
+      "narration_text": "On your machine, your app rides on the exact operating system you have, the libraries you installed, the specific versions, the environment — and honestly, a bit of luck."
+    },
+    {
+      "index": 24,
+      "label": "S5 — Software: on-the-server card appears",
+      "narration_text": "Ship that same app to a server with a different operating system and different library versions, and it breaks on startup."
+    },
+    {
+      "index": 25,
+      "label": "S5 — Software: works-on-my-machine chip appears",
+      "narration_text": "That's what 'works on my machine' really is — loose cargo, re-rigged at every port, breaking somewhere along the way."
+    },
+    {
+      "index": 26,
+      "label": "S6 — POE pause 1: cue visible",
+      "narration_text": "Quick prediction before I show you the answer. Think about this one."
+    },
+    {
+      "index": 27,
+      "label": "S6 — POE pause 1: question appears",
+      "narration_text": "What actually fixed global shipping — a better ship, or a better box? Picture your answer before it appears."
+    },
+    {
+      "index": 28,
+      "label": "S6 — POE pause 1: first-guess card appears",
+      "narration_text": "Most people reach for the ship — build it bigger, build it faster. That's the intuitive guess. And it's wrong."
+    },
+    {
+      "index": 29,
+      "label": "S7 — Box reveal: 'A standardized box' visible",
+      "narration_text": "The answer was a box."
+    },
+    {
+      "index": 30,
+      "label": "S7 — Box reveal: container appears",
+      "narration_text": "In 1956, a trucking entrepreneur named Malcom McLean put cargo into identical steel boxes — same size, same corners, same locking points, every single time."
+    },
+    {
+      "index": 31,
+      "label": "S7 — Box reveal: same-size sub appears",
+      "narration_text": "Suddenly it didn't matter what was inside. Every ship, every crane, every truck, every port already knew how to handle the box. You stopped solving the cargo problem, and solved it once — for a box."
+    },
+    {
+      "index": 32,
+      "label": "S8 — Pack once: heading visible",
+      "narration_text": "Stop two — the box. Pack once, move anywhere."
+    },
+    {
+      "index": 33,
+      "label": "S8 — Pack once: stat days->mins appears",
+      "narration_text": "The payoff was enormous. Loading went from days to minutes, and shipping got about twenty-five times cheaper per ton."
+    },
+    {
+      "index": 34,
+      "label": "S8 — Pack once: sealed/standard/stackable card appears",
+      "narration_text": "Why? Three properties. The box is sealed — what's inside is isolated and can't spill onto the deck. It's standard — it fits any ship, crane, truck, or port. And it's stackable — you can pack a deck densely, thousands at a time."
+    },
+    {
+      "index": 35,
+      "label": "S8 — Pack once: changed-everything-around-it chip appears",
+      "narration_text": "Notice the trick: the box never changed the cargo inside it. It changed everything around it."
+    },
+    {
+      "index": 36,
+      "label": "S9 — Docker is the box: heading visible",
+      "narration_text": "And that is exactly what Docker does for software. Docker is that box — for code."
+    },
+    {
+      "index": 37,
+      "label": "S9 — Docker is the box: what-goes-in card appears",
+      "narration_text": "A Docker container holds your app, plus its libraries, plus its runtime, plus its config — everything it needs, sealed into one standard container."
+    },
+    {
+      "index": 38,
+      "label": "S9 — Docker is the box: where-it-runs card appears",
+      "narration_text": "And because it's standard, it runs the same way on your laptop, a teammate's laptop, a server, or any cloud. They all handle the box identically."
+    },
+    {
+      "index": 39,
+      "label": "S9 — Docker is the box: pack-once chip appears",
+      "narration_text": "Pack once, runs anywhere. It's the 1956 idea, applied to software."
+    },
+    {
+      "index": 40,
+      "label": "S10 — POE pause 2: cue visible",
+      "narration_text": "Now we've reached the locked stop — number four. One more prediction."
+    },
+    {
+      "index": 41,
+      "label": "S10 — POE pause 2: question appears",
+      "narration_text": "Did Docker actually invent the container? It feels like it must have — the whale, the boxes, the name. Hold your answer for a second."
+    },
+    {
+      "index": 42,
+      "label": "S11 — Myth-bust: heading visible",
+      "narration_text": "Here's the myth, and it's the one almost everyone believes."
+    },
+    {
+      "index": 43,
+      "label": "S11 — Myth-bust: MYTH card appears",
+      "narration_text": "The myth is that Docker created the technology that isolates apps. It didn't. Linux already had the raw pieces — ways to isolate a process and cap its resources — for years before Docker existed."
+    },
+    {
+      "index": 44,
+      "label": "S11 — Myth-bust: REALITY card appears",
+      "narration_text": "What Docker actually invented was the standardized box and the whole workflow around it — a dead-simple way to build a box, share it, and run it anywhere. And that's the exact lesson from 1956: McLean didn't invent steel. He invented the standard. The genius was never the steel — it was the standard."
+    },
+    {
+      "index": 45,
+      "label": "S11 — Myth-bust: stop-4 unlocked chip appears",
+      "narration_text": "And that unlocks stop four: the genius was the standard, not the steel."
+    },
+    {
+      "index": 46,
+      "label": "S12 — Cheat sheet: title + sub visible",
+      "narration_text": "Here's your decoder ring — and we build on it every single video in this series. The old dock, mapped to Docker."
+    },
+    {
+      "index": 47,
+      "label": "S12 — Cheat sheet: loose cargo row appears",
+      "narration_text": "Loose cargo maps to an app all tangled up with its host machine."
+    },
+    {
+      "index": 48,
+      "label": "S12 — Cheat sheet: steel box row appears",
+      "narration_text": "The steel box is a container."
+    },
+    {
+      "index": 49,
+      "label": "S12 — Cheat sheet: any ship/port row appears",
+      "narration_text": "Any ship, crane, or port maps to any laptop, server, or cloud."
+    },
+    {
+      "index": 50,
+      "label": "S12 — Cheat sheet: shipping standard -> Docker row appears",
+      "narration_text": "And the shipping standard itself — that's Docker. Four mappings, one dock."
+    },
+    {
+      "index": 51,
+      "label": "S12 — Cheat sheet: screenshot sub appears",
+      "narration_text": "Pause and screenshot this one — it's the backbone of everything that follows."
+    },
+    {
+      "index": 52,
+      "label": "S13 — Bonus: docker run hello-world visible",
+      "narration_text": "Time for the bonus — let's actually open a box. You type: docker run hello-world."
+    },
+    {
+      "index": 53,
+      "label": "S13 — Bonus: 'unable to find locally' appears",
+      "narration_text": "First, Docker checks your machine — and it can't find that box locally. You've never pulled it before."
+    },
+    {
+      "index": 54,
+      "label": "S13 — Bonus: pulling from warehouse appears",
+      "narration_text": "So it pulls the sealed box down from the warehouse — the public registry — in a couple of seconds."
+    },
+    {
+      "index": 55,
+      "label": "S13 — Bonus: 'Hello from Docker!' appears",
+      "narration_text": "Then it opens the box and runs it. Out prints: Hello from Docker!"
+    },
+    {
+      "index": 56,
+      "label": "S13 — Bonus: checkmark line appears",
+      "narration_text": "One box — pulled, opened, printed, and gone."
+    },
+    {
+      "index": 57,
+      "label": "S14 — Bonus trace: heading visible",
+      "narration_text": "So what just happened, in plain English?"
+    },
+    {
+      "index": 58,
+      "label": "S14 — Bonus trace: 3-item list appears",
+      "narration_text": "Docker looked on your machine — no box there yet. It pulled the sealed box down from the warehouse. Then it ran the box — and it would give that exact same result on any machine on Earth."
+    },
+    {
+      "index": 59,
+      "label": "S14 — Bonus trace: you-didn't-install sub appears",
+      "narration_text": "Notice what you did not do. You didn't install anything, configure anything, or fight any versions. You ordered a sealed box and opened it. That's the whole idea."
+    },
+    {
+      "index": 60,
+      "label": "S15 — Takeaway: flow + display visible",
+      "narration_text": "Loose cargo, the box, any port. That's the arc of this entire video — and of Docker itself. The lesson is one line: stop shipping loose cargo, and start shipping the box. Everything else in this series is just learning how the box works."
+    },
+    {
+      "index": 61,
+      "label": "S16 — Outro: challenge visible",
+      "narration_text": "Quick challenge before you go: what's the worst 'works on my machine' story you've ever lived through? Drop it in the comments — the more painful, the better. I read every one."
+    },
+    {
+      "index": 62,
+      "label": "S16 — Outro: next-video tease appears",
+      "narration_text": "Next video, we answer the question you probably have right now: if a container is the box, then what on earth is a virtual machine? That's VMs versus Containers, explained with ships versus boxes. See you on the dock."
+    }
+  ]
+}

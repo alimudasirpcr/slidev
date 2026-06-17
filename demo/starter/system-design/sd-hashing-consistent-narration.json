@@ -1,0 +1,506 @@
+{
+  "title": "Consistent Hashing",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — System Design · Video 8",
+      "narration_text": "Welcome to Video 8 of System Design Explained."
+    },
+    {
+      "index": 1,
+      "label": "S1 — One hundred percent. That's how many coats move when...",
+      "narration_text": "One hundred percent. That's how many coats move when you add a single hook in naive hashing."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Every single coat gets remapped just because you added...",
+      "narration_text": "Every single coat gets remapped just because you added one hook. That's the catastrophe we're going to fix today."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hashing and Consistent Hashing, Explained With a Coat...",
+      "narration_text": "Hashing and Consistent Hashing, Explained With a Coat Check."
+    },
+    {
+      "index": 4,
+      "label": "S1 — This is Video 8 of the System Design Explained series.",
+      "narration_text": "This is Video 8 of the System Design Explained series."
+    },
+    {
+      "index": 5,
+      "label": "S1 — We'll cover hash functions, collisions, and the big...",
+      "narration_text": "We'll cover hash functions, collisions, and the big one — consistent hashing."
+    },
+    {
+      "index": 6,
+      "label": "S1 — You'll want to have seen Video 6 on Caching and Video...",
+      "narration_text": "You'll want to have seen Video 6 on Caching and Video 4 on Scalability first."
+    },
+    {
+      "index": 7,
+      "label": "S2 — What we'll cover",
+      "narration_text": "Six moves, one coat check. Here's the roadmap."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Move one — the hash function, our number generator.",
+      "narration_text": "Move one — the hash function, our number generator."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Move two — the hash table, our coat room.",
+      "narration_text": "Move two — the hash table, our coat room."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Move three — collisions and the modulo operation.",
+      "narration_text": "Move three — collisions and the modulo operation."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Move four — the rehashing problem, where things go...",
+      "narration_text": "Move four — the rehashing problem, where things go wrong."
+    },
+    {
+      "index": 12,
+      "label": "S2 — Move five — consistent hashing. Locked for now.",
+      "narration_text": "Move five — consistent hashing. Locked for now."
+    },
+    {
+      "index": 13,
+      "label": "S2 — Move six — the hash ring and virtual nodes. Also...",
+      "narration_text": "Move six — the hash ring and virtual nodes. Also locked."
+    },
+    {
+      "index": 14,
+      "label": "S2 — You need to feel the pain of naive rehashing before...",
+      "narration_text": "You need to feel the pain of naive rehashing before the solution makes sense. Items five and six unlock after we hit the problem."
+    },
+    {
+      "index": 15,
+      "label": "S3 — The cast",
+      "narration_text": "Five actors in our coat check story."
+    },
+    {
+      "index": 16,
+      "label": "S3 — The hash function — our number generator. Feed it a...",
+      "narration_text": "The hash function — our number generator. Feed it a coat, get a number."
+    },
+    {
+      "index": 17,
+      "label": "S3 — The hash table — our coat room with numbered hooks.",
+      "narration_text": "The hash table — our coat room with numbered hooks."
+    },
+    {
+      "index": 18,
+      "label": "S3 — A collision — two coats landing on the same hook.",
+      "narration_text": "A collision — two coats landing on the same hook."
+    },
+    {
+      "index": 19,
+      "label": "S3 — The hash ring — the circular coat rack that makes...",
+      "narration_text": "The hash ring — the circular coat rack that makes consistent hashing work."
+    },
+    {
+      "index": 20,
+      "label": "S3 — The virtual node — one physical hook pretending to be...",
+      "narration_text": "The virtual node — one physical hook pretending to be many positions on the ring."
+    },
+    {
+      "index": 21,
+      "label": "S3 — One rule ties them together: deterministic means the...",
+      "narration_text": "One rule ties them together: deterministic means the same coat always gets the same number, every time."
+    },
+    {
+      "index": 22,
+      "label": "S4 — Concept 01 ·",
+      "narration_text": "Concept one — the coat check number generator. The hash function takes a coat and returns a number, always the same output for the same input. It looks random, but it's a formula. The hash table is the coat room — an array of numbered hooks where the hook number equals the hash modulo the total hooks."
+    },
+    {
+      "index": 23,
+      "label": "S4 — For example, hash of \"red jacket\" gives us 7,482.",
+      "narration_text": "For example, hash of \"red jacket\" gives us 7,482."
+    },
+    {
+      "index": 24,
+      "label": "S4 — With 100 hooks, 7,482 modulo 100 puts the red jacket...",
+      "narration_text": "With 100 hooks, 7,482 modulo 100 puts the red jacket on hook 82."
+    },
+    {
+      "index": 25,
+      "label": "S4 — And that's O(1) lookup — you walk straight to the...",
+      "narration_text": "And that's O(1) lookup — you walk straight to the hook, no searching needed."
+    },
+    {
+      "index": 26,
+      "label": "S4 — Already know hash tables? Skip ahead to Concept 2.",
+      "narration_text": "Already know hash tables? Skip ahead to Concept 2."
+    },
+    {
+      "index": 27,
+      "label": "S5 — Concept 02 ·",
+      "narration_text": "Concept two — two coats, one hook. Hash of \"red jacket\" modulo 100 equals hook 82."
+    },
+    {
+      "index": 28,
+      "label": "S5 — Hash of \"blue parka\" modulo 100 also equals hook 82.",
+      "narration_text": "Hash of \"blue parka\" modulo 100 also equals hook 82."
+    },
+    {
+      "index": 29,
+      "label": "S5 — Two coats land on the same hook. That's a collision.",
+      "narration_text": "Two coats land on the same hook. That's a collision."
+    },
+    {
+      "index": 30,
+      "label": "S5 — So how do we handle it?",
+      "narration_text": "So how do we handle it?"
+    },
+    {
+      "index": 31,
+      "label": "S6 — Concept 02 ·",
+      "narration_text": "Three ways to handle collisions."
+    },
+    {
+      "index": 32,
+      "label": "S6 — Chaining — hang a second hanger on the same hook. A...",
+      "narration_text": "Chaining — hang a second hanger on the same hook. A linked list per bucket."
+    },
+    {
+      "index": 33,
+      "label": "S6 — Open addressing — hook's taken? Walk to the next one...",
+      "narration_text": "Open addressing — hook's taken? Walk to the next one and keep going until you find an empty spot."
+    },
+    {
+      "index": 34,
+      "label": "S6 — Load factor — collisions increase as the room fills....",
+      "narration_text": "Load factor — collisions increase as the room fills. Keep it below 0.75 and you'll be fine."
+    },
+    {
+      "index": 35,
+      "label": "S6 — Collisions are normal. Good hash functions minimize...",
+      "narration_text": "Collisions are normal. Good hash functions minimize them, good strategies handle them. But there's a bigger problem lurking."
+    },
+    {
+      "index": 36,
+      "label": "S7 — Concept 03 ·",
+      "narration_text": "Concept three — add one hook, move every coat."
+    },
+    {
+      "index": 37,
+      "label": "S7 — One hundred percent.",
+      "narration_text": "One hundred percent."
+    },
+    {
+      "index": 38,
+      "label": "S7 — Change the modulo from 100 to 101 and every single...",
+      "narration_text": "Change the modulo from 100 to 101 and every single coat gets remapped. One hook added, every key moves."
+    },
+    {
+      "index": 39,
+      "label": "S8 — Concept 03 ·",
+      "narration_text": "Before versus after, adding just one hook. We had 100 hooks, now we have 101."
+    },
+    {
+      "index": 40,
+      "label": "S8 — Red jacket was on hook 82 with 100 hooks.",
+      "narration_text": "Red jacket was on hook 82 with 100 hooks."
+    },
+    {
+      "index": 41,
+      "label": "S8 — Blue parka was also on hook 82.",
+      "narration_text": "Blue parka was also on hook 82."
+    },
+    {
+      "index": 42,
+      "label": "S8 — Green vest was on hook 37.",
+      "narration_text": "Green vest was on hook 37."
+    },
+    {
+      "index": 43,
+      "label": "S8 — But with 101 hooks, red jacket goes to hook 8. It...",
+      "narration_text": "But with 101 hooks, red jacket goes to hook 8. It moved!"
+    },
+    {
+      "index": 44,
+      "label": "S8 — Blue parka goes to hook 31. It moved too!",
+      "narration_text": "Blue parka goes to hook 31. It moved too!"
+    },
+    {
+      "index": 45,
+      "label": "S8 — Green vest moved to 88 as well. In a distributed...",
+      "narration_text": "Green vest moved to 88 as well. In a distributed system with millions of keys, adding one server means every single key gets remapped. That's a thundering herd of cache misses."
+    },
+    {
+      "index": 46,
+      "label": "S9 — How do you add a hook",
+      "narration_text": "Pause and predict — how do you add a hook without moving every coat?"
+    },
+    {
+      "index": 47,
+      "label": "S9 — Before we answer, can you guess the trick?",
+      "narration_text": "Before we answer, can you guess the trick?"
+    },
+    {
+      "index": 48,
+      "label": "S9 — Think about it. What if coats could just stay nearby...",
+      "narration_text": "Think about it. What if coats could just stay nearby instead of getting completely new numbers?"
+    },
+    {
+      "index": 49,
+      "label": "S9 — The answer is consistent hashing.",
+      "narration_text": "The answer is consistent hashing."
+    },
+    {
+      "index": 50,
+      "label": "S10 — Myth vs reality",
+      "narration_text": "First, a myth. Consistent hashing does not mean zero data moves when you add a node. That's not what it means at all."
+    },
+    {
+      "index": 51,
+      "label": "S10 — The reality — consistent hashing means minimal data...",
+      "narration_text": "The reality — consistent hashing means minimal data moves, about 1 over N of the keys. With 4 nodes, adding a 5th moves roughly 25 percent, not zero and not 100."
+    },
+    {
+      "index": 52,
+      "label": "S10 — Not zero, not one hundred. About 1 over N. That's...",
+      "narration_text": "Not zero, not one hundred. About 1 over N. That's consistent hashing's promise."
+    },
+    {
+      "index": 53,
+      "label": "S11 — Myth vs reality ·",
+      "narration_text": "The 1 over N guarantee in action. Naive hashing remaps 100 percent of keys."
+    },
+    {
+      "index": 54,
+      "label": "S11 — Consistent hashing remaps only about 25 percent when...",
+      "narration_text": "Consistent hashing remaps only about 25 percent when going from 4 to 5 nodes."
+    },
+    {
+      "index": 55,
+      "label": "S11 — Which means 75 percent of keys don't move at all.",
+      "narration_text": "Which means 75 percent of keys don't move at all."
+    },
+    {
+      "index": 56,
+      "label": "S11 — Three out of four caches stay warm. That's the...",
+      "narration_text": "Three out of four caches stay warm. That's the breakthrough. Not zero, but 75 percent better than naive."
+    },
+    {
+      "index": 57,
+      "label": "S12 — Concept 04 ·",
+      "narration_text": "Concept four — the circular coat rack. The hash ring on the left, and how adding a node works on the right."
+    },
+    {
+      "index": 58,
+      "label": "S12 — Wrap the entire hash space into a circle, from 0 to 2...",
+      "narration_text": "Wrap the entire hash space into a circle, from 0 to 2 to the 32 minus 1."
+    },
+    {
+      "index": 59,
+      "label": "S12 — Both keys and nodes get placed on the ring.",
+      "narration_text": "Both keys and nodes get placed on the ring."
+    },
+    {
+      "index": 60,
+      "label": "S12 — A coat goes to the first node clockwise from its...",
+      "narration_text": "A coat goes to the first node clockwise from its position on the ring."
+    },
+    {
+      "index": 61,
+      "label": "S12 — When adding a node, it lands at its hash position on...",
+      "narration_text": "When adding a node, it lands at its hash position on the ring."
+    },
+    {
+      "index": 62,
+      "label": "S12 — Only the keys between the new node and its predecessor...",
+      "narration_text": "Only the keys between the new node and its predecessor move. Everything else stays put."
+    },
+    {
+      "index": 63,
+      "label": "S12 — Every other key stays exactly where it is. No...",
+      "narration_text": "Every other key stays exactly where it is. No remapping, no cache misses."
+    },
+    {
+      "index": 64,
+      "label": "S12 — The ring localizes the change. Keys only move when...",
+      "narration_text": "The ring localizes the change. Keys only move when their arc changes."
+    },
+    {
+      "index": 65,
+      "label": "S13 — Concept 04 ·",
+      "narration_text": "How a key finds its node — three steps."
+    },
+    {
+      "index": 66,
+      "label": "S13 — First, the key hashes onto the ring.",
+      "narration_text": "First, the key hashes onto the ring."
+    },
+    {
+      "index": 67,
+      "label": "S13 — Then it walks clockwise around the circle.",
+      "narration_text": "Then it walks clockwise around the circle."
+    },
+    {
+      "index": 68,
+      "label": "S13 — And lands on the first node it encounters.",
+      "narration_text": "And lands on the first node it encounters."
+    },
+    {
+      "index": 69,
+      "label": "S13 — Adding node 5 to a 4-node ring? Only the keys in the...",
+      "narration_text": "Adding node 5 to a 4-node ring? Only the keys in the arc between node 5 and node 4 move. That's roughly 20 percent, not 100."
+    },
+    {
+      "index": 70,
+      "label": "S13 — The ring works, but there's a catch — random placement...",
+      "narration_text": "The ring works, but there's a catch — random placement means some hooks get way more coats than others. That's where virtual nodes come in."
+    },
+    {
+      "index": 71,
+      "label": "S14 — Concept 05 ·",
+      "narration_text": "Concept five — one hook, many numbers."
+    },
+    {
+      "index": 72,
+      "label": "S14 — A virtual node is a single physical node that places...",
+      "narration_text": "A virtual node is a single physical node that places multiple points on the ring. Each point is a virtual node."
+    },
+    {
+      "index": 73,
+      "label": "S14 — Without virtual nodes, the ring has hot spots. Uneven...",
+      "narration_text": "Without virtual nodes, the ring has hot spots. Uneven distribution — one node might get 40 percent of keys while another gets 10. Small clusters are especially skewed."
+    },
+    {
+      "index": 74,
+      "label": "S14 — With virtual nodes, each real server places 100 to 200...",
+      "narration_text": "With virtual nodes, each real server places 100 to 200 positions on the ring."
+    },
+    {
+      "index": 75,
+      "label": "S14 — The distribution evens out statistically across all...",
+      "narration_text": "The distribution evens out statistically across all nodes."
+    },
+    {
+      "index": 76,
+      "label": "S14 — And adding or removing a node still moves only about 1...",
+      "narration_text": "And adding or removing a node still moves only about 1 over N keys. The guarantee holds."
+    },
+    {
+      "index": 77,
+      "label": "S14 — Virtual nodes — the balance upgrade that keeps the 1...",
+      "narration_text": "Virtual nodes — the balance upgrade that keeps the 1 over N guarantee intact."
+    },
+    {
+      "index": 78,
+      "label": "S15 — Decoder ring",
+      "narration_text": "Your decoder ring — coat check to system design."
+    },
+    {
+      "index": 79,
+      "label": "S15 — Coat-check number generator maps to hash function —...",
+      "narration_text": "Coat-check number generator maps to hash function — the deterministic mapping."
+    },
+    {
+      "index": 80,
+      "label": "S15 — Coat room with numbered hooks maps to hash table — an...",
+      "narration_text": "Coat room with numbered hooks maps to hash table — an array of buckets."
+    },
+    {
+      "index": 81,
+      "label": "S15 — Two coats one hook maps to collision — handled by...",
+      "narration_text": "Two coats one hook maps to collision — handled by chaining or open addressing."
+    },
+    {
+      "index": 82,
+      "label": "S15 — Hook number equals hash modulo total hooks maps to the...",
+      "narration_text": "Hook number equals hash modulo total hooks maps to the modulo operation for bucket index."
+    },
+    {
+      "index": 83,
+      "label": "S15 — Pause and screenshot this — your decoder ring for the...",
+      "narration_text": "Pause and screenshot this — your decoder ring for the whole video."
+    },
+    {
+      "index": 84,
+      "label": "S16 — Decoder ring ·",
+      "narration_text": "The second half of your decoder ring. Rehashing problem, hash ring, clockwise assignment, and virtual nodes — all mapped from the coat check metaphor."
+    },
+    {
+      "index": 85,
+      "label": "S16 — This plus the previous slide gives you your full...",
+      "narration_text": "This plus the previous slide gives you your full decoder ring. Screenshot both."
+    },
+    {
+      "index": 86,
+      "label": "S17 — Bonus · Hash ring visualization",
+      "narration_text": "Watch the remap — 4 nodes becoming 5. Naive hashing on the left, consistent hashing on the right."
+    },
+    {
+      "index": 87,
+      "label": "S17 — Naive hashing: every key gets scattered. Node A, B, C,...",
+      "narration_text": "Naive hashing: every key gets scattered. Node A, B, C, D — all their keys go to random new locations."
+    },
+    {
+      "index": 88,
+      "label": "S17 — Every key gets a new home. Cache destroyed.",
+      "narration_text": "Every key gets a new home. Cache destroyed."
+    },
+    {
+      "index": 89,
+      "label": "S17 — Consistent hashing: Node A, B, and C stay stable. Only...",
+      "narration_text": "Consistent hashing: Node A, B, and C stay stable. Only Node D's arc moves to the new Node E."
+    },
+    {
+      "index": 90,
+      "label": "S17 — Three out of four nodes untouched. Cache preserved.",
+      "narration_text": "Three out of four nodes untouched. Cache preserved."
+    },
+    {
+      "index": 91,
+      "label": "S18 — Bonus · By the numbers",
+      "narration_text": "Four times fewer cache misses. Naive hashing remaps 100 percent."
+    },
+    {
+      "index": 92,
+      "label": "S18 — Consistent hashing remaps only about 25 percent.",
+      "narration_text": "Consistent hashing remaps only about 25 percent."
+    },
+    {
+      "index": 93,
+      "label": "S18 — Four times fewer cache misses — that's the consistent...",
+      "narration_text": "Four times fewer cache misses — that's the consistent hashing upgrade."
+    },
+    {
+      "index": 94,
+      "label": "S18 — Naive moves everything. Consistent moves 1 over N....",
+      "narration_text": "Naive moves everything. Consistent moves 1 over N. Four times fewer cache misses."
+    },
+    {
+      "index": 95,
+      "label": "S19 — Where does",
+      "narration_text": "Where does consistent hashing show up in your stack? Tell us in the comments — CDN, database, cache?"
+    },
+    {
+      "index": 96,
+      "label": "S19 — Here's the key takeaway.",
+      "narration_text": "Here's the key takeaway."
+    },
+    {
+      "index": 97,
+      "label": "S19 — Naive hashing — add a node, move everything....",
+      "narration_text": "Naive hashing — add a node, move everything. Consistent hashing — add a node, move about 1 over N. That's the whole game."
+    },
+    {
+      "index": 98,
+      "label": "S19 — 100 percent remap becomes about 1 over N remap. That's...",
+      "narration_text": "100 percent remap becomes about 1 over N remap. That's the consistent hashing upgrade."
+    },
+    {
+      "index": 99,
+      "label": "S19 — Next video — CAP Theorem, Explained With a Group Chat.",
+      "narration_text": "Next video — CAP Theorem, Explained With a Group Chat."
+    }
+  ]
+}

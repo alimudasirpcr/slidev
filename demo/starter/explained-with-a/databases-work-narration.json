@@ -1,0 +1,231 @@
+{
+  "title": "How Databases & Indexes Work — Explained With a Library",
+  "note": "One entry per exported frame from `slidev export ./databases-work.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — the ask (standalone, no callback)",
+      "narration_text": "Imagine you walk up to a desk and ask for one specific book."
+    },
+    {
+      "index": 1,
+      "label": "Hook — the request goes in",
+      "narration_text": "Your request goes in…"
+    },
+    {
+      "index": 2,
+      "label": "Hook — five million books",
+      "narration_text": "…to a library holding five million books."
+    },
+    {
+      "index": 3,
+      "label": "Hook — found in 2ms",
+      "narration_text": "And the answer comes back in two milliseconds. That's not luck — databases pull this trick off billions of times a day."
+    },
+    {
+      "index": 4,
+      "label": "Hook — title reveal",
+      "narration_text": "How? A database is just a very organized library — with the world's most efficient librarian. Let's meet her."
+    },
+    {
+      "index": 5,
+      "label": "Cast — you, the app",
+      "narration_text": "Four characters. You — or really, your app. You only ask questions."
+    },
+    {
+      "index": 6,
+      "label": "Cast — the librarian = query engine",
+      "narration_text": "The librarian — that's the query engine. She does all the finding; nobody else touches the shelves."
+    },
+    {
+      "index": 7,
+      "label": "Cast — the shelves = tables & rows",
+      "narration_text": "The shelves — the data itself. Tables are sections, rows are books."
+    },
+    {
+      "index": 8,
+      "label": "Cast — the card catalog = index",
+      "narration_text": "And the card catalog — the index. Remember that one. It's the hero of this video."
+    },
+    {
+      "index": 9,
+      "label": "Cast — the rule",
+      "narration_text": "The rule: you never search the shelves yourself. You ask the librarian. Every single time."
+    },
+    {
+      "index": 10,
+      "label": "Full scan — no catalog",
+      "narration_text": "First question: any books by Tolkien? Now imagine the library has NO catalog."
+    },
+    {
+      "index": 11,
+      "label": "Full scan — aisle by aisle",
+      "narration_text": "The librarian has exactly one option — start at aisle one, and check every… single… book."
+    },
+    {
+      "index": 12,
+      "label": "Full scan — 5,000,000 checked",
+      "narration_text": "Five million books checked — to find twelve. And she does it all over again for the next question."
+    },
+    {
+      "index": 13,
+      "label": "Full scan — the term",
+      "narration_text": "That's a full table scan. For fifty books, fine. For five million, it's death — and it's exactly what your database does on any column without an index."
+    },
+    {
+      "index": 14,
+      "label": "Index — the catalog card",
+      "narration_text": "Now give her a card catalog, sorted by author. One card: Tolkien — aisle twelve, shelf three. She walks straight there."
+    },
+    {
+      "index": 15,
+      "label": "Index — the magic number 23",
+      "narration_text": "Here's the magic number: twenty-three. Not five million — twenty-three card flips."
+    },
+    {
+      "index": 16,
+      "label": "Index — why 23 works (binary search)",
+      "narration_text": "Because the cards are sorted, every flip cuts the remaining stack in half. Half of five million, half again… twenty-three halvings and you're done. That's binary search."
+    },
+    {
+      "index": 17,
+      "label": "Index — the takeaway",
+      "narration_text": "And that's all an index is: a sorted shortcut straight to the shelf. The single biggest speed lever a database has."
+    },
+    {
+      "index": 18,
+      "label": "Index cost — title",
+      "narration_text": "So why not index everything? Because the catalog isn't free."
+    },
+    {
+      "index": 19,
+      "label": "Index cost — 1: filing work on every write",
+      "narration_text": "One: every new book means filing work. Every write has to update every catalog — so inserts get slower with each index you add."
+    },
+    {
+      "index": 20,
+      "label": "Index cost — 2: floor space",
+      "narration_text": "Two: cabinets take floor space. Indexes are real structures sitting on real disk."
+    },
+    {
+      "index": 21,
+      "label": "Index cost — 3: one catalog per question",
+      "narration_text": "Three: one catalog answers one kind of question. The author catalog is useless for 'all books with red covers' — the wrong index helps nobody."
+    },
+    {
+      "index": 22,
+      "label": "Index cost — 4: too many catalogs",
+      "narration_text": "And four: too many catalogs, and the librarian spends her whole day filing cards instead of fetching books."
+    },
+    {
+      "index": 23,
+      "label": "Index cost — the rule",
+      "narration_text": "The rule: index what you search often. Not everything."
+    },
+    {
+      "index": 24,
+      "label": "Query engine — the request slip (SQL)",
+      "narration_text": "Notice what your question looks like. SELECT star FROM books WHERE author equals Tolkien. It's a request slip — it says WHAT you want. It never says HOW to find it."
+    },
+    {
+      "index": 25,
+      "label": "Query engine — she weighs her options",
+      "narration_text": "The HOW is the librarian's job. For every slip she weighs her options: walk the shelves — five million checks — or use the catalog — twenty-three flips."
+    },
+    {
+      "index": 26,
+      "label": "Query engine — the query plan",
+      "narration_text": "Her chosen route is the query plan. Usually she's brilliant."
+    },
+    {
+      "index": 27,
+      "label": "Query engine — when she picks wrong",
+      "narration_text": "But when the catalog is missing — or her notes about the shelves are stale — she picks the slow path. And THAT is why your app crawls."
+    },
+    {
+      "index": 28,
+      "label": "Locks — two readers, one book",
+      "narration_text": "New problem: two readers, one last copy. Both grab at once — who wins?"
+    },
+    {
+      "index": 29,
+      "label": "Locks — one at a time",
+      "narration_text": "The librarian's rule: one at a time. She checks it out to reader one; reader two waits. That's a lock — it's how two people never overwrite each other's changes."
+    },
+    {
+      "index": 30,
+      "label": "Transactions — the checkout slip",
+      "narration_text": "And for bigger promises there's the checkout slip: three books — all together, or none at all. If book two is missing, the whole checkout is cancelled. Never half."
+    },
+    {
+      "index": 31,
+      "label": "Locks & transactions — takeaway",
+      "narration_text": "Locks stop the fights. Transactions keep the all-or-nothing promise — banks move money on exactly this."
+    },
+    {
+      "index": 32,
+      "label": "Replicas — the library gets famous",
+      "narration_text": "Last problem: the library gets famous. One building can't serve a million readers."
+    },
+    {
+      "index": 33,
+      "label": "Replicas — photocopy branches",
+      "narration_text": "So you photocopy it. New books still arrive at exactly one place — the original. But branch copies open everywhere, and all the reading happens there."
+    },
+    {
+      "index": 34,
+      "label": "Replicas — replication lag",
+      "narration_text": "One catch: the photocopies arrive a few seconds late. Read a branch right after a write and you might see yesterday's page — that's replication lag."
+    },
+    {
+      "index": 35,
+      "label": "Replicas — takeaway",
+      "narration_text": "Writes go to one original, reads spread across many copies. That's read replicas — and it's how every big site survives its own traffic."
+    },
+    {
+      "index": 36,
+      "label": "Decoder ring — row 1 (shelves, scan, index, librarian)",
+      "narration_text": "Decoder ring — screenshot it as it fills in. The shelves are your tables and rows, walking them all is a full table scan, the catalog card is the index, and the librarian is the query engine."
+    },
+    {
+      "index": 37,
+      "label": "Decoder ring — row 2 (query, plan, lock, transaction)",
+      "narration_text": "Your request slip is the SQL query, her route choice is the query plan, one-reader-at-a-time is a lock, and the all-or-nothing slip is a transaction."
+    },
+    {
+      "index": 38,
+      "label": "Decoder ring — row 3 (replicas, lag) + screenshot",
+      "narration_text": "And the photocopies — replicas, running a few seconds late: replication lag. One card, the whole video."
+    },
+    {
+      "index": 39,
+      "label": "Bonus — EXPLAIN shows Seq Scan",
+      "narration_text": "One more for the people who stayed — you can catch your own database walking the shelves. Put EXPLAIN in front of any query. See 'Seq Scan'? That's her admitting she checked every book — and look at that cost."
+    },
+    {
+      "index": 40,
+      "label": "Bonus — CREATE INDEX",
+      "narration_text": "Now build the catalog: CREATE INDEX on books, author. One line."
+    },
+    {
+      "index": 41,
+      "label": "Bonus — Index Scan, cost collapses",
+      "narration_text": "Run it again: Index Scan. Cost down from ninety-three thousand… to eight. Same data, same query — ten thousand times cheaper."
+    },
+    {
+      "index": 42,
+      "label": "Bonus — call to action",
+      "narration_text": "Run EXPLAIN on your slowest query tonight. It will confess exactly where the catalog is missing."
+    },
+    {
+      "index": 43,
+      "label": "Outro — the mission recap",
+      "narration_text": "So that's a database — shelves, a catalog, and one brilliant librarian. Now you know exactly what she's doing in those two milliseconds."
+    },
+    {
+      "index": 44,
+      "label": "Outro — comments CTA + next video tease",
+      "narration_text": "Drop a comment with the next tech mystery I should explain — I read every one. Like, subscribe — and next time: what Git really is. A time machine. See you there."
+    }
+  ]
+}

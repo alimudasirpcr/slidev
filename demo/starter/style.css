@@ -1,0 +1,22 @@
+/* add any global style here */
+
+/* ===========================================================
+   Theme styles are split per-theme under ./styles/.
+   This file just imports them, in cascade order. Slidev
+   auto-loads style.css; Vite inlines these @imports, so the
+   final CSS is identical to one big file — just easier to edit.
+
+   Each theme is namespaced under its own .<name>-deck class and
+   is self-contained. To add a theme: drop styles/<name>.css and
+   add one @import line below. Docs: ./theme/THEME-REFERENCE.md
+   =========================================================== */
+
+@import './styles/terminal.css';   /* .cc-deck / .mcp-deck / .api-deck — terminal tips */
+@import './styles/chalk.css';      /* .chalk-deck — hand-drawn black chalkboard        */
+@import './styles/paper.css';      /* .paper-deck — warm cream notebook                */
+@import './styles/slate.css';      /* .slate-deck — vintage schoolhouse slate          */
+@import './styles/glass.css';      /* .glass-deck — neon dark glassmorphism            */
+@import './styles/signal.css';     /* .signal-deck — bold dark, signal-orange          */
+@import './styles/frontech.css';   /* .frontech-deck — navy + cyan corporate brand    */
+@import './styles/port.css';       /* .port-deck — harbor-night cargo-port (Docker)    */
+@import './styles/elements.css';   /* .el-* — theme-agnostic reusable components       */

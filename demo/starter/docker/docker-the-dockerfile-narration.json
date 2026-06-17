@@ -1,0 +1,486 @@
+{
+  "title": "The Dockerfile — Explained With a Packing Manifest",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 96 frames total = 21 slides + 75 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: 6-line Dockerfile terminal",
+      "narration_text": "Look at this. Six lines of plain text. That's a Dockerfile."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'six lines rebuild your whole app on any machine' title (crane lift)",
+      "narration_text": "And those six lines can rebuild your entire application — same operating system, same libraries, same versions — on any machine on Earth: your laptop, a teammate's, a server in another country."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "That's the Dockerfile, explained with a packing manifest."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 6 label appears",
+      "narration_text": "Welcome to Docker Explained — Video 6."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: 'not code, a manifest' teaser",
+      "narration_text": "And here's the mental shift for today: a Dockerfile is not code. You don't run it like a program. It's a packing manifest — a checklist a robot crew follows, top to bottom."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1 & 2 (base)",
+      "narration_text": "Six stops on the manifest. One: what a Dockerfile actually is. Two: the handful of instructions you'll use ninety percent of the time — FROM, COPY, RUN, CMD."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 build",
+      "narration_text": "Three: the build — how the crew follows the manifest top to bottom."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 cache (locked)",
+      "narration_text": "Stop four is locked: the cache and instruction order — your single biggest speed win."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 myth (locked)",
+      "narration_text": "Stop five is locked too: the myth that every line is free."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 bonus",
+      "narration_text": "And stop six, a bonus where we build a real image live."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy subtitle",
+      "narration_text": "One analogy throughout: the packing manifest the crew follows to build the mold."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: locked note (4 & 5)",
+      "narration_text": "Stops four and five are locked because together they decide how fast every future build runs."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Recap: an image is a stack of pallets (base)",
+      "narration_text": "Last video we pried the mold open: an image is a stack of read-only pallets — layers, bottom to top."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Recap: who decides which pallets, and order? (question)",
+      "narration_text": "But we ended on a cliffhanger. Who decides which pallets go on, and in what order? Something has to spell out the recipe. That something is a single plain-text file — and it's the whole subject of today."
+    },
+    {
+      "index": 14,
+      "label": "S4 — Stop 1: 'First, the manifest' (base)",
+      "narration_text": "Stop one: the manifest."
+    },
+    {
+      "index": 15,
+      "label": "S4 — Stop 1: packing-manifest actor appears",
+      "narration_text": "On a real dock, before you build anything, you write a packing manifest — a numbered checklist of exactly what goes where, one instruction per line."
+    },
+    {
+      "index": 16,
+      "label": "S4 — Stop 1: card 'the real word: a Dockerfile'",
+      "narration_text": "Docker's version is a plain-text file, literally named Dockerfile, and it's the recipe for an image."
+    },
+    {
+      "index": 17,
+      "label": "S4 — Stop 1: card 'read top to bottom'",
+      "narration_text": "Every line is one instruction, and the crew reads them strictly top to bottom, in order."
+    },
+    {
+      "index": 18,
+      "label": "S4 — Stop 1: chip 'write once, rebuild anywhere'",
+      "narration_text": "You write that manifest once. From then on, any machine can hand it to its own crew and rebuild the exact same mold — identically, anywhere. That's the entire promise of Docker in one file."
+    },
+    {
+      "index": 19,
+      "label": "S5 — Manifest line-by-line: empty card (base)",
+      "narration_text": "Here's the whole manifest, and we'll reveal it one line at a time, because each line has a job."
+    },
+    {
+      "index": 20,
+      "label": "S5 — Manifest: FROM line",
+      "narration_text": "FROM — start from a pre-packed base pallet."
+    },
+    {
+      "index": 21,
+      "label": "S5 — Manifest: WORKDIR line",
+      "narration_text": "WORKDIR — set the folder we'll work inside."
+    },
+    {
+      "index": 22,
+      "label": "S5 — Manifest: COPY package.json line",
+      "narration_text": "COPY package dot json — bring the parts list aboard."
+    },
+    {
+      "index": 23,
+      "label": "S5 — Manifest: RUN npm install line",
+      "narration_text": "RUN npm install — stack a pallet of dependencies."
+    },
+    {
+      "index": 24,
+      "label": "S5 — Manifest: COPY . . line",
+      "narration_text": "COPY dot dot — load your app code on top."
+    },
+    {
+      "index": 25,
+      "label": "S5 — Manifest: CMD line",
+      "narration_text": "And CMD — the note that says what to do when someone opens the box. Six lines, six jobs. Now let's unpack the four you'll use constantly."
+    },
+    {
+      "index": 26,
+      "label": "S6 — Stop 2 FROM: 'don't build the dock from scratch' (base)",
+      "narration_text": "Stop two: FROM — and it's almost always your very first line."
+    },
+    {
+      "index": 27,
+      "label": "S6 — FROM: base pallet layer appears",
+      "narration_text": "FROM lays the base pallet: a ready-made image you build on top of, like node 20 slim."
+    },
+    {
+      "index": 28,
+      "label": "S6 — FROM: card 'always the first line'",
+      "narration_text": "It's the foundation of the whole stack — the first instruction, the bottom pallet."
+    },
+    {
+      "index": 29,
+      "label": "S6 — FROM: card 'callback: layers'",
+      "narration_text": "And remember layers from last video? When you write FROM node, you inherit all of that image's pallets — a Linux base, Node already installed — stacked and ready."
+    },
+    {
+      "index": 30,
+      "label": "S6 — FROM: chip 'start from a shared base'",
+      "narration_text": "Nobody hand-builds an operating system for every app. You start from a shared, trusted base someone else maintains, and add only what's yours on top. That one line does an enormous amount of work."
+    },
+    {
+      "index": 31,
+      "label": "S7 — Stop 2 COPY & RUN: 'every line stacks a pallet' (base)",
+      "narration_text": "Stop two continues with the two workhorses: COPY and RUN."
+    },
+    {
+      "index": 32,
+      "label": "S7 — COPY card",
+      "narration_text": "COPY brings files from your machine into the image — your source code, your config, your parts list."
+    },
+    {
+      "index": 33,
+      "label": "S7 — RUN card",
+      "narration_text": "RUN executes a command while the image is being built — installing packages, compiling, setting things up."
+    },
+    {
+      "index": 34,
+      "label": "S7 — key idea card 'every COPY/RUN seals a pallet'",
+      "narration_text": "And here's the idea that ties straight back to last video: every COPY and every RUN seals one more pallet onto the stack. Each instruction that changes the filesystem creates a new layer. That's the hinge the whole cache discussion swings on."
+    },
+    {
+      "index": 35,
+      "label": "S8 — lines→layers: 'One line, one pallet' (base)",
+      "narration_text": "Let's make that literal. On the left, four manifest lines. On the right, the pallet stack they build."
+    },
+    {
+      "index": 36,
+      "label": "S8 — line: FROM node",
+      "narration_text": "FROM node."
+    },
+    {
+      "index": 37,
+      "label": "S8 — line: COPY package.json",
+      "narration_text": "COPY package dot json."
+    },
+    {
+      "index": 38,
+      "label": "S8 — line: RUN npm install",
+      "narration_text": "RUN npm install."
+    },
+    {
+      "index": 39,
+      "label": "S8 — line: COPY . .",
+      "narration_text": "COPY dot dot. Four lines. Now watch each one become a pallet."
+    },
+    {
+      "index": 40,
+      "label": "S8 — layer: base node",
+      "narration_text": "FROM node lays the base pallet at the bottom."
+    },
+    {
+      "index": 41,
+      "label": "S8 — layer: package.json",
+      "narration_text": "COPY package dot json adds a thin pallet with your parts list."
+    },
+    {
+      "index": 42,
+      "label": "S8 — layer: dependencies",
+      "narration_text": "RUN npm install stacks a fat pallet of dependencies."
+    },
+    {
+      "index": 43,
+      "label": "S8 — layer: your code (top)",
+      "narration_text": "And COPY dot dot lays your app code on top. One line, one pallet — the manifest becomes the stack. This is exactly why the order of these lines is about to matter so much."
+    },
+    {
+      "index": 44,
+      "label": "S9 — Stop 2 WORKDIR & ENV: 'notes in the margin' (base)",
+      "narration_text": "Two more you'll meet quickly: WORKDIR and ENV."
+    },
+    {
+      "index": 45,
+      "label": "S9 — WORKDIR card",
+      "narration_text": "WORKDIR sets the folder the crew works inside — think of it as typing cd slash app once, so every later line runs there."
+    },
+    {
+      "index": 46,
+      "label": "S9 — ENV card",
+      "narration_text": "ENV sets an environment variable, like ENV PORT equals 3000, that your app can read."
+    },
+    {
+      "index": 47,
+      "label": "S9 — chip 'setup notes, cheap'",
+      "narration_text": "Think of these as setup notes scribbled in the margin of the manifest. They configure the build but don't haul a heavy pallet aboard — they're cheap. You'll use them constantly."
+    },
+    {
+      "index": 48,
+      "label": "S10 — Stop 2 CMD: 'what to do when the box opens' + final-instruction card (base)",
+      "narration_text": "Last instruction for now: CMD. Every line before it builds the mold. CMD is different — it's the note taped inside the finished box that says, when you start me, run this."
+    },
+    {
+      "index": 49,
+      "label": "S10 — CMD: card 'runs at docker run'",
+      "narration_text": "Crucially, CMD does not run during the build. It fires later, when you do docker run and a container actually starts."
+    },
+    {
+      "index": 50,
+      "label": "S10 — CMD: card 'CMD vs ENTRYPOINT'",
+      "narration_text": "You'll also see ENTRYPOINT, its close cousin. The rule of thumb: CMD sets a default command you can easily override, while ENTRYPOINT sets a fixed command meant to always run."
+    },
+    {
+      "index": 51,
+      "label": "S10 — CMD: chip 'others build, CMD runs'",
+      "narration_text": "So, in one line: every other instruction builds the mold; CMD says how to run the box."
+    },
+    {
+      "index": 52,
+      "label": "S11 — POE #1: pause cue (base)",
+      "narration_text": "Quick prediction before the big stop. You've built this image once."
+    },
+    {
+      "index": 53,
+      "label": "S11 — POE #1: question 'change one line of code, which pallets redo?'",
+      "narration_text": "Now you change a single line in your app code — not your dependencies, just your own code — and you rebuild. Which pallets does Docker redo? All of them from scratch, or just some? Picture your answer."
+    },
+    {
+      "index": 54,
+      "label": "S12 — Stop 3 build: docker build command (base)",
+      "narration_text": "Stop three: the build. You run docker build, dash t to name it myapp, and a dot — that dot means build using the manifest in this folder. Now watch the crew work."
+    },
+    {
+      "index": 55,
+      "label": "S12 — build: [1/5] FROM → layer",
+      "narration_text": "Step one: FROM, lay the base — that's a layer."
+    },
+    {
+      "index": 56,
+      "label": "S12 — build: [2/5] COPY → layer",
+      "narration_text": "Step two: COPY the parts list — a layer."
+    },
+    {
+      "index": 57,
+      "label": "S12 — build: [3/5] RUN → layer",
+      "narration_text": "Step three: RUN npm install — a layer."
+    },
+    {
+      "index": 58,
+      "label": "S12 — build: [4/5] COPY → layer",
+      "narration_text": "Step four: COPY your code — a layer."
+    },
+    {
+      "index": 59,
+      "label": "S12 — build: ✓ built myapp",
+      "narration_text": "And it's done — one mold called myapp, built from six pallets. The crew did exactly what the manifest said, top to bottom. Notice each step announced a layer — that's the cache being built."
+    },
+    {
+      "index": 60,
+      "label": "S13 — Stop 4 (locked) cache: 'rebuilds reuse pallets' (base)",
+      "narration_text": "Stop four, the first locked one — and a direct callback to last video."
+    },
+    {
+      "index": 61,
+      "label": "S13 — cache: callback card 'reuse up to first changed line'",
+      "narration_text": "When you rebuild, Docker doesn't redo the whole stack. It reuses every cached pallet up to the first line that changed."
+    },
+    {
+      "index": 62,
+      "label": "S13 — cache: card 'change the last COPY'",
+      "narration_text": "So here's the answer to the prediction: change only your last COPY — your app code — and FROM and the dependencies come straight from cache. Only your code re-stacks. Seconds."
+    },
+    {
+      "index": 63,
+      "label": "S13 — cache: card 'change an early line'",
+      "narration_text": "But change an early line, and every line after it has to re-run — including that slow npm install."
+    },
+    {
+      "index": 64,
+      "label": "S13 — cache: unlocked chip",
+      "narration_text": "That unlocks stop four: a changed line invalidates everything below it. The cache survives only as far down as your first change."
+    },
+    {
+      "index": 65,
+      "label": "S14 — Stop 4 order: 'stable lines first' (base)",
+      "narration_text": "And here's the one trick that follows from it — the single most useful habit in this whole video."
+    },
+    {
+      "index": 66,
+      "label": "S14 — order: slow-order card",
+      "narration_text": "The slow order: COPY everything, then RUN npm install. Your code changes on every commit, so that early COPY changes every build, busts the cache, and forces npm install to re-run every single time."
+    },
+    {
+      "index": 67,
+      "label": "S14 — order: fast-order card",
+      "narration_text": "The fast order: first COPY just package dot json — your parts list — then RUN npm install, and only then COPY the rest of your code. Dependencies stay cached until package dot json itself changes, so day-to-day code edits rebuild instantly."
+    },
+    {
+      "index": 68,
+      "label": "S14 — order: rule chip",
+      "narration_text": "The rule: copy the parts list and install before copying all your code. Memorize that one."
+    },
+    {
+      "index": 69,
+      "label": "S15 — POE #2: pause cue stop #5 (base)",
+      "narration_text": "Here's the prediction for the locked myth, stop five."
+    },
+    {
+      "index": 70,
+      "label": "S15 — POE #2: question 'harmless line — free?'",
+      "narration_text": "You add a line to your Dockerfile that feels harmless — it doesn't install anything big, doesn't really do much. Is that line free? No cost, no downside? Hold your answer."
+    },
+    {
+      "index": 71,
+      "label": "S16 — Myth-bust: '\"Every line is free\"' (base)",
+      "narration_text": "Stop five — the myth."
+    },
+    {
+      "index": 72,
+      "label": "S16 — Myth-bust: MYTH card",
+      "narration_text": "The myth: adding a line to my Dockerfile is harmless — it's just one more step."
+    },
+    {
+      "index": 73,
+      "label": "S16 — Myth-bust: REALITY card",
+      "narration_text": "The reality: not free at all. Every COPY and RUN stacks another pallet — more bytes in your image, and another cache boundary. And if you put that line early, it can invalidate the cache for every line below it, turning fast rebuilds slow."
+    },
+    {
+      "index": 74,
+      "label": "S16 — Myth-bust: unlocked chip",
+      "narration_text": "So a single carelessly placed line can cost you minutes on every build. That unlocks stop five: lines aren't free — each one is a pallet and a cache boundary."
+    },
+    {
+      "index": 75,
+      "label": "S17 — Cheat sheet: title + subtitle (base)",
+      "narration_text": "Your decoder ring for the manifest."
+    },
+    {
+      "index": 76,
+      "label": "S17 — Cheat sheet: FROM card",
+      "narration_text": "FROM starts you from a base pallet."
+    },
+    {
+      "index": 77,
+      "label": "S17 — Cheat sheet: COPY card",
+      "narration_text": "COPY brings files into the image."
+    },
+    {
+      "index": 78,
+      "label": "S17 — Cheat sheet: RUN card",
+      "narration_text": "RUN runs a command at build time."
+    },
+    {
+      "index": 79,
+      "label": "S17 — Cheat sheet: WORKDIR/ENV card",
+      "narration_text": "WORKDIR and ENV are setup notes."
+    },
+    {
+      "index": 80,
+      "label": "S17 — Cheat sheet: CMD card",
+      "narration_text": "CMD is what runs when the box starts."
+    },
+    {
+      "index": 81,
+      "label": "S17 — Cheat sheet: order card",
+      "narration_text": "And the golden rule across all of them: stable lines first, your code last, so the cache survives."
+    },
+    {
+      "index": 82,
+      "label": "S17 — Cheat sheet: pause-and-screenshot subtitle",
+      "narration_text": "Pause and screenshot this — honestly, this is ninety percent of every Dockerfile you will ever write. The rest is just variations on these six."
+    },
+    {
+      "index": 83,
+      "label": "S18 — Bonus: docker build command (base)",
+      "narration_text": "Let's build for real. docker build, dash t myapp, dot."
+    },
+    {
+      "index": 84,
+      "label": "S18 — Bonus: [+] Building 18.2s",
+      "narration_text": "First build: eighteen seconds."
+    },
+    {
+      "index": 85,
+      "label": "S18 — Bonus: ✓ COPY package.json 0.1s",
+      "narration_text": "The parts list copies in a tenth of a second."
+    },
+    {
+      "index": 86,
+      "label": "S18 — Bonus: ✓ RUN npm install 14.0s",
+      "narration_text": "But RUN npm install took fourteen of those eighteen seconds — that's the expensive pallet."
+    },
+    {
+      "index": 87,
+      "label": "S18 — Bonus: # edit one line, rebuild",
+      "narration_text": "Now I change one line in server dot js and rebuild. Watch the npm install step."
+    },
+    {
+      "index": 88,
+      "label": "S18 — Bonus: ✓ RUN npm install CACHED 0.0s",
+      "narration_text": "CACHED — zero seconds. Because nothing above my code changed, Docker reused that whole dependency pallet."
+    },
+    {
+      "index": 89,
+      "label": "S18 — Bonus: ✓ rebuilt in 0.9s",
+      "narration_text": "The rebuild finishes in under a second. That's the cache and good ordering working together, live — eighteen seconds down to under one."
+    },
+    {
+      "index": 90,
+      "label": "S19 — Bonus trace: 'What that proved' (base)",
+      "narration_text": "What did that prove? Three things."
+    },
+    {
+      "index": 91,
+      "label": "S19 — Bonus trace: three-point card",
+      "narration_text": "A Dockerfile is a repeatable recipe — the same build, on any machine, for anyone on your team. Each instruction became exactly one cached pallet. And good ordering turned an eighteen-second build into a nine-tenths-of-a-second rebuild."
+    },
+    {
+      "index": 92,
+      "label": "S19 — Bonus trace: 'blueprint your team shares' subtitle",
+      "narration_text": "The manifest isn't code you babysit — it's the blueprint your whole team shares, checked into the repo right next to the app."
+    },
+    {
+      "index": 93,
+      "label": "S20 — Takeaway: 'the manifest builds the mold' (base only)",
+      "narration_text": "So here's the whole video in one line. A Dockerfile is the packing manifest, and the crew follows it top to bottom to build the mold — one line, one pallet, every time. Write it once, order it well, and you get a fast, repeatable, shareable build that works the same everywhere. The manifest builds the mold, one line at a time."
+    },
+    {
+      "index": 94,
+      "label": "S21 — Outro: comment challenge (base)",
+      "narration_text": "Challenge before you go: you've built the mold right here on your laptop. But how does that exact image get to a server on the other side of the world, and start running there? Drop your guess in the comments."
+    },
+    {
+      "index": 95,
+      "label": "S21 — Outro: next-video tease (Build, Run, Ship)",
+      "narration_text": "Next video we follow the full dock workflow end to end — build the mold, run a box from it, and ship it across the ocean. That's Build, Run, Ship, explained with the port workflow. See you on the dock."
+    }
+  ]
+}

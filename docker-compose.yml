@@ -1,0 +1,20 @@
+services:
+  slidev:
+    build: .
+    ports:
+      - "3030:3030"
+      - "3031:3031"
+    volumes:
+      # Mount only the starter folder — your slides edits go live instantly
+      # Packages stay inside the container (no rebuild needed)
+      - ./demo/starter:/app/demo/starter
+      # Mount the router so edits don't require rebuild
+      - ./deck-router.mjs:/app/deck-router.mjs
+    environment:
+      - NODE_ENV=development
+      - ROUTER_PORT=3030
+      - SLIDEV_PORT=3031
+      - DECKS_DIR=/app/demo/starter
+      # Default deck to start with (name only, no path)
+      - SLIDEV_ENTRY=pr-approval-tool.md
+    command: ["node", "deck-router.mjs"]

@@ -1,0 +1,406 @@
+{
+  "title": "Volumes & Persistent Data — Explained With a Dockside Warehouse",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 80 frames total = 20 slides + 60 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: database rows-gone terminal",
+      "narration_text": "Run a database in a container. Add a thousand rows of data. Then remove that container and run a fresh one — and every single row is gone. This terrifies every beginner the first time it happens."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'it's not a bug, the box is meant to be thrown away' title (crane lift)",
+      "narration_text": "The instinct is to think Docker is broken. It isn't. This is by design. Containers are disposable boxes — meant to be thrown away and re-stamped — so your data has to live somewhere the box doesn't."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "That somewhere is a volume. This is volumes and persistent data, explained with a dockside warehouse."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 9 label appears",
+      "narration_text": "Welcome to Docker Explained — Video 9."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: stop #2 teaser",
+      "narration_text": "And stay for stop two — because stop and rm do very different things to your data."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1 & 2 (base)",
+      "narration_text": "Six stops on keeping your cargo. One: why data vanishes — the disposable box. Stop two is locked: stop versus rm, and which one actually destroys your data."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 the dockside warehouse",
+      "narration_text": "Three: the dockside warehouse — a volume."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 plugging in -v",
+      "narration_text": "Four: how you plug a box into it, with dash v."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 named vs bind (locked)",
+      "narration_text": "Stop five is locked too: the two kinds of warehouse — named volumes and bind mounts."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 bonus",
+      "narration_text": "And stop six, a live demo where data survives a remove."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy subtitle",
+      "narration_text": "One analogy: cargo written on the box dies with the box; cargo in a warehouse lives on."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: locked note (2 & 5)",
+      "narration_text": "Stops two and five are locked because they're the distinctions that save your data."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Recap: a registry stores molds (base)",
+      "narration_text": "Last video we gave molds a home — the registry, a warehouse that stores images."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Recap: but where does your data live? (question)",
+      "narration_text": "But a registry only stores molds, not the data your running app produces: the rows in your database, the files users upload, the logs. So where does that live? As we just saw, if the answer is inside the box, you're in trouble. Let's find out exactly why."
+    },
+    {
+      "index": 14,
+      "label": "S4 — Stop 1: 'why your data vanishes' + read-only image layer (base)",
+      "narration_text": "Stop one: why it vanishes. Remember from video four, a container sits on top of a read-only image."
+    },
+    {
+      "index": 15,
+      "label": "S4 — writable-layer 'sheet' appears",
+      "narration_text": "On top of that read-only image, every container gets a thin writable layer — the scribbles."
+    },
+    {
+      "index": 16,
+      "label": "S4 — card 'callback DK04: data lands on the writable layer'",
+      "narration_text": "And by default, everything your app writes — database rows, uploaded files, all of it — lands on that writable layer, inside the box."
+    },
+    {
+      "index": 17,
+      "label": "S4 — card 'scrap the box, scribbles binned'",
+      "narration_text": "We learned in video seven what happens when you rm a box: its scribbles go straight in the bin with it. So your data isn't deleted by a bug — it was sitting in the one place designed to be thrown away. Scrap the box, scrap the data."
+    },
+    {
+      "index": 18,
+      "label": "S5 — Stop 1: 'disposable is a feature' (base)",
+      "narration_text": "And here's the mindset shift: that disposability is a feature, not a flaw."
+    },
+    {
+      "index": 19,
+      "label": "S5 — card 'boxes are ephemeral'",
+      "narration_text": "The whole power of containers is that you scrap and re-stamp them constantly — every deploy, every crash recovery, every time you scale up replaces boxes with fresh ones. That only works if boxes are throwaway."
+    },
+    {
+      "index": 20,
+      "label": "S5 — card 'so the rule is…'",
+      "narration_text": "So the rule that falls out is simple but absolute: never keep anything you care about inside a box. Anything that matters has to live somewhere that outlives the box. The question is just — where?"
+    },
+    {
+      "index": 21,
+      "label": "S6 — POE #1: pause cue (base)",
+      "narration_text": "Quick prediction, and this one catches almost everyone. You don't remove the container — you just stop it. docker stop, not docker rm. The box is powered down but still sitting on deck."
+    },
+    {
+      "index": 22,
+      "label": "S6 — POE #1: question 'stop, not rm — is data gone?'",
+      "narration_text": "Is your data gone? Yes or no? Picture your answer before the reveal."
+    },
+    {
+      "index": 23,
+      "label": "S7 — Stop 2 (locked): 'stop keeps it, rm destroys it' (base)",
+      "narration_text": "Stop two, the first locked one — and the distinction that confuses everyone."
+    },
+    {
+      "index": 24,
+      "label": "S7 — docker stop card",
+      "narration_text": "docker stop powers the box down, but it's still on deck, and its scribbles are completely intact. Start that same box again and your data is right where you left it. Stopping is safe."
+    },
+    {
+      "index": 25,
+      "label": "S7 — docker rm card",
+      "narration_text": "It's docker rm that scraps the box and bins the scribbles — that is the exact moment inside-the-box data dies."
+    },
+    {
+      "index": 26,
+      "label": "S7 — chip 'stopping safe, removing deletes'",
+      "narration_text": "So the headline: stopping is safe; removing is what deletes data held inside the box."
+    },
+    {
+      "index": 27,
+      "label": "S7 — chip 'a fresh run is a NEW box'",
+      "narration_text": "And the gotcha from the intro: when you docker run a fresh box, that's a brand-new box. It doesn't inherit the old box's scribbles. That's exactly why our database came up empty."
+    },
+    {
+      "index": 28,
+      "label": "S8 — Myth-bust: '\"stopping a container deletes my data\"' (base)",
+      "narration_text": "Let's bust the myth cleanly."
+    },
+    {
+      "index": 29,
+      "label": "S8 — Myth-bust: MYTH card",
+      "narration_text": "The myth: my data disappears whenever the container stops."
+    },
+    {
+      "index": 30,
+      "label": "S8 — Myth-bust: REALITY card",
+      "narration_text": "The reality: no — stopping keeps everything; it's removing that deletes data that lived inside the box. But relying on never removing your container is a terrible plan, because removing and re-stamping boxes is normal, healthy Docker. The real fix is to not store data in the box at all — put it in a volume."
+    },
+    {
+      "index": 31,
+      "label": "S8 — Myth-bust: unlocked chip",
+      "narration_text": "That unlocks stop two: the box is the wrong place for data, full stop. Now let's build the right place."
+    },
+    {
+      "index": 32,
+      "label": "S9 — Stop 3: 'store cargo outside the box' (base)",
+      "narration_text": "Stop three: the dockside warehouse."
+    },
+    {
+      "index": 33,
+      "label": "S9 — dockside-warehouse actor appears",
+      "narration_text": "Instead of scribbling cargo on the box, you build a separate warehouse on the dock and keep the cargo there."
+    },
+    {
+      "index": 34,
+      "label": "S9 — card 'the real word: a volume'",
+      "narration_text": "Docker's name for that warehouse is a volume — storage that lives outside the container, managed independently of it."
+    },
+    {
+      "index": 35,
+      "label": "S9 — card 'it survives everything'",
+      "narration_text": "And this is the payoff: a volume survives everything that happens to the box. Stop it, remove it, re-stamp a fresh one — the warehouse and every crate of cargo in it stay exactly where they are. The box is disposable; the warehouse is permanent."
+    },
+    {
+      "index": 36,
+      "label": "S10 — Stop 3: 'the box plugs into the warehouse' (base)",
+      "narration_text": "Here's how it connects."
+    },
+    {
+      "index": 37,
+      "label": "S10 — the box (disposable) appears",
+      "narration_text": "You have the disposable box..."
+    },
+    {
+      "index": 38,
+      "label": "S10 — 'writes to' arrow appears",
+      "narration_text": "...and from inside, the app just writes to a normal folder — say, slash var slash lib slash postgresql."
+    },
+    {
+      "index": 39,
+      "label": "S10 — the volume (permanent) appears",
+      "narration_text": "But that folder isn't part of the box's scribbles anymore; it's wired straight through to the volume — the permanent warehouse."
+    },
+    {
+      "index": 40,
+      "label": "S10 — chip 'the app writes to the warehouse, not the box'",
+      "narration_text": "So every write lands in the warehouse, not on the disposable box. The app doesn't even know the difference — it writes files like always. You just told Docker that one folder lives in the warehouse instead of the box."
+    },
+    {
+      "index": 41,
+      "label": "S11 — Stop 4: '-v the plug' command (base)",
+      "narration_text": "Stop four: the plug itself, the dash v flag. You write docker run, dash v, then pgdata colon slash var slash lib slash postgresql slash data, then the image. Two halves, split by the colon."
+    },
+    {
+      "index": 42,
+      "label": "S11 — 'pgdata = the warehouse' label",
+      "narration_text": "The left half, pgdata, is the warehouse — the volume's name."
+    },
+    {
+      "index": 43,
+      "label": "S11 — '/var/lib/... = folder inside the box' label",
+      "narration_text": "The right half is the folder inside the box that should be wired to it."
+    },
+    {
+      "index": 44,
+      "label": "S11 — chip 'read as warehouse : folder-in-box'",
+      "narration_text": "So read dash v as warehouse colon folder-inside-the-box. Now everything Postgres writes to that data folder flows into the pgdata warehouse, safe outside the container."
+    },
+    {
+      "index": 45,
+      "label": "S11 — chip '--mount does the same thing'",
+      "narration_text": "You'll also see the longer dash dash mount syntax — it does exactly the same job, just spelled out more explicitly. Dash v is the quick one you'll use most."
+    },
+    {
+      "index": 46,
+      "label": "S12 — POE #2: pause cue stop #5 (base)",
+      "narration_text": "Here's the prediction for the second locked stop. There are actually two kinds of warehouse you can plug a box into. One is fully managed by Docker — it picks the spot and looks after it. The other points directly at a folder on your own computer."
+    },
+    {
+      "index": 47,
+      "label": "S12 — POE #2: question 'which one when?'",
+      "narration_text": "Both keep your data outside the box. So when would you reach for each one? Hold your answer."
+    },
+    {
+      "index": 48,
+      "label": "S13 — Stop 5 (locked): 'named volume vs bind mount' (base)",
+      "narration_text": "Stop five, the second locked one. Both kinds use the same dash v plug, but the left side tells them apart."
+    },
+    {
+      "index": 49,
+      "label": "S13 — named volume card",
+      "narration_text": "A named volume — like pgdata — is a labelled warehouse that Docker builds and manages entirely for you. You don't know or care where on disk it lives; Docker handles it."
+    },
+    {
+      "index": 50,
+      "label": "S13 — bind mount card",
+      "narration_text": "A bind mount points at a specific folder on your own machine — like dot slash code colon slash app. It's a direct conveyor belt between one of your own buildings and the box."
+    },
+    {
+      "index": 51,
+      "label": "S13 — chip 'the tell: name vs path'",
+      "narration_text": "The quick tell is the left side: a plain name means a named volume; a file path, starting with dot-slash or slash, means a bind mount."
+    },
+    {
+      "index": 52,
+      "label": "S13 — unlocked chip",
+      "narration_text": "That unlocks stop five: same plug, two destinations — Docker's warehouse, or a conveyor straight to yours."
+    },
+    {
+      "index": 53,
+      "label": "S14 — Stop 5: 'which one do I reach for?' (base)",
+      "narration_text": "So which do you reach for? The rule of thumb is clean."
+    },
+    {
+      "index": 54,
+      "label": "S14 — card 'named volume → data'",
+      "narration_text": "Use a named volume for real data — databases, user uploads, anything in production. You want Docker managing that storage properly, not tangled up in your project folder."
+    },
+    {
+      "index": 55,
+      "label": "S14 — card 'bind mount → dev'",
+      "narration_text": "Use a bind mount for development — when you want to edit code on your laptop and have the running container pick up the change instantly, with no rebuild. That live-reload workflow is powered by a bind mount."
+    },
+    {
+      "index": 56,
+      "label": "S14 — rule-of-thumb chip",
+      "narration_text": "So: named volume for data you must keep, bind mount for code you're actively editing."
+    },
+    {
+      "index": 57,
+      "label": "S15 — 'this is why databases need volumes' (base)",
+      "narration_text": "And this is the punchline of the whole video."
+    },
+    {
+      "index": 58,
+      "label": "S15 — card 'a DB that loses data is useless'",
+      "narration_text": "A database whose data evaporates every time the container restarts isn't just inconvenient — it's worse than useless; you can't trust it with anything. That single fact is the reason volumes exist."
+    },
+    {
+      "index": 59,
+      "label": "S15 — subtitle 'every real DB runs with a volume'",
+      "narration_text": "So here's the rule you'll never break: every real database container runs with a volume attached, always. The moment you run Postgres, MySQL, Mongo — anything that holds state — you give it a named volume in the same breath."
+    },
+    {
+      "index": 60,
+      "label": "S16 — Cheat sheet: title + subtitle (base)",
+      "narration_text": "Your decoder ring for data."
+    },
+    {
+      "index": 61,
+      "label": "S16 — Cheat sheet: writable layer card",
+      "narration_text": "The writable layer is inside the box and dies on rm."
+    },
+    {
+      "index": 62,
+      "label": "S16 — Cheat sheet: stop vs rm card",
+      "narration_text": "Stop versus rm: stop keeps your data, rm destroys it."
+    },
+    {
+      "index": 63,
+      "label": "S16 — Cheat sheet: volume card",
+      "narration_text": "A volume is storage outside the box that survives everything."
+    },
+    {
+      "index": 64,
+      "label": "S16 — Cheat sheet: named volume card",
+      "narration_text": "A named volume is Docker-managed, and you use it for real data."
+    },
+    {
+      "index": 65,
+      "label": "S16 — Cheat sheet: bind mount card",
+      "narration_text": "A bind mount points at your own host folder, and you use it for development."
+    },
+    {
+      "index": 66,
+      "label": "S16 — Cheat sheet: -v card",
+      "narration_text": "And dash v is the plug — read it as warehouse colon folder-in-the-box."
+    },
+    {
+      "index": 67,
+      "label": "S16 — Cheat sheet: pause-and-screenshot subtitle",
+      "narration_text": "Pause and screenshot this, and live by the one rule: keep data you care about out of the box."
+    },
+    {
+      "index": 68,
+      "label": "S17 — Bonus: run box1 with -v (base)",
+      "narration_text": "Let's prove it live. We run box one and plug in a named volume, mydata, at slash data."
+    },
+    {
+      "index": 69,
+      "label": "S17 — Bonus: exec write hello to file",
+      "narration_text": "Then we exec into it and write a file — echo hello into slash data slash note dot txt."
+    },
+    {
+      "index": 70,
+      "label": "S17 — Bonus: docker rm -f box1",
+      "narration_text": "Now the destructive part: docker rm dash f box1. The box is completely scrapped, gone. If that file had been on the box's scribbles, it would be gone too."
+    },
+    {
+      "index": 71,
+      "label": "S17 — Bonus: run box2 with same volume, cat file",
+      "narration_text": "But watch — we run a brand-new box, box two, plug in the same mydata volume, and cat the file."
+    },
+    {
+      "index": 72,
+      "label": "S17 — Bonus: 'hello' prints",
+      "narration_text": "There it is: hello."
+    },
+    {
+      "index": 73,
+      "label": "S17 — Bonus: ✓ data came back from the volume",
+      "narration_text": "Box one is gone, but the data came right back on box two, straight out of the warehouse. That's persistence — the data outlived the box."
+    },
+    {
+      "index": 74,
+      "label": "S18 — Bonus trace: 'what that proved' (base)",
+      "narration_text": "What did that prove? Three things."
+    },
+    {
+      "index": 75,
+      "label": "S18 — Bonus trace: three-point card",
+      "narration_text": "The box was fully removed — anything on its scribbles would have died with it. The volume outlived the box and happily attached to a fresh one. And because we used the same volume name, both boxes plugged into the same warehouse — any box can."
+    },
+    {
+      "index": 76,
+      "label": "S18 — Bonus trace: 'boxes come and go, the warehouse stays' subtitle",
+      "narration_text": "That's the entire model in three lines. Boxes come and go; the warehouse stays. Internalize that and you'll never lose data to a container again."
+    },
+    {
+      "index": 77,
+      "label": "S19 — Takeaway: 'keep your data in the warehouse' (base only)",
+      "narration_text": "So here's the whole video in one line. Boxes are throwaway by design — that's their strength, not their weakness. So anything you need to keep can't live in the box; it lives in a volume, the dockside warehouse that outlasts every container. Named volume for data, bind mount for dev, plug in with dash v. Boxes are throwaway — keep your data in the warehouse."
+    },
+    {
+      "index": 78,
+      "label": "S20 — Outro: comment challenge (base)",
+      "narration_text": "Challenge before you go: you've now got a database box with a safe volume, and an app box that needs to read from it. They're sitting right next to each other on the dock — but each box is sealed and isolated, remember, from video three. So how do they actually talk? And how does the outside world reach your app at all? Drop your guess in the comments."
+    },
+    {
+      "index": 79,
+      "label": "S20 — Outro: next-video tease (Container Networking)",
+      "narration_text": "Next video we lay down the roads and gates of the port — how boxes find each other and connect. That's Container Networking, explained with the port's road system. See you on the dock."
+    }
+  ]
+}

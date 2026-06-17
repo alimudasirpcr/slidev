@@ -1,0 +1,221 @@
+{
+  "title": "Make Your Own MCP Server — Explained With a Workbench",
+  "note": "One entry per exported frame from `slidev export ./mcp-server-build.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — your AI is plugged into everything",
+      "narration_text": "So your AI has plugs now. GitHub — plugged. Slack — plugged. Your database — plugged."
+    },
+    {
+      "index": 1,
+      "label": "Hook — but YOUR tool has no plug",
+      "narration_text": "But the tool you ACTUALLY need — your company's internal wiki, that twenty-year-old inventory system, the cursed Excel export — has no plug."
+    },
+    {
+      "index": 2,
+      "label": "Hook — nobody is coming to build it",
+      "narration_text": "And here's the hard truth: nobody is coming to build it. Too niche. Too internal. Too yours."
+    },
+    {
+      "index": 3,
+      "label": "Hook — ~15 lines, tonight",
+      "narration_text": "Good news: you can mold one yourself. Tonight. In about fifteen lines of code — and I'll show you every single one."
+    },
+    {
+      "index": 4,
+      "label": "Hook — title reveal",
+      "narration_text": "This is how you make your own MCP server — explained with a workbench."
+    },
+    {
+      "index": 5,
+      "label": "Workbench — your tool (no plug)",
+      "narration_text": "Four things on the bench. Your tool — the thing with no plug. An internal API, a database, a folder of files."
+    },
+    {
+      "index": 6,
+      "label": "Workbench — the mold = the SDK",
+      "narration_text": "The mold — that's the MCP SDK. It casts the standard plug shape FOR you, so you never carve it by hand."
+    },
+    {
+      "index": 7,
+      "label": "Workbench — the label maker = descriptions",
+      "narration_text": "The label maker — tool descriptions. Stay with this one — it's the twist of the whole episode."
+    },
+    {
+      "index": 8,
+      "label": "Workbench — the wires = your code",
+      "narration_text": "And the wires — your code. The ordinary code that connects the plug to the real action."
+    },
+    {
+      "index": 9,
+      "label": "Workbench — rule: the mold guarantees the standard",
+      "narration_text": "One rule at this workbench: you never shape the plug yourself. The mold guarantees the standard. You only write the labels and the wires."
+    },
+    {
+      "index": 10,
+      "label": "Two jobs — intro",
+      "narration_text": "So what does a plug actually have to do? Two things. Just two."
+    },
+    {
+      "index": 11,
+      "label": "Two jobs — 'what can you do?' + 'do it'",
+      "narration_text": "Job one — \"what can you do?\" Your plug answers with a list of tools: each one a name, a description, and what inputs it takes. Job two — \"okay, do it.\" A tool gets called, your plug does the work, hands back the result."
+    },
+    {
+      "index": 12,
+      "label": "Two jobs — that's the entire job",
+      "narration_text": "That's the entire job. Introduce yourself, then do the work."
+    },
+    {
+      "index": 13,
+      "label": "Two jobs — everything else is the mold's problem",
+      "narration_text": "Everything else — the handshakes, the formats, the protocol — is the mold's problem. Not yours."
+    },
+    {
+      "index": 14,
+      "label": "Sockets — three kinds on the plug face",
+      "narration_text": "Now look closer at the plug face — there are three kinds of sockets."
+    },
+    {
+      "index": 15,
+      "label": "Sockets — tools = buttons",
+      "narration_text": "Tools — buttons the AI can press. Actions: search the wiki, create the ticket, send the email."
+    },
+    {
+      "index": 16,
+      "label": "Sockets — resources = windows",
+      "narration_text": "Resources — windows the AI can look through. Read-only views: a file, a record, a report."
+    },
+    {
+      "index": 17,
+      "label": "Sockets — prompts = preset modes",
+      "narration_text": "And prompts — preset modes. Canned recipes you hand the user: \"summarize this week,\" ready to run."
+    },
+    {
+      "index": 18,
+      "label": "Sockets — start with tools only",
+      "narration_text": "Most plugs start with tools only — and that's completely fine. Buttons first. Windows and modes later."
+    },
+    {
+      "index": 19,
+      "label": "Label — POE pause: what does the AI read?",
+      "narration_text": "Here's the question that decides whether your plug is great or useless — and actually pause and guess: when the AI decides WHICH button to press… what does it read? Your code? Your function names?"
+    },
+    {
+      "index": 20,
+      "label": "Label — POE payoff: the description string",
+      "narration_text": "Neither. It reads the description string. That one human sentence is ALL the AI sees."
+    },
+    {
+      "index": 21,
+      "label": "Label — 'does stuff' vs a real label",
+      "narration_text": "Which means this label — \"does stuff\" — is a dead plug. And this one — \"Get tomorrow's forecast for a city\" — is a great one. Same wires. Different label."
+    },
+    {
+      "index": 22,
+      "label": "Label — write it for the AI",
+      "narration_text": "So write the label for the AI, not for yourself. It's not a comment. It's the user manual the AI actually reads."
+    },
+    {
+      "index": 23,
+      "label": "Wires — plug face → wires → real action",
+      "narration_text": "Now the wires. Behind the plug face, you write completely ordinary code."
+    },
+    {
+      "index": 24,
+      "label": "Wires — fetch, query, read a file",
+      "narration_text": "Fetch from your API. Query your database. Read the file. Nothing exotic — code you already know how to write."
+    },
+    {
+      "index": 25,
+      "label": "Wires — the AI never sees your code",
+      "narration_text": "And the AI never sees any of it. It sees the plug face: the labels, the sockets. The wiring stays yours."
+    },
+    {
+      "index": 26,
+      "label": "Wires — myth-bust: dumb wiring, smart host",
+      "narration_text": "Which busts the big myth: an MCP server is not an AI. It's dumb wiring — proudly dumb. ALL the intelligence stays in the host. Your plug just does what it's told, and does it well."
+    },
+    {
+      "index": 27,
+      "label": "Transport — the cable (stdio)",
+      "narration_text": "Last decision at the bench: how does the plug connect? Option one — the cable. Stdio: your plug runs on your own machine, plugged straight into the laptop. Just you."
+    },
+    {
+      "index": 28,
+      "label": "Transport — over the air (HTTP)",
+      "narration_text": "Option two — over the air. HTTP: your plug runs on a server somewhere, and the whole team shares it."
+    },
+    {
+      "index": 29,
+      "label": "Transport — start with the cable",
+      "narration_text": "The advice is simple: start with the cable. Go wireless when the team asks."
+    },
+    {
+      "index": 30,
+      "label": "Transport — mid-video comment prompt",
+      "narration_text": "And while we're here — comments: what's the most cursed internal tool at YOUR job that deserves a plug? I read every one."
+    },
+    {
+      "index": 31,
+      "label": "Plug in — claude mcp add",
+      "narration_text": "Done molding? Plug it in. One line: claude mcp add, and the path to your plug."
+    },
+    {
+      "index": 32,
+      "label": "Plug in — YOUR tool introduces itself",
+      "narration_text": "And there it is — your own tool, introducing itself: \"hi — I'm wiki-search. I can: search the wiki, get a page.\" Capability discovery — except now it's YOURS doing the talking."
+    },
+    {
+      "index": 33,
+      "label": "Plug in — built once, works everywhere",
+      "narration_text": "And because the plug is standard, it doesn't just work with one AI. Every app that speaks MCP can use it. You built it once. Everyone plugs it in."
+    },
+    {
+      "index": 34,
+      "label": "Decoder ring — row 1 (workbench, mold, label maker, wires)",
+      "narration_text": "Decoder ring — screenshot as it fills in. The workbench is building an MCP server, the mold is the SDK, the label maker is your tool descriptions, and the wires are your handler code."
+    },
+    {
+      "index": 35,
+      "label": "Decoder ring — row 2 (tools, resources, prompts, transports)",
+      "narration_text": "Buttons are tools, windows are resources, preset modes are prompts, and cable-versus-over-the-air is stdio versus HTTP."
+    },
+    {
+      "index": 36,
+      "label": "Decoder ring — row 3 (dumb wiring + claude mcp add) + screenshot",
+      "narration_text": "And the rule that ties it all together: dumb wiring, smart host. Plug it in with claude mcp add. The bonus is the actual code — all fifteen lines of it. Stay."
+    },
+    {
+      "index": 37,
+      "label": "Bonus — the mold: import + FastMCP('weather')",
+      "narration_text": "Here it is — a real, complete MCP server. Python, the official SDK. Three lines of setup: import the mold, name your plug — \"weather.\""
+    },
+    {
+      "index": 38,
+      "label": "Bonus — @mcp.tool() + the docstring IS the label",
+      "narration_text": "One decorator: at-mcp-dot-tool. And the docstring — \"Get tomorrow's forecast for a city.\" Recognize it? That's the LABEL. The exact sentence the AI reads when it decides which button to press."
+    },
+    {
+      "index": 39,
+      "label": "Bonus — the wires + mcp.run()",
+      "narration_text": "Then the body: ordinary wires — call the weather API, return the result. And mcp-dot-run. That is… the entire program."
+    },
+    {
+      "index": 40,
+      "label": "Bonus — fifteen lines, a skill nobody else has",
+      "narration_text": "Fifteen lines. Your AI just learned a skill that nobody ships, nobody sells, and nobody else has. That's the workbench."
+    },
+    {
+      "index": 41,
+      "label": "Outro — don't wait for the plug, mold it",
+      "narration_text": "So that's the whole move. Your tool, a molded plug — and suddenly every AI can use the thing only YOU had. Don't wait for the plug. Mold it."
+    },
+    {
+      "index": 42,
+      "label": "Outro — comments CTA + health inspector tease",
+      "narration_text": "Drop a comment with the first plug you're going to mold — I read every one. And next time: your AI is doing all this work… but who checks the work is any GOOD? The health inspector. See you there."
+    }
+  ]
+}

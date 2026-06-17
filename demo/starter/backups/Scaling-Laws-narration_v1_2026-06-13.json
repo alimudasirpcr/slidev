@@ -1,0 +1,468 @@
+{
+  "title": "Scaling Laws: Why Bigger Models Are Better",
+  "subtitle": "V7 (finale) of Math Powers LLMs series",
+  "note": "Frame-accurate narration. 90 frames total = 19 slides + 71 v-clicks. Index 0-based, matches exported reveal order. Finale. Behavior-first hook (loss falls with size). Power law Loss=a·C^-α (~5%/doubling, worked S7). Chinchilla catch: grow data with size, ~20 tokens/param; 70B Chinchilla beat 280B Gopher (S8-S9). Compute ≈ 6·N·D budget table (S10). Why bigger = capacity+coverage (S11), myth-bust (S12), diminishing returns (S13), quality/speed/cost tradeoff with matrices callback (S15), trace-along spending a compute budget (S16), cheat sheet + grid-break (S17), bonus emergent abilities (S18), series-closing recap (S19). HTML/CSS visuals only.",
+  "timing_guide": {
+    "total_frames": 90,
+    "per_slide": "S1:3 S2:2 S3:3 S4:4 S5:3 S6:3 S7:5 S8:4 S9:4 S10:5 S11:3 S12:2 S13:4 S14:2 S15:4 S16:6 S17:4 S18:5 S19:5",
+    "hook_frames": "0-18 (behavior-first hook spans slides 1-4, Chinchilla + bonus locked on slide 4)",
+    "cheat_sheet_frame": 73,
+    "bonus_segment": "slide 18 (frames 78-83): emergent abilities, after the cheat sheet",
+    "comment_prompts": "mid-video frame 58 (what stops 10x/yr?) + outro frame 89",
+    "myth_bust": "slide 12 (frames 50-52): adding params alone is not enough (Chinchilla > Gopher)",
+    "series_finale": "slide 19 recaps all 7 videos: vectors->matrices->softmax->attention->position->forward pass->scaling",
+    "estimated_duration_minutes": 17
+  },
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 base — A one-billion-parameter model trains on this data and",
+      "narration_text": "A one-billion-parameter model trains on this data and gets stuck at a loss of four-point-two — its error."
+    },
+    {
+      "index": 1,
+      "label": "S1 v1 — Bump it to seven billion: loss drops to",
+      "narration_text": "Bump it to seven billion: loss drops to three. Seventy billion: two-point-one. Same data, same architecture — only the size changed."
+    },
+    {
+      "index": 2,
+      "label": "S1 v2 — Bigger always reaches lower loss. The questions are",
+      "narration_text": "Bigger always reaches lower loss. The questions are: why does this happen so reliably — and exactly how much bigger do you need?"
+    },
+    {
+      "index": 3,
+      "label": "S1 v3 — The answer isn't guesswork. It's a startlingly clean",
+      "narration_text": "The answer isn't guesswork. It's a startlingly clean rule called a scaling law. That's the finale."
+    },
+    {
+      "index": 4,
+      "label": "S2 base — Here's the surprise that reshaped the whole field",
+      "narration_text": "Here's the surprise that reshaped the whole field. Loss doesn't fall randomly as you scale up — it falls along a smooth, predictable curve called a power law."
+    },
+    {
+      "index": 5,
+      "label": "S2 v1 — It's so predictable that labs can forecast a",
+      "narration_text": "It's so predictable that labs can forecast a model's final loss before spending a dollar training it — just from its size and data."
+    },
+    {
+      "index": 6,
+      "label": "S2 v2 — But there's a twist that took years to",
+      "narration_text": "But there's a twist that took years to figure out: bigger alone isn't enough. You have to grow the training data right alongside the parameters."
+    },
+    {
+      "index": 7,
+      "label": "S3 base — Here's the picture that started it all. Each",
+      "narration_text": "Here's the picture that started it all. Each dot is a model — one billion, seven, seventy, four hundred — plotted by its size against its loss."
+    },
+    {
+      "index": 8,
+      "label": "S3 v1 — Plot it on a log-log scale — log",
+      "narration_text": "Plot it on a log-log scale — log of size, log of loss — and something beautiful happens: the dots fall almost perfectly on a straight line."
+    },
+    {
+      "index": 9,
+      "label": "S3 v2 — A straight line on a log-log plot has",
+      "narration_text": "A straight line on a log-log plot has a name: a power law. It means loss and size are linked by a simple exponent."
+    },
+    {
+      "index": 10,
+      "label": "S3 v3 — And straight means predictable. You can extend that",
+      "narration_text": "And straight means predictable. You can extend that line to the right and read off the loss of a model nobody's built yet. That's how frontier labs plan."
+    },
+    {
+      "index": 11,
+      "label": "S4 base — Here's the plan. First: the power law itself",
+      "narration_text": "Here's the plan. First: the power law itself — one little formula that says loss drops about five percent every time you double the size."
+    },
+    {
+      "index": 12,
+      "label": "S4 v1 — Second — and stick around for this —",
+      "narration_text": "Second — and stick around for this — the Chinchilla catch: the reason a smaller model can actually beat a bigger one."
+    },
+    {
+      "index": 13,
+      "label": "S4 v2 — Third: the real-world tradeoff — bigger means smarter",
+      "narration_text": "Third: the real-world tradeoff — bigger means smarter, but also slower and far more expensive."
+    },
+    {
+      "index": 14,
+      "label": "S4 v3 — And a bonus: emergent abilities — skills that",
+      "narration_text": "And a bonus: emergent abilities — skills that seem to appear out of nowhere as models grow."
+    },
+    {
+      "index": 15,
+      "label": "S4 v4 — This is the finale, and it pays off",
+      "narration_text": "This is the finale, and it pays off everything from the last six videos."
+    },
+    {
+      "index": 16,
+      "label": "S5 base — Scaling has two dials, not one. The first",
+      "narration_text": "Scaling has two dials, not one. The first is N — the number of parameters. More parameters means more capacity to store patterns, which lowers loss."
+    },
+    {
+      "index": 17,
+      "label": "S5 v1 — The second is D — the number of",
+      "narration_text": "The second is D — the number of training tokens. More tokens means the model has seen more of the world, which also lowers loss."
+    },
+    {
+      "index": 18,
+      "label": "S5 v2 — Each dial follows its own power law. But",
+      "narration_text": "Each dial follows its own power law. But here's the catch we'll keep coming back to: they only pay off together."
+    },
+    {
+      "index": 19,
+      "label": "S5 v3 — A huge brain that's barely read anything stays",
+      "narration_text": "A huge brain that's barely read anything stays dumb. And a tiny brain that's read the whole internet still can't hold it all. You need both, in balance."
+    },
+    {
+      "index": 20,
+      "label": "S6 base — Here's the formula — shown once. Loss as",
+      "narration_text": "Here's the formula — shown once. Loss is roughly a constant 'a' times compute, C, to the negative alpha — where compute means the model size and its data scaled up together."
+    },
+    {
+      "index": 21,
+      "label": "S6 v1 — Decode it: N is the number of parameters",
+      "narration_text": "Decode it: C is total compute — parameters times tokens, grown in step. 'a' is just a constant, and alpha — about zero-point-zero-seven — is the slope of that straight line we saw."
+    },
+    {
+      "index": 22,
+      "label": "S6 v2 — The entire story lives in that one tiny",
+      "narration_text": "The entire story lives in that one tiny exponent, alpha. It sets how fast the loss falls as you pour in more compute."
+    },
+    {
+      "index": 23,
+      "label": "S6 v3 — Don't memorize the symbols. Hold onto the meaning",
+      "narration_text": "Don't memorize the symbols. Hold onto the meaning: loss drops a fixed percentage every time you double the compute. Let's make that concrete."
+    },
+    {
+      "index": 24,
+      "label": "S7 base — Here's what that exponent means in practice. Doubling",
+      "narration_text": "Here's what that exponent means in practice. Doubling the compute — scaling the model and its data together — multiplies the loss by two to the negative zero-point-zero-seven, about zero-point-nine-five. Roughly five percent lower every time you double."
+    },
+    {
+      "index": 25,
+      "label": "S7 v1 — Start at one billion parameters with a loss",
+      "narration_text": "Start with some baseline compute and a loss of three."
+    },
+    {
+      "index": 26,
+      "label": "S7 v2 — Double to two billion: three times point-nine-five is",
+      "narration_text": "Double the compute: three times point-nine-five is two-point-eight-five."
+    },
+    {
+      "index": 27,
+      "label": "S7 v3 — Double again to four billion: two-point-seven-one. Each step",
+      "narration_text": "Double again: two-point-seven-one. Each doubling, another five percent off."
+    },
+    {
+      "index": 28,
+      "label": "S7 v4 — Keep going ten doublings — from one billion",
+      "narration_text": "Ten doublings later — a thousand times the compute — it's three times point-nine-five to the tenth, roughly one-point-eight."
+    },
+    {
+      "index": 29,
+      "label": "S7 v5 — Ten doublings nearly halves the loss. Steady, smooth",
+      "narration_text": "Ten doublings nearly halves the loss — steady, smooth, predictable, like compound interest running in reverse. And it never hits zero; there's always a little more to squeeze."
+    },
+    {
+      "index": 30,
+      "label": "S8 base — Now the catch — unlocked. The obvious move",
+      "narration_text": "Now the catch — unlocked. Quick, predict it: if you just crank up parameters and leave the data fixed, does loss keep falling? Watch what actually happens."
+    },
+    {
+      "index": 31,
+      "label": "S8 v1 — A one-hundred-seventy-five-billion-parameter model — GPT-3 sized — trained",
+      "narration_text": "A one-hundred-seventy-five-billion-parameter model — GPT-3 sized — trained on only three hundred billion tokens is undertrained. It literally wastes its own size; most of those parameters never get properly used."
+    },
+    {
+      "index": 32,
+      "label": "S8 v2 — Grow N and D together — match the",
+      "narration_text": "Grow N and D together — match the data to the parameters — and you get a compute-optimal model that uses every parameter well."
+    },
+    {
+      "index": 33,
+      "label": "S8 v3 — This is the famous Chinchilla finding from DeepMind",
+      "narration_text": "This is the famous Chinchilla finding from DeepMind. It showed that most of the early giant models were quietly starved for data."
+    },
+    {
+      "index": 34,
+      "label": "S8 v4 — They blew their whole compute budget on parameters",
+      "narration_text": "They blew their whole compute budget on parameters and skimped on training tokens — leaving performance on the table."
+    },
+    {
+      "index": 35,
+      "label": "S9 base — So what's the right balance? Chinchilla gave a",
+      "narration_text": "So what's the right balance? Chinchilla gave a beautifully simple rule of thumb: for a compute-optimal model, use about twenty training tokens for every parameter."
+    },
+    {
+      "index": 36,
+      "label": "S9 v1 — A seven-billion model wants around a hundred forty",
+      "narration_text": "A seven-billion model wants around a hundred forty billion tokens. A seventy-billion model wants about one-point-four trillion."
+    },
+    {
+      "index": 37,
+      "label": "S9 v2 — And the proof was dramatic. Chinchilla, at seventy",
+      "narration_text": "And the proof was dramatic. Chinchilla, at seventy billion parameters trained the right way, beat Gopher — a model four times its size — across the board."
+    },
+    {
+      "index": 38,
+      "label": "S9 v3 — Smaller, better-fed, and far cheaper to run. A",
+      "narration_text": "Smaller, better-fed, and far cheaper to run. A triple win that rewrote how everyone trains."
+    },
+    {
+      "index": 39,
+      "label": "S9 v4 — So 'how big should the model be?' was",
+      "narration_text": "So 'how big should the model be?' was the wrong question all along. The right one is: how big, and fed how much?"
+    },
+    {
+      "index": 40,
+      "label": "S10 base — Underneath it all sits one number: compute. To",
+      "narration_text": "Underneath it all sits one number: compute. To a good approximation, the training compute equals six times N times D — parameters times tokens."
+    },
+    {
+      "index": 41,
+      "label": "S10 v1 — So with a budget of around ten-to-the-twenty-one operations",
+      "narration_text": "Ten billion parameters on two hundred billion tokens — six times N times D — comes to about one-point-two times ten-to-the-twenty-two operations."
+    },
+    {
+      "index": 42,
+      "label": "S10 v2 — Ten-to-the-twenty-three: about seventy billion parameters on one-point-four trillion",
+      "narration_text": "Seventy billion parameters on one-point-four trillion tokens: about six times ten-to-the-twenty-three — that's Chinchilla."
+    },
+    {
+      "index": 43,
+      "label": "S10 v3 — Ten-to-the-twenty-five: around five hundred billion parameters on ten",
+      "narration_text": "Five hundred billion parameters on ten trillion tokens: roughly three times ten-to-the-twenty-five — frontier territory."
+    },
+    {
+      "index": 44,
+      "label": "S10 v4 — Fix your compute budget, and the scaling laws",
+      "narration_text": "Fix your compute budget, and the scaling laws hand you the best N and D to spend it on. No guessing."
+    },
+    {
+      "index": 45,
+      "label": "S10 v5 — And notice the pattern: every time you get",
+      "narration_text": "And notice the pattern: every time you get more compute, you scale up the model and the data together, in lockstep."
+    },
+    {
+      "index": 46,
+      "label": "S11 base — Let's make the 'why' intuitive. Parameters give capacity",
+      "narration_text": "Let's make the 'why' intuitive. Parameters give capacity — room to store more patterns: grammar, facts, little reasoning shortcuts."
+    },
+    {
+      "index": 47,
+      "label": "S11 v1 — Tokens give coverage — the model has simply",
+      "narration_text": "Tokens give coverage — the model has simply seen more of the world to learn those patterns from."
+    },
+    {
+      "index": 48,
+      "label": "S11 v2 — Capacity without coverage overfits — a huge brain",
+      "narration_text": "Capacity without coverage overfits — a huge brain that memorizes a tiny library. Coverage without capacity can't absorb it all — a small brain drowning in books."
+    },
+    {
+      "index": 49,
+      "label": "S11 v3 — Scale both, in balance, and you get a",
+      "narration_text": "Scale both, in balance, and you get a model that has seen more and can hold more. That's why bigger, done right, genuinely wins."
+    },
+    {
+      "index": 50,
+      "label": "S12 base — Time to bust the most expensive misconception in",
+      "narration_text": "Time to bust the most expensive misconception in all of AI. The myth: to get a smarter model, just keep piling on parameters."
+    },
+    {
+      "index": 51,
+      "label": "S12 v1 — The reality: an undertrained giant loses to a",
+      "narration_text": "The reality: an undertrained giant loses to a smaller, well-fed model. Seventy-billion-parameter Chinchilla beat two-hundred-eighty-billion Gopher — full stop."
+    },
+    {
+      "index": 52,
+      "label": "S12 v2 — Parameters are only half the recipe. Data is",
+      "narration_text": "Parameters are only half the recipe. Data is the other half — and for years, the biggest models were quietly starved of it. Bigger is not automatically better; balanced is better."
+    },
+    {
+      "index": 53,
+      "label": "S13 base — One honest caveat: diminishing returns are real. The",
+      "narration_text": "One honest caveat: diminishing returns are real. The power-law curve never flattens to zero, but each doubling buys less and less in absolute terms."
+    },
+    {
+      "index": 54,
+      "label": "S13 v1 — Three to two-point-eight-five to two-point-seven-one — the percentage",
+      "narration_text": "Three to two-point-eight-five to two-point-seven-one — the percentage drop holds, but the actual steps keep shrinking."
+    },
+    {
+      "index": 55,
+      "label": "S13 v2 — Meanwhile the cost of each doubling keeps climbing",
+      "narration_text": "Meanwhile the cost of each doubling keeps climbing: twice the model is twice the training bill, and twice the cost to run."
+    },
+    {
+      "index": 56,
+      "label": "S13 v3 — So there's always a point where the next",
+      "narration_text": "So there's always a point where the next five percent simply isn't worth the spend."
+    },
+    {
+      "index": 57,
+      "label": "S13 v4 — That's the real gift of scaling laws —",
+      "narration_text": "That's the real gift of scaling laws — they don't say 'scale forever.' They tell you exactly what more compute will, and won't, buy you."
+    },
+    {
+      "index": 58,
+      "label": "S14 base — Quick one for the comments — and have",
+      "narration_text": "Quick one for the comments — and have a real think first."
+    },
+    {
+      "index": 59,
+      "label": "S14 v1 — If bigger keeps winning, what actually stops the",
+      "narration_text": "If bigger keeps winning, what actually stops the labs from just going ten times bigger every single year?"
+    },
+    {
+      "index": 60,
+      "label": "S14 v2 — Compute cost, running out of fresh data, energy",
+      "narration_text": "Compute cost, running out of fresh data, energy, the price of serving it — what do you think the real ceiling is? Drop your take below."
+    },
+    {
+      "index": 61,
+      "label": "S15 base — So here's the tradeoff every team lives with",
+      "narration_text": "So here's the tradeoff every team lives with. Three things pull against each other: quality, speed, and cost."
+    },
+    {
+      "index": 62,
+      "label": "S15 v1 — Scaling up reliably raises quality — lower loss",
+      "narration_text": "Scaling up reliably raises quality — lower loss, better answers. The laws guarantee it."
+    },
+    {
+      "index": 63,
+      "label": "S15 v2 — But remember the matrices video: a bigger model",
+      "narration_text": "But remember the matrices video: a bigger model means more matrix multiplications per token, so it's slower and more expensive to run for every single word."
+    },
+    {
+      "index": 64,
+      "label": "S15 v3 — That's why you match the model to the",
+      "narration_text": "That's why you match the model to the job — a tiny one for autocomplete, a giant for hard reasoning, and everything in between."
+    },
+    {
+      "index": 65,
+      "label": "S15 v4 — Every model you use is somebody's deliberate choice",
+      "narration_text": "Every model you use is somebody's deliberate choice on that quality, speed, and cost triangle."
+    },
+    {
+      "index": 66,
+      "label": "S16 base — Let's run it as a real decision. You're",
+      "narration_text": "Let's run it as a real decision. You're a lab. You have a fixed pile of compute. How do you spend it?"
+    },
+    {
+      "index": 67,
+      "label": "S16 v1 — Option A, the old instinct: go huge. A",
+      "narration_text": "Option A, the old instinct — and the real story of Gopher: go huge. Two hundred eighty billion parameters, but only three hundred billion tokens. That's barely one token per parameter: badly starved."
+    },
+    {
+      "index": 68,
+      "label": "S16 v2 — Option B, Chinchilla-style: a smaller seventy-billion model, but",
+      "narration_text": "Option B, Chinchilla-style: a smaller seventy-billion model, but fed one-point-four trillion tokens. Twenty to one: well-fed."
+    },
+    {
+      "index": 69,
+      "label": "S16 v3 — Both use the same compute — roughly six",
+      "narration_text": "Both use the same compute — roughly six times N times D. But Option B reaches a lower loss."
+    },
+    {
+      "index": 70,
+      "label": "S16 v4 — And because B is smaller, it's cheaper to",
+      "narration_text": "And because B is smaller, it's cheaper to run forever after training — every query, every user."
+    },
+    {
+      "index": 71,
+      "label": "S16 v5 — This isn't hypothetical: the seventy-billion model beat the",
+      "narration_text": "This isn't hypothetical: the seventy-billion model beat the two-hundred-eighty-billion one. Bigger lost to balanced."
+    },
+    {
+      "index": 72,
+      "label": "S16 v6 — That's the whole lesson of scaling laws in",
+      "narration_text": "That's the whole lesson of scaling laws in one decision — it's not 'make it bigger,' it's 'spend the budget in the right ratio.'"
+    },
+    {
+      "index": 73,
+      "label": "S17 base — Pause and screenshot — the whole video on",
+      "narration_text": "Pause and screenshot — the whole video on one screen. Parameters plus tokens drive loss down, which gives a better model."
+    },
+    {
+      "index": 74,
+      "label": "S17 v1 — The power law: loss equals a times N",
+      "narration_text": "The power law: loss equals a times N to the minus alpha — about five percent lower per doubling, a straight line on a log-log plot."
+    },
+    {
+      "index": 75,
+      "label": "S17 v2 — Chinchilla: grow your data alongside your size —",
+      "narration_text": "Chinchilla: grow your data alongside your size — roughly twenty tokens for every parameter."
+    },
+    {
+      "index": 76,
+      "label": "S17 v3 — Compute is about six times N times D",
+      "narration_text": "Compute is about six times N times D — fix the budget and the laws pick the best N and D for you."
+    },
+    {
+      "index": 77,
+      "label": "S17 v4 — And the big idea to carry out: it's",
+      "narration_text": "And the big idea to carry out: it's never just 'bigger.' It's bigger and better-fed, in the right ratio."
+    },
+    {
+      "index": 78,
+      "label": "S18 base — Bonus round — unlocked. The loss curve falls",
+      "narration_text": "Bonus round — unlocked. The loss curve falls smoothly. But here's the strange part: some abilities don't arrive smoothly at all."
+    },
+    {
+      "index": 79,
+      "label": "S18 v1 — Below a certain size, a model simply cannot",
+      "narration_text": "Below a certain size, a model simply cannot do multi-step arithmetic, or follow a tricky chained instruction — it fails completely."
+    },
+    {
+      "index": 80,
+      "label": "S18 v2 — Then you cross a size threshold and the",
+      "narration_text": "Then you cross a size threshold and the ability switches on, almost like water turning to ice — a phase change."
+    },
+    {
+      "index": 81,
+      "label": "S18 v3 — These are called emergent abilities: capabilities that appear",
+      "narration_text": "These are called emergent abilities: capabilities that appear suddenly as scale grows, rather than improving gradually."
+    },
+    {
+      "index": 82,
+      "label": "S18 v4 — And it's a big reason labs keep scaling",
+      "narration_text": "And it's a big reason labs keep scaling — you don't only get a lower loss, you sometimes unlock entirely new skills."
+    },
+    {
+      "index": 83,
+      "label": "S18 v5 — It's debated — some of it is a",
+      "narration_text": "It's debated — some of it is a measurement artifact — but the practical jumps in capability are very real, and very useful."
+    },
+    {
+      "index": 84,
+      "label": "S19 base — Let's stand back and look at the whole",
+      "narration_text": "Let's stand back and look at the whole journey. Vectors, matrices, softmax, attention, positional encoding, the forward pass — and now scaling laws."
+    },
+    {
+      "index": 85,
+      "label": "S19 v1 — Seven videos ago, you weren't sure what a",
+      "narration_text": "Seven videos ago, you weren't sure what a vector even was."
+    },
+    {
+      "index": 86,
+      "label": "S19 v2 — Now you can trace a single token through",
+      "narration_text": "Now you can trace a single token through an entire language model, stage by stage — and explain, with real numbers, why bigger models win."
+    },
+    {
+      "index": 87,
+      "label": "S19 v3 — It was never magic. It's just numbers, multiplied",
+      "narration_text": "It was never magic. It's just numbers, multiplied together in a very particular order."
+    },
+    {
+      "index": 88,
+      "label": "S19 v4 — That's the math that powers LLMs — the",
+      "narration_text": "That's the math that powers LLMs — the whole series, in your head."
+    },
+    {
+      "index": 89,
+      "label": "S19 v5 — So tell me in the comments: which video",
+      "narration_text": "So tell me in the comments: which video made it finally click for you? Then go build something with it. Thanks for watching the whole way through — I'll see you in the next series."
+    }
+  ]
+}

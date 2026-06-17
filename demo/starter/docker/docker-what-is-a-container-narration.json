@@ -1,0 +1,316 @@
+{
+  "title": "What a Container Really Is — Explained With a Sealed Cargo Box",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 62 frames total = 17 slides + 45 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: inside-the-container terminal",
+      "narration_text": "Open a shell inside a running container and look around. List the processes — you only see its own. Check the hostname — it has its own. List the filesystem — its own, top to bottom. From the inside, this thing is utterly convinced it's a whole separate computer."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'one process wearing a blindfold' title (crane lift)",
+      "narration_text": "But here's the truth: it's actually just one ordinary process on your laptop, wearing a blindfold."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "That's what a container really is — and today we explain it with a sealed cargo box."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 3 label appears",
+      "narration_text": "Welcome to Docker Explained — Video 3."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: teaser line appears",
+      "narration_text": "Stick around for stop four — most people are sure there's a tiny computer running in there. There isn't."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1+2 visible",
+      "narration_text": "Six stops, all inside the box. First, the walls — what the box can see. Second, the stamp — what the box can use."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 myth appears",
+      "narration_text": "Stop three — the myth: that a container is a tiny computer."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 locked appears",
+      "narration_text": "Stop four is locked. It's the real answer, and the aha of this whole video."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 cheat sheet appears",
+      "narration_text": "Stop five — the cheat sheet: sealed box mapped to container."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 bonus appears",
+      "narration_text": "And stop six — the bonus, where we prove a container is just one process, live."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy sub appears",
+      "narration_text": "One analogy throughout: a sealed cargo box on a shared ship."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: stop-4-locked note appears",
+      "narration_text": "Stop four stays locked until we've earned it."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Recap: share the ship's engine chip",
+      "narration_text": "Last time we learned that all the boxes share the ship's one engine — the host kernel. Nothing is duplicated."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Recap: 'why can't one box see another' appears",
+      "narration_text": "But that raises a puzzle. If every box sits on the same ship, sharing the same engine, the same machine — why can't one box see into another one's cargo? Why does each one feel completely alone? Answering that is the heart of today."
+    },
+    {
+      "index": 14,
+      "label": "S4 — Object: heading visible",
+      "narration_text": "Picture a sealed cargo box — opaque steel walls, no windows."
+    },
+    {
+      "index": 15,
+      "label": "S4 — Object: sealed box appears",
+      "narration_text": "From the outside, on the deck, it's just one labelled box."
+    },
+    {
+      "index": 16,
+      "label": "S4 — Object: 'from outside' card appears",
+      "narration_text": "One box among hundreds. Nothing special about it."
+    },
+    {
+      "index": 17,
+      "label": "S4 — Object: 'from inside' card appears",
+      "narration_text": "But from inside that box, you can't see any of the others. As far as you're concerned, you've got the whole ship to yourself. Same box, two completely different points of view — and that gap is the entire secret of a container."
+    },
+    {
+      "index": 18,
+      "label": "S5 — Walls: heading visible",
+      "narration_text": "Stop one: the walls — what the box can see."
+    },
+    {
+      "index": 19,
+      "label": "S5 — Walls: inside-sees list appears",
+      "narration_text": "Inside, the container sees its own process list and nobody else's. Its own network and address. Its own filesystem, from root to tip."
+    },
+    {
+      "index": 20,
+      "label": "S5 — Walls: namespaces chip appears",
+      "narration_text": "Here's the real word for those walls: namespaces. A namespace is Linux handing a process a private view of the system — its own little world."
+    },
+    {
+      "index": 21,
+      "label": "S5 — Walls: 'can't see past its walls' chip appears",
+      "narration_text": "And this is the crucial part: the deck isn't empty around it. There are dozens of other boxes right there. The container just can't see past its own walls."
+    },
+    {
+      "index": 22,
+      "label": "S6 — PID 1: heading visible",
+      "narration_text": "Here's a concrete example of those walls in action."
+    },
+    {
+      "index": 23,
+      "label": "S6 — PID 1: inside PID 1 card appears",
+      "narration_text": "Inside the box, your app is process number one — PID 1. It looks like it just booted a brand-new machine and it's the first thing running."
+    },
+    {
+      "index": 24,
+      "label": "S6 — PID 1: host PID 5829 card appears",
+      "narration_text": "But out on the host, that exact same app is PID 5829 — just one of hundreds of processes your laptop is juggling."
+    },
+    {
+      "index": 25,
+      "label": "S6 — PID 1: 'same process two viewpoints' chip appears",
+      "narration_text": "Same process, two different numbers, two viewpoints. That's the blindfold doing its job — the namespace renumbering the world so the container thinks it's alone."
+    },
+    {
+      "index": 26,
+      "label": "S7 — POE pause 1: cue visible",
+      "narration_text": "Quick prediction. The walls control what a box can see — but what about what it can take?"
+    },
+    {
+      "index": 27,
+      "label": "S7 — POE pause 1: question appears",
+      "narration_text": "Suppose one greedy box tries to hog all the CPU on the ship. What happens to every other box sharing it? Think about it before we reveal the second half of the trick."
+    },
+    {
+      "index": 28,
+      "label": "S8 — Stamp: heading visible",
+      "narration_text": "Stop two: the stamp — what the box can use."
+    },
+    {
+      "index": 29,
+      "label": "S8 — Stamp: stamped-limit card appears",
+      "narration_text": "Every box wears a stamped limit on the side — a maximum weight and size. For a container, that's a cap on CPU and a cap on memory. So a greedy box can't sink the ship: it hits its own ceiling and gets stopped, while every other box sails on untouched."
+    },
+    {
+      "index": 30,
+      "label": "S8 — Stamp: cgroups chip appears",
+      "narration_text": "The real word for that stamp is cgroups — control groups — Linux capping the resources a process is allowed to use."
+    },
+    {
+      "index": 31,
+      "label": "S8 — Stamp: 'sees vs uses' chip appears",
+      "narration_text": "So now you've got both halves: namespaces are what the box can see; cgroups are what the box can use."
+    },
+    {
+      "index": 32,
+      "label": "S9 — Defined: heading visible",
+      "narration_text": "Put the two together, and you've fully defined a container."
+    },
+    {
+      "index": 33,
+      "label": "S9 — Defined: walls->namespaces card appears",
+      "narration_text": "The walls are namespaces — a private view, with its own processes, network, and filesystem."
+    },
+    {
+      "index": 34,
+      "label": "S9 — Defined: stamp->cgroups card appears",
+      "narration_text": "The stamp is cgroups — a hard limit on CPU and memory."
+    },
+    {
+      "index": 35,
+      "label": "S9 — Defined: 'process + walls + stamp' chip appears",
+      "narration_text": "And that's the entire thing. A container is a normal process, plus walls, plus a stamp. Nothing more is hiding in there."
+    },
+    {
+      "index": 36,
+      "label": "S10 — Engine: heading visible",
+      "narration_text": "And remember where all this is happening."
+    },
+    {
+      "index": 37,
+      "label": "S10 — Engine: ship's-engine card appears",
+      "narration_text": "The box runs on the ship's one engine — the host kernel from last video. It never packed an engine of its own."
+    },
+    {
+      "index": 38,
+      "label": "S10 — Engine: 'nothing booted/emulated' chip appears",
+      "narration_text": "That's why there's nothing to boot and nothing being emulated. It's just a fenced-off process running directly on the host. Hold onto that — it's about to bust the biggest myth about containers."
+    },
+    {
+      "index": 39,
+      "label": "S11 — POE pause 2: cue visible",
+      "narration_text": "Here's the locked stop, number four."
+    },
+    {
+      "index": 40,
+      "label": "S11 — POE pause 2: question appears",
+      "narration_text": "With its own processes, its own network, its own filesystem — surely there's a tiny computer running inside that box? It really feels like there is. Hold your answer."
+    },
+    {
+      "index": 41,
+      "label": "S12 — Myth-bust: heading visible",
+      "narration_text": "So let's settle it."
+    },
+    {
+      "index": 42,
+      "label": "S12 — Myth-bust: MYTH card appears",
+      "narration_text": "The myth: it has its own processes, its own files, its own network — so there must be a little machine running in there."
+    },
+    {
+      "index": 43,
+      "label": "S12 — Myth-bust: REALITY card appears",
+      "narration_text": "The reality: there isn't. A container is an ordinary process on your host, fenced off by exactly two Linux features. Namespaces — what it can see. And cgroups — what it can use. Nothing is emulated, nothing is booted, no second operating system exists."
+    },
+    {
+      "index": 44,
+      "label": "S12 — Myth-bust: stop-4 unlocked chip appears",
+      "narration_text": "That unlocks stop four: a container is a process, fenced and capped — not a machine."
+    },
+    {
+      "index": 45,
+      "label": "S13 — Cheat sheet: title + sub visible",
+      "narration_text": "Here's your decoder ring for what's really going on inside the box."
+    },
+    {
+      "index": 46,
+      "label": "S13 — Cheat sheet: walls->namespaces row appears",
+      "narration_text": "The opaque walls are namespaces — what it can see."
+    },
+    {
+      "index": 47,
+      "label": "S13 — Cheat sheet: stamp->cgroups row appears",
+      "narration_text": "The stamped limit is cgroups — what it can use."
+    },
+    {
+      "index": 48,
+      "label": "S13 — Cheat sheet: engine->host kernel row appears",
+      "narration_text": "The ship's engine is the shared host kernel."
+    },
+    {
+      "index": 49,
+      "label": "S13 — Cheat sheet: '#1 inside'->PID 1 row appears",
+      "narration_text": "And the fact that your app is process number one inside — that's PID 1 within its own namespace."
+    },
+    {
+      "index": 50,
+      "label": "S13 — Cheat sheet: screenshot sub appears",
+      "narration_text": "Pause and screenshot this — it's the anatomy of a container."
+    },
+    {
+      "index": 51,
+      "label": "S14 — Bonus: inside ps PID 1 visible",
+      "narration_text": "Let's prove it. Inside the box, we run ps — and there's our app, node server dot js, sitting at PID 1."
+    },
+    {
+      "index": 52,
+      "label": "S14 — Bonus: 'now on the host' comment appears",
+      "narration_text": "Now, at the very same moment, let's look out on the host."
+    },
+    {
+      "index": 53,
+      "label": "S14 — Bonus: host ps PID 5829 appears",
+      "narration_text": "We run ps on the host — and there's the exact same process, node server dot js, at PID 5829."
+    },
+    {
+      "index": 54,
+      "label": "S14 — Bonus: docker top mapping appears",
+      "narration_text": "Then docker top shows the mapping directly: PID 1 inside is PID 5829 outside."
+    },
+    {
+      "index": 55,
+      "label": "S14 — Bonus: checkmark line appears",
+      "narration_text": "One process, two PIDs. That's hard proof: it's not a separate machine — it's your host process wearing a blindfold."
+    },
+    {
+      "index": 56,
+      "label": "S15 — What it proved: heading visible",
+      "narration_text": "What did that prove?"
+    },
+    {
+      "index": 57,
+      "label": "S15 — What it proved: 3-item list appears",
+      "narration_text": "Three things. The container's PID 1 is just a renumbered host process — same process, friendlier number. The box is a view, not a machine — Docker changed what the process can see, not the hardware it runs on. And you can kill it from the host like any normal process, and the box simply vanishes."
+    },
+    {
+      "index": 58,
+      "label": "S15 — What it proved: 'blindfold + weight limit' sub appears",
+      "narration_text": "No VM, no emulation. A container is a process wearing a blindfold and a weight limit. That's the whole story."
+    },
+    {
+      "index": 59,
+      "label": "S16 — Takeaway: flow + display visible",
+      "narration_text": "So here's the entire video in one line. Take an ordinary process. Put walls around it — namespaces — so it sees only its own world. Stamp a limit on it — cgroups — so it can only use so much. That's a container: just a process, fenced off and capped. Once you see it that way, Docker stops being magic."
+    },
+    {
+      "index": 60,
+      "label": "S17 — Outro: challenge visible",
+      "narration_text": "Challenge before you go: a container is just a process — so what do you think happens to the files inside it when it stops? Drop your guess in the comments; we settle it for good in a couple of videos."
+    },
+    {
+      "index": 61,
+      "label": "S17 — Outro: next-video tease appears",
+      "narration_text": "Next up: we've been talking about the box, but where does the box come from? What's the template it's stamped from? That's Images versus Containers, explained with a mold and the boxes it stamps. See you on the dock."
+    }
+  ]
+}

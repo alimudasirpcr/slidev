@@ -1,0 +1,251 @@
+{
+  "title": "What Vector Embeddings Are — Explained With a Supermarket",
+  "note": "One entry per exported frame from `slidev export ./embeddings-work.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — a word you know (standalone)",
+      "narration_text": "Take a word you know. \"Cat.\""
+    },
+    {
+      "index": 1,
+      "label": "Hook — hand it to an AI",
+      "narration_text": "Hand it to an AI…"
+    },
+    {
+      "index": 2,
+      "label": "Hook — it becomes numbers",
+      "narration_text": "…and this is what it becomes: a long list of numbers."
+    },
+    {
+      "index": 3,
+      "label": "Hook — not gibberish, an address",
+      "narration_text": "Most people see gibberish. It's not gibberish — it's an ADDRESS."
+    },
+    {
+      "index": 4,
+      "label": "Hook — every word has a shelf address",
+      "narration_text": "Every word you know — every single one — has a shelf address in the AI's supermarket."
+    },
+    {
+      "index": 5,
+      "label": "Hook — title reveal",
+      "narration_text": "And once you see the store, half of modern AI suddenly makes sense. This is what vector embeddings are — explained with a supermarket."
+    },
+    {
+      "index": 6,
+      "label": "Cast — words = products",
+      "narration_text": "Four pieces. Words — the products on the shelves."
+    },
+    {
+      "index": 7,
+      "label": "Cast — supermarket = embedding space",
+      "narration_text": "The supermarket itself — that's embedding space. The AI's map of meaning."
+    },
+    {
+      "index": 8,
+      "label": "Cast — shelf address = embedding",
+      "narration_text": "The shelf address — that list of numbers. The embedding."
+    },
+    {
+      "index": 9,
+      "label": "Cast — walking = vector math",
+      "narration_text": "And walking the aisles — doing math with meaning. You'll see why that's not crazy in a minute."
+    },
+    {
+      "index": 10,
+      "label": "Cast — the rule: meaning decides the layout",
+      "narration_text": "One rule for the whole store: meaning decides the layout. Not the alphabet. Not categories someone invented. Meaning."
+    },
+    {
+      "index": 11,
+      "label": "Address — aisle 4, shelf 2, slot 17",
+      "narration_text": "Think about how a supermarket address works: aisle four, shelf two, slot seventeen. Three numbers — and you can walk straight to the milk."
+    },
+    {
+      "index": 12,
+      "label": "Address — cat as coordinates",
+      "narration_text": "An embedding is the same idea. \"Cat\" becomes a list of coordinates — just a much, much bigger store."
+    },
+    {
+      "index": 13,
+      "label": "Address — ~1,536 directions (varies by model)",
+      "narration_text": "How many? Depends on the model — anywhere from around five hundred to three thousand. This one has fifteen hundred thirty-six. Your supermarket has three directions — along the aisle, across, and up. These stores have hundreds to thousands of directions of meaning. You can't picture it. Nobody can. The math doesn't care."
+    },
+    {
+      "index": 14,
+      "label": "Address — takeaway",
+      "narration_text": "An embedding is a shelf address written as numbers. Nothing more."
+    },
+    {
+      "index": 15,
+      "label": "Distance — the pets aisle",
+      "narration_text": "Here's the layout rule in action. Cat, kitten, puppy — same aisle, shelved centimeters apart, because they mean similar things."
+    },
+    {
+      "index": 16,
+      "label": "Distance — the office aisle, far away",
+      "narration_text": "Stapler and tax form? Other end of the store."
+    },
+    {
+      "index": 17,
+      "label": "Distance — the measuring tape",
+      "narration_text": "And that gives you something powerful: a measuring tape. Want to know how similar two words are? Don't ask a linguist — measure the distance between their shelves."
+    },
+    {
+      "index": 18,
+      "label": "Distance — distance IS similarity",
+      "narration_text": "Distance IS similarity. That's the entire trick — and everything else in this video is built on it."
+    },
+    {
+      "index": 19,
+      "label": "Directions — king − man + woman",
+      "narration_text": "Now the famous one — and in the supermarket, it finally makes sense. Take the shelf address of king. Subtract man. Add woman."
+    },
+    {
+      "index": 20,
+      "label": "Directions — you land on queen",
+      "narration_text": "Where do you land? On the shelf marked queen."
+    },
+    {
+      "index": 21,
+      "label": "Directions — it's a direction in the store",
+      "narration_text": "Because \"minus man, plus woman\" isn't algebra nonsense — it's a DIRECTION in the store. A gender aisle, if you like."
+    },
+    {
+      "index": 22,
+      "label": "Directions — Paris − France + Japan = Tokyo",
+      "narration_text": "And it works from any shelf. Start at Paris, subtract France, add Japan — you walk straight to Tokyo."
+    },
+    {
+      "index": 23,
+      "label": "Directions — why the geometry works (training bakes meaning)",
+      "narration_text": "The training process bakes meaning into the geometry itself — similar operations on words produce similar shelving moves, because the aisles learned to line up. That's not magic. That's learned structure."
+    },
+    {
+      "index": 24,
+      "label": "Shelver — who decided the layout? Nobody",
+      "narration_text": "So who decided cat goes next to kitten? Nobody — and that's the beautiful part. The shelver is a training process."
+    },
+    {
+      "index": 25,
+      "label": "Shelver — 1: reads everything",
+      "narration_text": "First, it reads everything ever written — that's the training data."
+    },
+    {
+      "index": 26,
+      "label": "Shelver — 2: watches the company words keep",
+      "narration_text": "Then it watches the company each word keeps. \"Milk\" keeps appearing near breakfast, cow, cold."
+    },
+    {
+      "index": 27,
+      "label": "Shelver — 3: millions of nudges",
+      "narration_text": "Every time two words share a sentence, their shelves get nudged a little closer. Millions of tiny nudges."
+    },
+    {
+      "index": 28,
+      "label": "Shelver — 4: nobody hand-places anything",
+      "narration_text": "And no human hand-places a single word. The layout is learned — never designed."
+    },
+    {
+      "index": 29,
+      "label": "Shelver — the nudge in action (cat/kitten, dog/puppy)",
+      "narration_text": "Cat near kitten? Inch closer. Dog near puppy? Inch closer. Each shared sentence is one more nudge — neighbors in text slowly become neighbors in the store."
+    },
+    {
+      "index": 30,
+      "label": "Shelver — the company it keeps",
+      "narration_text": "There's an old linguistics line: \"you shall know a word by the company it keeps.\" Embeddings are that sentence, turned into a building."
+    },
+    {
+      "index": 31,
+      "label": "Multimodal — not just words",
+      "narration_text": "And here's where it gets wild: the store doesn't only stock words."
+    },
+    {
+      "index": 32,
+      "label": "Multimodal — sentences, photos, songs",
+      "narration_text": "A whole sentence can get one address. A photo. A song."
+    },
+    {
+      "index": 33,
+      "label": "Multimodal — cat photo next to the word cat",
+      "narration_text": "In the newest models they share the SAME store — so a photo of a cat is shelved right next to the word \"cat.\" That's how you can search your camera roll by typing \"beach sunset.\""
+    },
+    {
+      "index": 34,
+      "label": "Multimodal — takeaway",
+      "narration_text": "Anything with meaning can get an address. That's what multimodal means."
+    },
+    {
+      "index": 35,
+      "label": "Apps — this store runs half your apps",
+      "narration_text": "Why care? Because this one idea — meaning as location — quietly runs half your apps."
+    },
+    {
+      "index": 36,
+      "label": "Apps — search that gets you",
+      "narration_text": "Search that finds what you MEAN: type sneakers, match running shoes. The words don't match — the shelves are neighbors."
+    },
+    {
+      "index": 37,
+      "label": "Apps — music discovery",
+      "narration_text": "Music discovery: love jazz piano? The songs shelved nearby pick up artists you've never heard of — because their sound neighbors yours."
+    },
+    {
+      "index": 38,
+      "label": "Apps — chat with your docs (series setup)",
+      "narration_text": "And every \"chat with your documents\" tool: your PDFs get shelf addresses too. Remember that one — it's exactly where this series is headed."
+    },
+    {
+      "index": 39,
+      "label": "Decoder ring — row 1 (embedding, space, dimensions, similarity)",
+      "narration_text": "Decoder ring — screenshot as it fills in. The shelf address is the embedding, the supermarket is embedding space, its hundreds to thousands of directions are the dimensions, and shelf distance is similarity."
+    },
+    {
+      "index": 40,
+      "label": "Decoder ring — row 2 (vector math, analogy, training, multimodal)",
+      "narration_text": "Walking an aisle is vector math, king minus man plus woman is an analogy, the shelver is training, and photos-and-songs-too is multimodal."
+    },
+    {
+      "index": 41,
+      "label": "Decoder ring — row 3 (semantic search tease) + screenshot",
+      "narration_text": "Finding what you mean — that's semantic search… and the one who shops the store for you? That's the next episode. Stay for the bonus first."
+    },
+    {
+      "index": 42,
+      "label": "Bonus — embed(\"cat\") returns the address",
+      "narration_text": "One more for the people who stayed — you can get a shelf address yourself, today. Every AI provider has an embeddings endpoint: send the word \"cat\", get back the address. Roughly fifteen hundred numbers, depending on the model."
+    },
+    {
+      "index": 43,
+      "label": "Bonus — similarity cat/kitten 0.92",
+      "narration_text": "Then the measuring tape. Similarity of cat and kitten? Zero point nine two — same aisle. That zero point nine two means they're on the same few shelves."
+    },
+    {
+      "index": 44,
+      "label": "Bonus — similarity cat/tax form 0.11",
+      "narration_text": "Cat and tax form? Zero point one one — other end of the store."
+    },
+    {
+      "index": 45,
+      "label": "Bonus — similarity thresholds (below 0.5, above 0.7)",
+      "narration_text": "Below zero point five, things start feeling unrelated. Above zero point seven is usually a good match. Most search apps use around zero point seven as a cutoff."
+    },
+    {
+      "index": 46,
+      "label": "Bonus — two calls",
+      "narration_text": "That's it. Two calls. Every semantic search, every recommender, every chat-with-your-docs app you've ever used starts exactly here."
+    },
+    {
+      "index": 47,
+      "label": "Outro — meaning has a geography",
+      "narration_text": "So that's an embedding: a word becomes an address, an address sits in a neighborhood — and suddenly, meaning has a geography."
+    },
+    {
+      "index": 48,
+      "label": "Outro — comments CTA + librarian cliffhanger",
+      "narration_text": "Drop a comment with the AI mystery I should explain next — I read every one. And the cliffhanger: the store is built… but who walks it for you? Next time: a librarian who understands what you MEAN, shops the supermarket, and brings back exactly the right shelf. Semantic search. See you there."
+    }
+  ]
+}

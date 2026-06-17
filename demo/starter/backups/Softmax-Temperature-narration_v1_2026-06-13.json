@@ -1,0 +1,562 @@
+{
+  "title": "Softmax & Temperature: How LLMs Pick the Next Word",
+  "subtitle": "V3 of Math Powers LLMs series",
+  "note": "Frame-accurate narration. 109 frames total = 22 slides + 87 v-clicks. Index 0-based, matches exported reveal order. Behavior-first hook (temperature slider, kinetic title). Real worked arithmetic: softmax e^x/sum/divide on logits [2,1,0] (S7); temperature dividing logits by T at 0.5 (S11), 2 (S12), extremes shown numerically (S13); trace-along shows the T=0.8 division explicitly (S17). Myth-bust (S16), mid-video comment prompt (S15), cheat sheet with full-width pipeline (S19), and a top-p / nucleus-sampling BONUS worked on the same numbers (S20-S21). Logits sourced from V2 unembedding (S5). Outro trailers V4 (Attention).",
+  "timing_guide": {
+    "total_frames": 109,
+    "per_slide": "S1:4 S2:2 S3:4 S4:4 S5:4 S6:3 S7:6 S8:3 S9:3 S10:3 S11:4 S12:4 S13:4 S14:4 S15:2 S16:2 S17:7 S18:5 S19:4 S20:4 S21:5 S22:6",
+    "hook_frames": "0-17 (behavior-first hook spans slides 1-4, locked top-p bonus teased on slide 4)",
+    "cheat_sheet_frame": 85,
+    "bonus_segment": "slides 20-21 (frames 90-100): top-p / nucleus sampling, after the cheat sheet",
+    "comment_prompts": "mid-video frame 67 + outro frame 107",
+    "myth_bust": "slide 16 (frames 68-70): high T != smarter model",
+    "estimated_duration_minutes": 18
+  },
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 base — Here's a language model with the temperature slider",
+      "narration_text": "Here's a language model with the temperature slider at zero. Ask it anything and you get this — safe, sensible, a little boring: 'the best way to learn is to practice consistently.'"
+    },
+    {
+      "index": 1,
+      "label": "S1 v1 — Now slide temperature up to one-point-five, same prompt",
+      "narration_text": "Now slide temperature up to one-point-five, same prompt: 'the best way to learn is to befriend a sentient cheese wheel.' Wild."
+    },
+    {
+      "index": 2,
+      "label": "S1 v2 — Same model, same prompt, the same frozen weights",
+      "narration_text": "Same model, same prompt, the same frozen weights — you only moved one slider."
+    },
+    {
+      "index": 3,
+      "label": "S1 v3 — The model didn't get smarter, and it didn't",
+      "narration_text": "The model didn't get smarter, and it didn't get crazier."
+    },
+    {
+      "index": 4,
+      "label": "S1 v4 — One math function is doing all of this",
+      "narration_text": "One math function is doing all of this — softmax, and its temperature knob. That's today."
+    },
+    {
+      "index": 5,
+      "label": "S2 base — Every time a model generates a word, its",
+      "narration_text": "Every time a model generates a word, its very last step produces a raw score for every possible next word — tens of thousands of them."
+    },
+    {
+      "index": 6,
+      "label": "S2 v1 — Softmax is the function that turns those raw",
+      "narration_text": "Softmax is the function that turns those raw scores into clean probabilities that add up to one."
+    },
+    {
+      "index": 7,
+      "label": "S2 v2 — And temperature is a single knob that warps",
+      "narration_text": "And temperature is a single knob that warps those probabilities — making the model bold or cautious — right before it picks. Let's see it."
+    },
+    {
+      "index": 8,
+      "label": "S3 base — Concretely: imagine five candidate next-words, and the network",
+      "narration_text": "Concretely: imagine five candidate next-words, and the network hands you a raw score for each — two-point-one, zero-point-eight, minus one-point-three, four-point-two, one-point-one. They can be negative, or large. They're not probabilities."
+    },
+    {
+      "index": 9,
+      "label": "S3 v1 — Run softmax, and they become a clean probability",
+      "narration_text": "Run softmax, and they become a clean probability distribution."
+    },
+    {
+      "index": 10,
+      "label": "S3 v2 — Token four scored highest, so it gets the",
+      "narration_text": "Token four scored highest, so it gets the biggest slice."
+    },
+    {
+      "index": 11,
+      "label": "S3 v3 — Now they all sum to one — a",
+      "narration_text": "Now they all sum to one — a real distribution — and token four is the favorite at eighty-three percent."
+    },
+    {
+      "index": 12,
+      "label": "S3 v4 — And temperature can push that eighty-three percent up",
+      "narration_text": "And temperature can push that eighty-three percent up toward near-certainty, or down to barely a lead. That's the whole video in one picture."
+    },
+    {
+      "index": 13,
+      "label": "S4 base — In the next fifteen minutes, here's the plan",
+      "narration_text": "In the next fifteen minutes, here's the plan. First: what softmax actually does — turning raw scores into a probability distribution, with real numbers, not hand-waving."
+    },
+    {
+      "index": 14,
+      "label": "S4 v1 — Second: the temperature knob — why one number",
+      "narration_text": "Second: the temperature knob — why one number flips the model from cautious to chaotic."
+    },
+    {
+      "index": 15,
+      "label": "S4 v2 — Third: a trace-along — we'll watch a single",
+      "narration_text": "Third: a trace-along — we'll watch a single next-word actually get chosen."
+    },
+    {
+      "index": 16,
+      "label": "S4 v3 — And stick around, because there's a bonus —",
+      "narration_text": "And stick around, because there's a bonus — the OTHER sampling slider almost nobody explains: top-p. I'll unlock it right after the cheat sheet."
+    },
+    {
+      "index": 17,
+      "label": "S4 v4 — By the end, you'll know exactly what BOTH",
+      "narration_text": "By the end, you'll know exactly what BOTH temperature and top-p in any API really do."
+    },
+    {
+      "index": 18,
+      "label": "S5 base — Where do those raw scores come from? Straight",
+      "narration_text": "Where do those raw scores come from? Straight out of the matrices video — the unembedding matrix, the last matrix multiplication. Its output is a vector of raw scores, one per token. They have a name: logits."
+    },
+    {
+      "index": 19,
+      "label": "S5 v1 — A logit can be anything — minus one-point-three",
+      "narration_text": "A logit can be anything — minus one-point-three, zero, four-point-two, twelve-point-seven. Unbounded, positive or negative."
+    },
+    {
+      "index": 20,
+      "label": "S5 v2 — But a probability has to sit between zero",
+      "narration_text": "But a probability has to sit between zero and one — and a whole set of them has to sum to exactly one. Logits do neither."
+    },
+    {
+      "index": 21,
+      "label": "S5 v3 — So we need a converter: take raw logits",
+      "narration_text": "So we need a converter: take raw logits and turn them into a valid distribution we can actually sample a word from."
+    },
+    {
+      "index": 22,
+      "label": "S5 v4 — That converter is softmax. Once we have probabilities",
+      "narration_text": "That converter is softmax. Once we have probabilities, picking a word is just rolling a weighted die."
+    },
+    {
+      "index": 23,
+      "label": "S6 base — Softmax is just three moves. Move one: exponentiate",
+      "narration_text": "Softmax is just three moves. Move one: exponentiate each score — raise e to the power of it. That makes every value positive, and exaggerates the larger scores."
+    },
+    {
+      "index": 24,
+      "label": "S6 v1 — Move two: add up all those exponentials into",
+      "narration_text": "Move two: add up all those exponentials into one grand total."
+    },
+    {
+      "index": 25,
+      "label": "S6 v2 — Move three: divide each exponential by that total",
+      "narration_text": "Move three: divide each exponential by that total."
+    },
+    {
+      "index": 26,
+      "label": "S6 v3 — After step one everything's positive; after step three",
+      "narration_text": "After step one everything's positive; after step three everything sums to one. A valid distribution, guaranteed — for any input."
+    },
+    {
+      "index": 27,
+      "label": "S7 base — Let's do it with real numbers. 'The cat",
+      "narration_text": "Let's do it with real numbers. 'The cat sat on the…' — three candidates, with logits two, one, and zero. Watch every step."
+    },
+    {
+      "index": 28,
+      "label": "S7 v1 — Step one, exponentiate. e to the two is",
+      "narration_text": "Step one, exponentiate. e to the two is about seven-point-three-nine — that's 'mat'."
+    },
+    {
+      "index": 29,
+      "label": "S7 v2 — e to the one is about two-point-seven-two —",
+      "narration_text": "e to the one is about two-point-seven-two — 'rug'."
+    },
+    {
+      "index": 30,
+      "label": "S7 v3 — e to the zero is exactly one —",
+      "narration_text": "e to the zero is exactly one — 'roof'."
+    },
+    {
+      "index": 31,
+      "label": "S7 v4 — Step two, sum them: seven-point-three-nine plus two-point-seven-two plus",
+      "narration_text": "Step two, sum them: seven-point-three-nine plus two-point-seven-two plus one is eleven-point-one-one."
+    },
+    {
+      "index": 32,
+      "label": "S7 v5 — Step three, divide each by eleven-point-one-one. 'Mat' becomes",
+      "narration_text": "Step three, divide each by eleven-point-one-one. 'Mat' becomes point-six-six-five, 'rug' point-two-four-five, 'roof' point-oh-nine."
+    },
+    {
+      "index": 33,
+      "label": "S7 v6 — They add back to exactly one. And notice",
+      "narration_text": "They add back to exactly one. And notice what exponentiating did — a logit gap of just one between 'mat' and 'rug' became sixty-seven versus twenty-five percent. Softmax amplifies the leader."
+    },
+    {
+      "index": 34,
+      "label": "S8 base — Here's the formula — and you've earned it",
+      "narration_text": "Here's the formula — and you've earned it, because you just did every step by hand."
+    },
+    {
+      "index": 35,
+      "label": "S8 v1 — Softmax of x-i equals e-to-the-x-i, divided by the",
+      "narration_text": "Softmax of x-i equals e-to-the-x-i, divided by the sum over all j of e-to-the-x-j."
+    },
+    {
+      "index": 36,
+      "label": "S8 v2 — Map it to what you did: the top",
+      "narration_text": "Map it to what you did: the top is this one token's score exponentiated — step one. The bottom is all of them added up — step two. The division bar is step three."
+    },
+    {
+      "index": 37,
+      "label": "S8 v3 — That's the whole thing. Forget the symbols; just",
+      "narration_text": "That's the whole thing. Forget the symbols; just remember two words — exponentiate, then normalize."
+    },
+    {
+      "index": 38,
+      "label": "S9 base — Why the name 'soft-max'? Two halves. The 'max'",
+      "narration_text": "Why the name 'soft-max'? Two halves. The 'max' part: it spotlights the largest score — the winner takes the biggest share."
+    },
+    {
+      "index": 39,
+      "label": "S9 v1 — But the 'soft' part: it is not all-or-nothing",
+      "narration_text": "But the 'soft' part: it is not all-or-nothing. Every token keeps some probability, even the losers."
+    },
+    {
+      "index": 40,
+      "label": "S9 v2 — Compare a hard max — zero, zero, one",
+      "narration_text": "Compare a hard max — zero, zero, one — to softmax's smooth version — point-oh-nine, point-two-four, point-six-seven."
+    },
+    {
+      "index": 41,
+      "label": "S9 v3 — That softness matters twice over: it's differentiable, which",
+      "narration_text": "That softness matters twice over: it's differentiable, which is what lets the model learn these scores in the first place; and the output is always a valid distribution — positive and summing to one — no matter how huge or negative the logits were."
+    },
+    {
+      "index": 42,
+      "label": "S10 base — Temperature is almost embarrassingly simple. It changes exactly",
+      "narration_text": "Temperature is almost embarrassingly simple. It changes exactly one thing: before softmax runs, you divide every logit by the temperature, T."
+    },
+    {
+      "index": 43,
+      "label": "S10 v1 — At T equals one, you divide by one",
+      "narration_text": "At T equals one, you divide by one — nothing changes. That's the default softmax we just did."
+    },
+    {
+      "index": 44,
+      "label": "S10 v2 — At T below one, you divide by a",
+      "narration_text": "At T below one, you divide by a small number, pushing the scores further apart — softmax then makes the distribution sharper."
+    },
+    {
+      "index": 45,
+      "label": "S10 v3 — At T above one, you divide by a",
+      "narration_text": "At T above one, you divide by a big number, squishing the scores together — and the distribution comes out flatter. Let's prove both with numbers."
+    },
+    {
+      "index": 46,
+      "label": "S11 base — Low temperature first. Same logits — two, one",
+      "narration_text": "Low temperature first. Same logits — two, one, zero — but now at T equals zero-point-five."
+    },
+    {
+      "index": 47,
+      "label": "S11 v1 — Divide each by zero-point-five and the logits become",
+      "narration_text": "Divide each by zero-point-five and the logits become four, two, zero — pushed further apart."
+    },
+    {
+      "index": 48,
+      "label": "S11 v2 — Exponentiate: e-to-the-four is about fifty-four-point-six, e-to-the-two about seven-point-four",
+      "narration_text": "Exponentiate: e-to-the-four is about fifty-four-point-six, e-to-the-two about seven-point-four, e-to-the-zero is one. Sum is about sixty-three."
+    },
+    {
+      "index": 49,
+      "label": "S11 v3 — Divide through, and the distribution has gone spiky",
+      "narration_text": "Divide through, and the distribution has gone spiky."
+    },
+    {
+      "index": 50,
+      "label": "S11 v4 — 'Mat' jumped from sixty-seven percent all the way",
+      "narration_text": "'Mat' jumped from sixty-seven percent all the way to eighty-seven. Low temperature makes the model focused, confident, and repetitive — at T near zero it's called greedy decoding."
+    },
+    {
+      "index": 51,
+      "label": "S12 base — Now high temperature. Same logits — two, one",
+      "narration_text": "Now high temperature. Same logits — two, one, zero — at T equals two."
+    },
+    {
+      "index": 52,
+      "label": "S12 v1 — Divide by two and the logits become one",
+      "narration_text": "Divide by two and the logits become one, zero-point-five, zero — squished close together."
+    },
+    {
+      "index": 53,
+      "label": "S12 v2 — Exponentiate: about two-point-seven, one-point-six-five, and one. Sum is",
+      "narration_text": "Exponentiate: about two-point-seven, one-point-six-five, and one. Sum is about five-point-four."
+    },
+    {
+      "index": 54,
+      "label": "S12 v3 — Divide through, and the distribution has flattened out",
+      "narration_text": "Divide through, and the distribution has flattened out."
+    },
+    {
+      "index": 55,
+      "label": "S12 v4 — 'Mat' dropped from sixty-seven to fifty-one percent, while",
+      "narration_text": "'Mat' dropped from sixty-seven to fifty-one percent, while 'rug' and 'roof' now have real chances. High temperature makes the model diverse, surprising — and riskier."
+    },
+    {
+      "index": 56,
+      "label": "S13 base — Push the knob to its limits — and",
+      "narration_text": "Push the knob to its limits — and let's actually see the numbers, not just words."
+    },
+    {
+      "index": 57,
+      "label": "S13 v1 — As T approaches zero, the same logits sharpen",
+      "narration_text": "As T approaches zero, the same logits sharpen to about ninety-nine percent on 'mat' — effectively argmax, greedy decoding. Ask twice, get the identical answer."
+    },
+    {
+      "index": 58,
+      "label": "S13 v2 — At T equals one, the default we computed",
+      "narration_text": "At T equals one, the default we computed — sixty-seven, twenty-four, nine."
+    },
+    {
+      "index": 59,
+      "label": "S13 v3 — As T grows huge, they flatten toward thirty-six",
+      "narration_text": "As T grows huge, they flatten toward thirty-six, thirty-four, thirty — nearly uniform, a coin-flip among all words. That's noise, gibberish."
+    },
+    {
+      "index": 60,
+      "label": "S13 v4 — From near-certainty to an even coin-flip — same",
+      "narration_text": "From near-certainty to an even coin-flip — same logits the whole time. Real use lives in the middle, around zero-point-seven to one."
+    },
+    {
+      "index": 61,
+      "label": "S14 base — Let's line all three up — same logits",
+      "narration_text": "Let's line all three up — same logits, two, one, zero, the whole time."
+    },
+    {
+      "index": 62,
+      "label": "S14 v1 — At T equals zero-point-five: sharp. 'Mat' at eighty-seven",
+      "narration_text": "At T equals zero-point-five: sharp. 'Mat' at eighty-seven percent — safe and focused."
+    },
+    {
+      "index": 63,
+      "label": "S14 v2 — At T equals one: the default. 'Mat' at",
+      "narration_text": "At T equals one: the default. 'Mat' at sixty-seven."
+    },
+    {
+      "index": 64,
+      "label": "S14 v3 — At T equals two: flat. 'Mat' down to",
+      "narration_text": "At T equals two: flat. 'Mat' down to fifty-one, the others climbing — creative and loose."
+    },
+    {
+      "index": 65,
+      "label": "S14 v4 — One knob, three completely different personalities. And the",
+      "narration_text": "One knob, three completely different personalities. And the model's weights never moved a millimeter. Only the sampling changed."
+    },
+    {
+      "index": 66,
+      "label": "S15 base — Quick one for the comments while we're here",
+      "narration_text": "Quick one for the comments while we're here."
+    },
+    {
+      "index": 67,
+      "label": "S15 v1 — What temperature do you actually use when you",
+      "narration_text": "What temperature do you actually use when you chat with an LLM? Take a second — what's your number?"
+    },
+    {
+      "index": 68,
+      "label": "S15 v2 — I'm genuinely curious whether most people just leave",
+      "narration_text": "I'm genuinely curious whether most people just leave it at the default. Drop it in the comments — I read them."
+    },
+    {
+      "index": 69,
+      "label": "S16 base — Time to bust the single most common misconception",
+      "narration_text": "Time to bust the single most common misconception about temperature. The myth: 'higher temperature makes the model smarter, or more creative.'"
+    },
+    {
+      "index": 70,
+      "label": "S16 v1 — The reality: same weights, same scores. All you",
+      "narration_text": "The reality: same weights, same scores. All you did was widen the sampling net."
+    },
+    {
+      "index": 71,
+      "label": "S16 v2 — The model didn't think any harder. You simply",
+      "narration_text": "The model didn't think any harder. You simply gave weaker candidates a better shot at getting picked. 'Creativity' here is just controlled randomness — not extra intelligence."
+    },
+    {
+      "index": 72,
+      "label": "S17 base — Let's trace one real next-word, end to end",
+      "narration_text": "Let's trace one real next-word, end to end. The prompt: 'the cat sat on the…'."
+    },
+    {
+      "index": 73,
+      "label": "S17 v1 — Step one: the network produces logits — 'mat'",
+      "narration_text": "Step one: the network produces logits — 'mat' four-point-two, 'rug' two-point-one, 'roof' zero-point-eight, 'sky' minus one-point-three."
+    },
+    {
+      "index": 74,
+      "label": "S17 v2 — Step two — and this is the part",
+      "narration_text": "Step two — and this is the part we won't skip: apply temperature. At T equals zero-point-eight, divide every logit by zero-point-eight. 'Mat' becomes five-point-two-five, 'rug' two-point-six-three, 'roof' one, 'sky' minus one-point-six-three. Below one, so the scores spread apart."
+    },
+    {
+      "index": 75,
+      "label": "S17 v3 — Step three: softmax those scaled logits — 'mat'",
+      "narration_text": "Step three: softmax those scaled logits — 'mat' ninety-two percent, 'rug' seven, 'roof' one, 'sky' basically zero. Sharper than the default — at T equals one 'mat' would be about eighty-six percent — exactly as we'd expect from T below one."
+    },
+    {
+      "index": 76,
+      "label": "S17 v4 — Step four: sample — roll a weighted die",
+      "narration_text": "Step four: sample — roll a weighted die. 'Mat' usually wins, but not always; that small chance on 'rug' is real, and that's the point."
+    },
+    {
+      "index": 77,
+      "label": "S17 v5 — Step five: append the chosen word and feed",
+      "narration_text": "Step five: append the chosen word and feed the whole sentence back in to pick the next one."
+    },
+    {
+      "index": 78,
+      "label": "S17 v6 — Notice the order — divide by T, then",
+      "narration_text": "Notice the order — divide by T, then softmax, then sample — the same pipeline you worked by hand two slides ago."
+    },
+    {
+      "index": 79,
+      "label": "S17 v7 — And softmax runs once per token, every token",
+      "narration_text": "And softmax runs once per token, every token. Every single word you've ever read from an LLM survived exactly this lottery."
+    },
+    {
+      "index": 80,
+      "label": "S18 base — Watch it move on a real prompt: 'write",
+      "narration_text": "Watch it move on a real prompt: 'write the start of a story.'"
+    },
+    {
+      "index": 81,
+      "label": "S18 v1 — At temperature zero — greedy — the safest",
+      "narration_text": "At temperature zero — greedy — the safest opening: 'the sun rose over the quiet town.'"
+    },
+    {
+      "index": 82,
+      "label": "S18 v2 — At zero-point-seven, the sweet spot: 'the sun clawed",
+      "narration_text": "At zero-point-seven, the sweet spot: 'the sun clawed over a town that hadn't slept in years.' Vivid, still coherent."
+    },
+    {
+      "index": 83,
+      "label": "S18 v3 — At one-point-five: 'the sun, a drunk lighthouse, hiccuped",
+      "narration_text": "At one-point-five: 'the sun, a drunk lighthouse, hiccuped neon across the cheese-wheel town.' Chaotic — and there's the cheese wheel from our hook."
+    },
+    {
+      "index": 84,
+      "label": "S18 v4 — And every one of those words came from",
+      "narration_text": "And every one of those words came from a softmax distribution. Even that very first 'The' was a pick from something like — 'The' fifty-eight percent, 'A' twenty-one, 'It' nine, 'Dawn' four — temperature decided how boldly it chose."
+    },
+    {
+      "index": 85,
+      "label": "S18 v5 — Same model, same prompt, same weights. Temperature alone",
+      "narration_text": "Same model, same prompt, same weights. Temperature alone walked it from boring to unhinged."
+    },
+    {
+      "index": 86,
+      "label": "S19 base — Here's the whole video on one screen —",
+      "narration_text": "Here's the whole video on one screen — pause and screenshot this. The pipeline: logits, exponentiate, divide by the sum, probabilities, then sample."
+    },
+    {
+      "index": 87,
+      "label": "S19 v1 — Softmax is exponentiate then normalize — always positive",
+      "narration_text": "Softmax is exponentiate then normalize — always positive, always summing to one."
+    },
+    {
+      "index": 88,
+      "label": "S19 v2 — Temperature: below one is sharper, one is default",
+      "narration_text": "Temperature: below one is sharper, one is default, above one is flatter; at the limits, zero is greedy and infinity is noise."
+    },
+    {
+      "index": 89,
+      "label": "S19 v3 — Top-p — which we're about to unlock —",
+      "narration_text": "Top-p — which we're about to unlock — keeps the smallest set of tokens whose probabilities sum to p, then samples from just those."
+    },
+    {
+      "index": 90,
+      "label": "S19 v4 — And the big idea to tattoo on your",
+      "narration_text": "And the big idea to tattoo on your brain: a model's 'creativity' is sampling choices, not smarter weights."
+    },
+    {
+      "index": 91,
+      "label": "S20 base — Bonus segment — unlocked. If you only needed",
+      "narration_text": "Bonus segment — unlocked. If you only needed the core idea, you've already got it. But there's a second slider sitting right next to temperature in every API, and almost nobody explains it: top-p, also called nucleus sampling."
+    },
+    {
+      "index": 92,
+      "label": "S20 v1 — Here's the difference. Temperature reshapes the whole distribution",
+      "narration_text": "Here's the difference. Temperature reshapes the whole distribution — it touches every token. Top-p takes a completely different tack: it cuts the tail."
+    },
+    {
+      "index": 93,
+      "label": "S20 v2 — You sort the tokens from highest probability to",
+      "narration_text": "You sort the tokens from highest probability to lowest, then keep only enough of them that their probabilities add up to p."
+    },
+    {
+      "index": 94,
+      "label": "S20 v3 — Everything below that cutoff is thrown away. You",
+      "narration_text": "Everything below that cutoff is thrown away. You renormalize whatever survived, and sample only from that short list."
+    },
+    {
+      "index": 95,
+      "label": "S20 v4 — So the mental model: temperature changes the shape",
+      "narration_text": "So the mental model: temperature changes the shape of the distribution; top-p changes who's even allowed in the room."
+    },
+    {
+      "index": 96,
+      "label": "S21 base — Let's run top-p on the exact numbers we",
+      "narration_text": "Let's run top-p on the exact numbers we already computed — mat point-six-six-five, rug point-two-four-five, roof point-oh-nine."
+    },
+    {
+      "index": 97,
+      "label": "S21 v1 — Set p to zero-point-nine. Walk down the sorted",
+      "narration_text": "Set p to zero-point-nine. Walk down the sorted list adding up probabilities: 'mat' is point-six-six-five, add 'rug' and you reach point-nine-one — that crosses zero-point-nine. So you keep 'mat' and 'rug', and drop 'roof'."
+    },
+    {
+      "index": 98,
+      "label": "S21 v2 — Renormalize the two survivors so they sum to",
+      "narration_text": "Renormalize the two survivors so they sum to one again: 'mat' becomes point-seven-three, 'rug' point-two-seven. 'Roof' now has exactly zero chance."
+    },
+    {
+      "index": 99,
+      "label": "S21 v3 — Now set p to zero-point-five. 'Mat' alone is",
+      "narration_text": "Now set p to zero-point-five. 'Mat' alone is already point-six-six-five, which is past zero-point-five — so you keep only 'mat'."
+    },
+    {
+      "index": 100,
+      "label": "S21 v4 — Which means the model can't say anything but",
+      "narration_text": "Which means the model can't say anything but 'mat'. Smaller p means a tighter, safer shortlist — fewer words even eligible."
+    },
+    {
+      "index": 101,
+      "label": "S21 v5 — In real APIs you usually set both: top-p",
+      "narration_text": "In real APIs you usually set both: top-p trims the unlikely tail, then temperature shapes whatever's left. Two knobs, two jobs."
+    },
+    {
+      "index": 102,
+      "label": "S22 base — Let's lock it all in. One: softmax turns",
+      "narration_text": "Let's lock it all in. One: softmax turns raw scores into probabilities — exponentiate, then normalize. Always positive, always summing to one."
+    },
+    {
+      "index": 103,
+      "label": "S22 v1 — Two: temperature warps the shape of that distribution",
+      "narration_text": "Two: temperature warps the shape of that distribution. Low is sharp and safe, high is flat and creative — and through all of it, the weights never change."
+    },
+    {
+      "index": 104,
+      "label": "S22 v2 — Three: top-p trims the tail — keep the",
+      "narration_text": "Three: top-p trims the tail — keep the smallest set of tokens summing to p, then sample. Together, temperature and top-p are the two knobs you set in any API."
+    },
+    {
+      "index": 105,
+      "label": "S22 v3 — So: in the matrices video, matrices produced the",
+      "narration_text": "So: in the matrices video, matrices produced the scores. Here, softmax turned those scores into an actual choice."
+    },
+    {
+      "index": 106,
+      "label": "S22 v4 — You just learned softmax and temperature",
+      "narration_text": "You just learned softmax and temperature."
+    },
+    {
+      "index": 107,
+      "label": "S22 v5 — Next up: Attention — Query, Key, and Value",
+      "narration_text": "Next up: Attention — Query, Key, and Value — how words look at each other to decide those scores in the first place."
+    },
+    {
+      "index": 108,
+      "label": "S22 v6 — This is video three of seven, and each",
+      "narration_text": "This is video three of seven, and each one builds on the last. Drop your temperature in the comments — and I'll see you in the next one — attention."
+    }
+  ]
+}

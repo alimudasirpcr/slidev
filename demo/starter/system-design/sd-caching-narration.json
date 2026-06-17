@@ -1,0 +1,130 @@
+{
+  "title": "Caching",
+  "note": "One entry per v-click frame (104 frames across 21 slides). index is 0-based and matches frame order (each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    { "index": 0, "label": "S1 — 1 billion ops/sec", "narration_text": "Your processor does a billion operations per second." },
+    { "index": 1, "label": "S1 — Your memory: 100M feeds/sec", "narration_text": "But your memory only feeds it data at about a hundred million per second." },
+    { "index": 2, "label": "S1 — Starves 90%", "narration_text": "That means your processor starves 90 percent of the time — waiting for data that hasn't arrived yet." },
+    { "index": 3, "label": "S1 — Without caching", "narration_text": "Without caching, your billion-dollar processor spends almost all its time just waiting." },
+    { "index": 4, "label": "S1 — Processor vs memory speed", "narration_text": "The processor runs at about one nanosecond. Main memory takes a hundred nanoseconds — a hundred times slower." },
+    { "index": 5, "label": "S1 — That gap is why caching exists", "narration_text": "That gap is exactly why caching exists. Today we're explaining caching using your desk drawer — because caching is really just keeping what you need close to you." },
+    { "index": 6, "label": "S1 — Video 6", "narration_text": "This is video six of the System Design Explained series." },
+    { "index": 7, "label": "S1 — Prerequisites", "narration_text": "You'll want to have seen the Client-Server and Latency vs Throughput videos first." },
+    { "index": 8, "label": "S1 — Pocket, drawer, basement", "narration_text": "Think of it as your pocket, your desk drawer, and your basement archive — three levels of closeness." },
+
+    { "index": 9, "label": "S2 — Agenda base", "narration_text": "Here's what we'll cover in this video." },
+    { "index": 10, "label": "S2 — What is caching & why it exists", "narration_text": "We'll start with what caching actually is and why your processor needs it." },
+    { "index": 11, "label": "S2 — Three levels: L1 / L2 / L3", "narration_text": "Then the three cache levels — L1, L2, L3 — mapped to your pocket, desk drawer, and filing cabinet." },
+    { "index": 12, "label": "S2 — Cache hit vs miss", "narration_text": "After that, cache hit versus miss — the fast path versus the slow path." },
+    { "index": 13, "label": "S2 — Eviction policy & TTL", "narration_text": "Items 4, 5, and 6 are locked — eviction policy and TTL come after hit/miss." },
+    { "index": 14, "label": "S2 — Write-through strategy", "narration_text": "Write-through comes after eviction." },
+    { "index": 15, "label": "S2 — Cache invalidation myth-bust", "narration_text": "And the myth-bust is the payoff — it all comes together at the end." },
+    { "index": 16, "label": "S2 — Items 4–6 are locked", "narration_text": "Items 4 through 6 are locked — we'll earn them." },
+    { "index": 17, "label": "S2 — ~12 minutes", "narration_text": "This will take about twelve minutes. Let's go." },
+
+    { "index": 18, "label": "S3 — The cast base", "narration_text": "Here's the cast. Four office objects, four cache concepts. Each one maps to a level of closeness." },
+    { "index": 19, "label": "S3 — Pocket = L1, Desk Drawer = L2", "narration_text": "Your pocket is L1 cache — you reach in instantly, it's right there. The desk drawer is L2 — one reach away, slightly slower but still fast." },
+    { "index": 20, "label": "S3 — Filing Cabinet = L3", "narration_text": "The filing cabinet is L3 — you have to walk across the room." },
+    { "index": 21, "label": "S3 — Basement Archive = main memory", "narration_text": "And the basement archive is main memory — a long trip downstairs." },
+    { "index": 22, "label": "S3 — Closer = faster", "narration_text": "Closer equals faster. That's the entire idea behind caching." },
+    { "index": 23, "label": "S3 — Closer/faster, farther/slower", "narration_text": "Closer means faster access. Farther means slower access." },
+    { "index": 24, "label": "S3 — Distance = access time", "narration_text": "Distance from you equals access time. Keep that mapping in your head — we'll use it all video." },
+
+    { "index": 25, "label": "S4 — Concept 01: why caching exists", "narration_text": "Concept one: why caching exists. Your CPU executes in about 0.3 nanoseconds. It runs billions of operations per second — but it starves without a fast data feed." },
+    { "index": 26, "label": "S4 — Main memory (DRAM)", "narration_text": "Main memory — DRAM — access time about 100 nanoseconds. That's 100 to 200 times slower than the CPU. The processor waits 99-plus cycles for data." },
+    { "index": 27, "label": "S4 — The gap: 300x", "narration_text": "Every DRAM access costs about 100 nanoseconds. In that time, the CPU could have executed 300-plus instructions. That's the gap caching fills." },
+    { "index": 28, "label": "S4 — Processor speed meter", "narration_text": "Look at the meters. At 0.3 nanoseconds, the processor bar is so small it's basically invisible on the track." },
+    { "index": 29, "label": "S4 — DRAM speed meter", "narration_text": "And the DRAM bar fills the whole track at 100 nanoseconds. That's the gap, drawn to scale." },
+
+    { "index": 30, "label": "S5 — Speed gap in numbers", "narration_text": "Let's put the speed gap in cold hard numbers. Zero point three nanoseconds for a CPU cycle, one hundred nanoseconds for DRAM access — a 300x gap." },
+    { "index": 31, "label": "S5 — Caching = keeping hot data close", "narration_text": "Caching means keeping hot data close to the CPU." },
+    { "index": 32, "label": "S5 — Stat strip: 0.3ns / 100ns / 300x", "narration_text": "Zero point three nanoseconds for a CPU cycle. One hundred nanoseconds for DRAM access. That's a 300x gap." },
+    { "index": 33, "label": "S5 — Without caches: 1-2% of potential", "narration_text": "Without caches, modern CPUs would run at just 1 to 2 percent of their potential. Caching isn't optional — it's the reason your processor works at all." },
+
+    { "index": 34, "label": "S6 — Three levels of closeness base", "narration_text": "Concept two: three levels of closeness. The closer it is, the faster you get it. Your pocket is L1 cache — reach in instantly, about 0.5 nanoseconds, tiny at 32 to 64 KB per core." },
+    { "index": 35, "label": "S6 — Desk drawer = L2 cache", "narration_text": "Your desk drawer is L2 — one reach away, about 5 nanoseconds, small at 256 KB to 1 MB. Slightly slower, but still fast." },
+    { "index": 36, "label": "S6 — Filing cabinet = L3", "narration_text": "The filing cabinet is L3 — walk across the room, about 15 nanoseconds, but much bigger at 4 to 64 MB shared across cores." },
+    { "index": 37, "label": "S6 — Basement archive = main memory", "narration_text": "And the basement archive is main memory — a long trip downstairs at about 100 nanoseconds, huge at 8 to 128 GB, but 200x slower than L1." },
+
+    { "index": 38, "label": "S7 — Cache hierarchy base", "narration_text": "The cache hierarchy. Each level catches what the one above missed." },
+    { "index": 39, "label": "S7 — Hierarchy flow: L1 → L2 → L3 → DRAM", "narration_text": "The flow shows it: pocket to drawer to cabinet to basement. L1 at 0.5 nanoseconds and 64 KB, L2 at 5 nanoseconds and 512 KB, L3 at 15 nanoseconds and 32 MB, DRAM at 100 nanoseconds and 32 GB." },
+    { "index": 40, "label": "S7 — Closer/faster, farther/slower", "narration_text": "Closer means faster and smaller. Farther means slower and bigger." },
+    { "index": 41, "label": "S7 — Each level 3-10x slower", "narration_text": "Each level is 3 to 10x slower than the one above it." },
+    { "index": 42, "label": "S7 — Speed vs size trade-off", "narration_text": "Speed and size are a trade-off. You can't have both." },
+    { "index": 43, "label": "S7 — You can't have everything close", "narration_text": "The cache hierarchy is a cascade — each level catches what the one above missed. You can't have everything close." },
+
+    { "index": 44, "label": "S8 — Cache hit vs miss base", "narration_text": "Concept three: cache hit versus cache miss. A cache hit — you open the drawer and the document is right there. No trip to the basement. Data served in nanoseconds. This is the fast path." },
+    { "index": 45, "label": "S8 — Cache miss", "narration_text": "A cache miss — you open the drawer and it's not there. You have to walk down to the basement. 100x slower. This is the slow path." },
+    { "index": 46, "label": "S8 — Hit rate is everything", "narration_text": "Hit rate is everything. A 95% hit rate means only 5% of requests take the slow path. Every 1% improvement in hit rate is a massive performance win." },
+
+    { "index": 47, "label": "S9 — Hit rate #1 metric base", "narration_text": "Let's stay on hit rate, because it's why even tiny improvements matter enormously." },
+    { "index": 48, "label": "S9 — Hit rate is the #1 metric", "narration_text": "Hit rate is the number one cache metric." },
+    { "index": 49, "label": "S9 — 20x faster with 95% hit rate", "narration_text": "A CPU with a 95% L1 hit rate is 20x faster on average than one that goes to DRAM every time. The hit rate isn't a nice-to-have — it's the whole point." },
+    { "index": 50, "label": "S9 — Hit = fast path, miss = slow path", "narration_text": "Hit means fast path. Miss means slow path." },
+    { "index": 51, "label": "S9 — Optimize for hits", "narration_text": "Optimize for hits, minimize miss penalty — that's the cache game in one sentence." },
+
+    { "index": 52, "label": "S10 — Pause & predict base", "narration_text": "Time for a pause-and-predict. If your cache hit rate drops from 95% to 85%, how much slower is your system?" },
+    { "index": 53, "label": "S10 — Pause cue", "narration_text": "Pause and actually estimate before we reveal the answer." },
+    { "index": 54, "label": "S10 — The answer", "narration_text": "At 95% hit rate, average access time is 5.5 nanoseconds. At 85%, it's 15.4 nanoseconds. That's nearly 3x slower from just a 10% drop in hit rate." },
+    { "index": 55, "label": "S10 — Small hit-rate changes have outsized impact", "narration_text": "Small hit-rate changes have outsized performance impact because the miss penalty is so large." },
+
+    { "index": 56, "label": "S11 — Eviction policy & TTL base", "narration_text": "Concept four: eviction policy and TTL. When the drawer is full, what do you remove? Eviction means the drawer can only hold so many items — when something new comes in, the oldest unused goes out. That's LRU, Least Recently Used." },
+    { "index": 57, "label": "S11 — TTL = expiration date", "narration_text": "TTL is the expiration date. Every item gets one, and after it expires, the item is automatically removed. Short TTL means fresher data but more cache misses — more basement trips." },
+    { "index": 58, "label": "S11 — LRU handles space, TTL handles time", "narration_text": "LRU handles space — when the drawer is full. TTL handles time — when the data is old." },
+
+    { "index": 59, "label": "S12 — Eviction process base", "narration_text": "Let's watch the eviction process play out, step by step — what happens when a new item arrives and the drawer is full." },
+    { "index": 60, "label": "S12 — Eviction flow steps", "narration_text": "Step one: a new item arrives from the basement. Step two: check if the drawer has space. Step three: if it's full, evict the least recently used item. Step four: store the new data in the drawer." },
+    { "index": 61, "label": "S12 — LRU vs TTL chips", "narration_text": "LRU evicts the least recently used. TTL auto-expires after N seconds." },
+    { "index": 62, "label": "S12 — New → check → evict → store", "narration_text": "The process is always the same: new item, check capacity, evict if needed, store." },
+
+    { "index": 63, "label": "S13 — TTL trade-off base", "narration_text": "Now the trade-off: freshness versus performance." },
+    { "index": 64, "label": "S13 — The trade-off card", "narration_text": "Short TTL means fresher data but more cache misses — more basement trips. Long TTL means fewer misses but risk of stale data. Pick based on how fast your source data changes." },
+    { "index": 65, "label": "S13 — TTL is the freshness vs performance trade-off", "narration_text": "TTL is the freshness versus performance trade-off." },
+    { "index": 66, "label": "S13 — LRU handles space, TTL handles time", "narration_text": "LRU handles space, TTL handles time." },
+    { "index": 67, "label": "S13 — LRU is most common but not the only one", "narration_text": "LRU is the most common eviction policy, but not the only one. FIFO and LFU exist too. LRU wins in practice because recency is the best predictor of future access." },
+
+    { "index": 68, "label": "S14 — Write-through base", "narration_text": "Concept five: write-through. When you change what's in the drawer, you need to update the basement too. Write-through means you update the drawer and the basement simultaneously. Cache and source are always in sync. No stale data, zero inconsistency window." },
+    { "index": 69, "label": "S14 — Write-back (lazy)", "narration_text": "The alternative is write-back — update only the drawer, write to the basement later or never. Faster writes, but the basement gets stale. If you crash before the flush, data is lost." },
+    { "index": 70, "label": "S14 — Desk drawer analogy", "narration_text": "The desk drawer analogy: you update a file in your drawer, and write-through means you immediately walk down to the basement and update the master copy too. Slower, but they always match." },
+
+    { "index": 71, "label": "S15 — Write-through cont. base", "narration_text": "Write-through is safe but slower — the choice depends on what's worse: slow writes or stale reads." },
+    { "index": 72, "label": "S15 — Write-through vs write-back chips", "narration_text": "Write-through equals safe plus consistent. Write-back equals fast plus risky." },
+    { "index": 73, "label": "S15 — Never stale, but every write is slower", "narration_text": "Write-through: never stale, but every write is slower because you're updating two places." },
+    { "index": 74, "label": "S15 — Most CPU caches use write-through for L1", "narration_text": "Most CPU caches use write-through for L1. Application-level caches like Redis or CDN often use write-back with a TTL safety net. The choice depends on what's worse: slow writes or stale reads." },
+
+    { "index": 75, "label": "S16 — Myth-bust base", "narration_text": "Myth-bust time. The myth: cache invalidation is just one of those hard problems you accept. Stale data is close enough, you can fix it later. Wrong. Stale data in a banking system means a wrong balance. Stale session data means a security vulnerability. Stale configuration means serving traffic from a decommissioned server." },
+    { "index": 76, "label": "S16 — Reality: stale cache causes incidents", "narration_text": "The reality: stale cache causes more production incidents than almost anything else. And now you know the solutions — TTL to auto-expire stale entries, write-through to keep cache and source in sync, and event-based invalidation to purge on change." },
+    { "index": 77, "label": "S16 — Every stale cache entry is a ticking time bomb", "narration_text": "Every stale cache entry is a ticking time bomb." },
+
+    { "index": 78, "label": "S17 — Famous quote cont. base", "narration_text": "Let's talk about the famous quote — and the reality behind it." },
+    { "index": 79, "label": "S17 — Famous quote", "narration_text": "There are only two hard problems in computer science: cache invalidation and naming things." },
+    { "index": 80, "label": "S17 — The incidents are not a joke", "narration_text": "The quote is a joke. The incidents are not. Stale cache causes more production outages than almost anything else in distributed systems." },
+    { "index": 81, "label": "S17 — Cache invalidation isn't optional — it's survival", "narration_text": "Cache invalidation isn't optional — it's survival." },
+
+    { "index": 82, "label": "S18 — Cheat sheet base", "narration_text": "Cheat sheet time. The full analogy-to-term mapping on one card. Your pocket equals L1 cache. Desk drawer equals L2." },
+    { "index": 83, "label": "S18 — Filing cabinet & basement", "narration_text": "Filing cabinet equals L3. Basement archive equals main memory — DRAM." },
+    { "index": 84, "label": "S18 — Hit & miss", "narration_text": "Found in drawer equals cache hit. Trip to basement equals cache miss." },
+    { "index": 85, "label": "S18 — LRU & TTL", "narration_text": "Drawer full, remove oldest equals LRU eviction. Expiration date equals TTL." },
+    { "index": 86, "label": "S18 — Write-through & cache invalidation", "narration_text": "Update drawer and basement equals write-through. Stale data bomb equals cache invalidation." },
+    { "index": 87, "label": "S18 — Pause & screenshot", "narration_text": "Pause and screenshot this — it's your decoder ring for the whole episode." },
+    { "index": 88, "label": "S18 — 10 terms mapped", "narration_text": "Ten terms mapped, one analogy, one card." },
+    { "index": 89, "label": "S18 — Next video: Proxies", "narration_text": "And coming up next: Proxies, Explained With a Concierge." },
+
+    { "index": 90, "label": "S19 — Real nanosecond numbers base", "narration_text": "Bonus segment: the real nanosecond numbers. L1 access time is about 0.5 nanoseconds at 64 KB. L2 is about 5 nanoseconds at 512 KB. L3 is about 15 nanoseconds at 32 MB. DRAM is about 100 nanoseconds at 32 GB." },
+    { "index": 91, "label": "S19 — In human time", "narration_text": "In human time, if one L1 access equals 1 second, then L2 is 10 seconds, L3 is 30 seconds, DRAM is over 3 minutes, and an SSD would be 1.5 days." },
+
+    { "index": 92, "label": "S20 — Speed gap visualized base", "narration_text": "Now let's visualize that speed gap as a bar chart — the 200x gap becomes obvious when you see it drawn to scale." },
+    { "index": 93, "label": "S20 — Bar chart", "narration_text": "The bar chart shows the gap visually. The L1 bar is almost invisible, the DRAM bar fills the whole chart. L1 at 0.5 nanoseconds, L2 at about 5, L3 at about 15, DRAM at 100." },
+    { "index": 94, "label": "S20 — L1 instant, L2 one reach", "narration_text": "L1 is instant at 0.5 nanoseconds. L2 is one reach at about 5 nanoseconds." },
+    { "index": 95, "label": "S20 — L3 walk, DRAM basement", "narration_text": "L3 is a walk across the room at about 15 nanoseconds. DRAM is a basement trip at about 100 nanoseconds." },
+    { "index": 96, "label": "S20 — POE: average access time", "narration_text": "Now for a POE pause: if you have 80% L1 hits, 15% L2 hits, 4% L3 hits, and 1% DRAM accesses, what's the average access time?" },
+    { "index": 97, "label": "S20 — Answer: 2.75 ns average", "narration_text": "The answer: 0.8 times 0.5 plus 0.15 times 5 plus 0.04 times 15 plus 0.01 times 100 equals 2.75 nanoseconds average." },
+    { "index": 98, "label": "S20 — 80% L1 hit rate saves you", "narration_text": "The 80% L1 hit rate saves you from a 100-nanosecond world. That's the power of caching." },
+
+    { "index": 99, "label": "S21 — Comment challenge base", "narration_text": "The comment challenge: what's the biggest stale cache incident you've debugged? What broke? How long did it take you to find the root cause? Drop it in the comments." },
+    { "index": 100, "label": "S21 — Four numbers to remember", "narration_text": "Four numbers to remember: L1 at 0.5 nanoseconds, L2 at 5 nanoseconds, L3 at 15 nanoseconds, DRAM at 100 nanoseconds." },
+    { "index": 101, "label": "S21 — Closer = faster. Fuller = evict. Stale = bomb.", "narration_text": "Closer equals faster. Fuller equals evict. Stale equals bomb. That's caching in one sentence." },
+    { "index": 102, "label": "S21 — Next video: Proxies", "narration_text": "Next video: Proxies, Explained With a Concierge. That's video 7. It builds on client-server and caching because a proxy sits between the client and the server, deciding what to forward and what to cache. See you there." },
+    { "index": 103, "label": "S21 — Video 6 of System Design Explained", "narration_text": "This was video six of System Design Explained, and it built on Client-Server and Latency vs Throughput from videos one and two." }
+  ]
+}

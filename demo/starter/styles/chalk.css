@@ -1,0 +1,187 @@
+/* ===========================================================
+   CHALKBOARD theme (.chalk-deck) — full black board, hand-drawn
+   chalk text & shapes in light green / light pink. Standalone
+   theme (do NOT combine with cc-deck/mcp-deck). Wobbly borders
+   via asymmetric border-radius; chalk dust via noise overlay.
+   Fonts: 'Gloria Hallelujah' (headings) + 'Patrick Hand' (body)
+   — load via deck frontmatter fonts: sans/serif.
+   =========================================================== */
+.slidev-layout.chalk-deck {
+  /* element library mapping */
+  --el-bg:      #0c0e0c;
+  --el-panel:   #1a1c1a;
+  --el-raised:  #242624;
+  --el-ink:     #e8e8e3;
+  --el-ink-2:   #b0b0a8;
+  --el-ink-3:   #8a8a82;
+  --el-accent:  #b5eaa5;
+  --el-accent-2:#f7bcd4;
+  --el-good:    #b5eaa5;
+  --el-bad:     #f7bcd4;
+  --el-dim:     #9aa39a;
+  --el-line:    rgba(232,232,227,.12);
+  --el-line-2:  rgba(232,232,227,.20);
+  --el-radius:  16px;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(255,255,255,.025), transparent 45%),
+    radial-gradient(ellipse at 80% 70%, rgba(255,255,255,.02), transparent 40%),
+    #0c0e0c;
+  color: #e8e8e3;
+  font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+  font-size: 1.12rem;
+  padding: 2.2rem 2.8rem;
+  position: relative;
+}
+/* chalk dust */
+.slidev-layout.chalk-deck::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .06;
+  mix-blend-mode: screen;
+}
+.slidev-layout.chalk-deck > * { position: relative; z-index: 2; }
+
+/* chalk colors */
+.chalk-green { color: #b5eaa5; }
+.chalk-pink  { color: #f7bcd4; }
+.chalk-white { color: #e8e8e3; }
+.chalk-dim   { color: #9aa39a; }
+
+/* headings — wobbly handwriting, soft chalk glow */
+.chalk-deck h1 {
+  font-family: 'Gloria Hallelujah', 'Patrick Hand', cursive;
+  font-size: 2.1rem;
+  color: #b5eaa5;
+  border: none;
+  margin-bottom: .3rem;
+  transform: rotate(-.7deg);
+  text-shadow: 0 0 10px rgba(181, 234, 165, .25);
+}
+.chalk-deck h1 .chalk-pink { text-shadow: 0 0 10px rgba(247, 188, 212, .3); }
+.chalk-deck b { color: #fff; font-weight: 400; text-shadow: 0 0 8px rgba(255,255,255,.3); }
+
+/* sketchy underline (uneven double line, like chalk strokes) */
+.chalk-u {
+  display: inline-block;
+  border-bottom: 3px solid #f7bcd4;
+  border-radius: 50% 20% 40% 30% / 0 0 14px 10px;
+  padding-bottom: .05em;
+}
+.chalk-u.green { border-color: #b5eaa5; }
+
+/* teacher's circle around a word */
+.chalk-o {
+  display: inline-block;
+  border: 2.5px solid #f7bcd4;
+  border-radius: 48% 52% 46% 54% / 58% 44% 56% 42%;
+  padding: .05em .5em;
+  transform: rotate(-1.6deg);
+}
+.chalk-o.green { border-color: #b5eaa5; }
+
+/* hand-drawn box (asymmetric radii = wobbly rectangle) */
+.chalk-box {
+  border: 2.5px solid #b5eaa5;
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  padding: .9rem 1.25rem;
+  background: rgba(181, 234, 165, .035);
+  box-shadow: 0 0 14px rgba(181, 234, 165, .07) inset;
+}
+.chalk-box.pink {
+  border-color: #f7bcd4;
+  background: rgba(247, 188, 212, .035);
+  box-shadow: 0 0 14px rgba(247, 188, 212, .07) inset;
+}
+
+/* actor card — chalk circle with label */
+.chalk-actor { display: inline-flex; flex-direction: column; align-items: center; gap: .55rem; max-width: 170px; }
+.chalk-actor .e {
+  display: flex; align-items: center; justify-content: center;
+  width: 88px; height: 88px;
+  font-size: 2.6rem;
+  border: 2.5px solid #b5eaa5;
+  border-radius: 47% 53% 45% 55% / 56% 46% 54% 44%;
+  background: rgba(181, 234, 165, .04);
+}
+.chalk-actor.pink .e { border-color: #f7bcd4; background: rgba(247, 188, 212, .04); }
+.chalk-actor .l { font-size: .92rem; color: #9aa39a; text-align: center; line-height: 1.35; }
+.chalk-actor .l b { color: #e8e8e3; text-shadow: none; }
+
+/* flow row + hand-drawn dashed arrow */
+.chalk-flow { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.chalk-arrow {
+  position: relative;
+  width: 74px; height: 14px;
+  flex-shrink: 0;
+  border-bottom: 2.5px dashed #f7bcd4;
+  border-radius: 0 0 60% 40% / 0 0 16px 10px;
+}
+.chalk-arrow::after {
+  content: "";
+  position: absolute; right: -4px; bottom: -8px;
+  width: 12px; height: 12px;
+  border-right: 2.5px solid #f7bcd4;
+  border-bottom: 2.5px solid #f7bcd4;
+  transform: rotate(-38deg);
+  border-bottom-left-radius: 40%;
+}
+.chalk-arrow.green { border-color: #b5eaa5; }
+.chalk-arrow.green::after { border-color: #b5eaa5; }
+
+/* list bullets — chalk dashes */
+.chalk-item { padding-left: .2rem; }
+.chalk-item::before { content: "— "; color: #f7bcd4; }
+.chalk-item.green::before { color: #b5eaa5; }
+
+/* chip — dashed pill */
+.chalk-chip {
+  display: inline-flex; align-items: center; gap: .45rem;
+  border: 2px dashed #9aa39a;
+  border-radius: 999px;
+  padding: .25rem .85rem;
+  font-size: .95rem;
+  color: #e8e8e3;
+}
+
+/* "being written" entrance — pair with v-click */
+.chalk-pop { animation: chalk-pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes chalk-pop {
+  from { opacity: 0; transform: rotate(-2deg) scale(.92); filter: blur(2px); }
+  to   { opacity: 1; transform: rotate(0) scale(1); filter: blur(0); }
+}
+
+/* redacted agenda items — tease #4 and #10, don't give them away */
+.cc-redact {
+  filter: blur(5px);
+  color: #cfccc4;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cc-lock { color: #d97757; font-size: .85em; }
+
+/* progress indicator (top-right of every tip slide) */
+.cc-progress {
+  position: absolute;
+  top: 1.4rem; right: 2.0rem;
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .92rem;
+  letter-spacing: .12em;
+  color: #8c887f;
+  z-index: 10;
+}
+.cc-progress b { color: #d97757; font-weight: 700; }
+.cc-prog-track {
+  display: inline-block;
+  width: 72px; height: 5px;
+  border-radius: 99px;
+  background: #3a3733;
+  overflow: hidden;
+}
+.cc-prog-fill {
+  display: block; height: 100%;
+  background: #d97757;
+  border-radius: 99px;
+}
+

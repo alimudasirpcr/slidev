@@ -1,0 +1,551 @@
+{
+  "title": "Microservices",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Video 10 of System Design Explained",
+      "narration_text": "Amazon's retail site runs hundreds of microservices. Cart, checkout, search, recommendations, shipping — each deployed and scaled independently."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Think of it like a food truck festival. A taco truck...",
+      "narration_text": "Think of it like a food truck festival. A taco truck does tacos. It does not also make sushi."
+    },
+    {
+      "index": 2,
+      "label": "S1 — That independence is the whole idea — and the whole...",
+      "narration_text": "That independence is the whole idea — and the whole problem."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Today we're talking microservices, and our analogy is...",
+      "narration_text": "Today we're talking microservices, and our analogy is a food truck festival."
+    },
+    {
+      "index": 4,
+      "label": "S1 — You'll want to be comfortable with client-server,...",
+      "narration_text": "You'll want to be comfortable with client-server, scalability, load balancing, caching, proxies, and CAP theorem before diving in."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda",
+      "narration_text": "Six topics on the agenda. First up: the 50-page menu — the monolith problem."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Second: one truck per cuisine — the microservice...",
+      "narration_text": "Second: one truck per cuisine — the microservice answer."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Third: how trucks talk — communication patterns.",
+      "narration_text": "Third: how trucks talk — communication patterns."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Fourth: scaling — when you need more tacos.",
+      "narration_text": "Fourth: scaling — when you need more tacos."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Fifth: complexity and data — locked for now.",
+      "narration_text": "Fifth: complexity and data — locked for now."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Items five and six are locked. You'll earn them once...",
+      "narration_text": "Items five and six are locked. You'll earn them once you understand the first four."
+    },
+    {
+      "index": 11,
+      "label": "S3 — The cast",
+      "narration_text": "Our main character: the Mega Restaurant — that's the monolith. One kitchen, every cuisine."
+    },
+    {
+      "index": 12,
+      "label": "S3 — The Taco Truck — that's one microservice. Focused,...",
+      "narration_text": "The Taco Truck — that's one microservice. Focused, independent."
+    },
+    {
+      "index": 13,
+      "label": "S3 — The Order Window — that's how services talk to each...",
+      "narration_text": "The Order Window — that's how services talk to each other. API calls."
+    },
+    {
+      "index": 14,
+      "label": "S3 — The Festival Organizer — that's the service mesh,...",
+      "narration_text": "The Festival Organizer — that's the service mesh, directing traffic behind the scenes."
+    },
+    {
+      "index": 15,
+      "label": "S3 — And the Customer — that's the user request flowing...",
+      "narration_text": "And the Customer — that's the user request flowing through the whole system."
+    },
+    {
+      "index": 16,
+      "label": "S3 — One restaurant with a 50-page menu, or one truck per...",
+      "narration_text": "One restaurant with a 50-page menu, or one truck per cuisine. That's the whole debate."
+    },
+    {
+      "index": 17,
+      "label": "S4 — Concept 01",
+      "narration_text": "The 50-page menu. One kitchen, every cuisine, every chef bumping into every other chef. Let's look at both sides."
+    },
+    {
+      "index": 18,
+      "label": "S4 — Twenty chefs in one kitchen — zero elbow room.",
+      "narration_text": "Twenty chefs in one kitchen — zero elbow room."
+    },
+    {
+      "index": 19,
+      "label": "S4 — A 50-page menu that nobody can memorize end to end.",
+      "narration_text": "A 50-page menu that nobody can memorize end to end."
+    },
+    {
+      "index": 20,
+      "label": "S4 — The sushi chef breaks a fish knife and suddenly the...",
+      "narration_text": "The sushi chef breaks a fish knife and suddenly the taco line stops too. Everything's connected."
+    },
+    {
+      "index": 21,
+      "label": "S4 — New chef joins? Good luck learning the entire kitchen.",
+      "narration_text": "New chef joins? Good luck learning the entire kitchen."
+    },
+    {
+      "index": 22,
+      "label": "S4 — In software: one codebase, one deploy unit. Everything...",
+      "narration_text": "In software: one codebase, one deploy unit. Everything ships together."
+    },
+    {
+      "index": 23,
+      "label": "S4 — A bug in shipping can break checkout. Tight coupling...",
+      "narration_text": "A bug in shipping can break checkout. Tight coupling means failures cascade."
+    },
+    {
+      "index": 24,
+      "label": "S4 — One database, one schema, one team owns everything.",
+      "narration_text": "One database, one schema, one team owns everything."
+    },
+    {
+      "index": 25,
+      "label": "S4 — And scaling means scaling everything — even the parts...",
+      "narration_text": "And scaling means scaling everything — even the parts that are doing just fine."
+    },
+    {
+      "index": 26,
+      "label": "S5 — Concept 02",
+      "narration_text": "One truck, one cuisine. Each has its own kitchen, its own ingredients, its own chef."
+    },
+    {
+      "index": 27,
+      "label": "S5 — The taco truck does tacos. The sushi truck does sushi....",
+      "narration_text": "The taco truck does tacos. The sushi truck does sushi. Simple boundaries."
+    },
+    {
+      "index": 28,
+      "label": "S5 — Each truck has its own kitchen — no shared stove, no...",
+      "narration_text": "Each truck has its own kitchen — no shared stove, no shared mess."
+    },
+    {
+      "index": 29,
+      "label": "S5 — Sushi chef calls in sick? Tacos still serve....",
+      "narration_text": "Sushi chef calls in sick? Tacos still serve. Independence means resilience."
+    },
+    {
+      "index": 30,
+      "label": "S5 — New taco recipe? Only the taco truck changes. Nobody...",
+      "narration_text": "New taco recipe? Only the taco truck changes. Nobody else cares."
+    },
+    {
+      "index": 31,
+      "label": "S5 — In software: each service owns one domain. Focused and...",
+      "narration_text": "In software: each service owns one domain. Focused and clear."
+    },
+    {
+      "index": 32,
+      "label": "S5 — Independent deployment — ship the cart service without...",
+      "narration_text": "Independent deployment — ship the cart service without touching search."
+    },
+    {
+      "index": 33,
+      "label": "S5 — Independent failure — if shipping goes down, checkout...",
+      "narration_text": "Independent failure — if shipping goes down, checkout still works."
+    },
+    {
+      "index": 34,
+      "label": "S5 — Independent scaling — scale only what's running hot....",
+      "narration_text": "Independent scaling — scale only what's running hot. That's the superpower."
+    },
+    {
+      "index": 35,
+      "label": "S6 — Concept 03",
+      "narration_text": "How trucks talk. A customer orders a combo, so the taco truck needs the beverage truck to fill the drink. Two ways to make that happen."
+    },
+    {
+      "index": 36,
+      "label": "S6 — Sync — the taco truck yells over: 'Need a horchata!'...",
+      "narration_text": "Sync — the taco truck yells over: 'Need a horchata!' and waits for a response."
+    },
+    {
+      "index": 37,
+      "label": "S6 — It holds up the whole combo until the beverage truck...",
+      "narration_text": "It holds up the whole combo until the beverage truck answers."
+    },
+    {
+      "index": 38,
+      "label": "S6 — But if the beverage truck is slammed, the taco line...",
+      "narration_text": "But if the beverage truck is slammed, the taco line stalls. That's the danger of synchronous calls."
+    },
+    {
+      "index": 39,
+      "label": "S6 — Async — the taco truck slides a ticket onto the...",
+      "narration_text": "Async — the taco truck slides a ticket onto the beverage truck's rack instead of yelling."
+    },
+    {
+      "index": 40,
+      "label": "S6 — It serves the taco right away. The beverage truck...",
+      "narration_text": "It serves the taco right away. The beverage truck catches up when it can."
+    },
+    {
+      "index": 41,
+      "label": "S6 — Even if the beverage truck falls behind, tickets pile...",
+      "narration_text": "Even if the beverage truck falls behind, tickets pile up but tacos keep moving. No stall."
+    },
+    {
+      "index": 42,
+      "label": "S6 — Sync is REST or gRPC. Async is message queues like...",
+      "narration_text": "Sync is REST or gRPC. Async is message queues like Kafka or RabbitMQ. The pattern you pick decides what breaks when something is slow."
+    },
+    {
+      "index": 43,
+      "label": "S6 — Wrong pattern and you get a cascade of stalls. Choose...",
+      "narration_text": "Wrong pattern and you get a cascade of stalls. Choose wisely."
+    },
+    {
+      "index": 44,
+      "label": "S7 — Concept 04",
+      "narration_text": "Scaling. Taco line is forty people deep. Sushi line is empty. What do you do?"
+    },
+    {
+      "index": 45,
+      "label": "S7 — The restaurant way: build a second kitchen — for the...",
+      "narration_text": "The restaurant way: build a second kitchen — for the entire restaurant."
+    },
+    {
+      "index": 46,
+      "label": "S7 — Double the rent, double the chefs, double everything.",
+      "narration_text": "Double the rent, double the chefs, double everything."
+    },
+    {
+      "index": 47,
+      "label": "S7 — The sushi station sits idle while tacos are swamped....",
+      "narration_text": "The sushi station sits idle while tacos are swamped. Wasteful."
+    },
+    {
+      "index": 48,
+      "label": "S7 — In software, that's scaling the entire monolith — even...",
+      "narration_text": "In software, that's scaling the entire monolith — even parts nobody's using."
+    },
+    {
+      "index": 49,
+      "label": "S7 — The food truck way: just pull up a second taco truck....",
+      "narration_text": "The food truck way: just pull up a second taco truck. Done."
+    },
+    {
+      "index": 50,
+      "label": "S7 — The sushi truck doesn't change. It doesn't even care.",
+      "narration_text": "The sushi truck doesn't change. It doesn't even care."
+    },
+    {
+      "index": 51,
+      "label": "S7 — Festival's over? Drive the extra taco truck away....",
+      "narration_text": "Festival's over? Drive the extra taco truck away. Scale back down."
+    },
+    {
+      "index": 52,
+      "label": "S7 — In software: scale cart to ten instances and leave...",
+      "narration_text": "In software: scale cart to ten instances and leave search at two. Independent horizontal scaling is the microservices superpower."
+    },
+    {
+      "index": 53,
+      "label": "S8 — If every truck is independent,",
+      "narration_text": "If every truck is independent, what breaks when you have twenty trucks?"
+    },
+    {
+      "index": 54,
+      "label": "S8 — Think about it. You already know the answer.",
+      "narration_text": "Think about it. You already know the answer."
+    },
+    {
+      "index": 55,
+      "label": "S8 — The coordination problem. That's what breaks.",
+      "narration_text": "The coordination problem. That's what breaks."
+    },
+    {
+      "index": 56,
+      "label": "S9 — Concept 05",
+      "narration_text": "The coordination problem. Twenty trucks at a festival — who directs traffic? Who handles complaints?"
+    },
+    {
+      "index": 57,
+      "label": "S9 — Where's the taco truck? The customer doesn't know the...",
+      "narration_text": "Where's the taco truck? The customer doesn't know the layout. That's service discovery."
+    },
+    {
+      "index": 58,
+      "label": "S9 — The taco truck is down — who tells the customer?...",
+      "narration_text": "The taco truck is down — who tells the customer? That's health checking and circuit breakers."
+    },
+    {
+      "index": 59,
+      "label": "S9 — The beverage truck changed its recipe — the taco truck...",
+      "narration_text": "The beverage truck changed its recipe — the taco truck still expects the old one. That's contract versioning."
+    },
+    {
+      "index": 60,
+      "label": "S9 — The customer wants a refund — which truck took the...",
+      "narration_text": "The customer wants a refund — which truck took the payment? That's distributed transactions and saga patterns."
+    },
+    {
+      "index": 61,
+      "label": "S9 — In software terms: service discovery, circuit...",
+      "narration_text": "In software terms: service discovery, circuit breakers, distributed tracing, saga patterns. Every festival problem maps to a distributed systems problem."
+    },
+    {
+      "index": 62,
+      "label": "S9 — Every coordination problem in a food truck festival...",
+      "narration_text": "Every coordination problem in a food truck festival maps directly to a distributed systems problem. Discovery, resilience, contracts, and transactions."
+    },
+    {
+      "index": 63,
+      "label": "S10 — Concept 05 (continued)",
+      "narration_text": "Data isolation. Each truck has its own fridge. What happens when you need the full picture?"
+    },
+    {
+      "index": 64,
+      "label": "S10 — Each truck has its own ingredients — own fridge, own...",
+      "narration_text": "Each truck has its own ingredients — own fridge, own pantry. No sharing."
+    },
+    {
+      "index": 65,
+      "label": "S10 — The taco truck runs out of cilantro. The sushi truck...",
+      "narration_text": "The taco truck runs out of cilantro. The sushi truck has some, but they can't share fridges."
+    },
+    {
+      "index": 66,
+      "label": "S10 — The festival organizer wants total inventory — has to...",
+      "narration_text": "The festival organizer wants total inventory — has to walk over and check every single truck."
+    },
+    {
+      "index": 67,
+      "label": "S10 — In software: each service owns its database. That's...",
+      "narration_text": "In software: each service owns its database. That's the rule."
+    },
+    {
+      "index": 68,
+      "label": "S10 — Need a cross-service query? Now you're reaching for...",
+      "narration_text": "Need a cross-service query? Now you're reaching for event sourcing or CQRS. It gets complex."
+    },
+    {
+      "index": 69,
+      "label": "S10 — No shared database — isolation is the point, and the...",
+      "narration_text": "No shared database — isolation is the point, and the cost."
+    },
+    {
+      "index": 70,
+      "label": "S11 — You've seen the benefits",
+      "narration_text": "You've seen the benefits and the costs of microservices."
+    },
+    {
+      "index": 71,
+      "label": "S11 — Before we go further — can you name all five costs we...",
+      "narration_text": "Before we go further — can you name all five costs we just covered?"
+    },
+    {
+      "index": 72,
+      "label": "S11 — Discovery, circuit breakers, distributed tracing, data...",
+      "narration_text": "Discovery, circuit breakers, distributed tracing, data isolation, contract versioning."
+    },
+    {
+      "index": 73,
+      "label": "S11 — If you got at least three, you're on track.",
+      "narration_text": "If you got at least three, you're on track."
+    },
+    {
+      "index": 74,
+      "label": "S12 — Myth-bust",
+      "narration_text": "Microservices are NOT always better. The myth says: Netflix did it, Amazon did it, so should you."
+    },
+    {
+      "index": 75,
+      "label": "S12 — Reality: a 50-page menu is only a problem when twenty...",
+      "narration_text": "Reality: a 50-page menu is only a problem when twenty chefs keep bumping into each other. Team of three? A monolith is faster to build, easier to debug, simpler to deploy."
+    },
+    {
+      "index": 76,
+      "label": "S12 — Rule of thumb: if your monolith doesn't hurt yet,...",
+      "narration_text": "Rule of thumb: if your monolith doesn't hurt yet, don't split it. Pain first, refactor second."
+    },
+    {
+      "index": 77,
+      "label": "S12 — Microservices solve organization problems, not code...",
+      "narration_text": "Microservices solve organization problems, not code problems."
+    },
+    {
+      "index": 78,
+      "label": "S13 — Myth-bust (continued)",
+      "narration_text": "When to start, split, or tread carefully. Start with a monolith when your team is small."
+    },
+    {
+      "index": 79,
+      "label": "S13 — Small team — under eight people.",
+      "narration_text": "Small team — under eight people."
+    },
+    {
+      "index": 80,
+      "label": "S13 — One domain, one bounded context.",
+      "narration_text": "One domain, one bounded context."
+    },
+    {
+      "index": 81,
+      "label": "S13 — Still exploring the problem and don't know the...",
+      "narration_text": "Still exploring the problem and don't know the boundaries yet."
+    },
+    {
+      "index": 82,
+      "label": "S13 — Split when you hit deploy bottlenecks, team...",
+      "narration_text": "Split when you hit deploy bottlenecks, team communication overhead, or independent scaling needs."
+    },
+    {
+      "index": 83,
+      "label": "S13 — And never forget: network calls replace function...",
+      "narration_text": "And never forget: network calls replace function calls, data is now distributed, and debugging is ten times harder."
+    },
+    {
+      "index": 84,
+      "label": "S14 — Before the cheat sheet —",
+      "narration_text": "Before the cheat sheet — can you map the festival to the software?"
+    },
+    {
+      "index": 85,
+      "label": "S14 — If you can explain each analogy row to a friend, you...",
+      "narration_text": "If you can explain each analogy row to a friend, you own this topic."
+    },
+    {
+      "index": 86,
+      "label": "S14 — Decoder ring coming up next.",
+      "narration_text": "Decoder ring coming up next."
+    },
+    {
+      "index": 87,
+      "label": "S15 — Cheat sheet",
+      "narration_text": "The decoder ring. Festival concept on the left, software term on the right."
+    },
+    {
+      "index": 88,
+      "label": "S15 — Mega restaurant with a 50-page menu — that's the...",
+      "narration_text": "Mega restaurant with a 50-page menu — that's the monolith."
+    },
+    {
+      "index": 89,
+      "label": "S15 — One truck per cuisine — that's a microservice.",
+      "narration_text": "One truck per cuisine — that's a microservice."
+    },
+    {
+      "index": 90,
+      "label": "S15 — Each truck has its own kitchen — independent...",
+      "narration_text": "Each truck has its own kitchen — independent deployment."
+    },
+    {
+      "index": 91,
+      "label": "S15 — The order window, yell and wait — synchronous API,...",
+      "narration_text": "The order window, yell and wait — synchronous API, REST or gRPC."
+    },
+    {
+      "index": 92,
+      "label": "S16 — Cheat sheet (continued)",
+      "narration_text": "Four more rows — same pattern, festival on the left, software on the right."
+    },
+    {
+      "index": 93,
+      "label": "S16 — The ticket pass, slide and serve — async messaging,...",
+      "narration_text": "The ticket pass, slide and serve — async messaging, Kafka or RabbitMQ."
+    },
+    {
+      "index": 94,
+      "label": "S16 — The festival organizer — service mesh or API gateway.",
+      "narration_text": "The festival organizer — service mesh or API gateway."
+    },
+    {
+      "index": 95,
+      "label": "S16 — Pulling up a second taco truck — independent...",
+      "narration_text": "Pulling up a second taco truck — independent horizontal scaling."
+    },
+    {
+      "index": 96,
+      "label": "S16 — Each truck has its own ingredients — database per...",
+      "narration_text": "Each truck has its own ingredients — database per service."
+    },
+    {
+      "index": 97,
+      "label": "S17 — Bonus",
+      "narration_text": "The migration journey. The Mega Restaurant doesn't become a festival overnight. Step one: you start as a monolith."
+    },
+    {
+      "index": 98,
+      "label": "S17 — Step two: extract a service. Pull out the...",
+      "narration_text": "Step two: extract a service. Pull out the highest-traffic domain first."
+    },
+    {
+      "index": 99,
+      "label": "S17 — Step three: add an API gateway. Single entry point...",
+      "narration_text": "Step three: add an API gateway. Single entry point that routes requests to the right service."
+    },
+    {
+      "index": 100,
+      "label": "S17 — Step four: service mesh. Sidecar proxies handle...",
+      "narration_text": "Step four: service mesh. Sidecar proxies handle discovery, retries, and tracing automatically."
+    },
+    {
+      "index": 101,
+      "label": "S17 — The Strangler Fig pattern — don't rewrite. Extract one...",
+      "narration_text": "The Strangler Fig pattern — don't rewrite. Extract one service at a time, route traffic through the gateway. Some domains may stay in the monolith permanently, and that's fine."
+    },
+    {
+      "index": 102,
+      "label": "S17 — The restaurant didn't close — it became the festival,...",
+      "narration_text": "The restaurant didn't close — it became the festival, one truck at a time."
+    },
+    {
+      "index": 103,
+      "label": "S18 — Have you worked on a system",
+      "narration_text": "Comment challenge: have you worked on a system that broke after splitting into microservices? Tell us what broke and how long it took to fix."
+    },
+    {
+      "index": 104,
+      "label": "S18 — Three numbers to remember: one truck, one cuisine —...",
+      "narration_text": "Three numbers to remember: one truck, one cuisine — that's the principle. Two ways to talk — sync and async. Zero shared kitchens — isolation is the point."
+    },
+    {
+      "index": 105,
+      "label": "S18 — One truck per cuisine. Own kitchen. Own ingredients....",
+      "narration_text": "One truck per cuisine. Own kitchen. Own ingredients. Talk when you need to."
+    },
+    {
+      "index": 106,
+      "label": "S18 — Next video: Rate Limiting — Turnstile.",
+      "narration_text": "Next video: Rate Limiting — Turnstile."
+    },
+    {
+      "index": 107,
+      "label": "S18 — Like if you learned something. Share with your team....",
+      "narration_text": "Like if you learned something. Share with your team. Subscribe for video eleven."
+    },
+    {
+      "index": 108,
+      "label": "S18 — System Design Explained — Video 10 of 50.",
+      "narration_text": "System Design Explained — Video 10 of 50."
+    }
+  ]
+}

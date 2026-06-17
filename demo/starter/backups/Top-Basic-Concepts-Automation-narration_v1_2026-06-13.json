@@ -1,0 +1,871 @@
+{
+  "title": "Top Basic Concepts Explained for Automation",
+  "subtitle": "A 100% conceptual, slide-only course — the logic of automation, not the buttons.",
+  "format_note": "One entry per exported frame (base slide + each v-click), 0-based, matching `slidev export --with-clicks` order. 'frame' marks whether the entry is a base slide or a v-click reveal (v1, v2…). 'visual' is the on-screen visual direction for that frame. 'delivery' carries pacing/tone markers for the narrator. 'narration_text' is the exact voice-over. 'pause_point: true' marks a rhetorical question the narrator holds on.",
+  "pacing": {
+    "words_per_minute": 150,
+    "target_runtime_minutes": 60,
+    "target_total_words": 9000,
+    "modules": 4
+  },
+  "delivery_legend": "Markers like [Pacing: Slow, deliberate] and [Tone: Conversational] tell the narrator HOW to speak the line. Honor the pauses — the silence after a pause_point is part of the teaching.",
+  "frames": [
+
+    {
+      "index": 0,
+      "module": 0,
+      "section": "Cold Open",
+      "frame": "base",
+      "visual": "Black slide. A single cursor blinks. Then, one by one, tiny labels fade in around the edges — 'invoice paid → receipt filed', 'form submitted → Slack pings', 'new sale → spreadsheet updates' — quietly, with no human anywhere on screen.",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Quietly confident, almost a whisper]",
+      "narration_text": "Right now, while you're watching this, thousands of tasks are being done — and nobody is doing them. An invoice gets paid, and a receipt files itself. Someone fills out a form, and a message appears in a team's chat. A sale happens, and a spreadsheet updates on its own. No clicking. No copy-paste. No human in the loop. This is automation — and by the end of this hour, you won't just use it. You'll understand exactly how it thinks."
+    },
+    {
+      "index": 1,
+      "module": 0,
+      "section": "Cold Open",
+      "frame": "v1",
+      "visual": "All the floating labels suddenly connect with thin glowing lines into one neat flowchart shape — chaos resolving into a clean diagram.",
+      "delivery": "[Tone: Conversational, leaning in]",
+      "narration_text": "Here's the secret almost nobody tells you when they teach this stuff. Automation isn't about a tool. It's not about n8n, or Zapier, or Make, or writing code. Those are just brands of the same idea. Underneath every single one of them is a way of thinking — a logic — and once you can see that logic, you can build automations anywhere, in anything, for the rest of your life."
+    },
+    {
+      "index": 2,
+      "module": 0,
+      "section": "Cold Open — Promise",
+      "frame": "base",
+      "visual": "Title card builds kinetically: 'Top Basic Concepts Explained for Automation'. Four faint numbered tiles wait underneath.",
+      "delivery": "[Pacing: Medium] [Tone: Warm, welcoming]",
+      "narration_text": "So that's the promise of this course. No screen recordings. No 'click the blue button in the top right.' We are going to teach you the concepts — the mental model — that sits behind every automation platform on earth. Learn it once here, and the buttons in any tool will suddenly make sense. Let me show you the four ideas we'll build, one on top of the other."
+    },
+    {
+      "index": 3,
+      "module": 0,
+      "section": "Agenda",
+      "frame": "v1",
+      "visual": "Tile 1 lights up: 'The Anatomy of a Workflow — Flowcharts & Logic'. A small flowchart icon.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "Module one: the anatomy of a workflow. This is the skeleton. Triggers, actions, if-this-then-that decisions, and loops. Master this and you can describe almost any process as a diagram."
+    },
+    {
+      "index": 4,
+      "module": 0,
+      "section": "Agenda",
+      "frame": "v2",
+      "visual": "Tile 2 lights up: 'How Software Talks — API Logic'. A waiter/tray icon.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "Module two: how software talks. How two completely separate systems — your email, your store, your calendar — pass information back and forth across the internet, without you writing a single line of code."
+    },
+    {
+      "index": 5,
+      "module": 0,
+      "section": "Agenda",
+      "frame": "v3",
+      "visual": "Tile 3 lights up but stays slightly blurred with a small 🔒 lock badge. 'The Power of Instant Data — Webhooks'.",
+      "delivery": "[Tone: Teasing, building curiosity]",
+      "narration_text": "Module three: the power of instant data — webhooks. This is the one that makes automations feel like magic — things happening the instant they happen, with zero delay. I'm going to keep this one locked for now, because it only makes sense after module two. Stick around — module three is where it clicks."
+    },
+    {
+      "index": 6,
+      "module": 0,
+      "section": "Agenda",
+      "frame": "v4",
+      "visual": "Tile 4 lights up: 'Controlling the Flow — Data Routing'. A splitting-arrow icon.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "And module four: controlling the flow. Once data is moving, how do you steer it? How do you split one thing into two, filter out what you don't want, reshape it, and send each piece exactly where it belongs. That's the part that turns a toy into a real, useful system."
+    },
+    {
+      "index": 7,
+      "module": 0,
+      "section": "Agenda — transition",
+      "frame": "v5",
+      "visual": "The four tiles connect into a single horizontal pipeline. Camera pushes toward tile 1.",
+      "delivery": "[Pacing: Slow] [Tone: Inviting]",
+      "narration_text": "Four modules. Each one builds on the last. No prior experience needed — if you can describe how you make a cup of coffee, you already think in workflows. Let's start there."
+    },
+
+    {
+      "index": 8,
+      "module": 1,
+      "section": "M1 — Title",
+      "frame": "base",
+      "visual": "Module title slide: 'Module 1 — The Anatomy of a Workflow'. Subtitle: 'Flowcharts & Logic'. A blank flowchart canvas waits below.",
+      "delivery": "[Pacing: Medium] [Tone: Confident, fresh start]",
+      "narration_text": "Module one. The anatomy of a workflow. Before we touch triggers or logic or any fancy word, I want to give you the single most important idea in all of automation, and it's almost embarrassingly simple. Every automation — every single one, no matter how complex — is just a recipe. A list of steps that happen in order. That's it. If you can write a recipe, you can build an automation."
+    },
+    {
+      "index": 9,
+      "module": 1,
+      "section": "M1 — Workflow defined",
+      "frame": "v1",
+      "visual": "An assembly-line conveyor belt draws itself across the slide. An empty box rides in from the left.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "I want you to picture a factory assembly line. A raw thing comes in one end — let's say an empty cardboard box — and as it rides down the belt, station after station does one small job to it. One station folds it. The next fills it. The next tapes it shut. The next slaps on a label. Out the other end comes a finished, shipped package. A workflow is exactly that belt — and the thing riding the belt is your data."
+    },
+    {
+      "index": 10,
+      "module": 1,
+      "section": "M1 — Workflow defined",
+      "frame": "v2",
+      "visual": "Four stations appear over the belt, each a labeled circle: Fold → Fill → Seal → Label. The box transforms as it passes each.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "Notice three things about this belt, because they're true of every workflow you'll ever build. One — the steps happen in an order; you can't tape the box before you fill it. Two — each station does one clear job. And three — the thing being worked on changes as it moves. It arrives empty and leaves finished. Hold onto that picture. We're just going to give the stations their real names."
+    },
+    {
+      "index": 11,
+      "module": 1,
+      "section": "M1 — Process mapping",
+      "frame": "base",
+      "visual": "Slide title: 'Step Zero: Map It First'. A messy human note ('I do the thing then I email them then I save it somewhere…') sits on the left.",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: A little serious — this is the lesson people skip]",
+      "narration_text": "But here's the step almost every beginner skips, and it's the one that separates people whose automations work from people whose automations break. Before you build anything, you map it. Process mapping just means writing down — in plain language, like a human — every step that currently happens, in order, including the messy parts. You are not allowed to automate a process you can't describe. If you can't say it in words, a machine certainly can't do it."
+    },
+    {
+      "index": 12,
+      "module": 1,
+      "section": "M1 — Process mapping",
+      "frame": "v1",
+      "visual": "The messy note resolves into a clean numbered list: 1. New order arrives 2. Check if it's over $100 3. If yes, flag for review 4. Save to spreadsheet 5. Email the customer.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "Watch what happens when we tidy that up. 'New order arrives.' 'Check if it's over a hundred dollars.' 'If it is, flag it for review.' 'Save it to the spreadsheet.' 'Email the customer.' Five plain sentences. We haven't opened a single tool. But look — we've already discovered there's a decision hiding in there, in step two. Mapping doesn't just prepare the build. It reveals the build."
+    },
+    {
+      "index": 13,
+      "module": 1,
+      "section": "M1 — Process mapping",
+      "frame": "v2",
+      "visual": "A bold pull-quote slides in over a dimmed background: 'Automate a bad process and you get a faster bad process.'",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Punchy]",
+      "narration_text": "And let me hand you the one warning that'll save you the most pain. Automating a broken process doesn't fix it — it just breaks things faster, and now nobody's watching. So map honestly. If a step is messy in real life, write the mess down. We'll clean it up on purpose, not by accident."
+    },
+    {
+      "index": 14,
+      "module": 1,
+      "section": "M1 — Trigger vs Action",
+      "frame": "base",
+      "visual": "Slide splits in two. Left half labeled 'TRIGGER' with a single domino standing upright. Right half labeled 'ACTIONS' with a row of dominoes waiting.",
+      "delivery": "[Pacing: Medium] [Tone: Building energy]",
+      "narration_text": "Now the two words you'll hear more than any others: trigger, and action. And the cleanest way to feel the difference is a row of dominoes. Every workflow has exactly one first domino — the one you tip over to start the whole chain. That first domino is the trigger. Everything that falls afterward, one knocking into the next? Those are your actions."
+    },
+    {
+      "index": 15,
+      "module": 1,
+      "section": "M1 — Trigger",
+      "frame": "v1",
+      "visual": "A finger taps the first domino. It begins to tip. The word 'WHEN…' appears above it.",
+      "delivery": "[Tone: Conversational, emphatic on 'when']",
+      "narration_text": "Here's the trick for spotting a trigger every time. A trigger always starts with the word 'when.' WHEN a new email arrives. WHEN someone fills out my form. WHEN it's nine a.m. on a Monday. WHEN a payment clears. The trigger is the event in the world that wakes your automation up. Before the trigger fires, your workflow is asleep, costing nothing, doing nothing — just waiting for its 'when.'"
+    },
+    {
+      "index": 16,
+      "module": 1,
+      "section": "M1 — Trigger types",
+      "frame": "v2",
+      "visual": "Three trigger 'flavors' fan out as cards: ⏰ 'Scheduled (every day at 9am)', 📥 'Event (new row, new email)', ✋ 'Manual (you press go)'.",
+      "delivery": "[Tone: Informative, brisk]",
+      "narration_text": "Triggers come in three flavors, and that's the whole list. Scheduled — it fires on a clock, like every morning at nine, or the first of every month. Event-based — it fires because something happened, a new email, a new sale, a new file. And manual — it fires because a human pressed go. That's it. Clock, event, or button. Every automation on earth starts one of those three ways."
+    },
+    {
+      "index": 17,
+      "module": 1,
+      "section": "M1 — Action",
+      "frame": "v3",
+      "visual": "The rest of the dominoes fall in sequence, each labeled with a verb: 'Create', 'Send', 'Update', 'Save'.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "And actions? If a trigger is a 'when,' an action is a 'do.' DO create a record. DO send the email. DO update the spreadsheet. DO post the message. Actions are the work — the verbs of your workflow. And here's the beautiful part: the output of one action becomes the input of the next, just like each domino's fall is what tips the one after it. The order is the logic."
+    },
+    {
+      "index": 18,
+      "module": 1,
+      "section": "M1 — Trigger/Action recap",
+      "frame": "v4",
+      "visual": "Clean summary bar: 'TRIGGER = the WHEN (one per workflow) · ACTION = the DO (as many as you need)'.",
+      "delivery": "[Pacing: Slow] [Tone: Locking it in]",
+      "narration_text": "So lock this in, because it's the grammar of everything ahead. One trigger — the when. Many actions — the dos. Quick gut check before we move on: 'every time someone subscribes to my newsletter, add them to my mailing list and send a welcome email.' Pause for half a second — which part is the trigger, and which parts are the actions?"
+    },
+    {
+      "index": 19,
+      "module": 1,
+      "section": "M1 — POE pause",
+      "frame": "v5",
+      "visual": "The sentence highlights: 'every time someone subscribes' glows as TRIGGER; 'add them' and 'send a welcome email' glow as two ACTIONS.",
+      "delivery": "[Tone: Reassuring payoff] [Pause: brief]",
+      "pause_point": true,
+      "narration_text": "'Every time someone subscribes' — that's your when, your trigger. And there are two dos hiding in there: add them to the list, and send the welcome email. Two actions. If you saw that, you've already got the skeleton of automation. Now let's give that skeleton a brain."
+    },
+    {
+      "index": 20,
+      "module": 1,
+      "section": "M1 — Logic gates",
+      "frame": "base",
+      "visual": "A straight road appears, then forks into two. A signpost reads 'IF…?' with arrows: left 'TRUE / YES', right 'FALSE / NO'.",
+      "delivery": "[Pacing: Medium] [Tone: Conversational]",
+      "narration_text": "So far our workflow is a straight line — step, step, step. But real life has decisions. Sometimes you want one thing to happen, and sometimes another. This is where we add a brain, and the tool is the simplest, most powerful idea in all of logic: the if-then. Picture a road that forks. You arrive at a signpost that asks one question, and the answer can only ever be one of two things: yes, or no. True, or false."
+    },
+    {
+      "index": 21,
+      "module": 1,
+      "section": "M1 — If/Then mechanics",
+      "frame": "v1",
+      "visual": "Signpost fills in: 'IF order total > $100'. Left road labeled 'THEN flag for manager'. Right road labeled 'ELSE process normally'.",
+      "delivery": "[Tone: Conversational, clear]",
+      "narration_text": "Let's make it real. IF the order total is greater than a hundred dollars… THEN send it to a manager for review. Otherwise — and that 'otherwise' has a name, it's called the ELSE — just process it normally. That's a logic gate. It asks one yes-or-no question and sends your data down one of two roads. The data doesn't get to take both. It commits to a path."
+    },
+    {
+      "index": 22,
+      "module": 1,
+      "section": "M1 — Boolean",
+      "frame": "v2",
+      "visual": "A light switch graphic: ON = TRUE, OFF = FALSE. Beside it: 'A condition is just a question that can only answer YES or NO.'",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Teaching a key idea]",
+      "narration_text": "And here's the thing computers genuinely cannot do — they can't handle 'maybe.' Every condition you ever write has to boil down to a clean yes or no. True or false. A light switch — on or off, never halfway. So 'is this a big order?' is too fuzzy for a machine. But 'is the total greater than a hundred?' — that has exactly one answer every time. The skill of building good logic is turning your fuzzy human questions into crisp yes-or-no ones."
+    },
+    {
+      "index": 23,
+      "module": 1,
+      "section": "M1 — Comparisons",
+      "frame": "v3",
+      "visual": "A small reference panel of comparison phrasings: 'is equal to', 'is greater than', 'is less than', 'contains', 'is empty', 'is before/after (date)'.",
+      "delivery": "[Tone: Brisk, helpful]",
+      "narration_text": "And you build those yes-or-no questions out of a tiny vocabulary. Is this equal to that? Is this number bigger, or smaller? Does this text contain the word 'urgent'? Is this field empty? Is this date before that one? That short list of comparisons is the entire toolkit. String a couple together and you can ask almost any question about your data."
+    },
+    {
+      "index": 24,
+      "module": 1,
+      "section": "M1 — AND / OR",
+      "frame": "base",
+      "visual": "Two stacked conditions. First panel: 'IF country = US AND order > $100' (both must glow green). Second panel: 'IF urgent OR from VIP' (either glows green).",
+      "delivery": "[Pacing: Medium] [Tone: Conversational]",
+      "narration_text": "Now, what if one question isn't enough? That's where two little words multiply your power: AND, and OR. They feel obvious, but mixing them up is the number-one source of automations that 'work but do the wrong thing.' With AND, every condition has to be true. Ship free only IF the customer is in the US AND the order is over a hundred. Both, or nothing. AND is strict. AND is picky."
+    },
+    {
+      "index": 25,
+      "module": 1,
+      "section": "M1 — AND / OR",
+      "frame": "v1",
+      "visual": "The OR panel highlights: either 'urgent' OR 'from VIP' lighting up is enough to pass.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "OR is the generous one. Just one condition needs to be true. Alert me IF the email is marked urgent, OR it's from a VIP customer. Either one trips the alarm. So a quick mental rule you can keep forever: AND narrows things down — it's a filter that gets stricter with every condition you add. OR opens things up — it's a net that catches more with every condition you add. Same words you've used your whole life. The machine just takes them literally."
+    },
+    {
+      "index": 26,
+      "module": 1,
+      "section": "M1 — Decision trees",
+      "frame": "base",
+      "visual": "A single fork becomes two forks becomes four — a branching tree growing downward, each branch a labeled outcome (e.g. 'Refund', 'Escalate', 'Auto-reply', 'Ignore').",
+      "delivery": "[Pacing: Medium] [Tone: Building]",
+      "narration_text": "Now watch what happens when we stack these decisions. One if-then gives you two paths. But put a second decision on each of those paths, and you've got four outcomes. A third, and you've got eight. This branching shape has a name — a decision tree — and it's how a workflow handles real-world complexity without ever getting confused. Each branch asks one simple yes-or-no question. The complexity is an illusion; it's just simple questions, stacked."
+    },
+    {
+      "index": 27,
+      "module": 1,
+      "section": "M1 — Decision trees",
+      "frame": "v1",
+      "visual": "Animated path: an incoming support email travels down the tree — 'Is it a complaint?' yes → 'Is the customer a VIP?' yes → lands on 'Escalate to human, immediately'. The taken path glows.",
+      "delivery": "[Tone: Storytelling, tracing the path]",
+      "narration_text": "Let's walk one customer down the tree. A support email arrives. First question: is this a complaint? Yes. Down the left branch. Next question: is this a VIP customer? Yes. Down the left branch again. And it lands here — escalate to a human, right now. A different email — a happy thank-you note from a brand-new customer — would've walked a completely different path and landed somewhere else entirely. Same tree. Same simple questions. Totally different destinations. That's a decision tree doing the thinking a person used to do by hand."
+    },
+    {
+      "index": 28,
+      "module": 1,
+      "section": "M1 — Decision trees caution",
+      "frame": "v2",
+      "visual": "A reminder card: 'Every branch needs a destination. Don't leave a path with nowhere to go.'",
+      "delivery": "[Tone: Practical, slightly cautionary]",
+      "narration_text": "One pro tip while we're here, because it bites everyone eventually. Every branch needs somewhere to go — including the branches you don't care about. If your tree only handles 'yes, it's a complaint' but never says what to do when the answer is no, that data hits a dead end and just… vanishes. Always answer the question, 'and what happens otherwise?' A good decision tree has no dead ends."
+    },
+    {
+      "index": 29,
+      "module": 1,
+      "section": "M1 — Loops",
+      "frame": "base",
+      "visual": "A stack of 50 identical envelopes on the left. A circular arrow (the loop) picks up ONE envelope, processes it, drops it on the 'done' pile, and curves back for the next.",
+      "delivery": "[Pacing: Medium] [Tone: Conversational]",
+      "narration_text": "Last piece of the skeleton, and it's the one that does the heavy lifting: the loop. Here's the problem it solves. Imagine you've got fifty new sign-ups to welcome. You don't want to build fifty identical workflows. You want to build the welcome once, and run it fifty times. A loop is just the instruction: 'for each item in this pile, do the same thing, then come back for the next one.' Pick up one envelope, stamp it, set it down, reach for the next. Over and over, until the pile is empty."
+    },
+    {
+      "index": 30,
+      "module": 1,
+      "section": "M1 — Loops",
+      "frame": "v1",
+      "visual": "The loop runs visibly: envelope 1 → done, envelope 2 → done, a counter ticks '1… 2… 3…' while the pile shrinks.",
+      "delivery": "[Tone: Conversational, rhythmic]",
+      "narration_text": "And the magic word automation people use for this is 'for each.' For EACH new subscriber, send a welcome. For EACH row in the spreadsheet, check the price. For EACH unread email, file it in a folder. The loop doesn't care if the pile has three items or three million — it patiently does them one at a time. You wrote the instruction once. The loop supplies the patience."
+    },
+    {
+      "index": 31,
+      "module": 1,
+      "section": "M1 — Loop danger",
+      "frame": "v2",
+      "visual": "A loop arrow with NO exit — it just spins faster and faster, the slide edges starting to vibrate. A red label: 'Infinite loop: no way out.'",
+      "delivery": "[Pacing: Slow then quickening] [Tone: A playful warning]",
+      "narration_text": "But loops come with one famous trap, and I'd be doing you a disservice not to name it. Every loop needs a way to STOP. If you tell it 'keep going' but never say 'until the pile is empty,' it'll just spin forever — that's the dreaded infinite loop, and it's how people accidentally send themselves ten thousand emails at three in the morning. The fix is simple: every loop needs a finish line. A pile that runs out, a counter that maxes out, a condition that eventually turns false. Always give your loop a door."
+    },
+    {
+      "index": 32,
+      "module": 1,
+      "section": "M1 — Module recap",
+      "frame": "base",
+      "visual": "Cheat-sheet slide: a clean two-column decoder. TRIGGER=the WHEN · ACTION=the DO · IF/THEN=the fork · AND/OR=strict/generous · DECISION TREE=stacked forks · LOOP=for each, with a door. 'Pause and screenshot.'",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Satisfied, summarizing]",
+      "narration_text": "And that's the entire anatomy of a workflow — pause and screenshot this one, it's your map for everything ahead. A trigger is the when. Actions are the dos. An if-then is a fork in the road that only answers yes or no. AND is strict, OR is generous. Stack those forks and you get a decision tree. And a loop does the same thing to every item in a pile — as long as you give it a door to leave by. That's the skeleton. Now — here's the question that opens the whole next module."
+    },
+    {
+      "index": 33,
+      "module": 1,
+      "section": "M1 → M2 bridge",
+      "frame": "v1",
+      "visual": "Two app logos (e.g. a store and an email tool) sit on opposite cliffs with a canyon between them. A dotted line waits to be drawn across.",
+      "delivery": "[Tone: Curious, setting up the next module]",
+      "pause_point": true,
+      "narration_text": "We've been talking as if all our actions live in one place. But they don't, do they? Your store is one company. Your email tool is another. Your spreadsheet is a third. They're built by different people, running on different computers, that have never met. So how on earth does 'a new sale in the store' reach out and 'add a row to a spreadsheet' somewhere else entirely? How do two total strangers pass a note across the internet? That's module two."
+    },
+
+    {
+      "index": 34,
+      "module": 2,
+      "section": "M2 — Title",
+      "frame": "base",
+      "visual": "Module title: 'Module 2 — How Software Talks'. Subtitle: 'API Logic'. Two app icons with a glowing connection forming between them.",
+      "delivery": "[Pacing: Medium] [Tone: Confident]",
+      "narration_text": "Module two. How software talks. This is the concept that, once it clicks, makes the whole internet stop feeling like magic and start feeling like plumbing — in the best possible way. The word is API. You've heard it. It sounds technical and scary. It is neither. By the end of this module you'll have a picture in your head so simple you'll wonder why anyone ever made it confusing. And the picture is a restaurant."
+    },
+    {
+      "index": 35,
+      "module": 2,
+      "section": "M2 — The problem",
+      "frame": "v1",
+      "visual": "Two buildings labeled 'Your App' and 'Their Server' with a brick wall between them. A question mark hangs over the wall.",
+      "delivery": "[Tone: Conversational, posing the problem]",
+      "narration_text": "First, the problem we're solving. Picture two separate companies. Your weather app, on your phone. And a giant weather service, on a computer somewhere in another country. Your app does not have the weather. It doesn't know if it's raining. All the real information lives over there, behind a wall, on their computer. Your app needs to ask for it — politely, in a way they'll understand, and get an answer back. An API is the official, agreed-upon way to do exactly that."
+    },
+    {
+      "index": 36,
+      "module": 2,
+      "section": "M2 — Restaurant cast",
+      "frame": "base",
+      "visual": "A clean restaurant scene draws in. A table with a customer (labeled 'YOU = the app'). A waiter approaching (label pending). A kitchen door at the back (label pending).",
+      "delivery": "[Pacing: Slow] [Tone: Warm, storytelling]",
+      "narration_text": "So let's walk into a restaurant. You sit down at a table. In our story, you are the app — the one who wants something. You're hungry. You want food. But here's the rule the entire internet runs on, and I want you to really feel it: you are never, ever allowed to walk into the kitchen yourself."
+    },
+    {
+      "index": 37,
+      "module": 2,
+      "section": "M2 — The waiter = API",
+      "frame": "v1",
+      "visual": "The waiter lights up with a label: 'WAITER = the API'. A friendly arrow shows them moving between table and kitchen.",
+      "delivery": "[Tone: Conversational, a small reveal]",
+      "narration_text": "Instead, you have a waiter. And the waiter — this is the whole lesson — the waiter is the API. The waiter is the one allowed to go between your table and the kitchen. You tell the waiter what you want. The waiter carries your request back to the kitchen, and returns with your food. The waiter is the messenger, the middleman, the official channel. You talk to the waiter. Never the kitchen."
+    },
+    {
+      "index": 38,
+      "module": 2,
+      "section": "M2 — The kitchen = server",
+      "frame": "v2",
+      "visual": "The kitchen door lights up: 'KITCHEN = the server'. The door stays firmly CLOSED. Steam puffs out from the edges — work happening unseen.",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Slightly conspiratorial]",
+      "narration_text": "And behind that closed door is the kitchen — the server. The other company's computer, where the real work happens. And notice: the door is closed. You can't see the chef. You don't know the recipe. You have no idea how big the kitchen is or how many cooks are back there. And here's the genius — you don't need to. As long as the waiter keeps bringing you what you ordered, the kitchen could be rebuilt overnight and you'd never know. That hidden kitchen is why companies can completely change how their systems work without breaking your app."
+    },
+    {
+      "index": 39,
+      "module": 2,
+      "section": "M2 — The menu = docs",
+      "frame": "base",
+      "visual": "A menu card unfolds. Header: 'THE MENU = the documentation'. Line items styled like endpoints: 'Get current weather', 'Get 7-day forecast', 'Subscribe to alerts'.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "But you can't just ask the waiter for anything in the universe. The restaurant hands you a menu. And the menu is the documentation — the official list of everything you're actually allowed to order. Today's weather. The seven-day forecast. Sign me up for storm alerts. Each line on that menu is something the API can do for you. Programmers call each line an 'endpoint,' but you can just think 'menu item.'"
+    },
+    {
+      "index": 40,
+      "module": 2,
+      "section": "M2 — Menu constraint",
+      "frame": "v1",
+      "visual": "A customer points at a blank space below the menu; a gentle red 'X'. Caption: 'If it's not on the menu, you can't order it.'",
+      "delivery": "[Pacing: Slow] [Tone: Firm but friendly]",
+      "narration_text": "And this is crucial — if it's not on the menu, you cannot order it. You can't walk into a weather service and ask it for last night's football scores. That's not on its menu. The menu defines the entire relationship — everything that's possible, and by leaving things off, everything that's not. When you connect two tools in an automation, you're really just reading each one's menu and picking the items you need."
+    },
+    {
+      "index": 41,
+      "module": 2,
+      "section": "M2 — The request = order ticket",
+      "frame": "base",
+      "visual": "A handwritten order ticket appears: 'GET → current weather → for: Lahore'. The waiter takes it and walks toward the kitchen, a dashed line trailing.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "So you place your order. You don't vaguely gesture at your hunger — you give the waiter a precise ticket. 'Get me the current weather, for Lahore.' That ticket is called the request. It says exactly what you want and the details needed to make it. The waiter — the API — picks it up and carries it to the kitchen. And notice how specific it is. No guessing. The clearer the ticket, the better the order comes back."
+    },
+    {
+      "index": 42,
+      "module": 2,
+      "section": "M2 — The four methods intro",
+      "frame": "v1",
+      "visual": "Four blank order chips slide in, ready to be labeled: ▢ ▢ ▢ ▢.",
+      "delivery": "[Pacing: Medium] [Tone: Building, a little fun]",
+      "narration_text": "Now here's something that'll make you feel powerful. There are really only four kinds of things you ever say to a waiter. Four. And it turns out every app, every website, every automation in the world is built out of these same four requests, wearing different costumes. Let me introduce you to the only four verbs you need to know."
+    },
+    {
+      "index": 43,
+      "module": 2,
+      "section": "M2 — GET",
+      "frame": "v2",
+      "visual": "First chip flips: 'GET = read'. Icon of eyes looking at a menu. Caption: 'Just looking. Nothing changes.'",
+      "delivery": "[Tone: Conversational, clear]",
+      "narration_text": "Number one: GET. GET means 'show me — I just want to look.' What's on the menu? What's today's weather? What's in my account? GET is read-only. It's the polite customer who only wants to see, never to touch. Nothing in the kitchen changes when you GET something. You're just asking for information to be brought to you. The vast majority of what your phone does all day is GET, GET, GET — fetching things to show you."
+    },
+    {
+      "index": 44,
+      "module": 2,
+      "section": "M2 — POST",
+      "frame": "v3",
+      "visual": "Second chip flips: 'POST = create'. Icon of a new plate appearing. Caption: 'Make something new.'",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "Number two: POST. POST means 'I'd like to place an order — create something new.' Sign me up. Submit this form. Add this new customer. Post this comment. After a POST, something exists that didn't exist a moment ago — a new record, a new account, a new row. If GET is looking at the menu, POST is actually ordering the dish. Something new gets made."
+    },
+    {
+      "index": 45,
+      "module": 2,
+      "section": "M2 — PUT",
+      "frame": "v4",
+      "visual": "Third chip flips: 'PUT = update'. Icon of a plate being modified ('+ extra spicy'). Caption: 'Change something that already exists.'",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "Number three: PUT. PUT means 'change my existing order.' Actually, make that spicy. Update my shipping address. Change my email on file. The key word is 'existing' — PUT modifies something that's already there. You're not creating a brand-new account; you're editing the one you've got. Order placed, then changed. That's a PUT."
+    },
+    {
+      "index": 46,
+      "module": 2,
+      "section": "M2 — DELETE",
+      "frame": "v5",
+      "visual": "Fourth chip flips: 'DELETE = remove'. Icon of a plate being cleared away. Caption: 'Take it away.'",
+      "delivery": "[Tone: Conversational, wrapping the set]",
+      "narration_text": "And number four: DELETE. You can probably guess. 'Cancel my order. Take it away.' Remove this record. Delete my account. Unsubscribe me. DELETE makes something go away. And that's the entire menu of verbs. GET to read, POST to create, PUT to update, DELETE to remove. Read, create, update, remove. Honestly — every app you have ever touched is just those four sentences, repeated a billion times."
+    },
+    {
+      "index": 47,
+      "module": 2,
+      "section": "M2 — CRUD pause point",
+      "frame": "v6",
+      "visual": "A familiar action — 'Like a photo on social media' — sits in the center with four verb buttons around it. The viewer is invited to guess.",
+      "delivery": "[Tone: Playful, quizzing] [Pause: hold]",
+      "pause_point": true,
+      "narration_text": "Quick gut check — this is fun once it clicks. When you 'like' a photo on social media, which of the four is happening behind the scenes? You're not just looking, and you're not deleting… you're creating a brand-new little record that says 'this person liked this photo.' Take a second. Which verb?"
+    },
+    {
+      "index": 48,
+      "module": 2,
+      "section": "M2 — CRUD pause payoff",
+      "frame": "v7",
+      "visual": "The 'POST = create' button glows green. A tiny 'like' record pops into existence.",
+      "delivery": "[Tone: Reassuring payoff]",
+      "narration_text": "It's a POST. You created a new 'like.' And when you un-like it? That's a DELETE — you removed it. See how the costume changes but the four verbs underneath never do? Once you start seeing the GET, POST, PUT, and DELETE behind ordinary buttons, you can't un-see it. You're reading the internet now."
+    },
+    {
+      "index": 49,
+      "module": 2,
+      "section": "M2 — The response = dish + receipt",
+      "frame": "base",
+      "visual": "The waiter returns from the kitchen carrying a plate (the data) and a small receipt slip. Label: 'RESPONSE = what comes back'.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "So your request goes in. A moment later the waiter comes back — and what they bring is called the response. Two parts to it. First, the dish itself: the actual information you asked for — the weather data, the customer record, the confirmation. And second, a little receipt, which we'll get to. The whole round trip — request goes to the kitchen, response comes back to your table — is the single most common event on the entire internet. It happens billions of times a second."
+    },
+    {
+      "index": 50,
+      "module": 2,
+      "section": "M2 — The response format",
+      "frame": "v1",
+      "visual": "The dish resolves into clean labeled tags (NOT raw code): [ temperature: 31 ] [ sky: clear ] [ city: Lahore ]. Styled as neat luggage tags.",
+      "delivery": "[Tone: Conversational, reassuring]",
+      "narration_text": "And the response comes back in a tidy, labeled format that every app on earth knows how to read. Don't worry about what it's called yet — we have a whole module on it. For now, just picture neat little labeled tags. Temperature: thirty-one. Sky: clear. City: Lahore. Each fact has a label and a value, like luggage tags. Your weather app reads the 'sky: clear' tag and paints a sunny icon. Clean, labeled, predictable. That's how the kitchen always plates its food."
+    },
+    {
+      "index": 51,
+      "module": 2,
+      "section": "M2 — Authentication",
+      "frame": "base",
+      "visual": "A doorman at the restaurant entrance checks a membership card before letting the customer in. Label: 'API KEY = your membership card'.",
+      "delivery": "[Pacing: Medium] [Tone: Conversational, a touch serious]",
+      "narration_text": "Now — most good restaurants don't let total strangers walk in and start ordering. There's a doorman. And to get past him, you show a membership card. In API world, that card is called an API key. It's a long secret string of characters, and you present it with every single order. The doorman checks it every time and asks three questions: who are you, what are you allowed to order, and whose bill does this go on?"
+    },
+    {
+      "index": 52,
+      "module": 2,
+      "section": "M2 — Authentication warning",
+      "frame": "v1",
+      "visual": "A stranger holds a stolen card; an alarm icon. Caption: 'Never share your key. Anyone holding it orders in your name — on your bill.'",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Serious — this is a real-world warning]",
+      "narration_text": "Which is exactly why you guard that key with your life. Anyone who gets hold of it can walk in, order anything, in your name, and stick you with the bill. When you connect a tool in an automation and it asks you to 'paste your API key,' this is what's happening — you're handing the new tool a copy of your membership card so it can order on your behalf. Treat those keys like passwords. Because that's exactly what they are."
+    },
+    {
+      "index": 53,
+      "module": 2,
+      "section": "M2 — Status codes intro",
+      "frame": "base",
+      "visual": "The little receipt from earlier zooms in. A big number is printed on it: '200'. Label: 'STATUS CODE = how the order went'.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "Remember that little receipt the waiter handed back with your dish? On it is a number — and that number tells you, at a glance, how the order went. It's called a status code, and you've actually seen these your whole life without knowing their names. There are dozens, but you only ever need a handful. Let me give you the five that cover almost everything."
+    },
+    {
+      "index": 54,
+      "module": 2,
+      "section": "M2 — Status 200",
+      "frame": "v1",
+      "visual": "Receipt reads '200 ✓'. Green check. Caption: 'Here's your dish. All good.'",
+      "delivery": "[Tone: Upbeat, brisk]",
+      "narration_text": "Two hundred. Everything's fine — here's exactly what you ordered. When an automation runs smoothly and quietly, it's because the waiter keeps coming back with two hundreds. Two hundred is the sound of success."
+    },
+    {
+      "index": 55,
+      "module": 2,
+      "section": "M2 — Status 404",
+      "frame": "v2",
+      "visual": "Receipt reads '404'. Caption: 'That's not on the menu.' (Everyone recognizes this one.)",
+      "delivery": "[Tone: Conversational, a knowing nod]",
+      "narration_text": "Four-oh-four. You've definitely seen this one on a broken web page. It means 'that's not on the menu' — you asked for something that doesn't exist. Wrong address, deleted page, a typo in what you asked for. The kitchen's saying, 'I have no idea what you're talking about.'"
+    },
+    {
+      "index": 56,
+      "module": 2,
+      "section": "M2 — Status 401",
+      "frame": "v3",
+      "visual": "Receipt reads '401'. The doorman blocks entry. Caption: 'Members only — your card didn't check out.'",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "Four-oh-one. Members only. Your membership card was missing, wrong, or expired. In automation, a four-oh-one almost always means your API key is bad or got revoked. The doorman just won't let you in. Nine times out of ten, when a connection 'suddenly stops working,' it's a four-oh-one — go check your key."
+    },
+    {
+      "index": 57,
+      "module": 2,
+      "section": "M2 — Status 429",
+      "frame": "v4",
+      "visual": "Receipt reads '429'. A frazzled waiter holds up a 'slow down' hand. Caption: 'Too many orders, too fast.'",
+      "delivery": "[Tone: Conversational, slightly amused]",
+      "narration_text": "Four-twenty-nine. Slow down — you're ordering too fast. Every restaurant has a limit on how many tickets it'll take from one table per minute, and APIs are the same; it's called rate limiting. If your automation suddenly fires a thousand requests in a second, the kitchen taps the brakes and says 'easy, one at a time.' Remember our loops from module one? This is why a good loop sometimes pauses between items — to stay under the limit."
+    },
+    {
+      "index": 58,
+      "module": 2,
+      "section": "M2 — Status 500",
+      "frame": "v5",
+      "visual": "Receipt reads '500'. A small kitchen-fire icon. Caption: 'The kitchen broke — not your fault.'",
+      "delivery": "[Pacing: Slow] [Tone: Reassuring]",
+      "narration_text": "And five hundred. The kitchen is on fire. Something broke on their end — not yours. This is the one beginners blame themselves for, and they shouldn't. A five hundred means your order was perfectly fine; the other company's server just had a meltdown. Nothing to fix on your side except, maybe, try again in a minute. Learn these five numbers and you can read almost any error any app ever throws at you."
+    },
+    {
+      "index": 59,
+      "module": 2,
+      "section": "M2 — Module recap",
+      "frame": "base",
+      "visual": "Cheat-sheet: the whole restaurant on one screen. WAITER=API · KITCHEN=server · MENU=docs/endpoints · TICKET=request · DISH+RECEIPT=response · CARD=API key · NUMBER=status code. 'Pause and screenshot.'",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Satisfied]",
+      "narration_text": "So there's the whole restaurant on one screen — screenshot this one too. The waiter is the API. The kitchen is the server, door closed, doing the real work. The menu is the documentation — what you're allowed to order. Your ticket is the request; the four verbs are get, post, put, delete. The dish and receipt are the response. Your membership card is the API key — guard it. And the number on the receipt is the status code. That's how every piece of software on earth talks to every other piece. But there's a catch with this whole setup — and fixing it is the most satisfying idea in the entire course."
+    },
+    {
+      "index": 60,
+      "module": 2,
+      "section": "M2 → M3 bridge",
+      "frame": "v1",
+      "visual": "The customer keeps tapping the waiter's arm: 'Is it ready? Is it ready? Is it ready?' — three thought bubbles stacking up. The 🔒 lock from the agenda reappears, now unlocking.",
+      "delivery": "[Tone: Curious, teeing up the locked module]",
+      "pause_point": true,
+      "narration_text": "Here's the catch. Every example so far had you asking first. You order, then you wait, then you get an answer. But what about things you can't predict? You don't know exactly when a customer will pay, or when an order will ship. So do you just… keep asking the waiter, every few seconds, 'is it ready yet? is it ready yet?' That sounds exhausting — and expensive. There's got to be a better way. Remember module three, the one I locked? It's time to unlock it."
+    },
+
+    {
+      "index": 61,
+      "module": 3,
+      "section": "M3 — Title",
+      "frame": "base",
+      "visual": "Module title: 'Module 3 — The Power of Instant Data'. Subtitle: 'Webhooks'. The 🔒 unlocks and falls away.",
+      "delivery": "[Pacing: Medium] [Tone: A little triumphant — the locked box opens]",
+      "narration_text": "Module three. The power of instant data — webhooks. This is the concept that takes your automations from 'eventually' to 'instantly,' and it's built on a single, beautiful flip of an idea you already understand. To feel why it matters, let me first show you the clumsy way everyone does it before they learn this — because honestly, the clumsy way is the obvious way, and that's exactly why it's a trap."
+    },
+    {
+      "index": 62,
+      "module": 3,
+      "section": "M3 — Polling setup",
+      "frame": "v1",
+      "visual": "A kid in the back seat of a car, speech bubble: 'Are we there yet?' A clock ticks. Bubble repeats: 'Are we there yet?' … 'Are we there yet?'",
+      "delivery": "[Tone: Conversational, a knowing smile]",
+      "narration_text": "Picture the most annoying sound in the world: a kid in the back seat of a car. 'Are we there yet? … Are we there yet? … Are we there yet?' Every thirty seconds, the same question. The answer is almost always 'no.' And every single 'no' was a complete waste of breath. That, right there, is a technique called polling — and it's how a huge number of automations check whether something has happened."
+    },
+    {
+      "index": 63,
+      "module": 3,
+      "section": "M3 — Polling defined",
+      "frame": "base",
+      "visual": "Left side of a split screen draws in. Header: 'POLLING'. Your app repeatedly fires GET requests at a server: 'Any new orders? → No.' 'Any new orders? → No.' 'Any new orders? → No.' A counter of wasted calls climbs.",
+      "delivery": "[Pacing: Medium] [Tone: Explaining patiently]",
+      "narration_text": "Here's polling in our restaurant terms. Your app walks up to the waiter every minute and asks, 'any new orders? any new orders? any new orders?' It's using a GET request — remember those — over and over, on a schedule. Most of the time the answer is 'nope, nothing new.' Your app shrugs, waits a minute, and asks again. It works. People build entire businesses on it. But look closely at what it actually costs."
+    },
+    {
+      "index": 64,
+      "module": 3,
+      "section": "M3 — Polling cost 1: waste",
+      "frame": "v1",
+      "visual": "The wasted-call counter is huge: '1,439 of 1,440 checks today returned NOTHING.' A pile of discarded 'No' tickets.",
+      "delivery": "[Tone: Conversational, building the case]",
+      "narration_text": "Cost number one: waste. If you check once a minute, that's fourteen hundred and forty checks a day. And on a quiet day, maybe one of them actually finds something new. The other fourteen hundred and thirty-nine? Pure wasted effort — you asked, the kitchen looked, and the answer was 'no.' You're paying — in computing power, in those rate limits we just learned about, sometimes in literal money per request — for thousands of pointless questions."
+    },
+    {
+      "index": 65,
+      "module": 3,
+      "section": "M3 — Polling cost 2: delay",
+      "frame": "v2",
+      "visual": "A timeline: an order arrives at 0:05, but the next poll isn't until 1:00. A red bar highlights the 55-second gap labeled 'DELAY'.",
+      "delivery": "[Pacing: Slow] [Tone: Pointing at the real problem]",
+      "narration_text": "And cost number two is even worse: delay. Say you check once a minute, and a sale happens five seconds after your last check. That sale just sits there, unnoticed, for fifty-five seconds, until your next question rolls around. Want it faster? Check every ten seconds — but now you've multiplied the waste by six. You're stuck in a miserable trade-off: ask more often and waste more, or waste less and find out later. Polling forces you to choose between fast and cheap. You can't have both."
+    },
+    {
+      "index": 66,
+      "module": 3,
+      "section": "M3 — Polling pause point",
+      "frame": "v3",
+      "visual": "A thinking-face prompt over the polling diagram: 'Before the reveal — what's the obvious fix?'",
+      "delivery": "[Tone: Inviting a guess] [Pause: hold]",
+      "pause_point": true,
+      "narration_text": "So pause for a second and predict the fix with me. If the problem is that you keep asking and the answer's usually no… what if you didn't have to ask at all? What if, instead of you constantly checking, the other side simply told you the moment something happened? Hold that thought — because that flip is the entire idea of a webhook."
+    },
+    {
+      "index": 67,
+      "module": 3,
+      "section": "M3 — Webhook reveal",
+      "frame": "base",
+      "visual": "Right side of the split screen draws in. Header: 'WEBHOOK'. The kid scenario flips: now the driver says 'I'll TELL you the second we arrive.' The kid relaxes, silent.",
+      "delivery": "[Pacing: Medium] [Tone: The big reveal — warm and satisfying]",
+      "narration_text": "Now imagine the parent in that car turns around and says, 'Stop asking. I promise — the moment we arrive, I will tell you.' And the kid goes quiet. No more questions. No more wasted breath. Just calm, until the one moment that matters, when the announcement comes: 'We're here!' That single promise — 'don't call me, I'll call you' — is a webhook. Instead of your app constantly asking, the other system makes you a promise to reach out the instant something happens."
+    },
+    {
+      "index": 68,
+      "module": 3,
+      "section": "M3 — Webhook as reverse API",
+      "frame": "v1",
+      "visual": "The request arrow from Module 2 (app → server) is shown faded. A new bold arrow points the OTHER way (server → app), labeled 'the direction flips'.",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Connecting the dots]",
+      "narration_text": "And here's why people call a webhook a 'reverse API.' In module two, you — the app — always started the conversation. You asked, the server answered. The arrow pointed from you, to them. A webhook flips that arrow completely around. Now the server starts the conversation. It reaches out and knocks on your app's door, unprompted, the instant the event happens. Same restaurant, same waiter — but now the kitchen comes to find YOU. That's the whole trick. The direction of who-calls-who is reversed."
+    },
+    {
+      "index": 69,
+      "module": 3,
+      "section": "M3 — Leave your number",
+      "frame": "v2",
+      "visual": "The customer hands the waiter a slip with a phone number / table number. Caption: 'You give them an address to call. (That address is the webhook URL.)'",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "But for the kitchen to come find you, it needs to know where you are. So one time — just once, at the start — you hand over your table number. In webhook terms, you give the other system a special address — a URL — and you say, 'whenever a new sale happens, send the details right here.' That address is your webhook. You set it up once, and from then on, you never have to ask again. The data comes to you, automatically, forever."
+    },
+    {
+      "index": 70,
+      "module": 3,
+      "section": "M3 — Webhook delivers data",
+      "frame": "v3",
+      "visual": "The instant a sale happens (a coin drops), the server immediately pushes a packet of labeled data to the app's address. Latency label: 'arrives in ~1 second'.",
+      "delivery": "[Tone: Conversational, energized]",
+      "narration_text": "And it gets better — the webhook doesn't just say 'hey, something happened.' It brings the details with it. The moment that sale clears, the server pushes a little package to your address: who bought, what they bought, how much they paid — all those neat labeled tags from module two, delivered straight to your door, about a second after it happened. No asking. No waiting. No waste. The event itself does the talking."
+    },
+    {
+      "index": 71,
+      "module": 3,
+      "section": "M3 — Side-by-side comparison",
+      "frame": "base",
+      "visual": "Full side-by-side scoreboard. POLLING column: 'You ask · constantly · mostly nothing · slow · wasteful.' WEBHOOK column: 'They tell you · once it happens · always something · instant · efficient.'",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Summarizing the showdown]",
+      "narration_text": "Let's put them head to head. Polling: YOU do the asking, constantly, and most of the time there's nothing there — it's slow and it's wasteful. Webhooks: THEY do the telling, only when something actually happens — so it's instant, and there's zero waste. Every check carries real news, because checks only happen when there's news to carry. When you can use a webhook, you almost always should. It's faster, cheaper, and cleaner in every way."
+    },
+    {
+      "index": 72,
+      "module": 3,
+      "section": "M3 — When polling is still ok",
+      "frame": "v1",
+      "visual": "A small 'but…' card. Icon of an old system with no doorbell. Caption: 'If a system can't call you, you have to keep asking.'",
+      "delivery": "[Tone: Balanced, honest]",
+      "narration_text": "So why does polling still exist at all? One simple reason: not every system offers webhooks. Some older or simpler tools just don't have a way to call you — they have no doorbell to ring. In that case, you've got no choice but to keep politely asking. So the rule is easy: if a webhook is available, take it. If it isn't, fall back to polling — and check no more often than you genuinely need to. Don't ask every ten seconds if every ten minutes would do."
+    },
+    {
+      "index": 73,
+      "module": 3,
+      "section": "M3 — Real examples",
+      "frame": "base",
+      "visual": "Three everyday scenes light up in sequence: 💳 'Payment received → instant', 📝 'Form submitted → instant', 📦 'Package shipped → instant'.",
+      "delivery": "[Tone: Conversational, grounding it in real life]",
+      "narration_text": "And you live inside webhooks every day without realizing. That instant 'you got paid' buzz on your phone, before the email even lands? Webhook. Someone fills out a contact form on a website and your team's chat pings two seconds later? Webhook. 'Your package has shipped' the second the label prints? Webhook. Anytime something feels suspiciously instant — like the internet just knew — there's almost always a webhook quietly doing the telling."
+    },
+    {
+      "index": 74,
+      "module": 3,
+      "section": "M3 — Webhook as a trigger",
+      "frame": "v1",
+      "visual": "Callback to Module 1: a webhook arrow lands directly on the first domino of a workflow, knocking it over. Label: 'A webhook is the ultimate trigger.'",
+      "delivery": "[Pacing: Slow] [Tone: Tying the course together]",
+      "narration_text": "And now watch three modules click together. Remember triggers from module one — the 'when' that wakes a workflow up? A webhook is the purest trigger there is. 'WHEN the server pings my address… start the workflow.' The incoming webhook is the finger that tips the first domino. So the full picture so far: a webhook fires the instant something happens, it carries the data with it, that becomes your trigger, and your chain of actions runs — all within a second, with nobody asking 'are we there yet.' That's a real-time automation."
+    },
+    {
+      "index": 75,
+      "module": 3,
+      "section": "M3 — Module recap",
+      "frame": "base",
+      "visual": "Cheat-sheet: 'POLLING = you ask, over and over (are we there yet?). WEBHOOK = they tell you, instantly (we're here!). Webhook = a reverse API + your best trigger.' 'Pause and screenshot.'",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Satisfied]",
+      "narration_text": "Screenshot the showdown. Polling is the kid in the back seat — you asking, over and over, wasting most of the breath. A webhook is the promise 'I'll tell you the second we're there' — the other system reaching out the instant it happens, data in hand. It's an API in reverse, and it's the best trigger you'll ever wire up. Now — the data has arrived at your door, instantly. There's just one question left, and it's the one that makes automations actually useful: now that the data's here… where does it all go?"
+    },
+
+    {
+      "index": 76,
+      "module": 4,
+      "section": "M4 — Title",
+      "frame": "base",
+      "visual": "Module title: 'Module 4 — Controlling the Flow'. Subtitle: 'Data Routing'. A single glowing data packet sits at the top of an empty branching track.",
+      "delivery": "[Pacing: Medium] [Tone: Confident, final stretch]",
+      "narration_text": "Module four. Controlling the flow — data routing. Everything so far has been about getting data to move. This final module is about steering it. Because raw data showing up at your door is like groceries dumped on the kitchen floor. Useful — but only once you sort it, put each thing where it belongs, and throw out what you don't need. By the end of this module you'll know the four things you can do to steer any piece of data: send it, split it, filter it, and reshape it."
+    },
+    {
+      "index": 77,
+      "module": 4,
+      "section": "M4 — One piece of data",
+      "frame": "v1",
+      "visual": "A single labeled packet zooms in: a new customer signup — tags showing [ name: Maria ] [ email: maria@… ] [ plan: Pro ] [ country: Spain ].",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "Let's follow one real piece of data the whole way through. Someone named Maria just signed up — that webhook from module three fired, and here's the package it delivered. Inside: her name, her email, the plan she chose, her country. This little bundle of labeled facts is going to be our traveler. Watch where it needs to go, because one signup almost never has just one destination."
+    },
+    {
+      "index": 78,
+      "module": 4,
+      "section": "M4 — Routing / splitting",
+      "frame": "base",
+      "visual": "The track forks. Maria's packet hits a splitter and DUPLICATES — one copy goes down a path labeled '📊 Add to database', the other down '✉️ Send welcome email'. Both happen.",
+      "delivery": "[Pacing: Medium] [Tone: Conversational, this is the core visual]",
+      "narration_text": "Here's the first and most important move: splitting. When Maria signs up, you don't want just one thing to happen — you want several. You want to save her details to your database, AND you want to send her a warm welcome email. So the workflow takes her data and splits it — it makes copies, and sends one copy down each path at the same time. This is different from the decision tree in module one. A decision picks ONE road. A split takes ALL the roads. Both things happen, in parallel."
+    },
+    {
+      "index": 79,
+      "module": 4,
+      "section": "M4 — Split vs branch clarified",
+      "frame": "v1",
+      "visual": "Two mini-diagrams side by side. LEFT 'BRANCH (if/then)': data goes one way OR the other (a switch). RIGHT 'SPLIT': data goes one way AND the other (a fork).",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Clarifying a common confusion]",
+      "narration_text": "And I want to nail this distinction, because mixing it up is the most common beginner mistake. A branch — the if-then from module one — is an either/or. Big order OR small order; the data goes down one road and the other road stays empty. A split is an and. Save it AND email her; the data goes down both roads. One word to remember: branch is 'or,' split is 'and.' When you catch yourself saying 'I want to do this AND that,' you need a split."
+    },
+    {
+      "index": 80,
+      "module": 4,
+      "section": "M4 — Filtering",
+      "frame": "base",
+      "visual": "A nightclub bouncer stands at the entrance to one of the paths. A stream of varied packets approaches; only some get through the velvet rope. Label: 'FILTER = the bouncer'.",
+      "delivery": "[Pacing: Medium] [Tone: Conversational]",
+      "narration_text": "Next move: filtering. Sometimes you only want certain data to continue down a path. Picture a bouncer at a club with a guest list. Everyone walks up; the bouncer checks each one against a rule and only lets the right ones through. A filter is exactly that — a bouncer for your data. And notice it's built from the same yes-or-no conditions we learned all the way back in module one. The filter just asks its question, and only the data that answers 'yes' is allowed to pass."
+    },
+    {
+      "index": 81,
+      "module": 4,
+      "section": "M4 — Filtering example",
+      "frame": "v1",
+      "visual": "On the email path, a filter reads: 'Only continue IF plan = Pro'. Maria (Pro) passes; a 'Free' signup is turned away at the rope.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "Let's filter Maria's path. Say you only send this particular VIP welcome sequence to people on the Pro plan. So we drop a bouncer on the email path: 'only continue if plan equals Pro.' Maria's on Pro — she sails through, she gets the email. But a free-plan signup walking the same path? The bouncer stops them right there; their journey down this path ends. Filtering is how you make sure each action only runs for the data it's actually meant for. It's the great trimmer of unnecessary work."
+    },
+    {
+      "index": 82,
+      "module": 4,
+      "section": "M4 — Transformation",
+      "frame": "base",
+      "visual": "A packet enters a 'reshaping' machine. Inside: [ name: Maria ] + [ country: Spain ] go in; out comes [ greeting: 'Hola, Maria!' ]. Label: 'TRANSFORM = reshape the data'.",
+      "delivery": "[Pacing: Medium] [Tone: Conversational]",
+      "narration_text": "Third move: transformation. Very often the data you receive isn't quite in the shape the next step needs. So you reshape it on the way through. Maybe you take her first name and her country, and combine them into a friendly greeting — 'Hola, Maria' for Spain. Maybe you take a full name, 'Maria Garcia,' and split it into a first name and a last name. Maybe you take a price, ninety-nine, and add a dollar sign and two decimals so it reads nicely. Transformation is just reshaping data so the next station can use it cleanly — like prepping an ingredient before it goes in the pan."
+    },
+    {
+      "index": 83,
+      "module": 4,
+      "section": "M4 — Transformation kinds",
+      "frame": "v1",
+      "visual": "Three quick transform cards: '✂️ Split (full name → first + last)', '🔗 Combine (city + country → location)', '🎨 Format (31 → 31°C, lowercase an email)'.",
+      "delivery": "[Tone: Brisk, listing]",
+      "narration_text": "And transformations come in just a few everyday shapes. You split one field into several. You combine several fields into one. Or you reformat a single value — make it uppercase, add a currency symbol, round a number, tidy up a date. None of it is complicated. It's just making the data presentable for whoever's next in line. Think of it as the data changing clothes to suit the room it's about to walk into."
+    },
+    {
+      "index": 84,
+      "module": 4,
+      "section": "M4 — JSON mapping intro (buckets)",
+      "frame": "base",
+      "visual": "TWO sets of labeled buckets face each other. LEFT (from the signup form): buckets labeled 'full_name', 'email_address', 'plan_type'. RIGHT (the email tool needs): empty buckets labeled 'FirstName', 'Email', 'Tier'. No code anywhere — just buckets and labels.",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: This is the key concept — go gently]",
+      "narration_text": "Now we reach the idea that quietly powers every automation you'll ever build, and I'm going to teach it with zero code — just buckets. When two systems talk, each one labels its information in its own way. The signup form calls it 'full underscore name.' The email tool, on the other side, calls the same thing 'FirstName.' They mean the same thing — but they use different labels. So before Maria's data can move from one to the other, somebody has to match the labels up. That matching is the single most common task in all of automation."
+    },
+    {
+      "index": 85,
+      "module": 4,
+      "section": "M4 — JSON mapping (connecting buckets)",
+      "frame": "v1",
+      "visual": "Glowing lines connect left buckets to right buckets: full_name → FirstName, email_address → Email, plan_type → Tier. Each connection lights up as it's described.",
+      "delivery": "[Tone: Conversational, walking through it]",
+      "narration_text": "So we draw connections — we pour from one bucket into the right bucket on the other side. The form's 'full name' bucket pours into the email tool's 'FirstName' bucket. 'Email address' pours into 'Email.' 'Plan type' pours into 'Tier.' That's it. That's what people mean by 'mapping the data,' or 'JSON mapping.' You're not writing code — you're standing between two systems, drawing lines that say 'this label over here is the same as that label over there.' Connect the buckets, and the data flows."
+    },
+    {
+      "index": 86,
+      "module": 4,
+      "section": "M4 — What JSON actually is",
+      "frame": "v2",
+      "visual": "One bucket gently 'unfolds' to reveal it's just a label and a value on a luggage tag: [ FirstName: Maria ]. Caption: 'JSON = labeled buckets. That's all.'",
+      "delivery": "[Pacing: Slow] [Tone: Demystifying]",
+      "narration_text": "And that word that scares everyone — JSON? Look how harmless it actually is. JSON is just data stored as labels and values. A label, and what's inside it. 'FirstName,' Maria. 'Tier,' Pro. Buckets with names on them. When people show you JSON as a wall of brackets and quotation marks, that's only the formatting — the writing style. Underneath, it is always, always just labeled buckets. Once you see buckets instead of brackets, JSON stops being scary forever."
+    },
+    {
+      "index": 87,
+      "module": 4,
+      "section": "M4 — Mapping mismatch caution",
+      "frame": "v3",
+      "visual": "A line connects to the WRONG bucket — 'email_address' poured into 'FirstName' — and the resulting email reads 'Hello, maria@email.com!' A gentle red flag.",
+      "delivery": "[Tone: Conversational, a useful warning with a smile]",
+      "narration_text": "And here's where most real-world automation bugs actually come from — not from anything complicated, but from a bucket poured into the wrong bucket. Connect the email address to the 'first name' slot by mistake, and your welcome email cheerfully says, 'Hello, maria-at-email-dot-com!' The machine did exactly what you told it. It always does. Ninety percent of fixing a broken automation is just checking your mapping — did every bucket get poured into the right one?"
+    },
+    {
+      "index": 88,
+      "module": 4,
+      "section": "M4 — Merging paths",
+      "frame": "base",
+      "visual": "Two paths that were split earlier (database result + email result) curve back together into a single 'done' node. Label: 'MERGE = bring the paths back together'.",
+      "delivery": "[Tone: Conversational]",
+      "narration_text": "One more move to round out your toolkit: merging. Remember we split Maria's data down two paths. Sometimes, once those paths each finish their job, you want to bring them back together — to wait until both the database save AND the email send are done, and only then do a final step, like posting 'new Pro customer onboarded' to your team chat. Merging is the opposite of splitting: instead of one becoming many, many become one again. Split when you need parallel work; merge when you need to regroup before the finale."
+    },
+    {
+      "index": 89,
+      "module": 4,
+      "section": "M4 — Error path",
+      "frame": "v1",
+      "visual": "A path where a step fails (red). Instead of the whole workflow dying, a dedicated 'error path' catches it and routes to 'notify a human'. Label: 'Always plan the unhappy path.'",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: The mark of a pro]",
+      "narration_text": "And here's the thing that separates a hobbyist automation from a professional one: planning for when something goes wrong. What if the email tool is down? What if Maria's data arrives with no email address at all? A beginner's workflow just silently dies, and nobody finds out for a week. A pro adds an error path — a special route that catches the failure and does something sensible: log it, retry it, or ping a human to say 'hey, this one needs you.' Every step has a happy path and an unhappy path. Design both. Your future self will thank you."
+    },
+    {
+      "index": 90,
+      "module": 4,
+      "section": "M4 — Module recap",
+      "frame": "base",
+      "visual": "Cheat-sheet: 'SPLIT = do all roads (AND) · BRANCH = pick one road (OR) · FILTER = the bouncer · TRANSFORM = reshape · MAP = connect the buckets · MERGE = regroup · ERROR PATH = catch the fall.' 'Pause and screenshot.'",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Satisfied, wrapping the final module]",
+      "narration_text": "Screenshot the routing cheat sheet. To steer any data: split it to do several things at once — that's 'and.' Branch it to choose between roads — that's 'or.' Filter it with a bouncer so only the right data continues. Transform it to reshape it for the next step. Map it by connecting the labeled buckets between two systems — that's all JSON really is. Merge the paths back when you need to regroup. And always, always design an error path for when things go sideways. Master those, and there is no data flow you can't control."
+    },
+
+    {
+      "index": 91,
+      "module": 5,
+      "section": "Finale — the whole picture",
+      "frame": "base",
+      "visual": "The full end-to-end automation assembles on one canvas, with each piece labeled by its module: [Webhook trigger] → [Filter] → [Split] → ([Transform → Map → Database] + [Email]) → [Merge] → [Notify]. The whole thing pulses to life and runs once.",
+      "delivery": "[Pacing: Medium] [Tone: Triumphant, pulling it all together]",
+      "narration_text": "So let's stand back and watch everything you just learned run as one machine. Maria signs up. A webhook — module three — fires instantly and becomes our trigger, the first domino from module one. A filter — module four — checks she's a real, complete signup. Her data splits down two paths. On one, we transform and map it into labeled buckets and save it to the database — that's the API logic from module two doing the talking. On the other, we send her welcome email. Both paths finish, we merge them back together, and post a note to the team. Trigger, logic, API, webhook, routing — four modules, one seamless flow. That's a complete, real, professional automation. And you understand every single piece of it."
+    },
+    {
+      "index": 92,
+      "module": 5,
+      "section": "Finale — the mindset",
+      "frame": "v1",
+      "visual": "The diagram fades to a single line of text: 'You don't learn a tool. You learn to SEE the flow.'",
+      "delivery": "[Pacing: Slow, deliberate] [Tone: Reflective, earnest]",
+      "narration_text": "And here's what I most want you to take away. We never opened a single tool. We never clicked a single button. Yet you could now sit down in front of any automation platform on earth and understand what its screens are asking you, because they're all just asking about these same five things: what's the trigger, what are the actions, what's the logic, how do the systems talk, and where does the data go. The tool is just a costume. You've learned the body underneath. That knowledge doesn't expire when the software updates."
+    },
+    {
+      "index": 93,
+      "module": 5,
+      "section": "Outro — comment driver",
+      "frame": "base",
+      "visual": "A fake input bar at the bottom of the screen with a blinking cursor and the prompt question already typed: 'What's the FIRST task you'd automate?' Below: subscribe / next-video tease.",
+      "delivery": "[Tone: Warm, conversational, directly to camera]",
+      "narration_text": "So now it's your turn — and I genuinely want to know. See that question on the screen? Drop a comment and tell me the very first task you'd automate now that you can see the flow. The boring email you send every Monday? The spreadsheet you update by hand? Describe it as a trigger and a few actions — and watch how easy it suddenly is to picture. I read every single comment. If this made automation click for you, the next video builds a complete workflow from one of your suggestions, start to finish. Like, subscribe — and I'll see you there."
+    }
+  ]
+}

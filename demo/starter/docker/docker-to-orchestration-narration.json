@@ -1,0 +1,411 @@
+{
+  "title": "From One Box to a Fleet — Docker → Orchestration (Series Finale)",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 81 frames total = 19 slides + 62 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: one machine vs Netflix scale terminal",
+      "narration_text": "Everything we've built across this whole series runs on one machine — your laptop, one server, a single port on the dock. And that's genuinely powerful. But Netflix doesn't run on one machine. It runs thousands of containers across thousands of servers."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'one port… meet a whole shipping line' title (crane lift)",
+      "narration_text": "And when one crashes at three in the morning, something replaces it automatically, before anyone wakes up. The port you've learned is real — now picture a thousand of them, coordinated."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "This is the finale: From One Box to a Fleet — Docker to orchestration."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 12 finale label appears",
+      "narration_text": "Welcome to Docker Explained — Video 12, the finale."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: grand-recap teaser",
+      "narration_text": "And first, we're going to recap the entire port you've built — in one frame."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1 & 2 (base)",
+      "narration_text": "Six stops to finish the journey. One: the grand recap — the whole port, in a single frame. Two: the ceiling we've hit — everything's on one machine."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 the shipping line",
+      "narration_text": "Three: the shipping line — what orchestration is."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 self-healing & scaling (locked)",
+      "narration_text": "Stop four is locked: self-healing and scaling — the genuinely magical part."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 myth (locked)",
+      "narration_text": "Stop five is locked too: the myth that Kubernetes replaces Docker."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 where you go from here",
+      "narration_text": "And six: where you go from here."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy subtitle",
+      "narration_text": "One last analogy: many coordinated ports make a global shipping line."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: locked note (4 & 5)",
+      "narration_text": "Stops four and five are locked because they're the leap from one port to a thousand."
+    },
+    {
+      "index": 12,
+      "label": "S3 — 'eleven videos ago: what even is a container?' (base)",
+      "narration_text": "Before we go forward, look back. Eleven videos ago, the word container probably meant nothing to you — just jargon people threw around."
+    },
+    {
+      "index": 13,
+      "label": "S3 — 'look how far you've come' display",
+      "narration_text": "Now you understand the entire system: how a container is built, shipped, stored, connected, and orchestrated. That's a real, professional mental model, and you earned it one analogy at a time. So let's assemble the whole picture into one frame."
+    },
+    {
+      "index": 14,
+      "label": "S4 — Grand recap I: 'the container idea' (base)",
+      "narration_text": "Grand recap, part one — the container idea."
+    },
+    {
+      "index": 15,
+      "label": "S4 — recap: sealed box = container (DK03)",
+      "narration_text": "The sealed box is a container: an ordinary process, fenced off with namespaces and capped with cgroups — video three."
+    },
+    {
+      "index": 16,
+      "label": "S4 — recap: frozen mold = image (DK04)",
+      "narration_text": "The frozen mold is an image: a read-only template you stamp boxes from — video four."
+    },
+    {
+      "index": 17,
+      "label": "S4 — recap: stacked pallets = layers (DK05)",
+      "narration_text": "Stacked pallets are layers: the shared, cached slices an image is built from — video five."
+    },
+    {
+      "index": 18,
+      "label": "S4 — recap: packing manifest = Dockerfile (DK06)",
+      "narration_text": "And the packing manifest is a Dockerfile: the plain-text recipe a crew follows to build the mold — video six. Four ideas, and you already feel how they click together."
+    },
+    {
+      "index": 19,
+      "label": "S5 — Grand recap II: 'shipping & connecting' (base)",
+      "narration_text": "Grand recap, part two — shipping and connecting."
+    },
+    {
+      "index": 20,
+      "label": "S5 — recap: build · run · push (DK07)",
+      "narration_text": "Build, run, push: cast the mold, stamp a box, ship it — and a background daemon does the actual lifting, video seven."
+    },
+    {
+      "index": 21,
+      "label": "S5 — recap: central warehouse = registry (DK08)",
+      "narration_text": "The central warehouse is a registry, like Docker Hub, where molds live under pinned version tags — video eight."
+    },
+    {
+      "index": 22,
+      "label": "S5 — recap: dockside warehouse = volume (DK09)",
+      "narration_text": "The dockside warehouse is a volume: storage that outlives the disposable box, so your data survives — video nine."
+    },
+    {
+      "index": 23,
+      "label": "S5 — recap: roads & gates = networking (DK10)",
+      "narration_text": "Roads and gates are networking: boxes find each other by name on a network you create, and a published port is the gate to the outside — video ten."
+    },
+    {
+      "index": 24,
+      "label": "S5 — recap: fleet manifest = Compose (DK11)",
+      "narration_text": "And the fleet manifest is Compose: one file that brings up your whole convoy on one machine — video eleven. That's the entire port."
+    },
+    {
+      "index": 25,
+      "label": "S6 — 'everything you've built', one frame (base)",
+      "narration_text": "And here it is, the whole port in one frame."
+    },
+    {
+      "index": 26,
+      "label": "S6 — flow row 1: Dockerfile → image → container → registry",
+      "narration_text": "A Dockerfile builds an image; an image stamps a container; and images live in a registry."
+    },
+    {
+      "index": 27,
+      "label": "S6 — flow row 2: volume · network · Compose",
+      "narration_text": "Volumes keep your data, networks connect your boxes, and Compose ties the whole fleet together. Every video you watched is one tile in this picture."
+    },
+    {
+      "index": 28,
+      "label": "S6 — pause-and-screenshot subtitle",
+      "narration_text": "Pause and screenshot this one — this is the complete Docker mental model. If you understand this single frame, you understand Docker. Genuinely well done. Now — the one thing it can't do yet."
+    },
+    {
+      "index": 29,
+      "label": "S7 — Stop 2: 'it all runs on one machine' (base)",
+      "narration_text": "Stop two: the ceiling. Notice that everything in that frame lives on one machine — one port."
+    },
+    {
+      "index": 30,
+      "label": "S7 — card 'one port = one machine'",
+      "narration_text": "Compose, volumes, networks: all brilliant, all confined to a single host. And for a huge amount of real work, that's completely fine."
+    },
+    {
+      "index": 31,
+      "label": "S7 — card 'so what happens when…'",
+      "narration_text": "But it raises the questions that define serious production. What happens when that one machine dies — does your whole app go down? When traffic suddenly ten-x's and one box can't keep up? When a container crashes at three in the morning while you're asleep? On one machine, the answer to all of these is: you, manually, in a panic."
+    },
+    {
+      "index": 32,
+      "label": "S8 — POE #1: pause cue (base)",
+      "narration_text": "Quick prediction. It's three in the morning. One of your containers — a box on the dock — crashes and falls overboard."
+    },
+    {
+      "index": 33,
+      "label": "S8 — POE #1: question 'who notices, who restarts it?'",
+      "narration_text": "In everything we've learned so far, who notices that it's gone? And who brings a replacement box back up? Picture how that works today, on one machine — then imagine how you'd want it to work."
+    },
+    {
+      "index": 34,
+      "label": "S9 — Stop 3: 'from one port to a shipping line' (base)",
+      "narration_text": "Stop three: the answer is a whole shipping line. A single port handles its own boxes."
+    },
+    {
+      "index": 35,
+      "label": "S9 — shipping-line actor appears",
+      "narration_text": "A global shipping line coordinates hundreds of ports and ships at once — it decides where every box goes, reroutes around storms, and replaces anything lost overboard."
+    },
+    {
+      "index": 36,
+      "label": "S9 — card 'the real word: orchestration'",
+      "narration_text": "That coordination layer, for containers, is called orchestration: software that runs your containers across many machines at once and manages them as one system."
+    },
+    {
+      "index": 37,
+      "label": "S9 — card 'the famous one: Kubernetes'",
+      "narration_text": "And the famous one — the shipping-line HQ everyone talks about — is Kubernetes, often written K8s. It's not the only one, but it's the one you'll hear about constantly."
+    },
+    {
+      "index": 38,
+      "label": "S10 — Stop 3: 'what the shipping line handles' (base)",
+      "narration_text": "So what does a shipping line handle that one port can't? Four big jobs."
+    },
+    {
+      "index": 39,
+      "label": "S10 — card 'scheduling'",
+      "narration_text": "Scheduling: it decides which ship — which machine — each box should ride on, packing them efficiently across the fleet."
+    },
+    {
+      "index": 40,
+      "label": "S10 — card 'scaling'",
+      "narration_text": "Scaling: when demand spikes, it spins up more identical boxes automatically, and removes them when the rush passes."
+    },
+    {
+      "index": 41,
+      "label": "S10 — card 'load across ships' (callback DK02)",
+      "narration_text": "Load across ships: it spreads your boxes over many machines — and remember, from video two, those machines are the ships."
+    },
+    {
+      "index": 42,
+      "label": "S10 — card 'self-healing'",
+      "narration_text": "And the one that feels like magic — self-healing. Let's give that its own stop, because it's the most impressive thing orchestration does."
+    },
+    {
+      "index": 43,
+      "label": "S11 — Stop 4 (locked): 'a box falls overboard — and comes back' (base)",
+      "narration_text": "Stop four, the first locked one — self-healing, the genuinely magical part. You tell the shipping line: I want three web boxes running, always. That's your desired state."
+    },
+    {
+      "index": 44,
+      "label": "S11 — a box on the road",
+      "narration_text": "Here's one of your boxes, running happily."
+    },
+    {
+      "index": 45,
+      "label": "S11 — the box crashes",
+      "narration_text": "At three in the morning, it crashes and falls overboard. Reality no longer matches your wish — only two boxes are up."
+    },
+    {
+      "index": 46,
+      "label": "S11 — auto-replaced",
+      "narration_text": "Within seconds, the line notices the gap and acts — automatically, with no human involved."
+    },
+    {
+      "index": 47,
+      "label": "S11 — a fresh box appears",
+      "narration_text": "It stamps a fresh box and slots it in. You wake up to three healthy boxes and a log entry, instead of an outage."
+    },
+    {
+      "index": 48,
+      "label": "S11 — chip 'you declared 3 boxes, the line keeps it true'",
+      "narration_text": "You declared I want three boxes, and the shipping line keeps that true, twenty-four seven."
+    },
+    {
+      "index": 49,
+      "label": "S11 — chip 'declarative again, across the whole fleet'",
+      "narration_text": "And notice — it's the exact same declarative idea from Compose: you describe the end state, the system keeps it true. Except now it's enforced continuously, across the entire fleet of machines. That unlocks stop four."
+    },
+    {
+      "index": 50,
+      "label": "S12 — POE #2: pause cue stop #5 (base)",
+      "narration_text": "Here's the prediction for the last locked stop. Kubernetes sounds enormous — it schedules, scales, heals, runs across thousands of machines."
+    },
+    {
+      "index": 51,
+      "label": "S12 — POE #2: question 'does Kubernetes replace Docker?'",
+      "narration_text": "So is it the thing that replaces everything you just spent eleven videos learning? Did you learn Docker only to throw it away? Hold your answer — this is the most important takeaway of the finale."
+    },
+    {
+      "index": 52,
+      "label": "S13 — Myth-bust: '\"Kubernetes replaces Docker\"' (base)",
+      "narration_text": "The most important myth to bust in this whole series."
+    },
+    {
+      "index": 53,
+      "label": "S13 — Myth-bust: MYTH card",
+      "narration_text": "The myth: Kubernetes is the real thing, and it replaces Docker once you're serious."
+    },
+    {
+      "index": 54,
+      "label": "S13 — Myth-bust: REALITY card",
+      "narration_text": "The reality: not even close. Kubernetes doesn't pack boxes or run them — it orchestrates them. The boxes are still images and containers, built from Dockerfiles, pulled from registries — everything you learned. Kubernetes is the shipping line deciding which ship each box rides, watching for ones that sink, and scaling the fleet. It sits on top of Docker's whole model."
+    },
+    {
+      "index": 55,
+      "label": "S13 — Myth-bust: unlocked chip",
+      "narration_text": "That's exactly why you learn Docker first: orchestration only makes sense once you understand the boxes it's coordinating. That unlocks stop five: orchestration coordinates containers — it doesn't replace them."
+    },
+    {
+      "index": 56,
+      "label": "S14 — Stop 5: 'when do you actually need it?' (base)",
+      "narration_text": "One honest word of advice before we close the loop."
+    },
+    {
+      "index": 57,
+      "label": "S14 — card 'stay simple while you can'",
+      "narration_text": "Kubernetes is powerful, but also genuinely complex, and a common mistake is reaching for it far too early. If your app runs on one machine, Compose is plenty — and the vast majority of projects live there happily for years."
+    },
+    {
+      "index": 58,
+      "label": "S14 — card 'reach for orchestration when…'",
+      "narration_text": "You reach for orchestration when you actually need many machines, high availability so one server dying doesn't take you down, or automatic scaling for big, spiky traffic."
+    },
+    {
+      "index": 59,
+      "label": "S14 — subtitle 'don't reach for it too early'",
+      "narration_text": "Until then, simpler is better. Knowing when not to use Kubernetes is as valuable as knowing how."
+    },
+    {
+      "index": 60,
+      "label": "S15 — Cheat sheet: 'the ladder you climbed' title (base)",
+      "narration_text": "Here's the whole ladder you climbed, every rung in order."
+    },
+    {
+      "index": 61,
+      "label": "S15 — ladder: Dockerfile",
+      "narration_text": "A Dockerfile is the recipe for an image."
+    },
+    {
+      "index": 62,
+      "label": "S15 — ladder: image",
+      "narration_text": "An image is the frozen mold, with layers inside it."
+    },
+    {
+      "index": 63,
+      "label": "S15 — ladder: container",
+      "narration_text": "A container is a running box stamped from that mold."
+    },
+    {
+      "index": 64,
+      "label": "S15 — ladder: registry",
+      "narration_text": "A registry is the warehouse where molds are stored."
+    },
+    {
+      "index": 65,
+      "label": "S15 — ladder: volume",
+      "narration_text": "A volume is data that survives the box."
+    },
+    {
+      "index": 66,
+      "label": "S15 — ladder: network",
+      "narration_text": "A network is the roads and gates between boxes."
+    },
+    {
+      "index": 67,
+      "label": "S15 — ladder: Compose",
+      "narration_text": "Compose runs the whole fleet on one machine."
+    },
+    {
+      "index": 68,
+      "label": "S15 — ladder: orchestration",
+      "narration_text": "And orchestration runs the fleet across many. Eight rungs — and you climbed every single one. This is your map of the entire container world."
+    },
+    {
+      "index": 69,
+      "label": "S16 — Bonus: 'compose up --scale web=3' (base)",
+      "narration_text": "One last demo — a tiny taste of scaling you can run today. With Compose, add dash dash scale web equals three."
+    },
+    {
+      "index": 70,
+      "label": "S16 — Bonus: web-1 Started",
+      "narration_text": "And just like that, a first web box starts..."
+    },
+    {
+      "index": 71,
+      "label": "S16 — Bonus: web-2 Started",
+      "narration_text": "...a second..."
+    },
+    {
+      "index": 72,
+      "label": "S16 — Bonus: web-3 Started",
+      "narration_text": "...and a third — three identical web boxes, all stamped from the same image. That's horizontal scaling in miniature: more boxes to share the load."
+    },
+    {
+      "index": 73,
+      "label": "S16 — Bonus: '# now imagine this across 100 machines…'",
+      "narration_text": "Now make the leap: imagine that, but across a hundred machines."
+    },
+    {
+      "index": 74,
+      "label": "S16 — Bonus: '# auto-healing, auto-scaling. That's orchestration.'",
+      "narration_text": "With the system automatically healing crashed boxes and scaling the count up and down with traffic, all on its own. You don't manage boxes one by one — you declare what you want, and the shipping line maintains it. That is orchestration, and you now understand exactly what problem it solves."
+    },
+    {
+      "index": 75,
+      "label": "S17 — 'what you can actually do now' (base)",
+      "narration_text": "Step back and look at what you can actually do now."
+    },
+    {
+      "index": 76,
+      "label": "S17 — four-point card",
+      "narration_text": "You can write a Dockerfile and build a real image of your own app. Run it with volumes and networks, and push it to a registry. Stand up a multi-service app — web, database, cache — with Compose in a single command. And you understand where and why orchestration takes over when one machine isn't enough."
+    },
+    {
+      "index": 77,
+      "label": "S17 — subtitle 'working Docker fluency'",
+      "narration_text": "That is not Docker basics. That is working Docker fluency — the level that actually lets you build and ship real software."
+    },
+    {
+      "index": 78,
+      "label": "S18 — Takeaway: 'from one box to a whole fleet' (base only)",
+      "narration_text": "So here's the whole series in one breath. A box is a container. A mold is an image. A warehouse is a registry, a dockside warehouse is a volume, roads and gates are the network, a fleet manifest is Compose — and a shipping line is orchestration. You started not knowing what a container was, and you've arrived at coordinating fleets of them across machines. From one box, to a whole fleet."
+    },
+    {
+      "index": 79,
+      "label": "S19 — Outro: one-last-comment reflection (base)",
+      "narration_text": "That's the series. One last comment before you go: which analogy made it finally click for you — the mold, the dockside warehouse, the roads and gates? Drop it below, it genuinely helps me know what lands. And tell me what you want explained next, with this same kind of analogy."
+    },
+    {
+      "index": 80,
+      "label": "S19 — Outro: thanks / series CTA",
+      "narration_text": "If this series made Docker make sense, subscribe so you catch the next one, and share it with the one friend who keeps saying it works on their machine. Thank you for sailing the whole port with me, from one box all the way to a fleet. See you on the next dock."
+    }
+  ]
+}

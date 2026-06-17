@@ -1,0 +1,426 @@
+{
+  "title": "Latency vs Throughput — Explained With a Highway",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — S1 base — Hook: two-scenario intro",
+      "narration_text": "You're looking at two scenarios. One car takes 10 minutes to get there, but only 10 cars make it per hour. Those two numbers are measuring completely different things."
+    },
+    {
+      "index": 1,
+      "label": "S1 — S1 v1 — Hook: second scenario revealed",
+      "narration_text": "Here's the second scenario. One car takes 60 minutes, but 10,000 cars per hour get through. Travel time and cars per hour are not the same metric."
+    },
+    {
+      "index": 2,
+      "label": "S1 — S1 v2 — Hook: which one is fast?",
+      "narration_text": "So which one is fast? The 10-minute car feels fast for you. The 10,000-cars-per-hour highway is fast for the system. They're both right, just answering different questions."
+    },
+    {
+      "index": 3,
+      "label": "S1 — S1 v3 — Hook: title reveal latency vs throughput",
+      "narration_text": "Latency versus throughput. Two words people treat like synonyms. They are not."
+    },
+    {
+      "index": 4,
+      "label": "S1 — S1 v4 — Hook: highway analogy intro",
+      "narration_text": "Explained with a highway, because a highway is the most intuitive place to see the difference."
+    },
+    {
+      "index": 5,
+      "label": "S1 — S1 v5 — Hook: three key ideas",
+      "narration_text": "Three key ideas today: latency, throughput, and the highway that ties them together."
+    },
+    {
+      "index": 6,
+      "label": "S1 — S1 v6 — Hook: Video 2 card",
+      "narration_text": "This is Video 2 of System Design Explained. Let's get into it."
+    },
+    {
+      "index": 7,
+      "label": "S2 — S3 base — Roadmap: items 1 and 2 visible",
+      "narration_text": "Here's the roadmap. Six topics, plus a locked bonus and a cheat sheet at the end. Items 1 and 2 are always on screen — latency and throughput. Everything else builds on those."
+    },
+    {
+      "index": 8,
+      "label": "S2 — S3 v1 — Roadmap: item 3 bandwidth & congestion",
+      "narration_text": "Item 3 — bandwidth and congestion. This is where we connect the highway structure to both metrics."
+    },
+    {
+      "index": 9,
+      "label": "S2 — S3 v2 — Roadmap: items 4 and 5 optimization",
+      "narration_text": "Items 4 and 5 are the optimization plays: carpool lane versus more lanes, and pipelining — spacing cars evenly instead of in bursts."
+    },
+    {
+      "index": 10,
+      "label": "S2 — S3 v3 — Roadmap: item 6 myth-bust",
+      "narration_text": "Item 6 is the myth-bust. We're going to kill the idea that low latency means high throughput once and for all."
+    },
+    {
+      "index": 11,
+      "label": "S2 — S3 v4 — Roadmap: bonus and cheat sheet locked",
+      "narration_text": "The bonus and the cheat sheet are locked for now. They unlock at the end. That's your reward for sticking around."
+    },
+    {
+      "index": 12,
+      "label": "S2 — S3 v5 — Roadmap: item 7 cheat sheet badge",
+      "narration_text": "Item 7 — the cheat sheet — is locked. It's the full analogy-to-term mapping on one card. You'll want to screenshot it."
+    },
+    {
+      "index": 13,
+      "label": "S2 — S3 v6 — Roadmap: locked note visible",
+      "narration_text": "And yes, this builds on Client-Server from Video 1. If you haven't seen it, the client is the car entering the highway and the server is the destination. Go watch that first."
+    },
+    {
+      "index": 14,
+      "label": "S2 — S3 v7 — Roadmap: prerequisite chip appears",
+      "narration_text": "Let's meet the cast."
+    },
+    {
+      "index": 15,
+      "label": "S3 — S5 base — Cast: title visible, no actors yet",
+      "narration_text": "Six actors. Each one maps to a system design concept you already use every day."
+    },
+    {
+      "index": 16,
+      "label": "S3 — S5 v1 — Cast: Car appears",
+      "narration_text": "First: the car. Every single request your system processes — every HTTP call, every database query, every cache lookup — is one car on the highway."
+    },
+    {
+      "index": 17,
+      "label": "S3 — S5 v2 — Cast: Timer appears",
+      "narration_text": "The timer. This measures how long one car takes to go from the on-ramp to the off-ramp. That's latency. Door to door. One car. One trip."
+    },
+    {
+      "index": 18,
+      "label": "S3 — S5 v3 — Cast: Counter appears",
+      "narration_text": "The counter. This counts how many cars exit the highway per hour. That's throughput. It doesn't care about any individual car. It counts total volume."
+    },
+    {
+      "index": 19,
+      "label": "S3 — S5 v4 — Cast: Highway appears",
+      "narration_text": "The highway itself. That's your network — the wires, the switches, the connections. Everything the cars travel on."
+    },
+    {
+      "index": 20,
+      "label": "S3 — S5 v5 — Cast: Jam appears",
+      "narration_text": "The traffic jam. Congestion. Too many cars, not enough space. Every car slows down. Latency spikes. Throughput drops. We've all been there."
+    },
+    {
+      "index": 21,
+      "label": "S3 — S5 v6 — Cast: Lanes appear",
+      "narration_text": "The lanes. Bandwidth. More lanes means more cars can travel side by side. But here's the twist — more lanes doesn't make any one car faster. It just fits more cars at once."
+    },
+    {
+      "index": 22,
+      "label": "S3 — S5 v7 — Cast: one-rule conclusion",
+      "narration_text": "And here's the one rule of this analogy: one car's speed tells you absolutely nothing about how many cars the highway can handle. That's why latency and throughput are separate metrics."
+    },
+    {
+      "index": 23,
+      "label": "S4 — S7 base — Latency Concept 1: definition card visible",
+      "narration_text": "Concept one: latency. How long does one car take to go from the on-ramp to the off-ramp? That's it. Measured in time — milliseconds or seconds. If latency is low, the user feels like the system is instant."
+    },
+    {
+      "index": 24,
+      "label": "S4 — S7 v1 — Latency: highway analogy card appears",
+      "narration_text": "On the highway: a car enters at mile zero and exits at mile fifty. The travel time is thirty minutes. That thirty minutes IS the latency. It's a property of one car, one trip."
+    },
+    {
+      "index": 25,
+      "label": "S4 — S7 v2 — Latency: key rule callout appears",
+      "narration_text": "Latency equals the time for one car to go door-to-door. It says absolutely nothing about how many cars are on the road."
+    },
+    {
+      "index": 26,
+      "label": "S5 — S9 base — Latency real numbers: 50ms and 200ms stats",
+      "narration_text": "Some real numbers. A typical database query takes about fifty milliseconds. At two hundred milliseconds, it still feels instant to a human. That's your benchmark."
+    },
+    {
+      "index": 27,
+      "label": "S5 — S9 v1 — Latency: below 100ms chip appears",
+      "narration_text": "Below 100ms feels truly instant; below 200ms still feels responsive. That's the gold standard for interactive systems."
+    },
+    {
+      "index": 28,
+      "label": "S5 — S9 v2 — Latency: above 1s warning chip appears",
+      "narration_text": "Above one second, users start leaving. Amazon's 2006 study found every 100ms of added page load time cost 1% in sales."
+    },
+    {
+      "index": 29,
+      "label": "S5 — S9 v3 — Latency: Ferrari vs freight truck callout",
+      "narration_text": "Here's the key insight. A Ferrari completes the trip in fifteen minutes. A freight truck takes ninety minutes. Same highway, different latency. Neither tells you how many vehicles per hour the highway moves."
+    },
+    {
+      "index": 30,
+      "label": "S5 — S9 v4 — Latency: pause question cue",
+      "narration_text": "Pause here. If latency is just one car's time, what metric would the highway operator actually care about? Think about it before we move on."
+    },
+    {
+      "index": 31,
+      "label": "S6 — S11 base — Throughput Concept 2: definition card",
+      "narration_text": "Concept two: throughput. This is how many cars exit the highway per unit of time. Not how fast one car goes — how many get through. System capacity is all about throughput."
+    },
+    {
+      "index": 32,
+      "label": "S6 — S11 v1 — Throughput: highway analogy card appears",
+      "narration_text": "On the highway: count the cars exiting at mile fifty. If six hundred cars exit per hour, that's your throughput. It doesn't matter if each car took thirty minutes or sixty."
+    },
+    {
+      "index": 33,
+      "label": "S6 — S11 v2 — Throughput: 10 cars/hr stat visible",
+      "narration_text": "A one-lane rural road might handle ten cars per hour."
+    },
+    {
+      "index": 34,
+      "label": "S6 — S11 v3 — Throughput: 600 cars/hr stat appears",
+      "narration_text": "A two-lane highway handles six hundred."
+    },
+    {
+      "index": 35,
+      "label": "S6 — S11 v4 — Throughput: 10,000 cars/hr stat appears",
+      "narration_text": "And an eight-lane interstate? Ten thousand cars per hour."
+    },
+    {
+      "index": 36,
+      "label": "S6 — S11 v5 — Throughput: conclusion chip appears",
+      "narration_text": "Same car speed. Same latency per car. But sixty times more throughput from the rural road to the interstate. More lanes, more throughput."
+    },
+    {
+      "index": 37,
+      "label": "S7 — S13 base — Throughput patterns: three stat cards",
+      "narration_text": "Here are real system numbers. A simple API endpoint might handle a thousand requests per second. A cached read hits fifty thousand. And a CDN edge node can serve half a million."
+    },
+    {
+      "index": 38,
+      "label": "S7 — S13 v1 — Throughput patterns: freight train callout appears",
+      "narration_text": "Key insight: a freight train carries ten thousand cars per hour. Each car's trip takes sixty minutes. That's high throughput with high latency. The train moves volume, not speed."
+    },
+    {
+      "index": 39,
+      "label": "S8 — S15 base — Four quadrants: top two cards visible",
+      "narration_text": "And here's the pattern you should start seeing. A Ferrari on a one-lane road: low latency, low throughput. A freight train: high latency, high throughput."
+    },
+    {
+      "index": 40,
+      "label": "S8 — S15 v1 — Four quadrants: bottom two cards appear",
+      "narration_text": "The worst case: a traffic jam. High latency and low throughput. Every car is slow and few cars get through. That's congestion."
+    },
+    {
+      "index": 41,
+      "label": "S8 — S15 v2 — Four quadrants: conclusion chip appears",
+      "narration_text": "The holy grail: low latency AND high throughput. Every car is fast AND there are lots of them. That's what well-designed systems aim for."
+    },
+    {
+      "index": 42,
+      "label": "S9 — S17 base — Pause & predict: question visible",
+      "narration_text": "Here's a question to test your intuition. If every car on the highway slows down by ten times — so latency goes from thirty minutes to three hundred — does throughput also drop by ten times? Think about it."
+    },
+    {
+      "index": 43,
+      "label": "S9 — S17 v1 — Pause & predict: cue chip appears",
+      "narration_text": "The answer might surprise you. And that's exactly what we're about to explore."
+    },
+    {
+      "index": 44,
+      "label": "S10 — S19 base — Myth-bust: slide title visible",
+      "narration_text": "Myth-bust time. Low latency does NOT mean high throughput. These are the words I hear in every system design interview and they're wrong every time."
+    },
+    {
+      "index": 45,
+      "label": "S10 — S19 v1 — Myth-bust: myth card appears",
+      "narration_text": "The myth says fast response time means the system handles lots of load. Reality: latency and throughput are independent metrics. You optimize them separately. A Ferrari is low-latency and carries one person. A freight train is high-throughput and each car takes an hour."
+    },
+    {
+      "index": 46,
+      "label": "S10 — S19 v2 — Myth-bust: reality card appears",
+      "narration_text": "Here are the common mistakes. 'Our p99 is 50ms — we can handle anything.' Wrong. 'Add a cache — throughput will go up.' A cache helps latency. Throughput needs more servers. 'Low latency means we don't need to scale.' Dangerous."
+    },
+    {
+      "index": 47,
+      "label": "S10 — S19 v3 — Myth-bust: comparison tables appear",
+      "narration_text": "The right thinking: measure them separately, optimize for user experience or capacity as needed, and always ask which one you're optimizing."
+    },
+    {
+      "index": 48,
+      "label": "S11 — S21 base — Myth-bust takeaway: heading visible",
+      "narration_text": "Here's the takeaway in one sentence."
+    },
+    {
+      "index": 49,
+      "label": "S11 — S21 v1 — Myth-bust takeaway: quote appears",
+      "narration_text": "A Ferrari is low-latency. A freight train is high-throughput. They are not the same vehicle."
+    },
+    {
+      "index": 50,
+      "label": "S11 — S21 v2 — Myth-bust takeaway: #1 mistake chip",
+      "narration_text": "The number one mistake in system design interviews: conflating these two metrics. Don't be that candidate."
+    },
+    {
+      "index": 51,
+      "label": "S11 — S21 v3 — Myth-bust takeaway: pause answer callout",
+      "narration_text": "And here's the answer to our pause question. If every car slows ten times, throughput might drop ten times — but not if you add more cars or more lanes. Slower cars plus more lanes equals the same throughput. Latency and throughput are independent levers."
+    },
+    {
+      "index": 52,
+      "label": "S12 — S23 base — Bridge: opening text visible",
+      "narration_text": "Now that we know latency and throughput are independent, let's look at the three factors that connect them."
+    },
+    {
+      "index": 53,
+      "label": "S12 — S23 v1 — Bridge: three-factors text appears",
+      "narration_text": "Bandwidth, congestion, and pipelining — the three highway levers that link these two metrics together."
+    },
+    {
+      "index": 54,
+      "label": "S12 — S23 v2 — Bridge: three chips appear",
+      "narration_text": "Bandwidth is the number of lanes. Congestion is the traffic jam. Pipelining is even spacing. These are the dials you can turn."
+    },
+    {
+      "index": 55,
+      "label": "S13 — S25 base — Concept 3: bandwidth card visible",
+      "narration_text": "Concept three brings it all together. Bandwidth first — it's the number of lanes. More lanes means more cars travel side by side. Each car's speed doesn't change, but total cars per hour goes up. In system design, that's horizontal scaling."
+    },
+    {
+      "index": 56,
+      "label": "S13 — S25 v1 — Concept 3: congestion card appears",
+      "narration_text": "Congestion — the traffic jam. Too many cars, not enough space. Every car slows down. Latency spikes and throughput collapses. In system design, that's server overload."
+    },
+    {
+      "index": 57,
+      "label": "S13 — S25 v2 — Concept 3: pipelining card appears",
+      "narration_text": "Pipelining — cars spaced evenly. Instead of bursts of cars with big gaps, space them evenly. Same speed, same lanes, but throughput doubles because there are no empty gaps. In system design, that's HTTP keep-alive and request batching."
+    },
+    {
+      "index": 58,
+      "label": "S14 — S27 base — Pipelining viz: without vs with pipelining",
+      "narration_text": "Here's the visual. Without pipelining, you get a car, then a huge gap, then another car. With pipelining, cars are evenly spaced — no gaps. Same highway, same speed, four times the throughput."
+    },
+    {
+      "index": 59,
+      "label": "S14 — S27 v1 — Pipelining viz: carpool lane chip appears",
+      "narration_text": "Carpool lane: cuts latency for special cars. Does NOT increase total throughput — it shifts priority. It's a priority queue."
+    },
+    {
+      "index": 60,
+      "label": "S14 — S27 v2 — Pipelining viz: more lanes chip appears",
+      "narration_text": "More lanes: increases throughput. Does NOT change latency per car. It's horizontal scaling."
+    },
+    {
+      "index": 61,
+      "label": "S14 — S27 v3 — Pipelining viz: pipelining chip appears",
+      "narration_text": "Pipelining: increases throughput, keeps latency the same, and requires no extra hardware. It's the cheapest win."
+    },
+    {
+      "index": 62,
+      "label": "S14 — S27 v4 — Pipelining viz: system design lesson callout",
+      "narration_text": "System design lesson: carpool lane equals priority queue. More lanes equals horizontal scaling. Pipelining equals request batching and keep-alive. Three different optimizations, three different outcomes."
+    },
+    {
+      "index": 63,
+      "label": "S14 — S27 v5 — Pipelining viz: pause cue appears",
+      "narration_text": "Pause here. Your API has fifty millisecond latency but only a hundred requests per second. Which fix do you pick? The answer is pipelining — you're leaving gaps. Fill them first."
+    },
+    {
+      "index": 64,
+      "label": "S15 — S29 base — Cheat sheet: first table visible",
+      "narration_text": "This is your cheat sheet — the highway decoder ring. Every analogy term mapped to its system design equivalent. One car's trip time is latency. Cars per hour is throughput. Number of lanes is bandwidth. Traffic jam is congestion."
+    },
+    {
+      "index": 65,
+      "label": "S15 — S29 v1 — Cheat sheet: second table appears",
+      "narration_text": "The second row: carpool lane equals priority queue. More lanes equals horizontal scaling. Even car spacing equals pipelining and batching."
+    },
+    {
+      "index": 66,
+      "label": "S15 — S29 v2 — Cheat sheet: screenshot chip appears",
+      "narration_text": "Pause and screenshot this. This is your decoder ring for the whole video."
+    },
+    {
+      "index": 67,
+      "label": "S15 — S29 v3 — Cheat sheet: quick check cue appears",
+      "narration_text": "Quick check — can you name all six mappings from memory? If you can, you've internalized the analogy."
+    },
+    {
+      "index": 68,
+      "label": "S15 — S29 v4 — Cheat sheet: Ferrari & freight train reminder chips",
+      "narration_text": "And remember: a Ferrari is low latency, low throughput. A freight train is high latency, high throughput. They're both valid design choices depending on your use case."
+    },
+    {
+      "index": 69,
+      "label": "S16 — S31 base — Bonus p50/p95/p99: title visible",
+      "narration_text": "Bonus segment: p50 versus p95 versus p99 latency. If you've ever reported average latency, you've been lying. Here's why."
+    },
+    {
+      "index": 70,
+      "label": "S16 — S31 v1 — Bonus: p50 card appears",
+      "narration_text": "P50 is the median — half the requests are faster, half are slower. That's the typical experience. Fifty milliseconds."
+    },
+    {
+      "index": 71,
+      "label": "S16 — S31 v2 — Bonus: p95 card appears",
+      "narration_text": "P95 — ninety-five percent of requests are faster than this. Five percent are slower. This is the 'most users' experience. Already significantly worse than p50."
+    },
+    {
+      "index": 72,
+      "label": "S16 — S31 v3 — Bonus: p99 card appears",
+      "narration_text": "P99 — the tail. Ninety-nine percent are faster. The slowest one percent. The unlucky user experience. P99 is 850ms while p50 is 50ms. That's a seventeen times difference."
+    },
+    {
+      "index": 73,
+      "label": "S16 — S31 v4 — Bonus: production API table appears",
+      "narration_text": "Here are real numbers from a production API. P50 is 45 milliseconds. P90 is 89. P95 is 142. And p99? One thousand two hundred and forty milliseconds. Over a second."
+    },
+    {
+      "index": 74,
+      "label": "S16 — S31 v5 — Bonus: average-hides-tail chip appears",
+      "narration_text": "The average is 78 milliseconds. But p99 is 1,240 milliseconds. The average hides the tail completely. That's why you never report just the average."
+    },
+    {
+      "index": 75,
+      "label": "S16 — S31 v6 — Bonus: highway analogy chip appears",
+      "narration_text": "Highway analogy: p50 is normal traffic. P99 is the one car stuck behind a crash on lane one. Same highway, same day — wildly different experience."
+    },
+    {
+      "index": 76,
+      "label": "S17 — S33 base — Causes & fixes: both cards visible",
+      "narration_text": "What causes tail latency? Garbage collection pauses. Disk I/O spikes and lock contention. Network retransmissions. Cache misses that fall through to a slow database. These are the crashes on lane one — rare but devastating. Fix them: cache the slow path, pre-warm connections, use timeouts, and add a priority queue for critical requests."
+    },
+    {
+      "index": 77,
+      "label": "S17 — S33 v1 — Causes & fixes: rule of thumb callout appears",
+      "narration_text": "Rule of thumb: always report p50 AND p99. If p99 is more than ten times p50, you have a tail-latency problem. On the highway, that's a crash that backs up one percent of all cars by twenty times."
+    },
+    {
+      "index": 78,
+      "label": "S17 — S33 v2 — Causes & fixes: 1% chip appears",
+      "narration_text": "One percent of a million requests per second is ten thousand users per second having a terrible experience. Measure p99."
+    },
+    {
+      "index": 79,
+      "label": "S18 — S35 base — Outro: stat strip and title visible",
+      "narration_text": "In one line: latency is one car's trip. Throughput is cars per hour. Two numbers, two independent metrics, two different optimization targets."
+    },
+    {
+      "index": 80,
+      "label": "S18 — S35 v1 — Outro: Ferrari/freight train subtitle appears",
+      "narration_text": "Two independent metrics — optimize each. Three highway levers: bandwidth, congestion, pipelining. One rule: always measure p50 and p99."
+    },
+    {
+      "index": 81,
+      "label": "S18 — S35 v2 — Outro: comment challenge block appears",
+      "narration_text": "A Ferrari is fast for one. A freight train moves volume. Know which one your system needs."
+    },
+    {
+      "index": 82,
+      "label": "S18 — S35 v3 — Outro: next video chip appears",
+      "narration_text": "Here's the comment challenge. Have you optimized for latency when you needed throughput — or the other way around? Tell us in the comments. What happened?"
+    },
+    {
+      "index": 83,
+      "label": "S18 — S35 v4 — Outro: subscribe note appears",
+      "narration_text": "Next video: Availability — Explained With a Hospital. Because a highway that's sometimes closed is a very different problem from a slow highway. That's coming up in Video 3."
+    }
+  ]
+}

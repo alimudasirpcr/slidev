@@ -1,0 +1,411 @@
+{
+  "title": "Container Networking — Explained With the Port's Road System",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 81 frames total = 21 slides + 60 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: web box can't reach db box terminal",
+      "narration_text": "Your web container needs to reach your database container. They're running on the same laptop — inches apart. And by default, they cannot see each other. Connection refused."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'it's just roads and gates' title (crane lift)",
+      "narration_text": "Worse, the outside world can't reach either of them until you do something specific. This stops a lot of beginners cold. But container networking isn't scary — it's just two ideas: roads between boxes, and gates to the outside."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "That's container networking, explained with the port's road system."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 10 label appears",
+      "narration_text": "Welcome to Docker Explained — Video 10."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: stop #3 teaser",
+      "narration_text": "And stay for stop three — the single reason your containers can't find each other by name."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1 & 2 (base)",
+      "narration_text": "Six stops on roads and gates. One: why sealed boxes can't talk by default. Two: the private road — a docker network."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 DNS (locked)",
+      "narration_text": "Stop three is locked: how boxes find each other by name, with DNS."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 the gate -p",
+      "narration_text": "Four: the gate to the outside — the dash p flag."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 EXPOSE myth (locked)",
+      "narration_text": "Stop five is locked too: the myth that EXPOSE opens a port."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 bonus",
+      "narration_text": "And stop six, a live demo where two containers ping each other by name and we open a gate to the browser."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy subtitle",
+      "narration_text": "One analogy throughout: private roads between boxes, and official gates to the city."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: locked note (3 & 5)",
+      "narration_text": "Stops three and five are locked because they're the two things everyone gets wrong."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Recap: data lives in a volume (base)",
+      "narration_text": "Last video we gave your data a safe home in a volume."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Recap: app box & db box side by side — how do they talk? (question)",
+      "narration_text": "So picture a real app: a web container handling requests, and a database container holding your data. They sit side by side on the dock. But remember from video three — every box is sealed, with its own private network. So how do these two sealed boxes actually talk to each other? That's today's puzzle."
+    },
+    {
+      "index": 14,
+      "label": "S4 — Stop 1: 'why they can't talk' (base)",
+      "narration_text": "Stop one: why they can't talk."
+    },
+    {
+      "index": 15,
+      "label": "S4 — callback DK03 actor (sealed network)",
+      "narration_text": "Cast your mind back to video three — every container has its own sealed, private network namespace. That isolation isn't an accident; it's a security feature."
+    },
+    {
+      "index": 16,
+      "label": "S4 — card 'isolated by default'",
+      "narration_text": "Each box is walled off and, by default, sees only itself. Nothing else exists as far as it's concerned — so two boxes side by side have no way to reach one another."
+    },
+    {
+      "index": 17,
+      "label": "S4 — card 'so they need a shared road'",
+      "narration_text": "The fix is intuitive once you picture the port: to talk, two boxes have to sit on the same road. Build a road between them, and suddenly they can."
+    },
+    {
+      "index": 18,
+      "label": "S5 — Stop 1: 'two boxes, no road' (base)",
+      "narration_text": "Here's the problem in one picture."
+    },
+    {
+      "index": 19,
+      "label": "S5 — web box appears (isolated)",
+      "narration_text": "The web box on the left — running, isolated, on its own private network."
+    },
+    {
+      "index": 20,
+      "label": "S5 — 'no road' X appears",
+      "narration_text": "Between the two boxes: nothing. No road."
+    },
+    {
+      "index": 21,
+      "label": "S5 — db box appears (isolated)",
+      "narration_text": "And the database box on the right, just as walled off. When web tries to reach db, the request hits a wall and bounces — connection refused."
+    },
+    {
+      "index": 22,
+      "label": "S5 — chip 'no shared network = no connection'",
+      "narration_text": "And this is true even though they're on the very same machine. The distance isn't the problem — the missing road is."
+    },
+    {
+      "index": 23,
+      "label": "S6 — Stop 2: 'build a road: a docker network' (base)",
+      "narration_text": "Stop two: build a road."
+    },
+    {
+      "index": 24,
+      "label": "S6 — private-road actor appears",
+      "narration_text": "Picture laying down a private internal road that boxes can be placed on. Put two boxes on the same road and they can reach each other directly."
+    },
+    {
+      "index": 25,
+      "label": "S6 — card 'the real word: a network'",
+      "narration_text": "The real word is a docker network — that private internal road. Reaching each other is its entire job."
+    },
+    {
+      "index": 26,
+      "label": "S6 — card 'the default kind: bridge'",
+      "narration_text": "The most common type is a bridge network — the standard internal road Docker uses for containers on a single machine. Network means road; bridge means the default road. But there's a subtlety in that default that causes more confusion than almost anything in Docker."
+    },
+    {
+      "index": 27,
+      "label": "S7 — Stop 2: 'every box gets an address' (base)",
+      "narration_text": "Once a box is on a road, it gets an address."
+    },
+    {
+      "index": 28,
+      "label": "S7 — card 'an IP on the road'",
+      "narration_text": "Its own IP, something like 172.18.0.3. So in theory, web could talk to db by its IP."
+    },
+    {
+      "index": 29,
+      "label": "S7 — card 'but IPs are fragile'",
+      "narration_text": "But here's the trap: those IPs are fragile. Containers are disposable — you scrap and re-stamp them all the time, and when db comes back as a fresh box, its IP can be completely different. Hard-code the old number and you're now pointing at nothing. Addresses by number are a dead end."
+    },
+    {
+      "index": 30,
+      "label": "S8 — POE #1: pause cue (base)",
+      "narration_text": "Quick prediction. We've established that IP numbers change every time a box is re-stamped, so hard-coding them is hopeless."
+    },
+    {
+      "index": 31,
+      "label": "S8 — POE #1: question 'how should web find db?'",
+      "narration_text": "So how should the web box find the database box reliably? What could you point at that doesn't change when the box is replaced? Picture your answer."
+    },
+    {
+      "index": 32,
+      "label": "S9 — Stop 3 (locked): 'boxes find each other by name' (base)",
+      "narration_text": "Stop three, the first locked one — and the thing that makes Docker networking actually pleasant."
+    },
+    {
+      "index": 33,
+      "label": "S9 — terminal 'connect to db:5432' appears",
+      "narration_text": "From the web box, you literally connect to db colon 5432 — using the word db, the container's name, as the address. No IP numbers anywhere."
+    },
+    {
+      "index": 34,
+      "label": "S9 — card 'the real word: DNS'",
+      "narration_text": "Docker runs a little built-in directory — a DNS service — on your network, so a box can reach another box just by its container name."
+    },
+    {
+      "index": 35,
+      "label": "S9 — card 'names don't change'",
+      "narration_text": "And names don't change. Scrap and re-stamp the db box a hundred times; as long as it's still named db, the name resolves to wherever it is right now. That's how every multi-container app wires itself together."
+    },
+    {
+      "index": 36,
+      "label": "S10 — Stop 3: 'the catch nobody mentions' (base)",
+      "narration_text": "But here's the catch nobody warns you about, and it's the reason for stop three's lock."
+    },
+    {
+      "index": 37,
+      "label": "S10 — card 'the default bridge gives no DNS'",
+      "narration_text": "The default bridge network — the one your containers land on automatically if you do nothing — does not give you name-based DNS. On that default road, web cannot find db by name; it just fails, and beginners lose hours to it."
+    },
+    {
+      "index": 38,
+      "label": "S10 — card 'a user-defined network does'",
+      "narration_text": "To get name resolution, you create your own network — a user-defined network — with one command: docker network create appnet. Put your boxes on that, and names work perfectly."
+    },
+    {
+      "index": 39,
+      "label": "S10 — unlocked chip",
+      "narration_text": "That unlocks stop three: name DNS only works on a network you created yourself."
+    },
+    {
+      "index": 40,
+      "label": "S10 — chip '#1 surprise — always make your own'",
+      "narration_text": "So the habit is simple — for any real app, always make your own network. Never rely on the default."
+    },
+    {
+      "index": 41,
+      "label": "S11 — Stop 3: 'on one road, reachable by name' road visual (base)",
+      "narration_text": "Here's the fixed picture. Both boxes now sit on the same user-defined road — appnet — and web reaches db simply by the address db colon 5432, the name and the port. No IP, no guessing, and it survives db being re-stamped."
+    },
+    {
+      "index": 42,
+      "label": "S11 — chip 'same road → reach by name every time'",
+      "narration_text": "That little arrow is the entire goal of internal networking: two sealed boxes, joined by a road you built, finding each other by name. But the outside world still can't reach any of them — and that's a deliberate, separate door."
+    },
+    {
+      "index": 43,
+      "label": "S12 — Stop 4: 'the gate to the outside city' command (base)",
+      "narration_text": "Stop four: the gate. The internal road connects boxes to each other, but the outside world — your browser, your users — is a separate city, and it can't step onto the port unless you open an official gate. That gate is the dash p flag from video seven: docker run dash p, 8080 colon 80."
+    },
+    {
+      "index": 44,
+      "label": "S12 — '8080 = the gate on your machine' label",
+      "narration_text": "The left number, 8080, is the gate on your machine — the side the outside world knocks on."
+    },
+    {
+      "index": 45,
+      "label": "S12 — '80 = the door inside the box' label",
+      "narration_text": "The right number, 80, is the door inside the box."
+    },
+    {
+      "index": 46,
+      "label": "S12 — chip '-p publishes a gangway'",
+      "narration_text": "Dash p publishes the port: it builds a gangway connecting that outside gate to the box's door."
+    },
+    {
+      "index": 47,
+      "label": "S12 — chip 'localhost:8080 reaches the box'",
+      "narration_text": "Once it's open, typing localhost colon 8080 in your browser travels through the gate, down the gangway, and into the container. That's how the public actually reaches your app."
+    },
+    {
+      "index": 48,
+      "label": "S13 — Stop 4: 'a door that exists vs a door you can use' (base)",
+      "narration_text": "Now a distinction that sets up the myth. There's a difference between a door existing and a door the public can actually use."
+    },
+    {
+      "index": 49,
+      "label": "S13 — card 'a door exists'",
+      "narration_text": "Inside the box, your app listens on port 80 — so yes, a door exists."
+    },
+    {
+      "index": 50,
+      "label": "S13 — card 'a door the public can use'",
+      "narration_text": "But a door on a sealed box, with no gangway to the outside, is useless to the city. Only dash p — publishing — builds the gangway that connects an outside gate to that internal door."
+    },
+    {
+      "index": 51,
+      "label": "S13 — chip 'a listening door is useless until a gate connects'",
+      "narration_text": "So the app listening is one thing; the public being able to reach it is a completely separate thing — and only publishing makes it happen. Keep that split in mind for the next stop."
+    },
+    {
+      "index": 52,
+      "label": "S14 — POE #2: pause cue stop #5 (base)",
+      "narration_text": "Here's the prediction for the second locked stop. You've seen EXPOSE 80 in plenty of Dockerfiles, and it sounds like it opens port 80. So you add EXPOSE 80 to your Dockerfile and build the image."
+    },
+    {
+      "index": 53,
+      "label": "S14 — POE #2: question 'EXPOSE 80 — reachable now?'",
+      "narration_text": "Can the outside world now reach your app on port 80? It really sounds like yes. Hold your answer."
+    },
+    {
+      "index": 54,
+      "label": "S15 — Myth-bust: '\"EXPOSE opens the port\"' (base)",
+      "narration_text": "Stop five — the myth."
+    },
+    {
+      "index": 55,
+      "label": "S15 — Myth-bust: MYTH card",
+      "narration_text": "The myth: EXPOSE 80 in my Dockerfile opens port 80 to the world."
+    },
+    {
+      "index": 56,
+      "label": "S15 — Myth-bust: REALITY card",
+      "narration_text": "The reality: it does not open anything. EXPOSE is pure documentation — a note inside the image saying, for the record, this box has a door at port 80. It's helpful for humans and tools, but it builds zero gangways. Only dash p — actually publishing the port when you run the container — constructs the real gate."
+    },
+    {
+      "index": 57,
+      "label": "S15 — Myth-bust: unlocked chip",
+      "narration_text": "That unlocks stop five: EXPOSE is a door on paper; dash p is the real gate. If you remember one thing about networking, make it this — it trips up almost everyone."
+    },
+    {
+      "index": 58,
+      "label": "S16 — Stop 5: 'host networking — skip the gate' (base)",
+      "narration_text": "One more option you'll hear about, just so the name isn't a mystery: host networking."
+    },
+    {
+      "index": 59,
+      "label": "S16 — card 'host networking'",
+      "narration_text": "Instead of giving the box its own private road behind a gate, you park it right on the public street — it shares the host machine's network directly, with no gate in between."
+    },
+    {
+      "index": 60,
+      "label": "S16 — subtitle 'fast but no isolation, niche'",
+      "narration_text": "That can be a little faster and occasionally handy, but you lose the isolation that makes containers safe. So it's a niche tool, not your everyday choice. For almost everything, you want private roads plus published gates."
+    },
+    {
+      "index": 61,
+      "label": "S17 — Cheat sheet: title + subtitle (base)",
+      "narration_text": "Your decoder ring for networking."
+    },
+    {
+      "index": 62,
+      "label": "S17 — Cheat sheet: network card",
+      "narration_text": "A network is a private road between boxes."
+    },
+    {
+      "index": 63,
+      "label": "S17 — Cheat sheet: bridge card",
+      "narration_text": "Bridge is the default road type."
+    },
+    {
+      "index": 64,
+      "label": "S17 — Cheat sheet: name DNS card",
+      "narration_text": "Name DNS lets boxes reach each other by name — but only on a network you created yourself."
+    },
+    {
+      "index": 65,
+      "label": "S17 — Cheat sheet: -p card",
+      "narration_text": "Dash p, 8080 colon 80, publishes a gate so the outside world can reach a box."
+    },
+    {
+      "index": 66,
+      "label": "S17 — Cheat sheet: EXPOSE card",
+      "narration_text": "EXPOSE is just documentation; it opens nothing."
+    },
+    {
+      "index": 67,
+      "label": "S17 — Cheat sheet: network create card",
+      "narration_text": "And docker network create is how you make your own road."
+    },
+    {
+      "index": 68,
+      "label": "S17 — Cheat sheet: pause-and-screenshot subtitle",
+      "narration_text": "Pause and screenshot this, and burn in the golden habit: for any real app, always create your own network."
+    },
+    {
+      "index": 69,
+      "label": "S18 — Bonus: docker network create appnet (base)",
+      "narration_text": "Let's wire a real two-box app, live. First, docker network create appnet — we build our own road, so name DNS works."
+    },
+    {
+      "index": 70,
+      "label": "S18 — Bonus: run db on appnet",
+      "narration_text": "Then we run the database, dash dash network appnet, dash dash name db — it's on the road, named db."
+    },
+    {
+      "index": 71,
+      "label": "S18 — Bonus: run web on appnet with -p",
+      "narration_text": "Then the web app, same network, named web, and this time with dash p 8080 colon 80 to open a gate."
+    },
+    {
+      "index": 72,
+      "label": "S18 — Bonus: docker exec web ping db",
+      "narration_text": "Now the test: docker exec web ping db."
+    },
+    {
+      "index": 73,
+      "label": "S18 — Bonus: 64 bytes, name resolved",
+      "narration_text": "And it resolves — web found db purely by its name, over our road. Zero IP addresses."
+    },
+    {
+      "index": 74,
+      "label": "S18 — Bonus: open localhost:8080, app loads",
+      "narration_text": "Finally, we open localhost colon 8080 in the browser, and the app loads — that request came through the published gate. Two boxes talking by name on a private road, and the outside world reaching in through one gate. The whole model, working."
+    },
+    {
+      "index": 75,
+      "label": "S19 — Bonus trace: 'what that proved' (base)",
+      "narration_text": "What did that prove? Three things."
+    },
+    {
+      "index": 76,
+      "label": "S19 — Bonus trace: three-point card",
+      "narration_text": "Our own network let the two boxes find each other by name — exactly the user-defined-network rule from stop three. Web reached db with zero IP addresses in sight. And only the box we published with dash p was reachable from the browser; the database, with no gate, stayed completely private."
+    },
+    {
+      "index": 77,
+      "label": "S19 — Bonus trace: 'internal roads private, gate is the only way in' subtitle",
+      "narration_text": "That last point matters for security: internal roads stay private, and the gate is the only public way in. You expose just the front door and keep the database tucked safely behind the walls."
+    },
+    {
+      "index": 78,
+      "label": "S20 — Takeaway: 'roads connect boxes, a gate lets the world in' (base only)",
+      "narration_text": "So here's the whole video in one line. Boxes are isolated by default. A network is the private road that lets them reach each other — by name, on a network you create. And dash p is the gate that lets the outside world reach one box, while the rest stay private. Roads connect the boxes; a gate lets the world in."
+    },
+    {
+      "index": 79,
+      "label": "S21 — Outro: comment challenge (base)",
+      "narration_text": "Challenge before you go: look at what it took to run that simple two-box app. Create a network. Run the database with a volume and a name. Run the web app with the same network, a name, and a published port. That's a pile of commands and flags, in the right order, every time — for one app. There has to be a better way. Drop your guess in the comments."
+    },
+    {
+      "index": 80,
+      "label": "S21 — Outro: next-video tease (Docker Compose)",
+      "narration_text": "Next video we replace that entire pile with a single text file that brings up your whole fleet at once. That's Docker Compose, explained with a fleet manifest. See you on the dock."
+    }
+  ]
+}

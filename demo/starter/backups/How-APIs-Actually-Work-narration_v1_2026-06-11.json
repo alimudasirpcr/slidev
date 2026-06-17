@@ -1,0 +1,246 @@
+{
+  "title": "How APIs Actually Work — The Restaurant That Explains Everything",
+  "note": "One entry per exported frame from `slidev export ./api-works.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — your app",
+      "narration_text": "Every time you check the weather, order food, or scroll a feed — your phone talks…"
+    },
+    {
+      "index": 1,
+      "label": "Hook — signal leaves",
+      "narration_text": "…and the request travels…"
+    },
+    {
+      "index": 2,
+      "label": "Hook — mystery box",
+      "narration_text": "…through a mystery box…"
+    },
+    {
+      "index": 3,
+      "label": "Hook — onward",
+      "narration_text": "…on its way…"
+    },
+    {
+      "index": 4,
+      "label": "Hook — a server somewhere",
+      "narration_text": "…to a server, somewhere on earth. That mystery box in the middle? That's an API."
+    },
+    {
+      "index": 5,
+      "label": "Hook — title reveal",
+      "narration_text": "In the next few minutes you'll understand exactly what happens inside it — using nothing but a restaurant. No jargon. I promise."
+    },
+    {
+      "index": 6,
+      "label": "Cast — you",
+      "narration_text": "Three characters. You, at the table — that's the app."
+    },
+    {
+      "index": 7,
+      "label": "Cast — the waiter",
+      "narration_text": "Between you and the food: the waiter. That's the API."
+    },
+    {
+      "index": 8,
+      "label": "Cast — the kitchen",
+      "narration_text": "And in the back, the kitchen — that's the server, where the real work happens."
+    },
+    {
+      "index": 9,
+      "label": "Cast — the rule",
+      "narration_text": "Here's the rule the whole internet runs on: you never, ever walk into the kitchen. Everything goes through the waiter."
+    },
+    {
+      "index": 10,
+      "label": "Menu — the docs",
+      "narration_text": "Every restaurant hands you a menu. For an API, the menu is the documentation — exactly what you're allowed to ask for. Each line is called an endpoint. Today's weather. The week's forecast. Sign me up for alerts."
+    },
+    {
+      "index": 11,
+      "label": "Menu — nothing else exists",
+      "narration_text": "And here's the thing: if it's not on the menu, you can't order it. The menu is the entire deal."
+    },
+    {
+      "index": 12,
+      "label": "Order — the ticket",
+      "narration_text": "When you order, you don't wander into the kitchen and describe your hunger. You hand over a precise ticket: GET me the weather, for Lahore."
+    },
+    {
+      "index": 13,
+      "label": "Order — it travels",
+      "narration_text": "That ticket is the request…"
+    },
+    {
+      "index": 14,
+      "label": "Order — waiter carries it",
+      "narration_text": "…and the waiter carries it to the kitchen."
+    },
+    {
+      "index": 15,
+      "label": "Order — structured",
+      "narration_text": "The action, the endpoint, the details — written so exactly that the kitchen never has to guess what you meant."
+    },
+    {
+      "index": 16,
+      "label": "Kitchen — door closed",
+      "narration_text": "While your order cooks, notice what you can't see: the recipe, the chef, the stove. The kitchen door stays closed."
+    },
+    {
+      "index": 17,
+      "label": "Kitchen — you don't need to know",
+      "narration_text": "And that's the genius of the whole design — you don't need to know how it works inside."
+    },
+    {
+      "index": 18,
+      "label": "Kitchen — rebuilt overnight",
+      "narration_text": "They could replace the entire kitchen overnight — new chef, new equipment — and as long as the menu stays the same, you'd never notice. That's why companies rebuild their servers without breaking your apps."
+    },
+    {
+      "index": 19,
+      "label": "Response — the dish",
+      "narration_text": "Minutes later, the waiter is back — with your dish. That's the response: exactly what you ordered."
+    },
+    {
+      "index": 20,
+      "label": "Response — the receipt",
+      "narration_text": "And it comes with a receipt, in a format every app on earth can read: JSON. Just labeled values — temperature, thirty-one. Sky, clear."
+    },
+    {
+      "index": 21,
+      "label": "Response — the whole transaction",
+      "narration_text": "Your weather app takes that receipt and paints the sunny icon. That's the whole transaction the internet does billions of times a second."
+    },
+    {
+      "index": 22,
+      "label": "Methods — intro",
+      "narration_text": "There are really only four things you ever say to a waiter — and four things apps say to APIs."
+    },
+    {
+      "index": 23,
+      "label": "Methods — GET",
+      "narration_text": "GET: what do you have? Just looking — nothing changes."
+    },
+    {
+      "index": 24,
+      "label": "Methods — POST",
+      "narration_text": "POST: I'd like to order. That creates something new."
+    },
+    {
+      "index": 25,
+      "label": "Methods — PUT",
+      "narration_text": "PUT: actually, make it spicy. That changes something that already exists."
+    },
+    {
+      "index": 26,
+      "label": "Methods — DELETE",
+      "narration_text": "And DELETE: cancel my order. Read, create, update, remove — every app you've ever used is these four sentences in a trench coat."
+    },
+    {
+      "index": 27,
+      "label": "Status — intro",
+      "narration_text": "The waiter always answers with a number — a status code. Five are worth knowing."
+    },
+    {
+      "index": 28,
+      "label": "Status — 200",
+      "narration_text": "Two hundred: here's your dish. Everything's fine."
+    },
+    {
+      "index": 29,
+      "label": "Status — 404",
+      "narration_text": "Four-oh-four: that's not on the menu — you asked for something that doesn't exist."
+    },
+    {
+      "index": 30,
+      "label": "Status — 401",
+      "narration_text": "Four-oh-one: members only, sir. You're not allowed in."
+    },
+    {
+      "index": 31,
+      "label": "Status — 429",
+      "narration_text": "Four-twenty-nine: slow down — you're ordering too fast."
+    },
+    {
+      "index": 32,
+      "label": "Status — 500",
+      "narration_text": "And five hundred… the kitchen is on fire. Not your fault — something broke on their side. Know these five and you can read almost any error an app ever shows you."
+    },
+    {
+      "index": 33,
+      "label": "Key — member card",
+      "narration_text": "Most good restaurants aren't open to strangers. You show a membership card — your API key — with every single order."
+    },
+    {
+      "index": 34,
+      "label": "Key — the doorman",
+      "narration_text": "The doorman checks it every time: who are you, what can you order, and whose bill does this go on."
+    },
+    {
+      "index": 35,
+      "label": "Key — never share",
+      "narration_text": "Which is exactly why you never share your key. Anyone holding it eats on your bill, orders in your name — and you get the consequences."
+    },
+    {
+      "index": 36,
+      "label": "Webhook — polling pain",
+      "narration_text": "One last trick. Imagine asking the waiter every thirty seconds: is it ready? Is it ready? That's called polling — and it's as annoying for servers as it is for waiters."
+    },
+    {
+      "index": 37,
+      "label": "Webhook — they call you",
+      "narration_text": "The elegant move: leave your table number. When the dessert's ready, the waiter comes to you. That's a webhook."
+    },
+    {
+      "index": 38,
+      "label": "Webhook — direction flipped",
+      "narration_text": "The API calls your app the moment something happens. It's how the payment notification reaches you before the receipt email even lands."
+    },
+    {
+      "index": 39,
+      "label": "Recap — the full chain",
+      "narration_text": "So here's the whole magic trick. Your app asks. The API carries the order. The server cooks. The answer comes back."
+    },
+    {
+      "index": 40,
+      "label": "Recap — 200ms",
+      "narration_text": "Round trip: about two hundred milliseconds. Faster than a blink."
+    },
+    {
+      "index": 41,
+      "label": "Recap — thousands of times",
+      "narration_text": "Your phone ran this exact loop thousands of times today — checking the weather, loading this video, syncing your messages. You just never saw the waiter."
+    },
+    {
+      "index": 42,
+      "label": "Cheat sheet",
+      "narration_text": "The whole restaurant on one screen — pause and screenshot this. Waiter, API. Kitchen, server. Menu, docs. Ticket in, dish and receipt out. Member card is your key, slow down is the rate limit, and leaving your number is a webhook. Next time anyone says API — you'll see the waiter."
+    },
+    {
+      "index": 43,
+      "label": "Bonus — curl typed",
+      "narration_text": "One more, for the people who stayed — let's order without the app. Open any terminal and type: curl, wttr dot in, slash your city."
+    },
+    {
+      "index": 44,
+      "label": "Bonus — weather arrives",
+      "narration_text": "Enter. There's your weather — straight from the kitchen, no app in between."
+    },
+    {
+      "index": 45,
+      "label": "Bonus — you were the app",
+      "narration_text": "You just played the role of the app yourself."
+    },
+    {
+      "index": 46,
+      "label": "Bonus — payoff",
+      "narration_text": "Curl carried your ticket, the server cooked, the receipt came back. Congratulations — you've officially used an API by hand."
+    },
+    {
+      "index": 47,
+      "label": "Outro",
+      "narration_text": "And that's APIs — one restaurant, the whole internet. See that question on screen? Drop a comment with the API I should build from scratch in a future video — I read every one. Like, subscribe — and I'll see you in the next video."
+    }
+  ]
+}

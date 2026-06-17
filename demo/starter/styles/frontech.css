@@ -1,0 +1,411 @@
+/* ===========================================================
+   FRONTECH theme (.frontech-deck) — corporate navy + cyan
+   Brand deck. Navy blue (#212D5D) primary identity, cyan accent
+   (#2AA7E1) for highlights. Background uses frontechbg.png,
+   logo overlay via frontechlogo.svg. Semi-transparent navy
+   panels with subtle cyan edge glow. Built for canvasWidth: 1920
+   so the px type scale maps 1:1.
+   Standalone theme (do NOT combine with other deck classes).
+   Fonts: 'Space Grotesk' (display) · 'Archivo' (body) ·
+   'JetBrains Mono' (labels/tokens).
+   =========================================================== */
+.slidev-layout.frontech-deck {
+  /* brand colours */
+  --ft-navy:   #212D5D;
+  --ft-cyan:   #2AA7E1;
+  --ft-cyan-l: #5CC0F0;          /* lighter cyan for hover / glow */
+  --ft-navy-l: #2E3D75;          /* lighter navy for borders only */
+  --ft-gold:   #F0B95A;          /* warm gold — secondary accent (high contrast on dark) */
+  --ft-bg:     #0A0E24;          /* deep-space navy base        */
+  --ft-panel:  rgba(33,45,93,.55);
+  --ft-raised: rgba(33,45,93,.35);
+  --ft-ink:    #E8ECF4;
+  --ft-dim:    #7B8DB5;
+  --ft-good:   #34D399;
+  --ft-bad:    #F87171;
+  --ft-line:   rgba(42,167,225,.12);
+  --ft-line-2: rgba(42,167,225,.20);
+
+  /* element library mapping */
+  --el-bg:      var(--ft-bg);
+  --el-panel:   var(--ft-panel);
+  --el-raised:  var(--ft-raised);
+  --el-ink:     var(--ft-ink);
+  --el-ink-2:   #B0BCD4;
+  --el-ink-3:   #6B7BA3;
+  --el-accent:  var(--ft-cyan);
+  --el-accent-2:var(--ft-gold);
+  --el-good:    var(--ft-good);
+  --el-bad:     var(--ft-bad);
+  --el-dim:     var(--ft-dim);
+  --el-line:    var(--ft-line);
+  --el-line-2:  var(--ft-line-2);
+  --el-radius:  18px;
+
+  background:
+    radial-gradient(ellipse 900px 560px at 82% -8%, rgba(42,167,225,.10), transparent 60%),
+    radial-gradient(ellipse 760px 520px at 4% 108%, rgba(33,45,93,.25), transparent 60%),
+    url('/snippets/frontechbg.png') center / cover no-repeat,
+    var(--ft-bg);
+  color: var(--ft-ink);
+  font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  font-size: 32px;
+  line-height: 1.5;
+  padding: 96px 120px;
+  position: relative;
+  text-align: left;
+}
+
+/* ---- Frontech logo — top-right corner, every slide ----------- */
+.slidev-layout.frontech-deck::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  right: 120px;
+  width: 140px;
+  height: 140px;
+  background: url('/snippets/frontech logo.svg') center / contain no-repeat;
+  opacity: .85;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* hairline floor rule — the editorial baseline */
+.slidev-layout.frontech-deck::after {
+  content: "";
+  position: absolute; left: 120px; right: 120px; bottom: 56px;
+  height: 1px; background: var(--ft-line);
+}
+.slidev-layout.frontech-deck.center { text-align: center; }
+.slidev-layout.frontech-deck.center::after { display: none; }
+.slidev-layout.frontech-deck > * { position: relative; z-index: 2; }
+
+
+/* ---- FRONTTECH branded text --------------------------------- */
+.ft-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.ft-brand .front { color: #E8ECF4; }
+.ft-brand .tech  { color: var(--ft-cyan);  }
+
+
+/* ---- typography --------------------------------------------- */
+.frontech-deck h1 {
+  font-family: 'Space Grotesk', ui-sans-serif, sans-serif;
+  font-size: 76px; font-weight: 700; letter-spacing: -.02em; line-height: 1.04;
+  color: var(--ft-ink); border: none; margin: 0 0 14px;
+}
+.frontech-deck h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 40px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 10px;
+}
+.frontech-deck p, .frontech-deck li { font-size: 32px; }
+.frontech-deck strong, .frontech-deck b { color: var(--ft-ink); font-weight: 700; }
+.frontech-deck em { color: var(--ft-cyan); font-style: normal; }
+.frontech-deck code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .86em;
+  color: var(--ft-cyan);
+  background: rgba(33,45,93,.6);
+  border: 1px solid var(--ft-line);
+  border-radius: 7px;
+  padding: .06em .42em;
+}
+.frontech-deck .pi,
+.frontech-deck [class^="i-"],
+.frontech-deck [class^="ph-"] { display: inline-block; vertical-align: -0.16em; }
+
+/* ---- type accents ------------------------------------------- */
+.ft-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 132px; font-weight: 700; letter-spacing: -.03em; line-height: .98;
+}
+.ft-sub    { font-size: 40px; color: var(--ft-dim); font-weight: 400; }
+.ft-small  { font-size: 25px; }
+.ft-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ft-cyan); font-weight: 600;
+}
+.ft-cyan    { color: var(--ft-cyan); }
+.ft-gold    { color: var(--ft-gold); }
+.ft-good    { color: var(--ft-good); }
+.ft-bad     { color: var(--ft-bad); }
+.ft-dim     { color: var(--ft-dim); }
+.ft-mono    { font-family: 'JetBrains Mono', monospace; }
+
+
+/* ---- panels (semi-transparent navy glass) ------------------- */
+.ft-card {
+  background: var(--ft-panel);
+  border: 1px solid var(--ft-line);
+  border-radius: 18px;
+  padding: 26px 30px;
+  text-align: left;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.ft-card.deep   { background: var(--ft-raised); }
+.ft-card.hot    { border-color: rgba(42,167,225,.55); box-shadow: 0 0 0 1px rgba(42,167,225,.12), 0 0 24px rgba(42,167,225,.08), 0 22px 60px rgba(0,0,0,.5); }
+.ft-card.warm   { border-color: rgba(240,185,90,.50); box-shadow: 0 0 18px rgba(240,185,90,.07); }
+.ft-card.good   { border-color: rgba(52,211,153,.45); box-shadow: 0 0 18px rgba(52,211,153,.06); }
+.ft-card.bad    { border-color: rgba(248,113,113,.40); box-shadow: 0 0 18px rgba(248,113,113,.06); }
+.ft-card .hd {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px; font-weight: 600; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+
+/* ---- chips / pills (cyan-edged) ----------------------------- */
+.ft-chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  background: rgba(33,45,93,.5);
+  border: 1px solid var(--ft-line);
+  border-radius: 999px;
+  padding: 8px 20px; color: var(--ft-dim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.ft-chip.hot  { color: var(--ft-cyan);    border-color: rgba(42,167,225,.5); }
+.ft-chip.warm { color: var(--ft-gold);    border-color: rgba(240,185,90,.5); }
+.ft-chip.good { color: var(--ft-good);    border-color: rgba(52,211,153,.5); }
+
+
+/* ---- numbered step badge ------------------------------------ */
+.ft-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px;
+  background: var(--ft-cyan); color: #0A0E24;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px;
+  box-shadow: 0 0 16px rgba(42,167,225,.3);
+}
+.ft-badge.ghost {
+  background: var(--ft-raised); color: var(--ft-cyan);
+  border: 1px solid rgba(42,167,225,.5);
+  box-shadow: none;
+}
+
+
+/* ---- hero stat ---------------------------------------------- */
+.ft-stat {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 110px; line-height: 1; color: var(--ft-cyan); letter-spacing: -.02em;
+}
+
+
+/* ---- actor: role tile + label ------------------------------- */
+.ft-actor { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; max-width: 260px; }
+.ft-actor .e {
+  display: flex; align-items: center; justify-content: center;
+  width: 116px; height: 116px; font-size: 52px;
+  color: var(--ft-cyan);
+  background: var(--ft-panel);
+  border: 1px solid var(--ft-line);
+  border-radius: 22px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 18px rgba(42,167,225,.08);
+}
+.ft-actor.warm .e { color: var(--ft-cyan-l); border-color: rgba(92,192,240,.4); }
+.ft-actor.good .e { color: var(--ft-good);   border-color: rgba(52,211,153,.4); }
+.ft-actor.dim  .e { color: var(--ft-dim);    border-color: rgba(123,141,181,.3); }
+.ft-actor .l { font-size: 25px; color: var(--ft-dim); text-align: center; line-height: 1.3; }
+.ft-actor .l b { color: var(--ft-ink); display: block; }
+
+
+/* ---- flow row + connector (cyan circuit line) --------------- */
+.ft-flow { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.ft-arrow {
+  position: relative; width: 70px; height: 2px; flex-shrink: 0;
+  background: linear-gradient(90deg, rgba(42,167,225,.25), var(--ft-cyan));
+}
+.ft-arrow::after {
+  content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 11px solid var(--ft-cyan);
+  border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+}
+
+
+/* ---- checklist lists ---------------------------------------- */
+.ft-list { list-style: none; padding: 0; margin: 0; }
+.ft-list li {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 9px 0; font-size: 29px; line-height: 1.35;
+  border-bottom: 1px solid rgba(42,167,225,.06);
+}
+.ft-list li:last-child { border-bottom: none; }
+.ft-list .i-ok { color: var(--ft-good); flex-shrink: 0; margin-top: 6px; }
+.ft-list .i-no { color: var(--ft-bad);  flex-shrink: 0; margin-top: 6px; }
+.ft-list .i-be { color: var(--ft-cyan); flex-shrink: 0; margin-top: 6px; }
+.ft-list .i-do { color: var(--ft-cyan); flex-shrink: 0; margin-top: 6px; }
+.ft-list.tight li { padding: 6px 0; font-size: 26px; }
+
+
+/* ---- value-band / generic table ----------------------------- */
+.ft-table { width: 100%; border-collapse: collapse; font-size: 28px; }
+.ft-table th {
+  font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ft-dim); text-align: left;
+  padding: 12px 18px; border-bottom: 1px solid var(--ft-line);
+}
+.ft-table td { padding: 16px 18px; border-bottom: 1px solid rgba(42,167,225,.06); }
+.ft-table tr:last-child td { border-bottom: none; }
+.ft-table .band { font-family: 'JetBrains Mono', monospace; color: var(--ft-cyan); }
+.ft-table .who  { color: var(--ft-ink); font-weight: 600; }
+
+
+/* ---- HITL toggle mock (cyan) -------------------------------- */
+.ft-toggle {
+  display: inline-flex; align-items: center; gap: 16px;
+  background: var(--ft-raised); border: 1px solid var(--ft-line);
+  border-radius: 999px; padding: 10px 16px;
+}
+.ft-toggle .track {
+  width: 84px; height: 42px; border-radius: 999px; position: relative;
+  background: var(--ft-panel); border: 1px solid var(--ft-line);
+}
+.ft-toggle .track .knob {
+  position: absolute; top: 4px; left: 4px; width: 32px; height: 32px;
+  border-radius: 50%; background: var(--ft-dim); transition: all .25s;
+}
+.ft-toggle.on .track { background: rgba(42,167,225,.25); border-color: var(--ft-cyan); }
+.ft-toggle.on .track .knob { left: 46px; background: var(--ft-cyan); }
+.ft-toggle .lbl { font-family: 'JetBrains Mono', monospace; font-size: 24px; color: var(--ft-dim); }
+.ft-toggle.on .lbl { color: var(--ft-cyan); }
+
+
+/* ---- settings row ------------------------------------------- */
+.ft-set-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 22px; background: var(--ft-panel);
+  border: 1px solid var(--ft-line); border-radius: 14px; margin-bottom: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.ft-set-row .k { font-size: 27px; }
+.ft-set-row .k small { display: block; font-size: 21px; color: var(--ft-dim); }
+
+
+/* ---- el-card overrides for frontech (cyan glow borders) ----- */
+.frontech-deck .el-card {
+  background: var(--ft-panel);
+  border: 1px solid var(--ft-line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.frontech-deck .el-card.deep   { background: var(--ft-raised); }
+.frontech-deck .el-card.hot    { border-color: rgba(42,167,225,.55); box-shadow: 0 0 0 1px rgba(42,167,225,.12), 0 0 24px rgba(42,167,225,.08), 0 22px 60px rgba(0,0,0,.5); }
+.frontech-deck .el-card.warm   { border-color: rgba(240,185,90,.50); box-shadow: 0 0 18px rgba(240,185,90,.07); }
+.frontech-deck .el-card.good   { border-color: rgba(52,211,153,.45); box-shadow: 0 0 18px rgba(52,211,153,.06); }
+.frontech-deck .el-card.bad    { border-color: rgba(248,113,113,.40); box-shadow: 0 0 18px rgba(248,113,113,.06); }
+
+
+/* ---- el-chip overrides for frontech -------------------------- */
+.frontech-deck .el-chip {
+  background: rgba(33,45,93,.5);
+  border: 1px solid var(--ft-line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.frontech-deck .el-chip.hot  { color: var(--ft-cyan);    border-color: rgba(42,167,225,.5); }
+.frontech-deck .el-chip.warm { color: var(--ft-gold);    border-color: rgba(240,185,90,.5); }
+.frontech-deck .el-chip.good { color: var(--ft-good);    border-color: rgba(52,211,153,.5); }
+
+
+/* ---- el-badge override (cyan with glow) ---------------------- */
+.frontech-deck .el-badge {
+  background: var(--ft-cyan); color: #0A0E24;
+  box-shadow: 0 0 16px rgba(42,167,225,.3);
+}
+.frontech-deck .el-badge.ghost {
+  background: var(--ft-raised); color: var(--ft-cyan);
+  border: 1px solid rgba(42,167,225,.5);
+  box-shadow: none;
+}
+
+
+/* ---- el-callout override (cyan-tinted) ----------------------- */
+.frontech-deck .el-callout {
+  background: var(--ft-panel);
+  border: 1px solid var(--ft-line-2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.frontech-deck .el-callout .c-ico {
+  background: rgba(240,185,90,.14);
+  color: var(--ft-gold);
+}
+
+
+/* ---- el-cue override ------------------------------------------ */
+.frontech-deck .el-cue {
+  background: rgba(240,185,90,.08);
+  border-color: rgba(240,185,90,.3);
+  color: var(--ft-gold);
+}
+.frontech-deck .el-cue.accent {
+  background: rgba(42,167,225,.08);
+  border-color: rgba(42,167,225,.3);
+  color: var(--ft-cyan);
+}
+
+
+/* ---- el-challenge override ---------------------------------- */
+.frontech-deck .el-challenge {
+  background: linear-gradient(180deg, rgba(42,167,225,.14), rgba(42,167,225,.05));
+  border: 1px solid rgba(42,167,225,.45);
+}
+.frontech-deck .el-challenge .tag { color: var(--ft-cyan); }
+.frontech-deck .el-challenge .tag .arrow { background: var(--ft-cyan); }
+
+
+/* ---- el-compare-card overrides ------------------------------ */
+.frontech-deck .el-compare-card {
+  background: var(--ft-panel);
+  border: 1px solid var(--ft-line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.frontech-deck .el-compare-card.no  { border-color: rgba(248,113,113,.4); background: rgba(248,113,113,.06); }
+.frontech-deck .el-compare-card.yes { border-color: rgba(52,211,153,.45); background: rgba(52,211,153,.07); }
+.frontech-deck .el-compare-card.no .badge  { color: var(--ft-cyan); }
+.frontech-deck .el-compare-card.no .mk     { background: var(--ft-cyan); color: #0A0E24; }
+.frontech-deck .el-compare-card.yes .mk    { background: var(--ft-good); color: #06281c; }
+
+
+/* ---- el-timeline overrides ---------------------------------- */
+.frontech-deck .el-tl-dot       { background: var(--ft-cyan); }
+.frontech-deck .el-tl-dot.now   { background: var(--ft-cyan-l); box-shadow: 0 0 0 6px rgba(92,192,240,.18); }
+.frontech-deck .el-tl-year      { color: var(--ft-cyan); }
+
+
+/* ---- el-sig-table / sig-list overrides within frontech ------- */
+.frontech-deck .sig-list .i-do { color: var(--ft-cyan); }
+.frontech-deck .sig-toggle.on .track { background: rgba(42,167,225,.25); border-color: var(--ft-cyan); }
+.frontech-deck .sig-toggle.on .track .knob { background: var(--ft-cyan); }
+.frontech-deck .sig-toggle.on .lbl { color: var(--ft-cyan); }
+.frontech-deck .sig-table .band { color: var(--ft-cyan); }
+.frontech-deck .sig-set-row {
+  background: var(--ft-panel);
+  border-color: var(--ft-line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* ---- entrance ----------------------------------------------- */
+.ft-rise { animation: ft-rise .6s cubic-bezier(.16,1,.3,1) both; }
+@keyframes ft-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.ft-pop { animation: ft-pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes ft-pop {
+  from { opacity: 0; transform: scale(.85); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  to   { opacity: 1; transform: scale(1); }
+}

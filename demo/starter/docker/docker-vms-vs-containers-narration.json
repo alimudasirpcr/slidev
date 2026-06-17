@@ -1,0 +1,316 @@
+{
+  "title": "VMs vs Containers — Explained With Ships vs Boxes",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 62 frames total = 17 slides + 45 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: VM boots 2GB OS card",
+      "narration_text": "To run one little forty-megabyte app, a virtual machine boots an entire two-gigabyte operating system first. It spins up a whole second computer, in software, just to run your program."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'why a whole ship for one box' title (crane lift)",
+      "narration_text": "Last video we packed our app into a box — a container. So here's the obvious question: why commission an entire cargo ship just to move one box?"
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "That's VMs versus Containers, explained with ships versus boxes."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 2 label appears",
+      "narration_text": "Welcome to Docker Explained — Video 2. As always, no prior knowledge assumed."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: teaser line appears",
+      "narration_text": "And stick around for stop four — it's the one line that separates people who get Docker from people who don't."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1+2 visible",
+      "narration_text": "Six stops on the water. First, a ship per shipment — what a virtual machine really is. Second, boxes sharing one ship — what a container really is."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 myth appears",
+      "narration_text": "Stop three — the myth: that a container is just a lightweight VM."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 locked appears",
+      "narration_text": "Stop four is locked. It's the real answer, and it's the whole point of this video. We'll earn it."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 cheat sheet appears",
+      "narration_text": "Stop five — the cheat sheet: ship versus box, side by side."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 bonus appears",
+      "narration_text": "And stop six — the bonus, where we time a box against a ship, live."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy sub appears",
+      "narration_text": "One analogy the whole way — ships and boxes — every idea maps to the harbor."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: stop-4-locked note appears",
+      "narration_text": "Keep your eye on stop four. It stays locked until we've earned the answer."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Recap: container = app in a box chip",
+      "narration_text": "Quick recap from last time: a container is your app, sealed into one standard box that runs the same way anywhere."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Recap: 'what's the box sitting on?' appears",
+      "narration_text": "But we never asked the next question — what is that box actually sitting on? What's underneath it? Answering that is the whole job of today."
+    },
+    {
+      "index": 14,
+      "label": "S4 — Old way: heading visible",
+      "narration_text": "Stop one, the old way: one whole ship per shipment. That's a virtual machine."
+    },
+    {
+      "index": 15,
+      "label": "S4 — Old way: ship actor appears",
+      "narration_text": "To carry your cargo, a VM brings an entire ship — built from scratch for that one load."
+    },
+    {
+      "index": 16,
+      "label": "S4 — Old way: engine/crew/fuel list appears",
+      "narration_text": "It brings its own engine — a complete operating system. Its own crew — its own kernel, running all by itself. And its own fuel — a chunk of RAM and CPU reserved up front, whether you use it or not."
+    },
+    {
+      "index": 17,
+      "label": "S4 — Old way: 'whole computer in software' chip appears",
+      "narration_text": "A virtual machine is a whole computer, in software — engine, crew, fuel, and all."
+    },
+    {
+      "index": 18,
+      "label": "S5 — Heavy: heading visible",
+      "narration_text": "And a ship is heavy."
+    },
+    {
+      "index": 19,
+      "label": "S5 — Heavy: GBs / minutes / a-few stats appear",
+      "narration_text": "Each VM carries a full operating system, so it weighs gigabytes — per app. It takes minutes to boot, like docking and crewing a real ship. And because each one is so big, only a few fit on a single machine."
+    },
+    {
+      "index": 20,
+      "label": "S5 — Heavy: 'you built a navy' chip appears",
+      "narration_text": "Think about what that means: you wanted to move one box, and to do it, you built an entire navy."
+    },
+    {
+      "index": 21,
+      "label": "S6 — POE pause 1: cue visible",
+      "narration_text": "Quick prediction before the reveal."
+    },
+    {
+      "index": 22,
+      "label": "S6 — POE pause 1: question appears",
+      "narration_text": "You need to run ten apps on one server. Do you launch ten separate ships — ten full operating systems — or drop ten boxes onto one ship they all share? Hold that thought, because the answer is the whole idea behind containers."
+    },
+    {
+      "index": 23,
+      "label": "S7 — New way: heading visible",
+      "narration_text": "Stop two, the new way: boxes share one ship."
+    },
+    {
+      "index": 24,
+      "label": "S7 — New way: three boxes appear",
+      "narration_text": "Instead of a ship per app, you drop all your boxes onto one ship — and that ship is your actual machine, the host."
+    },
+    {
+      "index": 25,
+      "label": "S7 — New way: one-engine-shared card appears",
+      "narration_text": "Here's the key: they all share its one engine. That engine is the host's kernel — the core of the operating system — and it's already running."
+    },
+    {
+      "index": 26,
+      "label": "S7 — New way: 'no second ship per box' chip appears",
+      "narration_text": "So there's no second ship per box. No second operating system to boot. They just share the one that's already at sea."
+    },
+    {
+      "index": 27,
+      "label": "S8 — Side by side: heading visible",
+      "narration_text": "Let's draw the same machine two ways."
+    },
+    {
+      "index": 28,
+      "label": "S8 — Side by side: VM column appears",
+      "narration_text": "On the left, virtual machines: every app sits on its own full operating system, those stack on a hypervisor, and that sits on the hardware. The operating system is repeated for every single app."
+    },
+    {
+      "index": 29,
+      "label": "S8 — Side by side: container column appears",
+      "narration_text": "On the right, containers: the apps sit on the Docker engine, which sits on one host operating system — a single shared kernel — on the hardware. Same apps, but the OS is shared, not copied."
+    },
+    {
+      "index": 30,
+      "label": "S8 — Side by side: 'repeats vs shares' chip appears",
+      "narration_text": "That one difference — the VM repeats the whole operating system per app, the container shares it — is the entire story."
+    },
+    {
+      "index": 31,
+      "label": "S9 — Seconds: heading visible",
+      "narration_text": "And that's why containers feel like magic: seconds, not minutes."
+    },
+    {
+      "index": 32,
+      "label": "S9 — Seconds: ship ~30-60s card appears",
+      "narration_text": "A ship — a virtual machine — takes thirty to sixty seconds to start, because it boots a whole operating system every time."
+    },
+    {
+      "index": 33,
+      "label": "S9 — Seconds: box <1s card appears",
+      "narration_text": "A box starts in under a second, because the engine is already running — it just starts your process."
+    },
+    {
+      "index": 34,
+      "label": "S9 — Seconds: density chip appears",
+      "narration_text": "Same hardware: you fit a handful of ships, or hundreds of boxes."
+    },
+    {
+      "index": 35,
+      "label": "S10 — POE pause 2: cue visible",
+      "narration_text": "Which brings us to the locked stop, number four. One more prediction."
+    },
+    {
+      "index": 36,
+      "label": "S10 — POE pause 2: question appears",
+      "narration_text": "So a container is just a tiny, lightweight virtual machine — a smaller ship — right? That sounds right. Hold your answer."
+    },
+    {
+      "index": 37,
+      "label": "S11 — Myth-bust: heading visible",
+      "narration_text": "Here's the myth, and almost everyone believes it at first."
+    },
+    {
+      "index": 38,
+      "label": "S11 — Myth-bust: MYTH card appears",
+      "narration_text": "The myth: a container is just a smaller virtual machine. It feels true, because both isolate your app and both feel boxed off."
+    },
+    {
+      "index": 39,
+      "label": "S11 — Myth-bust: REALITY card appears",
+      "narration_text": "But here's the reality. A virtual machine virtualizes hardware and runs its own kernel — it really is a second ship, with its own engine. A container virtualizes nothing. There's no second engine. It shares the host's one kernel and simply fences off your app. That's exactly why it starts in milliseconds instead of minutes — there's no ship to build."
+    },
+    {
+      "index": 40,
+      "label": "S11 — Myth-bust: stop-4 unlocked chip appears",
+      "narration_text": "And that unlocks stop four: a container virtualizes nothing — it shares the one engine."
+    },
+    {
+      "index": 41,
+      "label": "S12 — Trade-off: heading visible",
+      "narration_text": "So if boxes are so much lighter, why do ships still exist?"
+    },
+    {
+      "index": 42,
+      "label": "S12 — Trade-off: ship hull card appears",
+      "narration_text": "Because the weight buys you something: isolation. The ship's hull is heavy, but it's a hard wall — its own kernel means stronger separation, which matters for untrusted code or wildly different systems."
+    },
+    {
+      "index": 43,
+      "label": "S12 — Trade-off: box walls card appears",
+      "narration_text": "The box walls are light and fast — a softer wall that shares the engine — but they're good enough for most apps, and far cheaper to run by the hundred."
+    },
+    {
+      "index": 44,
+      "label": "S12 — Trade-off: 'boxes on a ship' chip appears",
+      "narration_text": "And honestly, it's rarely either-or. In the cloud, you usually run boxes on a ship — containers inside a VM. They're partners, not enemies."
+    },
+    {
+      "index": 45,
+      "label": "S13 — Cheat sheet: title + sub + empty table visible",
+      "narration_text": "Here's your decoder ring — ship versus box on one screen."
+    },
+    {
+      "index": 46,
+      "label": "S13 — Cheat sheet: weight row appears",
+      "narration_text": "Weight: a VM carries a whole operating system — gigabytes. A container shares the OS — megabytes."
+    },
+    {
+      "index": 47,
+      "label": "S13 — Cheat sheet: boot row appears",
+      "narration_text": "Boot: minutes versus milliseconds."
+    },
+    {
+      "index": 48,
+      "label": "S13 — Cheat sheet: isolation row appears",
+      "narration_text": "Isolation: a VM is hardware-level and strong; a container is process-level and light."
+    },
+    {
+      "index": 49,
+      "label": "S13 — Cheat sheet: density row appears",
+      "narration_text": "Density: a few VMs per machine, or hundreds of containers."
+    },
+    {
+      "index": 50,
+      "label": "S13 — Cheat sheet: screenshot sub appears",
+      "narration_text": "Pause and screenshot this one — it's the answer to the most common Docker interview question there is."
+    },
+    {
+      "index": 51,
+      "label": "S14 — Bonus: time docker run alpine visible",
+      "narration_text": "Let's prove it. We run: time docker run alpine echo hi. Alpine is a tiny Linux box."
+    },
+    {
+      "index": 52,
+      "label": "S14 — Bonus: 'hi' output appears",
+      "narration_text": "Out comes hi."
+    },
+    {
+      "index": 53,
+      "label": "S14 — Bonus: real 0m0.7s line appears",
+      "narration_text": "And look at the clock: zero point seven seconds, start to finish. The box was dropped on the ship in under a second."
+    },
+    {
+      "index": 54,
+      "label": "S14 — Bonus: VM-boot comparison line appears",
+      "narration_text": "Now compare: booting that same Linux as a full virtual machine takes thirty to sixty seconds."
+    },
+    {
+      "index": 55,
+      "label": "S14 — Bonus: checkmark line appears",
+      "narration_text": "Same isolation job — roughly fifty times faster to start."
+    },
+    {
+      "index": 56,
+      "label": "S15 — Why instant: heading visible",
+      "narration_text": "Why was it instant?"
+    },
+    {
+      "index": 57,
+      "label": "S15 — Why instant: 3-item list appears",
+      "narration_text": "Three reasons. There was no operating system to boot — the engine, the host kernel, was already running. Docker just started your process inside a fenced-off box. And nothing was virtualized — no second ship was ever built."
+    },
+    {
+      "index": 58,
+      "label": "S15 — Why instant: 'ship already at sea' sub appears",
+      "narration_text": "In one line: the ship was already at sea, and we just dropped a box onto it."
+    },
+    {
+      "index": 59,
+      "label": "S16 — Takeaway: flow + display visible",
+      "narration_text": "Here's the whole video in one picture. A virtual machine ships a whole computer — engine, crew, fuel, and your app. A container ships just the app, and shares the engine that's already running. That's the difference, and it's why the world moved to boxes."
+    },
+    {
+      "index": 60,
+      "label": "S17 — Outro: challenge visible",
+      "narration_text": "Challenge before you go: containers all share the host's one engine — so what's the catch? What do you give up for all that speed? Drop your guess in the comments."
+    },
+    {
+      "index": 61,
+      "label": "S17 — Outro: next-video tease appears",
+      "narration_text": "Next video, we crack open the box and look inside — what a container really is, explained with a sealed cargo box. We'll see exactly how one process gets fenced off to think it owns the whole ship. See you on the dock."
+    }
+  ]
+}

@@ -1,0 +1,936 @@
+{
+  "title": "Top Basic Concepts Explained for Automation",
+  "note": "One entry per exported frame from `slidev export ./automation-concepts.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). label is a human hint. Read narration_text as the voice-over for that frame. One entry per exported frame (base slide + each v-click), 0-based, matching `slidev export --with-clicks` order. 'frame' marks whether the entry is a base slide or a v-click reveal (v1, v2…). 'visual' is the on-screen visual direction for that frame. 'delivery' carries pacing/tone markers for the narrator. 'narration_text' is the exact voice-over. 'pause_point: true' marks a rhetorical question the narrator holds on.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Cold Open",
+      "narration_text": "An invoice just got paid. A receipt filed itself. A spreadsheet updated."
+    },
+    {
+      "index": 1,
+      "label": "Cold Open [v1]",
+      "narration_text": "And nobody — not one person — clicked anything. This is automation. Not n8n, not Zapier, not Make, not code. Those are brands of the same idea."
+    },
+    {
+      "index": 2,
+      "label": "Cold Open — Thesis [v2]",
+      "narration_text": "Underneath every one is a way of THINKING — a logic — and once you see that logic, you can build automations anywhere, in anything, for the rest of your life."
+    },
+    {
+      "index": 3,
+      "label": "Title Card",
+      "narration_text": "No screen recordings. No 'click the blue button.' We teach the concepts — the mental model behind every automation platform. Learn it once and the buttons in any tool make sense."
+    },
+    {
+      "index": 4,
+      "label": "Agenda [v1]",
+      "narration_text": "Module one: the anatomy of a workflow — the skeleton. Triggers, actions, if-this-then-that, and loops."
+    },
+    {
+      "index": 5,
+      "label": "Agenda [v2]",
+      "narration_text": "Module two: how software talks — how two separate systems pass information across the internet, without you writing code."
+    },
+    {
+      "index": 6,
+      "label": "Agenda [v3]",
+      "narration_text": "Module three: the power of instant data — webhooks. The one that makes automation feel like magic. I'm keeping it locked, because it only lands after module two. Stick around — module three is where it clicks."
+    },
+    {
+      "index": 7,
+      "label": "Agenda [v4]",
+      "narration_text": "Module four: controlling the flow — split, filter, reshape, and send each piece where it belongs."
+    },
+    {
+      "index": 8,
+      "label": "Agenda — transition [v5]",
+      "narration_text": "Four modules, each building on the last. No experience needed — if you can describe how you make coffee, you already think in workflows."
+    },
+    {
+      "index": 9,
+      "label": "M1 — Title",
+      "narration_text": "Module one. The anatomy of a workflow. The single most important idea in automation, and it's almost embarrassingly simple: every automation is just a recipe — a list of steps that happen in order. If you can write a recipe, you can build an automation."
+    },
+    {
+      "index": 10,
+      "label": "M1 — Recipe metaphor [v1]",
+      "narration_text": "Picture it as a recipe playing out on a conveyor belt. A raw thing comes in one end — an empty box — and station after station does one small job."
+    },
+    {
+      "index": 11,
+      "label": "M1 — Conveyor belt [v2]",
+      "narration_text": "Fold, fill, seal, label. Out the other end: a finished package. A workflow is that belt, and the thing riding it is your data."
+    },
+    {
+      "index": 12,
+      "label": "M1 — Three observations [v3]",
+      "narration_text": "Notice three things true of EVERY workflow: steps happen in order, each station does one job, and the thing changes as it moves. Hold that picture — we're giving the stations their real names."
+    },
+    {
+      "index": 13,
+      "label": "M1 — Real order trace: pipeline",
+      "narration_text": "Now let's put real data on that belt. An actual Shopify order — number 2847 — Sarah just bought a blue hoodie. Watch it ride the belt."
+    },
+    {
+      "index": 14,
+      "label": "M1 — Real order trace: pipeline [v1]",
+      "narration_text": "Station one: the order arrives. Raw data, just sitting there."
+    },
+    {
+      "index": 15,
+      "label": "M1 — Real order trace: pipeline [v2]",
+      "narration_text": "Station two: VERIFY."
+    },
+    {
+      "index": 16,
+      "label": "M1 — Real order trace: pipeline [v3]",
+      "narration_text": "Station three: PICK."
+    },
+    {
+      "index": 17,
+      "label": "M1 — Real order trace: pipeline [v4]",
+      "narration_text": "Station four: PACK. Station five: SHIP."
+    },
+    {
+      "index": 18,
+      "label": "M1 — Real order trace: details [v5]",
+      "narration_text": "Did the payment actually clear? Yes — move on. If the payment had failed, the belt stops right here. One station, one question."
+    },
+    {
+      "index": 19,
+      "label": "M1 — Real order trace: details [v6]",
+      "narration_text": "Go find that blue hoodie in the warehouse. Found it."
+    },
+    {
+      "index": 20,
+      "label": "M1 — Real order trace: details [v7]",
+      "narration_text": "Hoodie plus packing slip, into a box, sealed shut."
+    },
+    {
+      "index": 21,
+      "label": "M1 — Real order trace: details [v8]",
+      "narration_text": "Print the label, slap it on. Tracking number 9X3 generated and sent straight to Sarah's email."
+    },
+    {
+      "index": 22,
+      "label": "M1 — Real order trace: summary [v9]",
+      "narration_text": "Notice: each station did exactly one job. The order changed state at every stop — raw, verified, picked, packed, shipped. It entered raw and left finished. That's the conveyor belt. That's every workflow."
+    },
+    {
+      "index": 23,
+      "label": "M1 — Map it first",
+      "narration_text": "But here's the step beginners skip — the one that separates working automations from broken ones. Before you build anything, MAP it. Write down every step in plain language, in order, including the messy parts. You can't automate a process you can't describe."
+    },
+    {
+      "index": 24,
+      "label": "M1 — Mapped steps [v1]",
+      "narration_text": "Watch what happens when we tidy that up. 'New order arrives.' 'Check if over a hundred dollars.' 'If yes, flag it.' 'Save to spreadsheet.' 'Email the customer.' Five sentences — and we already found a decision hiding in step two. Mapping doesn't just prepare the build. It reveals the build."
+    },
+    {
+      "index": 25,
+      "label": "M1 — Bad process quote [v2]",
+      "narration_text": "Automating a broken process doesn't fix it — it breaks things faster, and now nobody's watching. Map honestly. If a step is messy in real life, write the mess down. We clean it up on purpose, not by accident."
+    },
+    {
+      "index": 26,
+      "label": "M1 — Map trace: $45 order [v3]",
+      "narration_text": "Now let's trace a real order through those five steps. Order number 2847, $45 total. Step one: arrives. Step two: is 45 over 100? No — it takes the ELSE path. Process normally. Step four: save to spreadsheet. Step five: email the customer."
+    },
+    {
+      "index": 27,
+      "label": "M1 — Map reveals decisions [v4]",
+      "narration_text": "That order walked a different road than a $150 order would. Same five steps, different outcome. And we only know that because we mapped it first."
+    },
+    {
+      "index": 28,
+      "label": "M1 — Trigger vs Action",
+      "narration_text": "The two words you'll hear most: trigger, and action. Every workflow has exactly one first domino — the one you tip to start the chain. That first domino is the trigger. Everything that falls afterward are your actions."
+    },
+    {
+      "index": 29,
+      "label": "M1 — WHEN examples [v1]",
+      "narration_text": "The trick for spotting a trigger: it always starts with 'when.' WHEN a new email arrives. WHEN it's nine on a Monday. WHEN a payment clears. The trigger is the event that wakes your automation up. Before it fires, your workflow is asleep — costing nothing, doing nothing — just waiting for its 'when.'"
+    },
+    {
+      "index": 30,
+      "label": "M1 — Three trigger types [v2]",
+      "narration_text": "Triggers come in three flavors — that's the whole list. Scheduled: fires on a clock. Event-based: fires because something happened. Manual: fires because a human pressed go. Clock, event, or button. Every automation starts one of those three ways."
+    },
+    {
+      "index": 31,
+      "label": "M1 — Actions as verbs [v3]",
+      "narration_text": "Actions? A trigger is a 'when.' An action is a 'then.' THEN create a record. THEN send the email. THEN update the sheet. The output of one feeds the next — like each domino's fall tips the one after it. The order is the logic."
+    },
+    {
+      "index": 32,
+      "label": "M1 — POE: Spot the trigger [v4] [PAUSE]",
+      "narration_text": "Quick gut check: 'every time someone subscribes, add them to the list and send a welcome.' Which part is the trigger, and which parts are the actions? Take a second."
+    },
+    {
+      "index": 33,
+      "label": "M1 — POE payoff [v5]",
+      "narration_text": "'Every time someone subscribes' — that's your trigger. Two dos hide in there: add them, and send the welcome. Two actions. If you saw that, you've got the skeleton. Now let's give it a brain."
+    },
+    {
+      "index": 34,
+      "label": "M1 — Logic gates",
+      "narration_text": "So far our workflow is a straight line. But real life has decisions. The if-then: a road that forks. A signpost asks one question, and the answer can only be yes or no. True, or false."
+    },
+    {
+      "index": 35,
+      "label": "M1 — IF example [v1]",
+      "narration_text": "IF the order total is greater than a hundred… THEN flag for manager. Otherwise — that's the ELSE — process normally. A logic gate sends data down one of two roads. It commits to a path."
+    },
+    {
+      "index": 36,
+      "label": "M1 — Yes or No only [v2]",
+      "narration_text": "A condition only ever answers yes or no — never 'maybe.' Computers can't do maybe."
+    },
+    {
+      "index": 37,
+      "label": "M1 — POE: Fuzzy vs crisp [v3] [PAUSE]",
+      "narration_text": "'Is this a big order?' is too fuzzy for a machine. 'Is the total greater than a hundred?' has exactly one answer, every time. The skill is turning your fuzzy human questions into crisp yes-or-no ones. Can you think of a fuzzy question you've asked about data? How would you make it crisp?"
+    },
+    {
+      "index": 38,
+      "label": "M1 — Condition vocabulary [v4]",
+      "narration_text": "And you build those crisp questions from a tiny vocabulary. Equal to, greater than, less than, contains, is empty, before or after. That short list is the entire toolkit."
+    },
+    {
+      "index": 39,
+      "label": "M1 — Walk the fork: two orders",
+      "narration_text": "Let's walk two real orders through the fork. Order A: a hundred and fifty bucks. The signpost asks one crisp question: 'Is 150 greater than 100?'"
+    },
+    {
+      "index": 40,
+      "label": "M1 — Walk the fork: Order A YES [v1]",
+      "narration_text": "YES — left road."
+    },
+    {
+      "index": 41,
+      "label": "M1 — Walk the fork: Order A flagged [v2]",
+      "narration_text": "Flag it for the manager to review."
+    },
+    {
+      "index": 42,
+      "label": "M1 — Walk the fork: Order B NO [v3]",
+      "narration_text": "Order B: thirty-seven dollars. Same signpost, same question: 'Is 37 greater than 100?' NO — right road."
+    },
+    {
+      "index": 43,
+      "label": "M1 — Walk the fork: Order B normal [v4]",
+      "narration_text": "Process it normally, no review needed."
+    },
+    {
+      "index": 44,
+      "label": "M1 — Walk the fork: summary [v5]",
+      "narration_text": "One fork, one question, two totally different outcomes. And here's what makes this work: the question is crisp. Not 'is this a big order?' — fuzzy, depends who you ask. 'Is the total greater than 100?' — one answer, always the same. That's the if/then."
+    },
+    {
+      "index": 45,
+      "label": "M1 — AND / OR",
+      "narration_text": "What if one question isn't enough? AND, and OR. Mixing them up is the number-one source of automations that 'work but do the wrong thing.' With AND, every condition must be true. Ship free only IF the customer is in the US AND the order is over a hundred. Both, or nothing. AND is strict."
+    },
+    {
+      "index": 46,
+      "label": "M1 — OR [v1]",
+      "narration_text": "OR is the generous one. Just one condition needs to be true. Alert me IF the email is urgent, OR it's from a VIP. Either trips the alarm. Keep this rule forever: AND narrows down — stricter with every condition. OR opens up — catches more with every condition."
+    },
+    {
+      "index": 47,
+      "label": "M1 — AND vs OR test: base",
+      "narration_text": "Let's test each gate with real orders. Four customers, same question: do they get free shipping? The rule is AND — you need both: US AND over a hundred. Canadian order, 150 bucks. Country isn't US — fail. Doesn't matter that the total is high. AND demands both. Now the same four, but the rule is OR — alert if urgent OR VIP. Normal, non-VIP — neither true, no alert."
+    },
+    {
+      "index": 48,
+      "label": "M1 — AND vs OR test: AND item 2 [v1]",
+      "narration_text": "US order, 50 bucks. Right country, but under a hundred. Fail again."
+    },
+    {
+      "index": 49,
+      "label": "M1 — AND vs OR test: AND item 3 [v2]",
+      "narration_text": "US order, 150. Both true — this one ships free! One out of four. AND is strict."
+    },
+    {
+      "index": 50,
+      "label": "M1 — AND vs OR test: AND item 4 [v3]",
+      "narration_text": "UK order, 200 dollars. Wrong country. Fail. One out of four. AND is strict."
+    },
+    {
+      "index": 51,
+      "label": "M1 — AND vs OR test: OR item 2 [v4]",
+      "narration_text": "Now the OR side. Urgent non-VIP — the urgency alone trips it."
+    },
+    {
+      "index": 52,
+      "label": "M1 — AND vs OR test: OR item 3 [v5]",
+      "narration_text": "Non-urgent VIP — being a VIP alone trips it."
+    },
+    {
+      "index": 53,
+      "label": "M1 — AND vs OR test: OR item 4 [v6]",
+      "narration_text": "Urgent VIP — both are true, still trips. Three out of four. OR is generous."
+    },
+    {
+      "index": 54,
+      "label": "M1 — AND vs OR summary [v7]",
+      "narration_text": "One out of four, versus three out of four. Same four people, totally different results. AND narrows. OR widens. That is the rule that prevents the number one automation mistake."
+    },
+    {
+      "index": 55,
+      "label": "M1 — Decision Tree",
+      "narration_text": "Stack these decisions and you get a decision tree — how a workflow handles real complexity without getting confused. Each branch asks one simple yes-or-no question."
+    },
+    {
+      "index": 56,
+      "label": "M1 — Walk the tree [v1]",
+      "narration_text": "Walk one customer down. Support email arrives. Complaint? Yes — left branch. VIP? Yes — left again. Escalate to human, right now. A happy thank-you would walk a different path and land somewhere else. Same tree, simple questions, totally different destinations."
+    },
+    {
+      "index": 57,
+      "label": "M1 — POE: Dead ends [v2] [PAUSE]",
+      "narration_text": "Quick: what happens to a support email that ISN'T a complaint? Does your tree have a place for it? If not, that data hits a dead end and vanishes."
+    },
+    {
+      "index": 58,
+      "label": "M1 — No dead ends [v3]",
+      "narration_text": "Always answer 'and what happens otherwise?' A good tree has no dead ends."
+    },
+    {
+      "index": 59,
+      "label": "M1 — Walk the tree: two emails",
+      "narration_text": "Now walk two real emails down the tree. Sarah wrote in about a billing error — and she's a VIP. The tree asks: complaint?"
+    },
+    {
+      "index": 60,
+      "label": "M1 — Walk the tree: Sarah YES [v1]",
+      "narration_text": "Yes — left branch."
+    },
+    {
+      "index": 61,
+      "label": "M1 — Walk the tree: Sarah VIP? [v2]",
+      "narration_text": "VIP?"
+    },
+    {
+      "index": 62,
+      "label": "M1 — Walk the tree: Sarah YES VIP [v3]",
+      "narration_text": "Yes — left again."
+    },
+    {
+      "index": 63,
+      "label": "M1 — Walk the tree: Sarah escalated [v4]",
+      "narration_text": "Escalate to a human right now. She jumps the queue and gets a real person in minutes."
+    },
+    {
+      "index": 64,
+      "label": "M1 — Walk the tree: Tom NO [v5]",
+      "narration_text": "Tom wrote a happy thank-you. Complaint? No — right branch."
+    },
+    {
+      "index": 65,
+      "label": "M1 — Walk the tree: Tom auto-reply [v6]",
+      "narration_text": "Auto-reply. Two seconds later, Tom gets a cheerful 'thanks for the feedback.'"
+    },
+    {
+      "index": 66,
+      "label": "M1 — Walk the tree: summary [v7]",
+      "narration_text": "Same tree, same two simple questions, completely different destinations. That's the power: one tree handles every case, and every case lands exactly where it should."
+    },
+    {
+      "index": 67,
+      "label": "M1 — Loop",
+      "narration_text": "Last piece of the skeleton, and the heavy lifter: the loop. Fifty sign-ups to welcome? Don't build fifty workflows. Build the welcome once and run it fifty times. 'For each item in this pile, do the same thing, then come back for the next.' Pick up one envelope, stamp it, set it down, reach for the next — until the pile is empty."
+    },
+    {
+      "index": 68,
+      "label": "M1 — For each [v1]",
+      "narration_text": "The magic words: 'for each.' For EACH subscriber, send a welcome. For EACH row, check the price. For EACH unread email, file it. You wrote the instruction once; the loop supplies the patience."
+    },
+    {
+      "index": 69,
+      "label": "M1 — Infinite loop warning [v2]",
+      "narration_text": "But every loop needs a way to STOP. Tell it 'keep going' but never 'until the pile is empty' and it spins forever — the dreaded infinite loop, how people accidentally send themselves ten thousand emails at 3am. Every loop needs a finish line. Always give your loop a door."
+    },
+    {
+      "index": 70,
+      "label": "M1 — Loop in action: base",
+      "narration_text": "Let's trace the loop step by step. Three people signed up overnight: Alice, Bob, Carol. They're sitting in the waiting pile."
+    },
+    {
+      "index": 71,
+      "label": "M1 — Loop in action: Alice [v1]",
+      "narration_text": "The loop reaches in: picks up Alice. Sends her a welcome email. Sets her in the done pile. Two left."
+    },
+    {
+      "index": 72,
+      "label": "M1 — Loop in action: Bob [v2]",
+      "narration_text": "Reaches in again: Bob. Same instruction. Welcome sent, done. One left."
+    },
+    {
+      "index": 73,
+      "label": "M1 — Loop in action: Carol [v3]",
+      "narration_text": "Carol. Same thing again. Done."
+    },
+    {
+      "index": 74,
+      "label": "M1 — Loop in action: exit [v4]",
+      "narration_text": "Now the pile is empty — and the loop STOPS. It exits, and the workflow moves on. That's it. One instruction, three executions, automatic exit when the pile runs out."
+    },
+    {
+      "index": 75,
+      "label": "M1 — Cheat sheet",
+      "narration_text": "That's the anatomy of a workflow — screenshot it. Trigger is the when. Actions are the thens. If-then is a fork: yes or no only. AND is strict, OR is generous. Stack forks for a decision tree. A loop does the same thing to every item — as long as you give it a door. That's the skeleton."
+    },
+    {
+      "index": 76,
+      "label": "M1 — Bridge to M2",
+      "narration_text": "We've been talking as if all our actions live in one place. But they don't. Your store is one company. Your email tool is another. Your spreadsheet a third — built by different people, on different computers, that have never met. So how does 'a new sale in the store' reach out and 'add a row to a spreadsheet' somewhere else entirely? How do two total strangers pass a note across the internet? Let's find out."
+    },
+    {
+      "index": 77,
+      "label": "M2 — Title",
+      "narration_text": "Module two. How software talks. Once this clicks, the whole internet stops feeling like magic and starts feeling like plumbing — in the best way. The word is API. It sounds technical. It's neither. By the end you'll have a picture so simple you'll wonder why anyone made it confusing."
+    },
+    {
+      "index": 78,
+      "label": "M2 — The wall [v1]",
+      "narration_text": "The problem: two separate companies. Your weather app on your phone. A giant weather service on a computer in another country. Your app does NOT have the weather. All the real information lives over there, behind a wall. Your app has to ask for it — politely, in a way they understand — and get an answer back. An API is the official, agreed way to do exactly that."
+    },
+    {
+      "index": 79,
+      "label": "M2 — Restaurant cast: you",
+      "narration_text": "Walk into a restaurant. You sit at a table — you are the app. You're hungry. But here's the rule the entire internet runs on: you are never allowed to walk into the kitchen yourself."
+    },
+    {
+      "index": 80,
+      "label": "M2 — Restaurant cast: waiter [v1]",
+      "narration_text": "Instead, you have a waiter. The waiter is the API — the one allowed to go between your table and the kitchen. You tell the waiter what you want; the waiter carries it back and returns with your food. You talk to the waiter. Never the kitchen."
+    },
+    {
+      "index": 81,
+      "label": "M2 — Restaurant cast: kitchen [v2]",
+      "narration_text": "Behind that closed door is the kitchen — the server. The other company's computer, where the real work happens. The door is closed: you can't see the chef, you don't know the recipe. And the genius is — you don't need to. The kitchen could be rebuilt overnight and you'd never know."
+    },
+    {
+      "index": 82,
+      "label": "M2 — Closed door [v3]",
+      "narration_text": "That's why companies can change their systems without breaking your app."
+    },
+    {
+      "index": 83,
+      "label": "M2 — Menu = docs",
+      "narration_text": "You can't ask the waiter for anything in the universe. The restaurant hands you a menu — the documentation, the official list of everything you're allowed to order. Each line is something the API can do. Programmers call each line an 'endpoint' — think 'menu item.'"
+    },
+    {
+      "index": 84,
+      "label": "M2 — Not on the menu [v1]",
+      "narration_text": "If it's not on the menu, you cannot order it. You can't ask a weather service for football scores. The menu defines the entire relationship — everything possible, and by leaving things off, everything that's not. Connecting two tools in an automation is really just reading each one's menu."
+    },
+    {
+      "index": 85,
+      "label": "M2 — Request / 4 verbs",
+      "narration_text": "You give the waiter a precise ticket: 'Get me the current weather, for Lahore.' That ticket is the request."
+    },
+    {
+      "index": 86,
+      "label": "M2 — CRUD grid [v1]",
+      "narration_text": "The beautiful thing is there are only four kinds of things you ever say to a waiter. Four verbs. Every app, every website, every automation is built from these four in different costumes. GET reads, POST creates, PUT updates, DELETE removes. Every app you've ever touched is those four sentences, repeated a billion times."
+    },
+    {
+      "index": 87,
+      "label": "M2 — POE: Like a photo [v2] [PAUSE]",
+      "narration_text": "Quick gut check — when you 'like' a photo, which verb? You're not just looking, and not deleting… you're creating a new little record. Take a second. Which one?"
+    },
+    {
+      "index": 88,
+      "label": "M2 — POE payoff [v3]",
+      "narration_text": "It's a POST — you created a new 'like.' Un-like it? That's a DELETE. See how the costume changes but the four verbs never do? Once you see them behind ordinary buttons, you can't un-see it."
+    },
+    {
+      "index": 89,
+      "label": "M2 — Response",
+      "narration_text": "Your request goes in. The waiter comes back with the response — two parts. First, the dish: the actual data you asked for. Second, a little receipt — which we'll get to. The whole round trip, billions of times a second, is the most common event on the internet."
+    },
+    {
+      "index": 90,
+      "label": "M2 — Labelled tags [v1]",
+      "narration_text": "The response comes back as neat labelled tags. Temperature: thirty-one. Sky: clear. City: Lahore. Each fact a label and a value, like luggage tags."
+    },
+    {
+      "index": 91,
+      "label": "M2 — Luggage tags [v2]",
+      "narration_text": "Your weather app reads 'sky: clear' and paints a sunny icon. Clean, labelled, predictable — that's how the kitchen plates its food."
+    },
+    {
+      "index": 92,
+      "label": "M2 — API key",
+      "narration_text": "Most good restaurants don't let strangers order. There's a doorman, and to get past him you show a membership card. That card is an API key — a long secret string you present with every order. The doorman checks it and asks: who are you, what may you order, whose bill?"
+    },
+    {
+      "index": 93,
+      "label": "M2 — Guard your key [v1]",
+      "narration_text": "Which is why you guard that key with your life. Anyone who gets it can walk in, order anything, in your name, and stick you with the bill. When a tool asks you to 'paste your API key,' that's what's happening — you hand it a copy of your membership card. Treat keys like passwords. Because that's exactly what they are."
+    },
+    {
+      "index": 94,
+      "label": "M2 — Key in action: request",
+      "narration_text": "Let's watch the membership card in action. Here's a real request heading to the weather API: 'GET the weather for Lahore.' And tucked into the request header is the key: 'Authorization: Bearer sk_live_abc123.' That long string is your membership card. It travels with every single request."
+    },
+    {
+      "index": 95,
+      "label": "M2 — Key in action: 200 OK [v1]",
+      "narration_text": "The doorman checks it. If the key is valid — 200 OK, here's the weather: 31 degrees, clear sky. The door opens."
+    },
+    {
+      "index": 96,
+      "label": "M2 — Key in action: 401 [v2]",
+      "narration_text": "But look at what happens when the key has expired. Same request, same everything — but now the doorman shakes his head. 401 Unauthorized. 'Invalid API key.' The door stays shut."
+    },
+    {
+      "index": 97,
+      "label": "M2 — Key in action: every time [v3]",
+      "narration_text": "Same request, different key status, totally different result. That's why your key matters on every single request — the doorman doesn't remember you from last time."
+    },
+    {
+      "index": 98,
+      "label": "M2 — Status codes",
+      "narration_text": "Remember that receipt? On it is a number — the status code — and you only need a handful."
+    },
+    {
+      "index": 99,
+      "label": "M2 — Status 200 [v1]",
+      "narration_text": "200: success — here's exactly what you ordered."
+    },
+    {
+      "index": 100,
+      "label": "M2 — Status 400s [v2]",
+      "narration_text": "The 400s are about YOU. 404: 'not on the menu' — doesn't exist. 401: 'members only' — your key is bad or expired. Nine times out of ten, when a connection 'suddenly stops working,' it's a 401 — check your key. 429: 'slow down' — too many orders too fast. That's rate limiting. Remember loops? This is why a good loop pauses between items."
+    },
+    {
+      "index": 101,
+      "label": "M2 — Status 500 [v3]",
+      "narration_text": "The 500s are about THEM. 500: the kitchen is on fire. Something broke on their end, not yours. Beginners blame themselves and shouldn't — your order was fine. Nothing to fix except try again in a minute."
+    },
+    {
+      "index": 102,
+      "label": "M2 — POE: 3am 401 [v4] [PAUSE]",
+      "narration_text": "Your automation runs at 3am and fails with a 401. What's the first thing you check? Your API key — it probably expired or got revoked."
+    },
+    {
+      "index": 103,
+      "label": "M2 — Debug trace: 401 arrives",
+      "narration_text": "Let's trace the most common 3am failure all the way to resolution. Your automation runs at three in the morning and gets a 401. Unauthorized. First thought: what's wrong with my workflow? Wrong question. The first thing to check is the key."
+    },
+    {
+      "index": 104,
+      "label": "M2 — Debug trace: key expired [v1]",
+      "narration_text": "You look — and the API key expired last Tuesday. Someone on the team rotated credentials and forgot to update the automation."
+    },
+    {
+      "index": 105,
+      "label": "M2 — Debug trace: new key [v2]",
+      "narration_text": "Generate a new key in the dashboard."
+    },
+    {
+      "index": 106,
+      "label": "M2 — Debug trace: update credential [v3]",
+      "narration_text": "Copy it. Paste it into the automation tool, replacing the old one."
+    },
+    {
+      "index": 107,
+      "label": "M2 — Debug trace: 200 OK [v4]",
+      "narration_text": "Retry the request. 200 OK. Back in business. Total fix time: five minutes."
+    },
+    {
+      "index": 108,
+      "label": "M2 — Debug trace: summary [v5]",
+      "narration_text": "Ninety percent of 'my automation suddenly broke' stories end the same way: a key expired. Check the key first, panic second."
+    },
+    {
+      "index": 109,
+      "label": "M2 — Cheat sheet",
+      "narration_text": "There's the whole restaurant on one screen — screenshot it. The waiter is the API. Kitchen is the server, door closed. Menu is the docs. Ticket is the request; the four verbs are get, post, put, delete. Dish and receipt are the response. Card is the API key — guard it. Number is the status code. That's how every piece of software talks to every other."
+    },
+    {
+      "index": 110,
+      "label": "M2 — Bridge to M3",
+      "narration_text": "Here's the catch. Every example so far had you asking first. You order, you wait, you get an answer. But what about things you can't predict? You don't know when a customer pays, or when an order ships. Do you just keep asking the waiter? Time to unlock module three."
+    },
+    {
+      "index": 111,
+      "label": "M3 — Title",
+      "narration_text": "Module three. The power of instant data — webhooks. This takes your automations from 'eventually' to 'instantly,' and it's built on one beautiful flip of an idea you already understand. To feel why it matters, let me first show you the clumsy way everyone does it before they learn this — because the clumsy way is the obvious way, and that's exactly why it's a trap."
+    },
+    {
+      "index": 112,
+      "label": "M3 — Back seat [v1]",
+      "narration_text": "Picture the most annoying sound in the world: a kid in the back seat. 'Are we there yet?' Every thirty seconds. The answer is almost always 'no.' And every 'no' was a complete waste. That, right there, is a technique called polling."
+    },
+    {
+      "index": 113,
+      "label": "M3 — Polling",
+      "narration_text": "Here's polling: your app walks up to the waiter every minute. 'Any new orders?' Most of the time: nothing. It works — but look at the cost."
+    },
+    {
+      "index": 114,
+      "label": "M3 — Waste stat [v1]",
+      "narration_text": "Cost one: waste. 1,440 checks a day. Maybe one finds something. The other 1,439? Pure waste — in compute, rate limits, sometimes literal money per request."
+    },
+    {
+      "index": 115,
+      "label": "M3 — Delay stat [v2]",
+      "narration_text": "Cost two — worse: delay. Order arrives five seconds after your last check. It sits there unnoticed for fifty-five seconds. Check more often? Now you've multiplied the waste. A miserable trade-off: fast or cheap. You can't have both."
+    },
+    {
+      "index": 116,
+      "label": "M3 — POE: Before the reveal [v3] [PAUSE]",
+      "narration_text": "If the problem is you keep asking and the answer's usually no… what if you didn't have to ask at all? What if the other side simply told you the moment something happened? Hold that thought — it's the entire idea of a webhook."
+    },
+    {
+      "index": 117,
+      "label": "M3 — Webhook reveal",
+      "narration_text": "'Stop asking. I promise — the moment we arrive, I will tell you.' The kid goes quiet. No more questions. Just calm, until the one moment that matters: 'We're here!'"
+    },
+    {
+      "index": 118,
+      "label": "M3 — Arrow flips [v1]",
+      "narration_text": "That promise — 'don't call me, I'll call you' — is a webhook. Instead of your app constantly asking, the other system promises to reach out the instant something happens."
+    },
+    {
+      "index": 119,
+      "label": "M3 — Reverse API [v2]",
+      "narration_text": "And that's why it's called a 'reverse API.' In module two, YOU always started the conversation. The arrow pointed from you to them. A webhook flips that arrow. Now the server starts the conversation. Same restaurant, same waiter — but now the kitchen comes to find YOU."
+    },
+    {
+      "index": 120,
+      "label": "M3 — Webhook URL [v3]",
+      "narration_text": "For the kitchen to find you, it needs your address. So one time — just once — you hand over your webhook URL: 'whenever a new sale happens, send the details right here.' Set it up once. Never ask again."
+    },
+    {
+      "index": 121,
+      "label": "M3 — ~1 second [v4]",
+      "narration_text": "And the webhook doesn't just say 'something happened.' It brings the details. The moment the sale clears, the server pushes a package to your address: who bought, what, how much — those labelled tags from module two, delivered about one second after it happened. No asking. No waiting. No waste."
+    },
+    {
+      "index": 122,
+      "label": "M3 — Setting up webhook: step 1",
+      "narration_text": "Let's make this real. Setting up a webhook is four steps — same in every platform. One: open the Webhooks page in the other system. Stripe, Shopify, Twilio — they all have one. It's usually under Settings."
+    },
+    {
+      "index": 123,
+      "label": "M3 — Setting up webhook: step 2 [v1]",
+      "narration_text": "Two: paste your webhook URL. This is the address the other system will send data to. Your automation tool generates this for you — it looks like a normal URL, but it's your private doorbell."
+    },
+    {
+      "index": 124,
+      "label": "M3 — Setting up webhook: step 3 [v2]",
+      "narration_text": "Three: pick which events you care about. Not everything — just 'payment succeeded,' or 'order created,' or whatever your workflow needs. Be specific. Every extra event is noise."
+    },
+    {
+      "index": 125,
+      "label": "M3 — Setting up webhook: step 4 [v3]",
+      "narration_text": "Four: save. That's it. Now whenever that event happens on their end, they POST the data straight to your URL. You set it up once and it works forever. Zero polling. Zero waste."
+    },
+    {
+      "index": 126,
+      "label": "M3 — Setting up webhook: summary [v4]",
+      "narration_text": "You hand over your address once — from then on, they ring the bell every time."
+    },
+    {
+      "index": 127,
+      "label": "M3 — Head to head",
+      "narration_text": "Head to head. Polling: you ask, constantly, mostly nothing — slow and wasteful. Webhooks: they tell you, only when something happens — instant, zero waste. When you can use a webhook, you almost always should."
+    },
+    {
+      "index": 128,
+      "label": "M3 — Polling still exists [v1]",
+      "narration_text": "So why does polling still exist? One reason: not every system offers webhooks. Some older tools have no doorbell to ring. Then you fall back to polling — check no more often than you genuinely need."
+    },
+    {
+      "index": 129,
+      "label": "M3 — You live inside webhooks",
+      "narration_text": "You live inside webhooks every day. That instant 'you got paid' buzz? Webhook. Someone fills a form and your chat pings two seconds later? Webhook. 'Your package shipped' the second the label prints? Webhook. Anytime something feels suspiciously instant — there's almost always a webhook."
+    },
+    {
+      "index": 130,
+      "label": "M3 — Best trigger [v1]",
+      "narration_text": "Now watch three modules click together. Remember triggers from module one? A webhook is the purest trigger there is. 'WHEN the server pings my address… start the workflow.' A webhook fires the instant something happens, carries the data, becomes your trigger, and your chain of actions runs — all within a second. That's a real-time automation."
+    },
+    {
+      "index": 131,
+      "label": "M3 — Stripe trace: label [v2]",
+      "narration_text": "Now watch three modules click together with real data. A Stripe payment webhook becomes your trigger."
+    },
+    {
+      "index": 132,
+      "label": "M3 — Stripe trace: trigger [v3]",
+      "narration_text": "Stripe fires a webhook the instant a payment clears. The payload arrives: amount forty-nine dollars, customer Maria. That webhook IS your trigger — it tips the first domino."
+    },
+    {
+      "index": 133,
+      "label": "M3 — Stripe trace: actions [v4]",
+      "narration_text": "Step one: add the $49 to the spreadsheet. Step two: send a receipt email to Maria. Done. The entire chain fired because one webhook pinged your address."
+    },
+    {
+      "index": 134,
+      "label": "M3 — POE: 1000 webhooks [v5] [PAUSE]",
+      "narration_text": "And here's the edge case worth thinking about: what if a thousand webhooks all fire into the same loop? Black Friday at midnight. A thousand customers hit 'buy' in the same second. A thousand webhooks, one workflow. Does it survive? In module one we said every loop needs a door. With a thousand webhooks, that door better be wide — and your rate limit from module two better be generous. The answer is: queue them, process them one at a time, and give each its own timeout. The concepts don't change — the scale does."
+    },
+    {
+      "index": 135,
+      "label": "M3 — Cheat sheet",
+      "narration_text": "Screenshot the showdown. Polling is the kid in the back seat — asking, over and over, wasting most of the breath. A webhook is 'I'll tell you the second we're there' — instant, data in hand. An API in reverse, and your best trigger. Now — the data has arrived at your door. Where does it all go?"
+    },
+    {
+      "index": 136,
+      "label": "M4 — Title",
+      "narration_text": "Module four. Controlling the flow — data routing. Everything so far was about getting data to move. This final module is about steering it. Raw data at your door is like groceries dumped on the kitchen floor — useful, but only once you sort it, put each thing where it belongs, and throw out what you don't need. By the end you'll know the four things you can do to any piece of data: send it, split it, filter it, reshape it."
+    },
+    {
+      "index": 137,
+      "label": "M4 — Maria's data [v1]",
+      "narration_text": "Let's follow one real piece of data the whole way. Someone named Maria signed up — that webhook from module three fired, and here's the package: her name, email, plan, country. This little bundle is our traveller. Watch where it needs to go."
+    },
+    {
+      "index": 138,
+      "label": "M4 — Split",
+      "narration_text": "First move: splitting. When Maria signs up you want several things to happen. Save her details AND send a welcome email. The workflow takes her data and splits it — copies, one down each path, at the same time. A decision picks ONE road. A split takes ALL the roads. Both happen, in parallel."
+    },
+    {
+      "index": 139,
+      "label": "M4 — Branch vs Split [v1]",
+      "narration_text": "Nail this distinction. A branch — the if-then — is either/or. A split is and. Branch is 'or,' split is 'and.'"
+    },
+    {
+      "index": 140,
+      "label": "M4 — POE: Split or branch? [v2] [PAUSE]",
+      "narration_text": "'I want to send a welcome email AND log the signup' — split or branch? AND means split. When you hear yourself say 'and,' you need a split."
+    },
+    {
+      "index": 141,
+      "label": "M4 — Filter",
+      "narration_text": "Next: filtering. A bouncer at a club with a guest list. Everyone walks up; only the right ones get through. Built from the same yes-or-no conditions from module one."
+    },
+    {
+      "index": 142,
+      "label": "M4 — Sam turned away [v1]",
+      "narration_text": "Filter Maria's path: 'only continue if plan equals Pro.' Maria's on Pro — she sails through. A free-plan signup? The bouncer stops them. Their journey ends there. Filtering makes sure each action only runs for the data it's meant for."
+    },
+    {
+      "index": 143,
+      "label": "M4 — Transform",
+      "narration_text": "Third move: transformation. The data you receive isn't always the shape the next step needs. So you reshape it. Name plus country becomes 'Hola, Maria!' for Spain. Split a full name into first and last. Format a number with a currency symbol."
+    },
+    {
+      "index": 144,
+      "label": "M4 — Transform types [v1]",
+      "narration_text": "Transformations come in a few everyday shapes: split, combine, format. Just making the data presentable for whoever's next in line."
+    },
+    {
+      "index": 145,
+      "label": "M4 — Data changes clothes [v2]",
+      "narration_text": "Think of it as the data changing clothes to suit the room it's about to walk into."
+    },
+    {
+      "index": 146,
+      "label": "M4 — Split trace: Jane Doe input",
+      "narration_text": "Now let's actually walk through a transform, step by step. The CRM sends us a full name: 'Jane Doe.' But the email tool demands a first name and a last name — two separate fields. We have to split. Step one: the input arrives. Full_name: 'Jane Doe.' One string."
+    },
+    {
+      "index": 147,
+      "label": "M4 — Split trace: find the space [v1]",
+      "narration_text": "Step two: find the space character. It's at position four — right between Jane and Doe."
+    },
+    {
+      "index": 148,
+      "label": "M4 — Split trace: first name [v2]",
+      "narration_text": "Step three: everything before the space becomes first_name. 'Jane.'"
+    },
+    {
+      "index": 149,
+      "label": "M4 — Split trace: last name [v3]",
+      "narration_text": "Step four: everything after the space becomes last_name. 'Doe.'"
+    },
+    {
+      "index": 150,
+      "label": "M4 — Split trace: output [v4]",
+      "narration_text": "Output ready: first_name 'Jane,' last_name 'Doe' — exactly what the next system needs."
+    },
+    {
+      "index": 151,
+      "label": "M4 — Split trace: edge case [v5]",
+      "narration_text": "But here's the edge case that trips people up. What about 'Mary Jane Watson'? Two spaces. Does it split into 'Mary' and 'Jane Watson'? Or do you split at the LAST space and get 'Mary Jane' and 'Watson'? Neither is wrong — but you have to pick a rule, test it, and document it. The data doesn't decide. You do."
+    },
+    {
+      "index": 152,
+      "label": "M4 — More transforms: FORMAT input",
+      "narration_text": "Two more transform flavors you'll use constantly. Format: take a raw number and make it human-readable."
+    },
+    {
+      "index": 153,
+      "label": "M4 — More transforms: FORMAT output [v1]",
+      "narration_text": "31 becomes '31 degrees Celsius.'"
+    },
+    {
+      "index": 154,
+      "label": "M4 — More transforms: FORMAT description [v2]",
+      "narration_text": "A raw number means nothing to a person looking at a weather card — add the unit symbol and it's instantly readable."
+    },
+    {
+      "index": 155,
+      "label": "M4 — More transforms: FORMAT more [v3]",
+      "narration_text": "Every system wants its own dress code: currency gets a dollar sign, dates get hyphens, phone numbers get plus signs and dashes."
+    },
+    {
+      "index": 156,
+      "label": "M4 — More transforms: COMBINE output [v4]",
+      "narration_text": "Combine: the mirror image of split. Two separate fields become one. 'Lahore' and 'Pakistan' become 'Lahore, Pakistan' — one field for the shipping label."
+    },
+    {
+      "index": 157,
+      "label": "M4 — More transforms: COMBINE description [v5]",
+      "narration_text": "First name plus last name becomes full name. Street plus zip becomes a complete address."
+    },
+    {
+      "index": 158,
+      "label": "M4 — More transforms: COMBINE more [v6]",
+      "narration_text": "Combine is the opposite of split: many become one."
+    },
+    {
+      "index": 159,
+      "label": "M4 — Map / JSON: fields",
+      "narration_text": "Now the idea behind almost every automation bug you'll ever debug: data mapping. Zero code — just buckets. When two systems talk, each labels its info differently. The signup form says 'full_name.' The email tool says 'FirstName.' Same meaning, different labels. Somebody has to match them up. That matching is the single most common task in all of automation."
+    },
+    {
+      "index": 160,
+      "label": "M4 — Map / JSON: arrows [v1]",
+      "narration_text": "Draw connections — pour from one bucket into the right bucket on the other side. 'Full name' → 'FirstName.' 'Email address' → 'Email.' 'Plan type' → 'Tier.' That's 'mapping the data,' or 'JSON mapping.' You're not writing code — you're drawing lines that say 'this label here equals that label there.'"
+    },
+    {
+      "index": 161,
+      "label": "M4 — Map / JSON: buckets [v2]",
+      "narration_text": "JSON? Just data as labels and values. A label, and what's inside. 'FirstName,' Maria. Buckets with names. When people show you walls of brackets, that's only the formatting. Underneath it's always labelled buckets."
+    },
+    {
+      "index": 162,
+      "label": "M4 — Map / JSON: second example intro [v3]",
+      "narration_text": "And here's a second mapping — an order going into an invoice."
+    },
+    {
+      "index": 163,
+      "label": "M4 — Map / JSON: order → invoice [v4]",
+      "narration_text": "'Order_total' pours into 'Amount.' 'Cust_email' into 'Recipient.' Same pattern, different labels. Once you see the pattern, you see it everywhere."
+    },
+    {
+      "index": 164,
+      "label": "M4 — Map / JSON: wrong bucket = bug [v5]",
+      "narration_text": "And here's where most real bugs come from — a bucket poured into the wrong bucket. Connect the email to 'first name' by mistake and your welcome cheerfully says 'Hello, maria-at-email-dot-com!' The machine did exactly what you told it. 90% of fixing a broken automation is checking your mapping."
+    },
+    {
+      "index": 165,
+      "label": "M4 — Merge",
+      "narration_text": "One more move: merging. We split Maria's data down two paths. Once each finishes, we bring them back together — wait for both, then do a final step like posting 'new Pro customer' to chat. Merge is the opposite of split: many become one again."
+    },
+    {
+      "index": 166,
+      "label": "M4 — Merge: wait label [v1]",
+      "narration_text": "But merge doesn't fire the instant the first path finishes. It WAITS."
+    },
+    {
+      "index": 167,
+      "label": "M4 — Merge timing: A done [v2]",
+      "narration_text": "The database save completes in three seconds. Done."
+    },
+    {
+      "index": 168,
+      "label": "M4 — Merge timing: B sending [v3]",
+      "narration_text": "But the email is still sending. Merge holds."
+    },
+    {
+      "index": 169,
+      "label": "M4 — Merge timing: B done [v4]",
+      "narration_text": "At seven seconds, the email goes through. NOW both paths are done — merge fires, and the chat notification goes out. Merge is patient. It waits for everyone."
+    },
+    {
+      "index": 170,
+      "label": "M4 — Without error path [v5]",
+      "narration_text": "And here's what separates a hobbyist from a pro: planning for when something goes wrong. WITHOUT an error path, the workflow silently dies. Nobody finds out for a week."
+    },
+    {
+      "index": 171,
+      "label": "M4 — With error path [v6]",
+      "narration_text": "WITH an error path: the email tool is down, the failure gets caught, and a human gets pinged: 'hey, this one needs you.'"
+    },
+    {
+      "index": 172,
+      "label": "M4 — Error trace: label [v7]",
+      "narration_text": "Let's trace that failure all the way to resolution."
+    },
+    {
+      "index": 173,
+      "label": "M4 — Error trace: 500 → Slack [v8]",
+      "narration_text": "Send welcome email — the API returns a 500. The kitchen is on fire. The error path catches it and posts to Slack: 'Email failed for Maria, error 500.'"
+    },
+    {
+      "index": 174,
+      "label": "M4 — Error trace: human fix [v9]",
+      "narration_text": "Next morning at nine, a human sees it, checks the email API, realizes the key expired, generates a new one, retries — and gets a 200 OK. Problem found, problem fixed. That entire loop only happened because you designed the unhappy path."
+    },
+    {
+      "index": 175,
+      "label": "M4 — Design both paths [v10]",
+      "narration_text": "Every step has a happy path and an unhappy one. Design both. Your future self will thank you."
+    },
+    {
+      "index": 176,
+      "label": "M4 — Cheat sheet",
+      "narration_text": "Screenshot the routing cheat sheet — now as a pipeline, because that's how data actually flows. Split to do several things at once. Branch to choose between roads. Filter so only the right data continues. Transform to reshape. Map the labelled buckets. Merge to regroup. And always plan the error path. Master those, and there's no data flow you can't control."
+    },
+    {
+      "index": 177,
+      "label": "Whole machine: diagram",
+      "narration_text": "Let's stand back and watch everything run as one machine — with real data."
+    },
+    {
+      "index": 178,
+      "label": "Whole machine: webhook fires [v1]",
+      "narration_text": "Maria signs up. A webhook — module three — fires instantly. The payload arrives: her name, email, Pro plan, Spain. That webhook IS your trigger, the first domino from module one."
+    },
+    {
+      "index": 179,
+      "label": "Whole machine: filter passes [v2]",
+      "narration_text": "A filter — module four — checks: is the plan Pro? Yes. She passes."
+    },
+    {
+      "index": 180,
+      "label": "Whole machine: split [v3]",
+      "narration_text": "Her data splits down two paths. Copy A and copy B, each carrying all her details."
+    },
+    {
+      "index": 181,
+      "label": "Whole machine: both paths [v4]",
+      "narration_text": "Path A: we map her data into the right labelled buckets — full_name becomes FirstName — and save it to the database. Done. Path B: transform her name and country into a greeting and send 'Hola, Maria!' Done."
+    },
+    {
+      "index": 182,
+      "label": "Whole machine: merge [v5]",
+      "narration_text": "Both paths finish. Merge waits for both, then fires: 'New Pro customer Maria' posted to the team Slack."
+    },
+    {
+      "index": 183,
+      "label": "Whole machine: landing [v6]",
+      "narration_text": "Trigger, logic, API, webhook, routing — four modules, one seamless flow, and you watched every piece of data travel through it. A complete, professional automation. And you understand every piece of it."
+    },
+    {
+      "index": 184,
+      "label": "Thesis — See the flow",
+      "narration_text": "We never opened a single tool. We never clicked a button. Yet you could now sit in front of any automation platform on earth and understand what its screens ask, because they all ask about the same five things: what's the trigger, what are the actions, what's the logic, how do the systems talk, and where does the data go. The tool is just a costume. You've learned the body underneath — and that knowledge doesn't expire when the software updates."
+    },
+    {
+      "index": 185,
+      "label": "CTA — Your turn",
+      "narration_text": "Now it's your turn — and I genuinely want to know. Drop a comment and tell me the very first task you'd automate. The boring email you send every Monday? The spreadsheet you update by hand? Describe it as a trigger and a few actions — and watch how easy it suddenly is to picture. I read every single comment. If this made automation click for you, the next video builds a complete workflow from one of your suggestions, start to finish. Like, subscribe — and I'll see you there."
+    }
+  ]
+}

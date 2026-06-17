@@ -1,0 +1,531 @@
+{
+  "title": "Scalability — Explained With a Call Center",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title: Black Friday hook",
+      "narration_text": "Black Friday. You've got 10 agents at a call center. The phones are ringing off the hook."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Give each a faster computer",
+      "narration_text": "Do you give each agent a faster computer,"
+    },
+    {
+      "index": 2,
+      "label": "S1 — Or hire 10 more agents",
+      "narration_text": "or hire 10 more agents? One scales forever. The other hits a ceiling."
+    },
+    {
+      "index": 3,
+      "label": "S1 — One scales forever, the other hits a ceiling",
+      "narration_text": "One of those approaches scales forever. The other hits a ceiling. That's the core question of scalability."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Vertical / Horizontal chips appear",
+      "narration_text": "Two strategies: vertical — scale up, or horizontal — scale out."
+    },
+    {
+      "index": 5,
+      "label": "S1 — Scalability kicker appears",
+      "narration_text": "Today we're answering it through one analogy — a call center."
+    },
+    {
+      "index": 6,
+      "label": "S1 — Title: Horizontal vs Vertical",
+      "narration_text": "Horizontal vs Vertical — Explained With a Call Center. Vertical scaling, horizontal scaling, stateless versus stateful, bottlenecks, capacity — all of it."
+    },
+    {
+      "index": 7,
+      "label": "S1 — Video 4 of System Design Explained",
+      "narration_text": "By the end, you'll never confuse the two scaling strategies again. Welcome to Video 4 of System Design Explained."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: items 1+2 visible",
+      "narration_text": "Here's your agenda. Six topics. Vertical scaling and horizontal scaling — those are your first two."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: items 3+4 appear",
+      "narration_text": "Stateless versus stateful, and bottlenecks — those are items three and four."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: items 5+6 appear",
+      "narration_text": "Capacity and load, and one that's locked — when horizontal scaling actually fails. We'll unlock that one in the myth-bust segment."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Item 6 is locked note",
+      "narration_text": "Five items you can see right now, one surprise waiting for you. Let's meet the cast first."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Cast: Agent + Better Desk visible",
+      "narration_text": "Here's our cast. The Agent is a server — they take the calls. The Better Desk is vertical scaling — you upgrade what you already have."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Cast: More Agents appear",
+      "narration_text": "More Agents is horizontal scaling — you add more of them."
+    },
+    {
+      "index": 14,
+      "label": "S3 — Cast: Personal Notes + No Notes appear",
+      "narration_text": "Personal Notes means the agent remembers who called last time — that's stateful. No Notes means the agent starts fresh every call — that's stateless."
+    },
+    {
+      "index": 15,
+      "label": "S3 — Five down, two more",
+      "narration_text": "Five down, two more — the ones that make or break the system."
+    },
+    {
+      "index": 16,
+      "label": "S4 — Cast continued: Supervisor + Call Volume visible",
+      "narration_text": "The Supervisor is the bottleneck — everything flows through one person. And Call Volume is the load — how many calls are coming in."
+    },
+    {
+      "index": 17,
+      "label": "S4 — Seven actors, one analogy",
+      "narration_text": "Seven actors, one analogy, every system design concept maps to one of them."
+    },
+    {
+      "index": 18,
+      "label": "S4 — Vertical / Horizontal chips",
+      "narration_text": "Vertical is a better desk. Horizontal is more agents."
+    },
+    {
+      "index": 19,
+      "label": "S4 — Notes = stateful chips",
+      "narration_text": "Notes equal stateful. No notes equal stateless. Let's start with vertical."
+    },
+    {
+      "index": 20,
+      "label": "S5 — Concept 1: Vertical scaling",
+      "narration_text": "Vertical scaling — the better desk strategy. You take your existing agent and give them a faster computer, more RAM, a bigger screen. They handle calls faster, but they're still one person."
+    },
+    {
+      "index": 21,
+      "label": "S5 — What works: zero code changes",
+      "narration_text": "What works: zero code changes because your app doesn't know the difference. Same app, bigger box."
+    },
+    {
+      "index": 22,
+      "label": "S5 — No distributed-system headaches",
+      "narration_text": "No distributed-system headaches — everything's on one box."
+    },
+    {
+      "index": 23,
+      "label": "S5 — Data stays on one machine",
+      "narration_text": "Data stays local, no replication lag."
+    },
+    {
+      "index": 24,
+      "label": "S5 — Fast to implement",
+      "narration_text": "And it's fast to implement — swap hardware and you're done."
+    },
+    {
+      "index": 25,
+      "label": "S5 — Call center analogy card",
+      "narration_text": "The call center analogy: one agent, better tools, still one person. When they go on break, every caller waits. When they hit their limit, there's nobody else."
+    },
+    {
+      "index": 26,
+      "label": "S6 — Concept 1 continued: The ceiling",
+      "narration_text": "But vertical scaling has a ceiling. Here's where it breaks down."
+    },
+    {
+      "index": 27,
+      "label": "S6 — Hardware has a max",
+      "narration_text": "Hardware has a max — you literally cannot add RAM forever."
+    },
+    {
+      "index": 28,
+      "label": "S6 — One machine = one point of failure",
+      "narration_text": "One machine means one point of failure."
+    },
+    {
+      "index": 29,
+      "label": "S6 — Upgrade = downtime",
+      "narration_text": "Upgrading means downtime — you have to reboot the agent."
+    },
+    {
+      "index": 30,
+      "label": "S6 — Cost grows exponentially",
+      "narration_text": "And cost grows exponentially at the top end — those last few gigabytes of RAM cost way more than the first ones."
+    },
+    {
+      "index": 31,
+      "label": "S6 — What if we go wider?",
+      "narration_text": "Vertical hits a ceiling. What if instead of going bigger, we go wider?"
+    },
+    {
+      "index": 32,
+      "label": "S7 — Concept 2: Horizontal scaling",
+      "narration_text": "Horizontal scaling — the hire more agents strategy. You add more machines running the same application and distribute the load across them. Scale out, not up."
+    },
+    {
+      "index": 33,
+      "label": "S7 — Near-infinite capacity",
+      "narration_text": "What works: near-infinite capacity because you can always add more machines."
+    },
+    {
+      "index": 34,
+      "label": "S7 — No single point of failure",
+      "narration_text": "No single point of failure."
+    },
+    {
+      "index": 35,
+      "label": "S7 — Rolling upgrades",
+      "narration_text": "Rolling upgrades with zero downtime."
+    },
+    {
+      "index": 36,
+      "label": "S7 — Commodity hardware",
+      "narration_text": "Commodity hardware that's cheap and replaceable."
+    },
+    {
+      "index": 37,
+      "label": "S7 — Auto-scale groups",
+      "narration_text": "Auto-scaling groups that spin up on demand."
+    },
+    {
+      "index": 38,
+      "label": "S7 — Call center analogy card",
+      "narration_text": "The call center analogy: you hire more agents, put them at more desks. Each one takes calls. The queue shrinks. If one goes on break, the others keep working. But now you need a way to distribute calls — that's a load balancer."
+    },
+    {
+      "index": 39,
+      "label": "S8 — Concept 2 continued: The complexity",
+      "narration_text": "But horizontal scaling brings complexity. Here's the price you pay."
+    },
+    {
+      "index": 40,
+      "label": "S8 — Data must be replicated",
+      "narration_text": "Data must be replicated or shared across machines."
+    },
+    {
+      "index": 41,
+      "label": "S8 — Network calls replace local calls",
+      "narration_text": "Local function calls become network calls with real latency."
+    },
+    {
+      "index": 42,
+      "label": "S8 — Consistency is hard",
+      "narration_text": "Consistency becomes hard — which machine has the latest data?"
+    },
+    {
+      "index": 43,
+      "label": "S8 — Deployment gets harder",
+      "narration_text": "Deployment, monitoring, and debugging all get harder."
+    },
+    {
+      "index": 44,
+      "label": "S8 — Vertical vs Horizontal chips",
+      "narration_text": "Vertical is a bigger box with a ceiling. Horizontal is more boxes with complexity."
+    },
+    {
+      "index": 45,
+      "label": "S9 — Concept 3: Stateless vs stateful",
+      "narration_text": "This is the critical concept. Stateful versus stateless. On the left: stateful — the agent keeps personal notes about each client. Past issues, preferences, open tickets. On the right: stateless — the agent keeps no personal notes. Everything is in the shared system. Any agent handles any call."
+    },
+    {
+      "index": 46,
+      "label": "S9 — Stateful problem card",
+      "narration_text": "The stateful problem: if that agent goes on break, the replacement starts from zero. Let me pull up your file — but the file is on their desk, not in the shared system."
+    },
+    {
+      "index": 47,
+      "label": "S9 — Stateless solution card",
+      "narration_text": "The stateless solution: How can I help you today? — fresh start, every call, any agent. Swap agents freely. Scale horizontally without headaches."
+    },
+    {
+      "index": 48,
+      "label": "S10 — Concept 3 continued: heading",
+      "narration_text": "So here's the rule that ties it together, and where your state should actually live."
+    },
+    {
+      "index": 49,
+      "label": "S10 — The scaling rule card",
+      "narration_text": "The scaling rule: stateless services scale horizontally trivially. Stateful services do not — you have to solve data replication, session stickiness, and consistency first."
+    },
+    {
+      "index": 50,
+      "label": "S10 — Where state goes instead",
+      "narration_text": "Where does state go instead? The database is the shared filing cabinet every agent can access. The cache is the sticky note wall for fast lookups like Redis or Memcached. Client-side tokens like cookies and JWTs mean the caller keeps their own ticket."
+    },
+    {
+      "index": 51,
+      "label": "S10 — POE pause",
+      "narration_text": "Pause and think — if your service stores sessions in memory, can you scale it horizontally? The answer is no, because a request routed to a different machine won't find that session data."
+    },
+    {
+      "index": 52,
+      "label": "S10 — Notes = stateful chips",
+      "narration_text": "Personal notes equal stateful. No notes equal stateless. Got it? Good. Because next is a pop quiz."
+    },
+    {
+      "index": 53,
+      "label": "S11 — Pause and predict",
+      "narration_text": "Pause and predict. 10x call volume on Black Friday. Which scaling strategy survives?"
+    },
+    {
+      "index": 54,
+      "label": "S11 — You have 60 seconds",
+      "narration_text": "10x call volume. You have 60 seconds to choose before I reveal the answer."
+    },
+    {
+      "index": 55,
+      "label": "S11 — Vertical / Horizontal cards appear",
+      "narration_text": "Vertical: bigger box, faster CPU, more RAM, one machine doing 10x the work. Horizontal: 10x the machines, same app, load balancer distributes calls."
+    },
+    {
+      "index": 56,
+      "label": "S11 — Hint: think about the ceiling",
+      "narration_text": "Think about the ceiling we talked about in Concept 1. Vertical has a hard limit — hardware maxes out."
+    },
+    {
+      "index": 57,
+      "label": "S11 — Horizontal is right, but there's a catch",
+      "narration_text": "If you guessed horizontal, you're right — but there's a catch. Some systems can't be split across machines. And that's the myth we need to bust right now."
+    },
+    {
+      "index": 58,
+      "label": "S12 — Myth-bust: Horizontal NOT always better",
+      "narration_text": "Time to bust a myth. Just scale horizontally — it always works. This sounds great in a blog post. It falls apart the moment your data has to be consistent. The reality: some databases are very difficult to horizontally scale while preserving strong consistency."
+    },
+    {
+      "index": 59,
+      "label": "S12 — Three cards: Hard/Easy/Possible",
+      "narration_text": "Hard to split: relational databases like PostgreSQL and MySQL, banking ledgers. Easy to split: stateless web servers, API gateways. Possible but complex: sharded databases, caches with invalidation."
+    },
+    {
+      "index": 60,
+      "label": "S12 — Database scale up, Web tier scale out",
+      "narration_text": "Database equals scale up. Web tier equals scale out. Cache equals both."
+    },
+    {
+      "index": 61,
+      "label": "S13 — Myth-bust continued: Why horizontal fails",
+      "narration_text": "Why does horizontal fail for databases? Splitting a banking ledger across machines without proper distributed consensus means two machines could approve the same funds simultaneously. That's not a scaling problem — that's a correctness problem."
+    },
+    {
+      "index": 62,
+      "label": "S13 — The practical answer card",
+      "narration_text": "The practical answer: most production systems use both. Scale the stateless parts horizontally. Scale the database vertically. Put a cache in front of everything."
+    },
+    {
+      "index": 63,
+      "label": "S13 — Item 6 unlocked",
+      "narration_text": "Item 6 from our agenda is now unlocked — horizontal fails when data must be consistent."
+    },
+    {
+      "index": 64,
+      "label": "S13 — What stops a system from scaling?",
+      "narration_text": "So if horizontal scaling has limits, what actually stops a system from scaling? That's the bottleneck."
+    },
+    {
+      "index": 65,
+      "label": "S14 — Concept 4+5: Bottlenecks and capacity",
+      "narration_text": "Now bottlenecks and capacity. Every call center has a supervisor — the one person who approves refunds, handles escalations, signs off on exceptions. Every agent goes through them. They are the serial chokepoint. In system design, this is the database, the message queue, the single sign-on service."
+    },
+    {
+      "index": 66,
+      "label": "S14 — Capacity card",
+      "narration_text": "Capacity is not how many agents you have. It's how many calls the slowest link in the chain can process. Throughput at the bottleneck equals system throughput. Always."
+    },
+    {
+      "index": 67,
+      "label": "S14 — What happens at capacity",
+      "narration_text": "What happens at capacity? Below capacity, agents handle it and the queue is empty. At capacity, every agent is busy and the queue starts growing. Above capacity, hold times explode and callers abandon."
+    },
+    {
+      "index": 68,
+      "label": "S15 — How to fix the bottleneck: intro",
+      "narration_text": "So how do you fix a bottleneck? There's a right order, and most people get it wrong."
+    },
+    {
+      "index": 69,
+      "label": "S15 — Scale bottleneck first",
+      "narration_text": "Scale the bottleneck first — always."
+    },
+    {
+      "index": 70,
+      "label": "S15 — Add agents (horizontal)",
+      "narration_text": "Add agents horizontally for the call floor."
+    },
+    {
+      "index": 71,
+      "label": "S15 — Add a co-supervisor (shard)",
+      "narration_text": "Add a co-supervisor — that's sharding the bottleneck."
+    },
+    {
+      "index": 72,
+      "label": "S15 — Slowest component quote",
+      "narration_text": "A system's throughput is determined by its slowest component."
+    },
+    {
+      "index": 73,
+      "label": "S15 — Scaling non-bottlenecks = wasted money",
+      "narration_text": "Scaling non-bottlenecks first is wasted money."
+    },
+    {
+      "index": 74,
+      "label": "S15 — Supervisor/Call volume/Max calls chips",
+      "narration_text": "Supervisor equals bottleneck. Call volume equals load. Max calls equals capacity."
+    },
+    {
+      "index": 75,
+      "label": "S15 — Real-world callout",
+      "narration_text": "In the real world, your database is usually the supervisor. Scale it vertically, cache aggressively in front of it, and scale everything else horizontally."
+    },
+    {
+      "index": 76,
+      "label": "S16 — Cheat sheet: first 5 terms",
+      "narration_text": "Here's your cheat sheet — the full mapping from call center to system design."
+    },
+    {
+      "index": 77,
+      "label": "S16 — Agent row",
+      "narration_text": "Agent is a server — a single machine running your service."
+    },
+    {
+      "index": 78,
+      "label": "S16 — Better Desk row",
+      "narration_text": "Better desk is vertical scaling — upgrade one machine with more CPU, RAM, storage."
+    },
+    {
+      "index": 79,
+      "label": "S16 — More Agents row",
+      "narration_text": "More agents is horizontal scaling — add more machines running the same service."
+    },
+    {
+      "index": 80,
+      "label": "S16 — Personal Notes row",
+      "narration_text": "Personal notes is a stateful service — server keeps session data in memory, hard to scale out."
+    },
+    {
+      "index": 81,
+      "label": "S16 — No Notes row",
+      "narration_text": "No notes is a stateless service — server keeps no session data, easy to scale out."
+    },
+    {
+      "index": 82,
+      "label": "S16 — Pause and screenshot",
+      "narration_text": "First five terms — pause and screenshot."
+    },
+    {
+      "index": 83,
+      "label": "S17 — Cheat sheet continued: last 5 terms",
+      "narration_text": "And the last five terms."
+    },
+    {
+      "index": 84,
+      "label": "S17 — Supervisor row",
+      "narration_text": "Supervisor is the bottleneck — the single slow component that limits throughput."
+    },
+    {
+      "index": 85,
+      "label": "S17 — Call Volume row",
+      "narration_text": "Call volume is load — incoming requests per second."
+    },
+    {
+      "index": 86,
+      "label": "S17 — Max calls row",
+      "narration_text": "Max calls before hold times spike is capacity — throughput at the bottleneck equals system throughput."
+    },
+    {
+      "index": 87,
+      "label": "S17 — Shared filing cabinet row",
+      "narration_text": "Shared filing cabinet is a database — external store for state that any agent can access."
+    },
+    {
+      "index": 88,
+      "label": "S17 — Sticky note wall row",
+      "narration_text": "Sticky note wall is a cache — fast shared lookups like Redis or Memcached."
+    },
+    {
+      "index": 89,
+      "label": "S17 — Pause and screenshot this",
+      "narration_text": "Pause and screenshot this — it's your decoder ring for the whole video."
+    },
+    {
+      "index": 90,
+      "label": "S17 — Vertical/Horizontal/Both chips",
+      "narration_text": "Vertical is scale up, horizontal is scale out, and both is how real systems actually survive."
+    },
+    {
+      "index": 91,
+      "label": "S18 — Bonus: Visual comparison",
+      "narration_text": "This is the visual you need to burn into your memory. On the left: vertical scaling. You start with one server at 1x."
+    },
+    {
+      "index": 92,
+      "label": "S18 — 4x vertical box",
+      "narration_text": "Then you make it bigger — 4x with more RAM and a faster CPU."
+    },
+    {
+      "index": 93,
+      "label": "S18 — 16x vertical box",
+      "narration_text": "Then you go premium — 16x on one machine."
+    },
+    {
+      "index": 94,
+      "label": "S18 — Hard limit",
+      "narration_text": "And then you hit a hard limit. You literally cannot go bigger. That's the hardware ceiling."
+    },
+    {
+      "index": 95,
+      "label": "S18 — 4 cheap machines horizontal",
+      "narration_text": "On the right: horizontal scaling. Four cheap machines give you the same capacity as that big vertical box."
+    },
+    {
+      "index": 96,
+      "label": "S18 — 16 cheap machines horizontal",
+      "narration_text": "Then you add twelve more — sixteen cheap machines. And there's no ceiling. You just keep adding on demand."
+    },
+    {
+      "index": 97,
+      "label": "S18 — No ceiling — auto-scale",
+      "narration_text": "Auto-scale groups spin up machines when load spikes and spin them down when it drops."
+    },
+    {
+      "index": 98,
+      "label": "S18 — Scale DB up, web tier out, cache in between",
+      "narration_text": "Scale the database up, scale the web tier out, cache everything in between."
+    },
+    {
+      "index": 99,
+      "label": "S19 — Comment Challenge",
+      "narration_text": "Here's your comment challenge: have you ever hit a scaling ceiling in production? Which bottleneck surprised you? Was it the database, the network, or something you didn't expect? Drop it in the comments."
+    },
+    {
+      "index": 100,
+      "label": "S19 — 2 strategies, 1 question, 0 one-way systems",
+      "narration_text": "Three numbers to remember: two scaling strategies, one question that determines everything — can your data be split? And zero — zero systems that scale only one way. Every real system uses both."
+    },
+    {
+      "index": 101,
+      "label": "S19 — Scale up, scale out, cache",
+      "narration_text": "Scale up what can't be split. Scale out what can. Cache everything in between."
+    },
+    {
+      "index": 102,
+      "label": "S19 — Next: Load Balancing",
+      "narration_text": "Next video: Load Balancing — Explained With a Hotel Front Desk. If you've ever wondered how a load balancer decides which server gets your request, that's exactly what we're covering next."
+    },
+    {
+      "index": 103,
+      "label": "S19 — Prerequisites",
+      "narration_text": "Prerequisites: Client-Server (Video 1) and Latency vs Throughput (Video 2)."
+    },
+    {
+      "index": 104,
+      "label": "S19 — Vertical/Horizontal/Both recap",
+      "narration_text": "Vertical. Horizontal. Both. That's how real systems survive. See you in the next video."
+    }
+  ]
+}

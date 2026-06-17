@@ -1,0 +1,518 @@
+{
+  "title": "Embeddings & Positional Encoding: Making Position Matter",
+  "subtitle": "V5 of Math Powers LLMs series",
+  "note": "Frame-accurate narration. 100 frames total = 22 slides + 78 v-clicks. Index 0-based, matches exported reveal order. Behavior-first hook (dog chased cat vs cat chased dog). Embedding recap (V1, S5). The crux: attention is a weighted sum, hence order-blind (V4 callback, S6-S7). Sinusoidal PE motivated (S8) and worked with REAL sin/cos: PE(1)=[.84,.54,.01,1.0] (S11), added to dog embedding → [1.04,1.44,.51,1.10] (S12), vs dog@3 (S13). Odometer/frequency intuition (S14). Formula earned (S10). Myth-bust (S15), comment (S16), cheat sheet + grid-break (S18), trace-along (S17), bonus learned-PE + RoPE (S19). Outro trailers V6 (full forward pass).",
+  "timing_guide": {
+    "total_frames": 100,
+    "per_slide": "S1:4 S2:2 S3:4 S4:4 S5:3 S6:4 S7:4 S8:2 S9:2 S10:4 S11:3 S12:5 S13:5 S14:4 S15:4 S16:2 S17:1 S18:6 S19:4 S20:2 S21:3 S22:6",
+    "hook_frames": "0-17 (behavior-first hook spans slides 1-4, locked bonus teased on slide 4)",
+    "cheat_sheet_frame": 79,
+    "bonus_segment": "slide 19 (frames 84-89): learned PE + RoPE, after the cheat sheet",
+    "comment_prompts": "mid-video frame 71 + outro frame 96",
+    "myth_bust": "slide 15 (frames 67-69): model is not handed an integer; it gets a wave pattern",
+    "series_links": "V1 embeddings recap (S5), V4 attention weighted-sum crux (S6-S7), trace feeds V4 (S17)",
+    "estimated_duration_minutes": 18
+  },
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 base — 'A dog chased a cat.' Picture it",
+      "narration_text": "'A dog chased a cat.' Picture it."
+    },
+    {
+      "index": 1,
+      "label": "S1 v1 — 'A cat chased a dog.' Completely different scene",
+      "narration_text": "'A cat chased a dog.' Completely different scene — but look at the words: exactly the same five, just rearranged."
+    },
+    {
+      "index": 2,
+      "label": "S1 v2 — The only thing that changed is the order",
+      "narration_text": "The only thing that changed is the order. To a human that's obvious; to a Transformer it's a genuine problem."
+    },
+    {
+      "index": 3,
+      "label": "S1 v3 — Because a Transformer doesn't read left to right",
+      "narration_text": "Because a Transformer doesn't read left to right — it takes in every word at the same time, in parallel. So how can it possibly tell these two sentences apart?"
+    },
+    {
+      "index": 4,
+      "label": "S1 v4 — The answer is a clever trick called positional",
+      "narration_text": "The answer is a clever trick called positional encoding — and by the end of this video you'll know exactly how it stamps order onto words that are otherwise processed all at once."
+    },
+    {
+      "index": 5,
+      "label": "S2 base — Here's the root of it. A Transformer processes",
+      "narration_text": "Here's the root of it. A Transformer processes all the words in parallel — there's no conveyor belt, no built-in sense of first, second, third."
+    },
+    {
+      "index": 6,
+      "label": "S2 v1 — So instead of feeding position in through the",
+      "narration_text": "So instead of feeding position in through the order, we bake it directly into each word's vector — we add a position signal on top of the meaning."
+    },
+    {
+      "index": 7,
+      "label": "S2 v2 — Embedding, which carries meaning, plus a positional encoding",
+      "narration_text": "Embedding, which carries meaning, plus a positional encoding, which carries place, equals the vector the model actually reads. That one addition is the whole idea."
+    },
+    {
+      "index": 8,
+      "label": "S3 base — Here's the picture we're heading toward. This cyan",
+      "narration_text": "Here's the picture we're heading toward. This cyan dot is the word 'dog' sitting in position one."
+    },
+    {
+      "index": 9,
+      "label": "S3 v1 — Now here's the same word 'dog' in position",
+      "narration_text": "Now here's the same word 'dog' in position three — a different point in the space."
+    },
+    {
+      "index": 10,
+      "label": "S3 v2 — Same word, but a different location depending on",
+      "narration_text": "Same word, but a different location depending on where it sits in the sentence."
+    },
+    {
+      "index": 11,
+      "label": "S3 v3 — And the shift is gentle — close enough",
+      "narration_text": "And the shift is gentle — close enough that it's still clearly 'dog', but different enough that attention treats the two as distinct tokens."
+    },
+    {
+      "index": 12,
+      "label": "S3 v4 — Position becomes part of the geometry itself. Let's",
+      "narration_text": "Position becomes part of the geometry itself. Let's build exactly how that shift is computed."
+    },
+    {
+      "index": 13,
+      "label": "S4 base — Here's the plan. First: why attention is order-blind",
+      "narration_text": "Here's the plan. First: why attention is order-blind in the first place — it turns out to be a direct consequence of the weighted sum from the attention video."
+    },
+    {
+      "index": 14,
+      "label": "S4 v1 — Second: the sinusoidal encoding itself — sine and",
+      "narration_text": "Second: the sinusoidal encoding itself — sine and cosine waves — and we'll compute real values, as always."
+    },
+    {
+      "index": 15,
+      "label": "S4 v2 — Third: a trace-along — we'll stamp a position",
+      "narration_text": "Third: a trace-along — we'll stamp a position onto the word 'dog', step by step."
+    },
+    {
+      "index": 16,
+      "label": "S4 v3 — And a bonus after the cheat sheet: learned",
+      "narration_text": "And a bonus after the cheat sheet: learned versus fixed encodings, and the modern approach called RoPE that today's models actually use."
+    },
+    {
+      "index": 17,
+      "label": "S4 v4 — This one builds straight on the vectors video",
+      "narration_text": "This one builds straight on the vectors video and the attention video — so keep those fresh."
+    },
+    {
+      "index": 18,
+      "label": "S5 base — Quick refresher from the vectors video. An embedding",
+      "narration_text": "Quick refresher from the vectors video. An embedding turns a word into a learned vector — just a list of numbers. 'Dog' might be point-two, point-nine, point-five, point-one, and so on."
+    },
+    {
+      "index": 19,
+      "label": "S5 v1 — And the key property: distance equals meaning. 'Dog'",
+      "narration_text": "And the key property: distance equals meaning. 'Dog', 'puppy', and 'canine' sit close together; 'cat' is nearby; 'carburetor' is far away."
+    },
+    {
+      "index": 20,
+      "label": "S5 v2 — It's learned during training, not looked up —",
+      "narration_text": "It's learned during training, not looked up — and crucially, it's the exact same vector for 'dog' no matter where 'dog' shows up in a sentence."
+    },
+    {
+      "index": 21,
+      "label": "S5 v3 — And that last part is exactly the problem",
+      "narration_text": "And that last part is exactly the problem. A plain embedding carries meaning, but it carries no position at all. Every 'dog' looks identical to the model."
+    },
+    {
+      "index": 22,
+      "label": "S6 base — Now the crux — and it comes directly",
+      "narration_text": "Now the crux — and it comes directly from the attention video. There, a word's new vector was a weighted sum: sigma of weight times Value, added up over all the words."
+    },
+    {
+      "index": 23,
+      "label": "S6 v1 — And here's the mathematical catch: a sum doesn't",
+      "narration_text": "And here's the mathematical catch: a sum doesn't care about order. Three plus five plus two equals two plus five plus three. Shuffle the terms however you like — same total."
+    },
+    {
+      "index": 24,
+      "label": "S6 v2 — So if 'dog' and 'cat' carry the same",
+      "narration_text": "So if 'dog' and 'cat' carry the same Query, Key, and Value no matter where they sit, attention just blends the same ingredients in the same proportions, regardless of arrangement."
+    },
+    {
+      "index": 25,
+      "label": "S6 v3 — Which means 'dog chased cat' and 'cat chased",
+      "narration_text": "Which means 'dog chased cat' and 'cat chased dog' look like the same bag of words, and attention produces an identical output for both."
+    },
+    {
+      "index": 26,
+      "label": "S6 v4 — Attention, on its own, literally cannot tell those",
+      "narration_text": "Attention, on its own, literally cannot tell those two sentences apart. We have to break that symmetry — by making each position different."
+    },
+    {
+      "index": 27,
+      "label": "S7 base — Let's see the fix in miniature. Without position",
+      "narration_text": "Let's see the fix in miniature. Without position, 'dog chased cat' and 'cat chased dog' are the same set of vectors."
+    },
+    {
+      "index": 28,
+      "label": "S7 v1 — So attention gives them the same output —",
+      "narration_text": "So attention gives them the same output — a failure. The model is blind to which animal did the chasing."
+    },
+    {
+      "index": 29,
+      "label": "S7 v2 — But if we stamp a position onto each",
+      "narration_text": "But if we stamp a position onto each word — so 'dog' in slot one is a different vector from 'dog' in slot four — the symmetry breaks, and the two sentences finally look different."
+    },
+    {
+      "index": 30,
+      "label": "S7 v3 — That single stamp turns two identical bags of",
+      "narration_text": "That single stamp turns two identical bags of words into two genuinely different inputs."
+    },
+    {
+      "index": 31,
+      "label": "S7 v4 — So the entire job boils down to one",
+      "narration_text": "So the entire job boils down to one design question: what should that position stamp actually look like? Let's reason it out."
+    },
+    {
+      "index": 32,
+      "label": "S8 base — Before waves, two tempting shortcuts — and exactly",
+      "narration_text": "Before waves, two tempting shortcuts — and exactly why they flop. Shortcut one: just tag each word with its position number — one, two, three. But by word five thousand, that number is so huge it completely drowns out the word's actual meaning."
+    },
+    {
+      "index": 33,
+      "label": "S8 v1 — Shortcut two: fine, squeeze it between zero and",
+      "narration_text": "Shortcut two: fine, squeeze it between zero and one. But then 'halfway through' is a totally different spot in a five-word tweet versus a five-hundred-word essay. The model can't trust it."
+    },
+    {
+      "index": 34,
+      "label": "S8 v2 — Both shortcuts flop. So what do we actually",
+      "narration_text": "Both shortcuts flop. So what do we actually want from a position stamp?"
+    },
+    {
+      "index": 35,
+      "label": "S9 base — Three things. The stamp must stay bounded, so",
+      "narration_text": "Three things. The stamp must stay bounded, so it never explodes. It must be unique for every position. And the spacing between positions must stay consistent, no matter the length."
+    },
+    {
+      "index": 36,
+      "label": "S9 v1 — So — what kind of thing wiggles in",
+      "narration_text": "So — what kind of thing wiggles in a bounded, repeating way and never blows up?"
+    },
+    {
+      "index": 37,
+      "label": "S9 v2 — A wave. Sine and cosine, specifically — the",
+      "narration_text": "A wave. Sine and cosine, specifically — the trick the original Transformer used, and it's beautifully simple once you see it."
+    },
+    {
+      "index": 38,
+      "label": "S10 base — Here's the design. We use a whole set",
+      "narration_text": "Here's the design. We use a whole set of waves at different frequencies. This cyan one is low-frequency — it changes slowly as you move across positions."
+    },
+    {
+      "index": 39,
+      "label": "S10 v1 — This violet one is high-frequency — it flips",
+      "narration_text": "This violet one is high-frequency — it flips back and forth quickly from one position to the next."
+    },
+    {
+      "index": 40,
+      "label": "S10 v2 — Each dimension of the positional encoding is its",
+      "narration_text": "Each dimension of the positional encoding is its own wave, running at its own frequency — from very slow to very fast."
+    },
+    {
+      "index": 41,
+      "label": "S10 v3 — Now read all those waves at a single",
+      "narration_text": "Now read all those waves at a single position — take one vertical slice — and you get a unique pattern of values. That pattern is the position stamp for that spot."
+    },
+    {
+      "index": 42,
+      "label": "S10 v4 — And there's a lovely division of labor: the",
+      "narration_text": "And there's a lovely division of labor: the low-frequency waves tell you roughly where you are, while the high-frequency ones pin down exactly where. Together they locate any position precisely."
+    },
+    {
+      "index": 43,
+      "label": "S11 base — Now the shorthand for the stamp you just",
+      "narration_text": "Now the shorthand for the stamp you just designed. Here's the formula — shown once. The positional encoding at position 'pos', for an even dimension, is the sine of pos divided by ten-thousand to a power; for the odd dimension right next to it, it's the cosine of the same thing."
+    },
+    {
+      "index": 44,
+      "label": "S11 v1 — Decode the symbols: 'pos' is which word —",
+      "narration_text": "Decode the symbols: 'pos' is which word — zero, one, two; 'i' indexes the dimension; even dimensions use sine, the odd ones use cosine. Sines and cosines, paired up."
+    },
+    {
+      "index": 45,
+      "label": "S11 v2 — That ten-thousand-to-the-power term looks scary, but all it",
+      "narration_text": "That ten-thousand-to-the-power term looks scary, but all it does is make each successive dimension's wave a little slower than the one before — that's how we get the spread of frequencies."
+    },
+    {
+      "index": 46,
+      "label": "S11 v3 — Don't memorize it. Just hold the picture: a",
+      "narration_text": "Don't memorize it. Just hold the picture: a stack of sine and cosine waves, each one slower than the last. Now let's compute a real one."
+    },
+    {
+      "index": 47,
+      "label": "S12 base — Let's compute a real positional encoding. Take a",
+      "narration_text": "Let's compute a real positional encoding. Take a tiny model with four dimensions — so two frequencies: a fast wave at rate one, and a slow wave at rate one-hundredth. We'll find the stamp for position one."
+    },
+    {
+      "index": 48,
+      "label": "S12 v1 — Dimension zero, the fast sine: sine of one",
+      "narration_text": "Dimension zero, the fast sine: sine of one times one — sine of one — is about zero-point-eight-four."
+    },
+    {
+      "index": 49,
+      "label": "S12 v2 — Dimension one, the fast cosine: cosine of one",
+      "narration_text": "Dimension one, the fast cosine: cosine of one is about zero-point-five-four."
+    },
+    {
+      "index": 50,
+      "label": "S12 v3 — Dimension two, the slow sine: sine of one",
+      "narration_text": "Dimension two, the slow sine: sine of one times one-hundredth — sine of zero-point-zero-one — is about zero-point-zero-one. Barely moved, because this wave is slow."
+    },
+    {
+      "index": 51,
+      "label": "S12 v4 — Dimension three, the slow cosine: cosine of zero-point-zero-one",
+      "narration_text": "Dimension three, the slow cosine: cosine of zero-point-zero-one is essentially one."
+    },
+    {
+      "index": 52,
+      "label": "S12 v5 — So the position-one stamp is zero-point-eight-four, zero-point-five-four, zero-point-zero-one",
+      "narration_text": "So the position-one stamp is zero-point-eight-four, zero-point-five-four, zero-point-zero-one, one. Four numbers — a unique fingerprint for the second slot, and every position gets its own."
+    },
+    {
+      "index": 53,
+      "label": "S13 base — Now the magic step, which is almost laughably",
+      "narration_text": "Now the magic step, which is almost laughably simple. Take 'dog' 's embedding — point-two, point-nine, point-five, point-one — and the position-one stamp we just computed."
+    },
+    {
+      "index": 54,
+      "label": "S13 v1 — Add them dimension by dimension. Point-two plus point-eight-four",
+      "narration_text": "Add them dimension by dimension. Point-two plus point-eight-four is one-point-oh-four."
+    },
+    {
+      "index": 55,
+      "label": "S13 v2 — Point-nine plus point-five-four is one-point-four-four",
+      "narration_text": "Point-nine plus point-five-four is one-point-four-four."
+    },
+    {
+      "index": 56,
+      "label": "S13 v3 — Point-five plus point-oh-one is point-five-one",
+      "narration_text": "Point-five plus point-oh-one is point-five-one."
+    },
+    {
+      "index": 57,
+      "label": "S13 v4 — And point-one plus one is one-point-one-zero",
+      "narration_text": "And point-one plus one is one-point-one-zero."
+    },
+    {
+      "index": 58,
+      "label": "S13 v5 — That's it — you just add the two",
+      "narration_text": "That's it — you just add the two vectors, position by position. No multiplication, no extra matrix. 'Dog' now carries both its meaning and its place in a single vector."
+    },
+    {
+      "index": 59,
+      "label": "S14 base — Here's the payoff side by side. 'Dog' in",
+      "narration_text": "Here's the payoff side by side. 'Dog' in position one is one-point-oh-four, one-point-four-four, and so on — the vector we just built."
+    },
+    {
+      "index": 60,
+      "label": "S14 v1 — 'Dog' in position three: we compute PE-of-three the",
+      "narration_text": "'Dog' in position three: we compute PE-of-three the very same way — sine of three is about point-one-four, cosine of three about minus point-nine-nine — and add that instead, giving a clearly different vector: point-three-four, minus point-oh-nine, and the rest."
+    },
+    {
+      "index": 61,
+      "label": "S14 v2 — Same underlying 'dog' embedding, but a different positional",
+      "narration_text": "Same underlying 'dog' embedding, but a different positional stamp added, so the two come out as distinct vectors."
+    },
+    {
+      "index": 62,
+      "label": "S14 v3 — And now, because each 'dog' is different, the",
+      "narration_text": "And now, because each 'dog' is different, the Query, Key, and Value that attention computes are different too — so 'dog chased cat' and 'cat chased dog' finally produce different results."
+    },
+    {
+      "index": 63,
+      "label": "S14 v4 — The order problem from our hook — solved",
+      "narration_text": "The order problem from our hook — solved, with nothing more than a single vector addition."
+    },
+    {
+      "index": 64,
+      "label": "S15 base — Why waves at different frequencies, specifically? Think of",
+      "narration_text": "Why waves at different frequencies, specifically? Think of a car odometer, or counting in binary: zero-zero-zero-one, zero-zero-one-zero, zero-zero-one-one."
+    },
+    {
+      "index": 65,
+      "label": "S15 v1 — The rightmost digit flips on every single step",
+      "narration_text": "The rightmost digit flips on every single step — that's high frequency. The leftmost digit flips only rarely — low frequency."
+    },
+    {
+      "index": 66,
+      "label": "S15 v2 — And that combination is powerful: just a handful",
+      "narration_text": "And that combination is powerful: just a handful of digits, each ticking at a different speed, can count up to enormous numbers, with every number getting a unique pattern."
+    },
+    {
+      "index": 67,
+      "label": "S15 v3 — Sinusoidal positional encoding is just the smooth, continuous",
+      "narration_text": "Sinusoidal positional encoding is just the smooth, continuous version of that odometer. Fast waves and slow waves together hand every position its own unique code."
+    },
+    {
+      "index": 68,
+      "label": "S15 v4 — And there's a bonus the designers were after",
+      "narration_text": "And there's a bonus the designers were after: because of how sines and cosines relate, the model can recover relative distance — that two words are three apart — from simple relationships between their encodings. Relative position comes for free."
+    },
+    {
+      "index": 69,
+      "label": "S16 base — Let's bust the natural misconception. It's tempting to",
+      "narration_text": "Let's bust the natural misconception. It's tempting to think the model gets handed the position as a number — a little label reading 'word number five.'"
+    },
+    {
+      "index": 70,
+      "label": "S16 v1 — It doesn't. It never sees an integer at",
+      "narration_text": "It doesn't. It never sees an integer at all. It receives a smooth pattern of sine and cosine values, added directly into the meaning vector."
+    },
+    {
+      "index": 71,
+      "label": "S16 v2 — And there's no separate 'position slot' tucked away",
+      "narration_text": "And there's no separate 'position slot' tucked away somewhere — meaning and place are mixed into the very same numbers. The model learns, during training, to pull them back apart. Elegant, and a little mind-bending."
+    },
+    {
+      "index": 72,
+      "label": "S17 base — Quick one for the comments",
+      "narration_text": "Quick one for the comments."
+    },
+    {
+      "index": 73,
+      "label": "S17 v1 — Can you think of two sentences built from",
+      "narration_text": "Can you think of two sentences built from the exact same words but with opposite meanings? 'Dog chased cat' versus 'cat chased dog' was mine — drop yours below. Word order does far more work than we usually notice, and these are precisely the cases positional encoding exists for."
+    },
+    {
+      "index": 74,
+      "label": "S18 base — Let's put all three moves together for one",
+      "narration_text": "Let's put all three moves together for one word. We'll trace 'dog' in 'a dog chased a cat,' sitting at position one."
+    },
+    {
+      "index": 75,
+      "label": "S18 v1 — Step one, the embedding lookup from the vectors",
+      "narration_text": "Step one, the embedding lookup from the vectors video: 'dog' becomes point-two, point-nine, point-five, point-one — its meaning vector."
+    },
+    {
+      "index": 76,
+      "label": "S18 v2 — Step two: compute the positional encoding for position",
+      "narration_text": "Step two: compute the positional encoding for position one from the waves — point-eight-four, point-five-four, point-oh-one, one."
+    },
+    {
+      "index": 77,
+      "label": "S18 v3 — Step three: add them together, dimension by dimension",
+      "narration_text": "Step three: add them together, dimension by dimension, to get one-point-oh-four, one-point-four-four, point-five-one, one-point-one-zero."
+    },
+    {
+      "index": 78,
+      "label": "S18 v4 — Step four: that combined vector is what actually",
+      "narration_text": "Step four: that combined vector is what actually flows into the attention layer from the attention video — carrying meaning and position at the same time."
+    },
+    {
+      "index": 79,
+      "label": "S18 v5 — And this happens once for every word, right",
+      "narration_text": "And this happens once for every word, right at the start, before the very first attention layer touches anything."
+    },
+    {
+      "index": 80,
+      "label": "S18 v6 — Embed, encode, add. Three moves, and word order",
+      "narration_text": "Embed, encode, add. Three moves, and word order is now baked permanently into the numbers."
+    },
+    {
+      "index": 81,
+      "label": "S19 base — Pause and screenshot — the whole video on",
+      "narration_text": "Pause and screenshot — the whole video on one screen. A word becomes an embedding for meaning, then we add a positional encoding for place, and that sum is what enters attention."
+    },
+    {
+      "index": 82,
+      "label": "S19 v1 — Why we need it: attention is a weighted",
+      "narration_text": "Why we need it: attention is a weighted sum, so without a position signal it's completely order-blind."
+    },
+    {
+      "index": 83,
+      "label": "S19 v2 — The signal itself: sine and cosine waves at",
+      "narration_text": "The signal itself: sine and cosine waves at many frequencies, giving every position a unique stamp."
+    },
+    {
+      "index": 84,
+      "label": "S19 v3 — How it's applied: you simply add the encoding",
+      "narration_text": "How it's applied: you simply add the encoding to the embedding — meaning and place fused into one vector."
+    },
+    {
+      "index": 85,
+      "label": "S19 v4 — And the big idea: position becomes part of",
+      "narration_text": "And the big idea: position becomes part of the same geometry the model already uses for meaning."
+    },
+    {
+      "index": 86,
+      "label": "S20 base — One more thing — what modern models actually",
+      "narration_text": "One more thing — what modern models actually use. The sine waves we built are the original, from the 2017 Transformer paper, and the field tweaked it twice. First: learned positional encodings — skip the hand-designed waves and just let the model learn a vector for each slot, the way the original GPT did."
+    },
+    {
+      "index": 87,
+      "label": "S20 v1 — Dead simple — but it locks you to",
+      "narration_text": "Dead simple — but it locks you to a fixed maximum length. Run past it and there's simply no encoding for position five-thousand-and-one."
+    },
+    {
+      "index": 88,
+      "label": "S20 v2 — And that's a weakness fixed sine waves share",
+      "narration_text": "And that's a weakness fixed sine waves share too: neither one generalizes gracefully past the lengths it saw in training."
+    },
+    {
+      "index": 89,
+      "label": "S21 base — The second, now-dominant approach: RoPE — rotary positional",
+      "narration_text": "The second, now-dominant approach: RoPE — rotary positional encoding. The idea is gorgeous: don't ADD a position vector at all. Instead, ROTATE each word's vector by an angle proportional to its position."
+    },
+    {
+      "index": 90,
+      "label": "S21 v1 — Rotating bakes relative distance straight into the dot",
+      "narration_text": "Rotating bakes relative distance straight into the dot products attention already computes — two words three apart always sit at the same relative angle, anywhere in the text."
+    },
+    {
+      "index": 91,
+      "label": "S21 v2 — And it extends gracefully to very long contexts",
+      "narration_text": "And it extends gracefully to very long contexts, which is why most modern models — Llama and friends — use it."
+    },
+    {
+      "index": 92,
+      "label": "S21 v3 — But notice — the goal never changed from",
+      "narration_text": "But notice — the goal never changed from our sine waves: stamp order onto the words. RoPE is just a sharper tool for the same job."
+    },
+    {
+      "index": 93,
+      "label": "S22 base — Let's lock it in. One: attention is order-blind",
+      "narration_text": "Let's lock it in. One: attention is order-blind. On its own, a weighted sum can't tell 'dog chased cat' from 'cat chased dog.'"
+    },
+    {
+      "index": 94,
+      "label": "S22 v1 — Two: positional encoding fixes it. Sine and cosine",
+      "narration_text": "Two: positional encoding fixes it. Sine and cosine waves at many frequencies give every position a unique stamp, which we add to the embedding."
+    },
+    {
+      "index": 95,
+      "label": "S22 v2 — Three: meaning and place end up in one",
+      "narration_text": "Three: meaning and place end up in one vector, computed once before the first layer — and from there, attention takes over."
+    },
+    {
+      "index": 96,
+      "label": "S22 v3 — So we now have the complete input to",
+      "narration_text": "So we now have the complete input to a Transformer: the embedding for meaning plus the encoding for position, ready to enter the stack."
+    },
+    {
+      "index": 97,
+      "label": "S22 v4 — You just learned embeddings and positional encoding",
+      "narration_text": "You just learned embeddings and positional encoding."
+    },
+    {
+      "index": 98,
+      "label": "S22 v5 — Which means — and this is exciting —",
+      "narration_text": "Which means — and this is exciting — we finally have every single piece. Next up: a full forward pass. We'll take one token and push it through the entire model, end to end, using everything from videos one through five."
+    },
+    {
+      "index": 99,
+      "label": "S22 v6 — This is video five of seven. Drop your",
+      "narration_text": "This is video five of seven. Drop your own same-words-opposite-meaning sentence in the comments — and I'll see you in the next one — a full forward pass, where it all comes together."
+    }
+  ]
+}

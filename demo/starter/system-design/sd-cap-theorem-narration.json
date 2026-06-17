@@ -1,0 +1,466 @@
+{
+  "title": "CAP Theorem",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — System Design Explained",
+      "narration_text": "Welcome to System Design Explained."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Imagine a group chat where the network suddenly splits...",
+      "narration_text": "Imagine a group chat where the network suddenly splits in two."
+    },
+    {
+      "index": 2,
+      "label": "S1 — WhatsApp handles 100 billion messages a day — and when...",
+      "narration_text": "WhatsApp handles 100 billion messages a day — and when that network breaks, every single message faces a choice."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Group A keeps posting their plans. Group B keeps...",
+      "narration_text": "Group A keeps posting their plans. Group B keeps posting theirs. When the network comes back, whose version wins?"
+    },
+    {
+      "index": 4,
+      "label": "S1 — You can't have all three. This is the CAP theorem,...",
+      "narration_text": "You can't have all three. This is the CAP theorem, explained with a group chat. Video nine of fifty."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Today's agenda",
+      "narration_text": "Here's the roadmap — the group chat analogy, C A and P defined, then the partition hits."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Item four is CP versus AP paths — but it's locked for...",
+      "narration_text": "Item four is CP versus AP paths — but it's locked for now."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Item five is the cheat sheet with bonus material —...",
+      "narration_text": "Item five is the cheat sheet with bonus material — also locked."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Item six wraps us up with the myth-bust and outro.",
+      "narration_text": "Item six wraps us up with the myth-bust and outro."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Items four and five are locked for a reason — try to...",
+      "narration_text": "Items four and five are locked for a reason — try to predict them before we get there."
+    },
+    {
+      "index": 10,
+      "label": "S3 — The cast",
+      "narration_text": "Here's our cast. The group chat itself is the distributed system."
+    },
+    {
+      "index": 11,
+      "label": "S3 — Group A is the left partition — friends who can still...",
+      "narration_text": "Group A is the left partition — friends who can still talk to each other."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Group B is the right partition — also chatting, but...",
+      "narration_text": "Group B is the right partition — also chatting, but cut off from Group A."
+    },
+    {
+      "index": 13,
+      "label": "S3 — The network split is the partition — the broken link...",
+      "narration_text": "The network split is the partition — the broken link between the groups."
+    },
+    {
+      "index": 14,
+      "label": "S3 — And sync is what happens when the network heals —...",
+      "narration_text": "And sync is what happens when the network heals — eventual consistency kicks in."
+    },
+    {
+      "index": 15,
+      "label": "S3 — One group chat, two sub-groups, one broken link....",
+      "narration_text": "One group chat, two sub-groups, one broken link. That's CAP."
+    },
+    {
+      "index": 16,
+      "label": "S3 — Quick note — this builds on Availability from Video 3...",
+      "narration_text": "Quick note — this builds on Availability from Video 3 and Caching from Video 6."
+    },
+    {
+      "index": 17,
+      "label": "S4 — The analogy · step 1",
+      "narration_text": "Consistency means everyone sees the same messages. Alice posts \"Friday 7pm\" and everyone sees it instantly. In distributed systems, every read returns the most recent write."
+    },
+    {
+      "index": 18,
+      "label": "S4 — If Bob's phone is slow, the chat waits for him before...",
+      "narration_text": "If Bob's phone is slow, the chat waits for him before confirming the message."
+    },
+    {
+      "index": 19,
+      "label": "S4 — Every screen shows the same message history — no one...",
+      "narration_text": "Every screen shows the same message history — no one is out of sync."
+    },
+    {
+      "index": 20,
+      "label": "S4 — In distributed systems, all replicas must agree before...",
+      "narration_text": "In distributed systems, all replicas must agree before the system responds."
+    },
+    {
+      "index": 21,
+      "label": "S4 — Slow nodes block the response — that's the cost of...",
+      "narration_text": "Slow nodes block the response — that's the cost of consistency."
+    },
+    {
+      "index": 22,
+      "label": "S4 — Consistency means everyone in the chat sees the same...",
+      "narration_text": "Consistency means everyone in the chat sees the same conversation at the same time. No surprises, no stale reads."
+    },
+    {
+      "index": 23,
+      "label": "S5 — The analogy · step 2",
+      "narration_text": "Availability means the chat always accepts new messages. Carol types \"I'm in!\" and it's confirmed immediately. Every request gets a non-error response."
+    },
+    {
+      "index": 24,
+      "label": "S5 — Every message gets a response — even if not everyone...",
+      "narration_text": "Every message gets a response — even if not everyone sees it yet."
+    },
+    {
+      "index": 25,
+      "label": "S5 — The chat never says \"try again later.\"",
+      "narration_text": "The chat never says \"try again later.\""
+    },
+    {
+      "index": 26,
+      "label": "S5 — In distributed systems, there's no waiting for replica...",
+      "narration_text": "In distributed systems, there's no waiting for replica agreement."
+    },
+    {
+      "index": 27,
+      "label": "S5 — A node just replies with what it knows — even if that...",
+      "narration_text": "A node just replies with what it knows — even if that data is stale."
+    },
+    {
+      "index": 28,
+      "label": "S5 — Availability means the group chat always says \"message...",
+      "narration_text": "Availability means the group chat always says \"message sent.\" It never blocks you, even if some friends can't see it yet."
+    },
+    {
+      "index": 29,
+      "label": "S6 — The analogy · step 3",
+      "narration_text": "Partition tolerance means the chat still works when the network splits. Unlike C and A, P is not a choice — it's a requirement. The network between the groups will go down."
+    },
+    {
+      "index": 30,
+      "label": "S6 — Each group keeps chatting internally — the app doesn't...",
+      "narration_text": "Each group keeps chatting internally — the app doesn't crash."
+    },
+    {
+      "index": 31,
+      "label": "S6 — Messages can't cross the gap, but the chat keeps...",
+      "narration_text": "Messages can't cross the gap, but the chat keeps running on each side."
+    },
+    {
+      "index": 32,
+      "label": "S6 — In distributed systems, network links fail — the...",
+      "narration_text": "In distributed systems, network links fail — the system must keep operating regardless."
+    },
+    {
+      "index": 33,
+      "label": "S6 — P is not a choice — it's a requirement. You can't turn...",
+      "narration_text": "P is not a choice — it's a requirement. You can't turn off network failures."
+    },
+    {
+      "index": 34,
+      "label": "S6 — Partition tolerance means the group chat doesn't die...",
+      "narration_text": "Partition tolerance means the group chat doesn't die when the network splits. Each side keeps working. This is not optional."
+    },
+    {
+      "index": 35,
+      "label": "S7 — You must",
+      "narration_text": "Pause and predict. When the network splits, can you have both consistency and availability?"
+    },
+    {
+      "index": 36,
+      "label": "S7 — You must pick one.",
+      "narration_text": "You must pick one."
+    },
+    {
+      "index": 37,
+      "label": "S7 — If Group A and Group B can't talk, either you wait for...",
+      "narration_text": "If Group A and Group B can't talk, either you wait for agreement and lose availability, or you accept stale data and lose consistency. There's no third option."
+    },
+    {
+      "index": 38,
+      "label": "S8 — The partition hits",
+      "narration_text": "Now the partition hits. Group A on the left, Group B on the right, and the link between them is dead."
+    },
+    {
+      "index": 39,
+      "label": "S8 — That X marks the spot — the network link is severed.",
+      "narration_text": "That X marks the spot — the network link is severed."
+    },
+    {
+      "index": 40,
+      "label": "S8 — This is the network split — the partition that forces...",
+      "narration_text": "This is the network split — the partition that forces the CAP choice."
+    },
+    {
+      "index": 41,
+      "label": "S9 — The partition hits · the conflict",
+      "narration_text": "Two groups, two plans, zero agreement. Neither side knows what the other is doing."
+    },
+    {
+      "index": 42,
+      "label": "S9 — Group A says \"Friday 7pm at Joe's\" and \"I'll bring...",
+      "narration_text": "Group A says \"Friday 7pm at Joe's\" and \"I'll bring snacks.\" Group B says \"Saturday 8pm at Lisa's\" and \"I'll bring drinks.\" Neither group sees the other's messages."
+    },
+    {
+      "index": 43,
+      "label": "S9 — The conflict: two groups, two plans, zero agreement....",
+      "narration_text": "The conflict: two groups, two plans, zero agreement. When the network heals, whose messages are right?"
+    },
+    {
+      "index": 44,
+      "label": "S10 — The CP path",
+      "narration_text": "The CP path blocks writes to keep consistency. When the partition hits, the system refuses writes that can't be replicated. Carol posts \"I'm in!\" and the message goes to the group chat."
+    },
+    {
+      "index": 45,
+      "label": "S10 — The system checks replicas — can Group B confirm? No,...",
+      "narration_text": "The system checks replicas — can Group B confirm? No, there's a partition."
+    },
+    {
+      "index": 46,
+      "label": "S10 — So it blocks the write and returns an error. \"Can't...",
+      "narration_text": "So it blocks the write and returns an error. \"Can't reach all nodes.\""
+    },
+    {
+      "index": 47,
+      "label": "S10 — You get consistency — no stale data, ever. But you...",
+      "narration_text": "You get consistency — no stale data, ever. But you lose availability — some writes are rejected and users see errors during the partition."
+    },
+    {
+      "index": 48,
+      "label": "S10 — A CP system waits for agreement. MongoDB with majority...",
+      "narration_text": "A CP system waits for agreement. MongoDB with majority write concern, HBase, and ZooKeeper all follow this path."
+    },
+    {
+      "index": 49,
+      "label": "S10 — Remember the cache invalidation problem from Video 6?...",
+      "narration_text": "Remember the cache invalidation problem from Video 6? That was a CP choice — you chose consistency over availability for cached data."
+    },
+    {
+      "index": 50,
+      "label": "S11 — When the partition hits, the system accepts every ",
+      "narration_text": "The AP path accepts writes and reconciles later. When the partition hits, the system accepts every write. Carol posts \"I'm in!\" and the message goes through."
+    },
+    {
+      "index": 51,
+      "label": "S11 — The system accepts it locally — no need to check Group...",
+      "narration_text": "The system accepts it locally — no need to check Group B."
+    },
+    {
+      "index": 52,
+      "label": "S11 — \"Message sent!\" — even if Group B can't see it yet.",
+      "narration_text": "\"Message sent!\" — even if Group B can't see it yet."
+    },
+    {
+      "index": 53,
+      "label": "S11 — You get availability — every write succeeds, no...",
+      "narration_text": "You get availability — every write succeeds, no errors. But you lose consistency — the two groups see different data, and you must reconcile conflicts when the network heals."
+    },
+    {
+      "index": 54,
+      "label": "S11 — An AP system accepts now and syncs later. Cassandra,...",
+      "narration_text": "An AP system accepts now and syncs later. Cassandra, DynamoDB, and Couchbase all follow this path."
+    },
+    {
+      "index": 55,
+      "label": "S12 — Most chat apps choose",
+      "narration_text": "Eventual consistency — when the network heals, the groups sync up. But some messages may conflict or get overwritten."
+    },
+    {
+      "index": 56,
+      "label": "S12 — Most chat apps choose AP.",
+      "narration_text": "Most chat apps choose AP."
+    },
+    {
+      "index": 57,
+      "label": "S12 — You'd rather have your message go through than wait...",
+      "narration_text": "You'd rather have your message go through than wait for everyone to sync. Stale messages? You'll deal with it."
+    },
+    {
+      "index": 58,
+      "label": "S12 — WhatsApp is AP. Discord is AP. Slack is mostly AP too.",
+      "narration_text": "WhatsApp is AP. Discord is AP. Slack is mostly AP too."
+    },
+    {
+      "index": 59,
+      "label": "S13 — The answer:",
+      "narration_text": "Pause — which would you pick for a group chat? CP or AP?"
+    },
+    {
+      "index": 60,
+      "label": "S13 — The answer is AP.",
+      "narration_text": "The answer is AP."
+    },
+    {
+      "index": 61,
+      "label": "S13 — When was the last time a chat app told you \"message...",
+      "narration_text": "When was the last time a chat app told you \"message not sent because we can't reach half the servers\"? Never."
+    },
+    {
+      "index": 62,
+      "label": "S14 — Myth-bust",
+      "narration_text": "\"Pick two of three\" is wrong. The myth says you choose two of C A P and turn off the third. The reality says P isn't a choice — it's a fact. Networks will fail, and the real choice is between C and A when P happens."
+    },
+    {
+      "index": 63,
+      "label": "S14 — This is how most people explain CAP, and it's...",
+      "narration_text": "This is how most people explain CAP, and it's dangerously misleading."
+    },
+    {
+      "index": 64,
+      "label": "S14 — CA doesn't exist in distributed systems — it's a...",
+      "narration_text": "CA doesn't exist in distributed systems — it's a single-node database. You can't turn off partitions."
+    },
+    {
+      "index": 65,
+      "label": "S14 — CA only works on one machine. The moment you have a...",
+      "narration_text": "CA only works on one machine. The moment you have a network, P is non-negotiable."
+    },
+    {
+      "index": 66,
+      "label": "S14 — P isn't a choice — it's a fact. The choice is between...",
+      "narration_text": "P isn't a choice — it's a fact. The choice is between C and A when P happens."
+    },
+    {
+      "index": 67,
+      "label": "S15 — Cheat sheet",
+      "narration_text": "The decoder ring — the whole video on one card."
+    },
+    {
+      "index": 68,
+      "label": "S15 — Everyone sees the same messages — that's Consistency....",
+      "narration_text": "Everyone sees the same messages — that's Consistency. All replicas agree, no stale reads."
+    },
+    {
+      "index": 69,
+      "label": "S15 — Chat always accepts new messages — that's...",
+      "narration_text": "Chat always accepts new messages — that's Availability. Every request gets a response."
+    },
+    {
+      "index": 70,
+      "label": "S15 — Chat works when the network splits — that's Partition...",
+      "narration_text": "Chat works when the network splits — that's Partition Tolerance. The system runs despite network failures."
+    },
+    {
+      "index": 71,
+      "label": "S15 — Wait for everyone to agree — that's a CP system. It...",
+      "narration_text": "Wait for everyone to agree — that's a CP system. It blocks writes until replicas sync."
+    },
+    {
+      "index": 72,
+      "label": "S15 — Pause and screenshot this — your decoder ring.",
+      "narration_text": "Pause and screenshot this — your decoder ring."
+    },
+    {
+      "index": 73,
+      "label": "S16 — Cheat sheet · continued",
+      "narration_text": "Part two of the decoder ring. Post anyway and reconcile later — that's an AP system, which accepts writes and syncs when healed."
+    },
+    {
+      "index": 74,
+      "label": "S16 — Network goes down between groups — that's the...",
+      "narration_text": "Network goes down between groups — that's the Partition. It's a network link failure, and it's not optional."
+    },
+    {
+      "index": 75,
+      "label": "S16 — Groups sync when the network heals — that's Eventual...",
+      "narration_text": "Groups sync when the network heals — that's Eventual Consistency. Stale data converges over time."
+    },
+    {
+      "index": 76,
+      "label": "S16 — Pause and screenshot this — your decoder ring, part...",
+      "narration_text": "Pause and screenshot this — your decoder ring, part two."
+    },
+    {
+      "index": 77,
+      "label": "S17 — Three database nodes. Network splits them into two",
+      "narration_text": "Three database nodes, and the network splits them into two groups. The CP path blocks writes on the minority side. Nodes 1 and 2 form the majority. Write to Node 3? Rejected — it can't reach majority."
+    },
+    {
+      "index": 78,
+      "label": "S17 — The split separates Node 3 from the others.",
+      "narration_text": "The split separates Node 3 from the others."
+    },
+    {
+      "index": 79,
+      "label": "S17 — Node 3 is now isolated — it's on the minority side of...",
+      "narration_text": "Node 3 is now isolated — it's on the minority side of the partition."
+    },
+    {
+      "index": 80,
+      "label": "S17 — Write to Node 1? Accepted — majority of two out of...",
+      "narration_text": "Write to Node 1? Accepted — majority of two out of three agrees."
+    },
+    {
+      "index": 81,
+      "label": "S17 — Reads always return the latest committed value....",
+      "narration_text": "Reads always return the latest committed value. Consistency is preserved."
+    },
+    {
+      "index": 82,
+      "label": "S17 — CP sacrifices writes on the minority side to keep...",
+      "narration_text": "CP sacrifices writes on the minority side to keep consistency."
+    },
+    {
+      "index": 83,
+      "label": "S18 — The AP path accepts writes everywhere. Consistency",
+      "narration_text": "Now the AP path. Three nodes, same split. The AP path accepts writes everywhere. Nodes 1 and 2 are on the left, Node 3 is on the right. Write to Node 3? Accepted — it's available."
+    },
+    {
+      "index": 84,
+      "label": "S18 — The split is the same — Node 3 is separated.",
+      "narration_text": "The split is the same — Node 3 is separated."
+    },
+    {
+      "index": 85,
+      "label": "S18 — Node 3 is on the right side of the partition — and it...",
+      "narration_text": "Node 3 is on the right side of the partition — and it still accepts writes."
+    },
+    {
+      "index": 86,
+      "label": "S18 — Write to Node 1? Also accepted — both sides are...",
+      "narration_text": "Write to Node 1? Also accepted — both sides are available."
+    },
+    {
+      "index": 87,
+      "label": "S18 — But Node 1 and Node 3 now have different data. That's...",
+      "narration_text": "But Node 1 and Node 3 now have different data. That's the consistency sacrifice."
+    },
+    {
+      "index": 88,
+      "label": "S18 — AP sacrifices consistency across the split. Both paths...",
+      "narration_text": "AP sacrifices consistency across the split. Both paths handle the partition — just differently."
+    },
+    {
+      "index": 89,
+      "label": "S19 — Have you picked",
+      "narration_text": "Comment challenge — have you picked CP or AP in production? Tell us in the comments what the system was and what happened during the partition."
+    },
+    {
+      "index": 90,
+      "label": "S19 — Three letters — C, A, P. Two real choices — CP or AP....",
+      "narration_text": "Three letters — C, A, P. Two real choices — CP or AP. Zero systems that get all three."
+    },
+    {
+      "index": 91,
+      "label": "S19 — Next video: Microservices — Food Truck Festival.",
+      "narration_text": "Next video: Microservices — Food Truck Festival."
+    }
+  ]
+}

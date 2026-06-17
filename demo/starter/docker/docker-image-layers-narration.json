@@ -1,0 +1,331 @@
+{
+  "title": "Image Layers — Explained With Stacked Pallets",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 65 frames total = 16 slides + 49 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: pull two images terminal (2-second mystery)",
+      "narration_text": "Watch this. We pull the node 20 image — 380 megabytes, about 45 seconds. Then we pull node 20 slim — 240 megabytes. And it lands in two seconds. Two seconds, for 240 megabytes."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'an image isn't a blob, it's a stack of pallets' title (crane lift)",
+      "narration_text": "That should be impossible. The secret is that Docker already had most of the pieces. An image isn't one solid blob — it's a stack of pallets."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "That's image layers, explained with stacked pallets."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 5 label appears",
+      "narration_text": "Welcome to Docker Explained — Video 5."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: stay-for-stop-3 teaser",
+      "narration_text": "Stay for stop three — it's the reason your rebuilds can be fifty times faster, or painfully slow."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1 & 2 (base)",
+      "narration_text": "Six stops at the loading bay. One: the stack — an image is layers, not a blob. Two: shared pallets, stored once and reused everywhere."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 the cache (locked)",
+      "narration_text": "Stop three is locked — the cache, the reason rebuilds are fast, or painfully slow."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 the myth",
+      "narration_text": "Then stop four: the myth that layers are copies."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 cheat sheet",
+      "narration_text": "Stop five, a cheat sheet that maps the whole stack."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 bonus docker history",
+      "narration_text": "And stop six, a bonus where we read a real image's stack line by line."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy subtitle",
+      "narration_text": "One analogy the whole way: a mold built by stacking sealed pallets."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: stop 3 locked note",
+      "narration_text": "Stop three is locked because it's the single biggest speed lever in all of Docker."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Recap: an image is a frozen read-only mold (base)",
+      "narration_text": "Last video we settled what an image is: a frozen, read-only mold. You stamp boxes from it, you never change it."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Recap: but how was the mold built? (question)",
+      "narration_text": "But that leaves the question I ended on. If the mold is frozen and read-only — sometimes hundreds of megabytes — how was it built in the first place? You can't carve something that big in one piece. So let's pry it open."
+    },
+    {
+      "index": 14,
+      "label": "S4 — Stop 1: 'Pry the mold open' (base)",
+      "narration_text": "Pry the mold open and you find it was never one solid block."
+    },
+    {
+      "index": 15,
+      "label": "S4 — Stop 1: base pallet appears (Linux)",
+      "narration_text": "At the bottom of the stack sits a base — a minimal Linux."
+    },
+    {
+      "index": 16,
+      "label": "S4 — Stop 1: runtime pallet appears (Node 20)",
+      "narration_text": "On top of that, a runtime — say, Node 20."
+    },
+    {
+      "index": 17,
+      "label": "S4 — Stop 1: dependencies pallet appears",
+      "narration_text": "Then a pallet for your dependencies."
+    },
+    {
+      "index": 18,
+      "label": "S4 — Stop 1: app-code top pallet appears",
+      "narration_text": "And at the very top, a thin pallet with your own app code."
+    },
+    {
+      "index": 19,
+      "label": "S4 — Stop 1: card 'it's not one block'",
+      "narration_text": "So an image isn't one block — it's a stack of sealed pallets, bottom to top."
+    },
+    {
+      "index": 20,
+      "label": "S4 — Stop 1: card 'the real word: a layer'",
+      "narration_text": "And each of those pallets has a real name: a layer. Every layer is read-only — once it's sealed and set on the stack, it's frozen and never edited. That's the first key idea."
+    },
+    {
+      "index": 21,
+      "label": "S5 — Stop 1: 'Bottom pallet, top pallet' (base)",
+      "narration_text": "Two ends of the stack matter most."
+    },
+    {
+      "index": 22,
+      "label": "S5 — Stop 1: base layer card",
+      "narration_text": "The bottom pallet is the base layer — a shared starting point, like the ubuntu or node base that thousands of other images also begin from."
+    },
+    {
+      "index": 23,
+      "label": "S5 — Stop 1: top layers card",
+      "narration_text": "The top pallets are the ones you add: your libraries and your application code, stacked on last."
+    },
+    {
+      "index": 24,
+      "label": "S5 — Stop 1: image size = total height chip",
+      "narration_text": "Add up every pallet's height and you get the image's size."
+    },
+    {
+      "index": 25,
+      "label": "S5 — Stop 1: thin-top / heavy-base chip",
+      "narration_text": "And notice the shape that wins: a heavy, shared base at the bottom, with thin little pallets of your own stuff on top. Hold onto that — it's about to pay off."
+    },
+    {
+      "index": 26,
+      "label": "S6 — POE #1: pause cue (base)",
+      "narration_text": "Quick prediction. You have two different images — your web app and your worker — both built from the same node base, which alone is 300 megabytes."
+    },
+    {
+      "index": 27,
+      "label": "S6 — POE #1: question (how much disk together?)",
+      "narration_text": "Between the two images, how much disk do they actually use together? Six hundred megabytes? Picture your answer before we reveal it."
+    },
+    {
+      "index": 28,
+      "label": "S7 — Stop 2: 'Stored once, reused everywhere' (base)",
+      "narration_text": "Here's the reveal."
+    },
+    {
+      "index": 29,
+      "label": "S7 — Stop 2: two stacks sharing node base (flow)",
+      "narration_text": "Both images list the same node base pallet at the bottom. Docker is not naive about this — each layer has a unique fingerprint."
+    },
+    {
+      "index": 30,
+      "label": "S7 — Stop 2: shared base stored once chip",
+      "narration_text": "If two images reference the same pallet, it lives on disk exactly once. Both images just point at it."
+    },
+    {
+      "index": 31,
+      "label": "S7 — Stop 2: not 2x the disk chip",
+      "narration_text": "So two images sharing a 300-megabyte base don't cost 600 — they cost 300, plus whatever thin pallets each one adds on top. That's also why that second pull earlier was instant: Docker already had the shared pallets."
+    },
+    {
+      "index": 32,
+      "label": "S8 — Stop 3 (locked): 'Why rebuilds are fast — or slow' (base)",
+      "narration_text": "Stop three, the locked one — and the single biggest speed lever in Docker."
+    },
+    {
+      "index": 33,
+      "label": "S8 — Stop 3: the build cache card",
+      "narration_text": "When you rebuild an image, Docker doesn't redo the whole stack. It reuses every pallet that didn't change. That's the build cache."
+    },
+    {
+      "index": 34,
+      "label": "S8 — Stop 3: change the top pallet card",
+      "narration_text": "So if you change only your app code — the top pallet — Docker re-stacks just that one. The base and your dependencies come straight from cache, and the build finishes in seconds."
+    },
+    {
+      "index": 35,
+      "label": "S8 — Stop 3: change a bottom pallet card",
+      "narration_text": "But change a bottom pallet — tweak the base, or reinstall dependencies — and every pallet above it has to be re-stacked too, because each one sits on the one below. Slow."
+    },
+    {
+      "index": 36,
+      "label": "S8 — Stop 3: unlocked chip",
+      "narration_text": "That unlocks stop three: the cache reuses pallets only up to the first change. Which is exactly why, two videos from now, the order of lines in your Dockerfile will matter so much."
+    },
+    {
+      "index": 37,
+      "label": "S9 — Stop 3: 'where do a container's changes go?' read-only stack (base)",
+      "narration_text": "This also finally explains last video's scribbles. The image's pallets are all read-only — so where do a running container's changes actually go?"
+    },
+    {
+      "index": 38,
+      "label": "S9 — Stop 3: thin writable sheet appears on top",
+      "narration_text": "When you start a container, Docker lays one thin writable sheet on top of the read-only stack."
+    },
+    {
+      "index": 39,
+      "label": "S9 — Stop 3: the writable layer card",
+      "narration_text": "Every change you make — every scribble from last video — lands on that sheet, never on the frozen pallets below."
+    },
+    {
+      "index": 40,
+      "label": "S9 — Stop 3: copy-on-write card",
+      "narration_text": "That mechanism has a name: copy-on-write. And because the sheet belongs to that one container, throw the container away and the sheet goes with it. The pallets underneath never moved."
+    },
+    {
+      "index": 41,
+      "label": "S10 — POE #2: pause cue (base)",
+      "narration_text": "Here's the prediction for the myth. You take one image — say it's 300 megabytes — and you run ten containers from it. Ten running copies."
+    },
+    {
+      "index": 42,
+      "label": "S10 — POE #2: question (how much disk for 10?)",
+      "narration_text": "How much disk do those ten copies cost? Three gigabytes? Hold your number."
+    },
+    {
+      "index": 43,
+      "label": "S11 — Myth-bust: '\"Layers are copies\"' (base)",
+      "narration_text": "Stop four — the myth."
+    },
+    {
+      "index": 44,
+      "label": "S11 — Myth-bust: MYTH card",
+      "narration_text": "The myth: ten containers from a 300-megabyte image must be three gigabytes of copies on disk."
+    },
+    {
+      "index": 45,
+      "label": "S11 — Myth-bust: REALITY card",
+      "narration_text": "The reality: nowhere close. All ten containers share the exact same read-only pallets, stored once. The only thing each one adds is its own thin writable sheet — typically kilobytes, not gigabytes. So ten containers cost roughly 300 megabytes plus ten tiny sheets."
+    },
+    {
+      "index": 46,
+      "label": "S11 — Myth-bust: unlocked chip",
+      "narration_text": "That unlocks stop four: read-only layers are shared, never copied. It's the whole reason you can run dozens of containers on a laptop without filling the disk."
+    },
+    {
+      "index": 47,
+      "label": "S12 — Cheat sheet: title + subtitle (base)",
+      "narration_text": "Your decoder ring for layers."
+    },
+    {
+      "index": 48,
+      "label": "S12 — Cheat sheet: the stack card",
+      "narration_text": "The stack: an image is read-only layers, bottom to top."
+    },
+    {
+      "index": 49,
+      "label": "S12 — Cheat sheet: bottom pallet / base layer card",
+      "narration_text": "The bottom pallet is the base layer — shared, and stored only once."
+    },
+    {
+      "index": 50,
+      "label": "S12 — Cheat sheet: cache card",
+      "narration_text": "The cache: a rebuild reuses every pallet up to the first thing you changed."
+    },
+    {
+      "index": 51,
+      "label": "S12 — Cheat sheet: thin sheet / writable layer card",
+      "narration_text": "And the thin sheet on top is the container's writable layer, where all its scribbles live."
+    },
+    {
+      "index": 52,
+      "label": "S12 — Cheat sheet: pause-and-screenshot subtitle",
+      "narration_text": "Pause and screenshot this — this single model is what's behind every fast pull and every fast rebuild in Docker."
+    },
+    {
+      "index": 53,
+      "label": "S13 — Bonus: docker history command (base)",
+      "narration_text": "Let's actually see a stack. docker history, then an image name — node 20 slim."
+    },
+    {
+      "index": 54,
+      "label": "S13 — Bonus: SIZE / CREATED BY header",
+      "narration_text": "Docker prints the pallets, newest on top, with each one's size."
+    },
+    {
+      "index": 55,
+      "label": "S13 — Bonus: COPY app line (top pallet)",
+      "narration_text": "Your app copy is three and a half kilobytes — a tiny top pallet."
+    },
+    {
+      "index": 56,
+      "label": "S13 — Bonus: RUN npm install line (deps pallet)",
+      "narration_text": "The npm install layer is 62 megabytes of dependencies."
+    },
+    {
+      "index": 57,
+      "label": "S13 — Bonus: base pallets line",
+      "narration_text": "And down at the bottom, the big base pallets — 170 megabytes of Node and Linux that you didn't build and that dozens of other images share."
+    },
+    {
+      "index": 58,
+      "label": "S13 — Bonus: checkmark summary",
+      "narration_text": "Every single line is one pallet: the top is yours, the bottom is shared. That's the whole image, laid open."
+    },
+    {
+      "index": 59,
+      "label": "S14 — Bonus trace: 'What that proved' (base)",
+      "narration_text": "What did that prove? Three things."
+    },
+    {
+      "index": 60,
+      "label": "S14 — Bonus trace: three-point card",
+      "narration_text": "An image is a visible stack of layers — you can literally list them with one command. The heavy bottom pallets are shared across many images, so they cost you almost nothing. And only your thin top pallets ever need rebuilding."
+    },
+    {
+      "index": 61,
+      "label": "S14 — Bonus trace: rarely-changes-at-bottom habit",
+      "narration_text": "Which points straight at the one habit that makes builds fast: put the stuff that rarely changes at the bottom of your stack, and your cache stays warm. We'll turn that into real Dockerfile lines very soon."
+    },
+    {
+      "index": 62,
+      "label": "S15 — Takeaway: 'An image is layers' (base only)",
+      "narration_text": "So here's the whole video in one line. An image isn't a blob — it's a stack of read-only layers. The heavy ones at the bottom are shared and stored once; the thin ones on top are yours. That's why pulls are fast, why rebuilds can be instant, and why ten containers barely dent your disk. Shared below, yours on top."
+    },
+    {
+      "index": 63,
+      "label": "S16 — Outro: comment challenge (base)",
+      "narration_text": "Challenge before you go: we kept saying pallets get stacked bottom to top — but who decides which pallets, and in what order? Here's the spoiler: it's one short, plain-text file. Drop your guess in the comments."
+    },
+    {
+      "index": 64,
+      "label": "S16 — Outro: next-video tease (Dockerfile)",
+      "narration_text": "Next video we read that file line by line — every line stacks one more pallet onto the mold. That's the Dockerfile, explained with a packing manifest. See you on the dock."
+    }
+  ]
+}

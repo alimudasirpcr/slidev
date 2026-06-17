@@ -1,0 +1,378 @@
+/* ===========================================================
+   PORT theme (.port-deck) — "Cargo Port". Harbor-night navy
+   freight-terminal deck for the Docker Explained series. Deep
+   navy base, safety-yellow accent, harbor-teal secondary,
+   container-rust alert, go-green success. Industrial stencil
+   display + mono labels. Built for canvasWidth: 1920 so the px
+   type scale (display 132 / title 76 / sub 40 / body 32 /
+   small 25 / kicker 24) maps 1:1.
+   Standalone theme (do NOT combine with other deck classes).
+   Fonts: 'Space Grotesk' (display) · 'Archivo' (body) ·
+   'JetBrains Mono' (labels/tokens/stencils).
+   =========================================================== */
+.slidev-layout.port-deck {
+  --port-bg:    #0e1722;
+  --port-panel: #16212e;
+  --port-deep:  #1d2a39;
+  --port-ink:   #eef3f7;
+  --port-yellow:#f2b807;  /* safety yellow — primary signal  */
+  --port-teal:  #2fb3a3;  /* harbor teal — secondary         */
+  --port-rust:  #d7593f;  /* container rust — warm accent    */
+  --port-blue:  #4a86d8;  /* signal blue                     */
+  --port-good:  #3fb96a;  /* go green — "it works"           */
+  --port-bad:   #d7402b;  /* hazard red — myth/alert         */
+  --port-dim:   #8a97a6;
+  --port-line:  rgba(238,243,247,.12);
+  /* element library mapping (drives the theme-agnostic .el-*) */
+  --el-bg:      var(--port-bg);
+  --el-panel:   var(--port-panel);
+  --el-raised:  var(--port-deep);
+  --el-ink:     var(--port-ink);
+  --el-ink-2:   #aeb9c4;
+  --el-ink-3:   #6c7884;
+  --el-accent:  var(--port-yellow);
+  --el-accent-2:var(--port-teal);
+  --el-good:    var(--port-good);
+  --el-bad:     var(--port-bad);
+  --el-dim:     var(--port-dim);
+  --el-line:    var(--port-line);
+  --el-line-2:  rgba(238,243,247,.18);
+  --el-radius:  18px;
+  background:
+    radial-gradient(ellipse 900px 560px at 84% -8%, rgba(242,184,7,.10), transparent 60%),
+    radial-gradient(ellipse 760px 520px at 4% 108%, rgba(47,179,163,.07), transparent 60%),
+    linear-gradient(0deg, rgba(0,0,0,.18), rgba(0,0,0,.18)),
+    var(--port-bg);
+  color: var(--port-ink);
+  font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  font-size: 32px;
+  line-height: 1.5;
+  padding: 96px 120px;
+  position: relative;
+  text-align: left;
+}
+/* faint manifest/blueprint grid overlay */
+.slidev-layout.port-deck::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(238,243,247,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(238,243,247,.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 45%, #000 55%, transparent 100%);
+}
+/* hairline dock-floor rule — the editorial baseline */
+.slidev-layout.port-deck::after {
+  content: "";
+  position: absolute; left: 120px; right: 120px; bottom: 56px;
+  height: 1px; background: var(--port-line); z-index: 1;
+}
+.slidev-layout.port-deck.center { text-align: center; }
+.slidev-layout.port-deck.center::after { display: none; }
+.slidev-layout.port-deck > * { position: relative; z-index: 2; }
+
+.port-deck h1 {
+  font-family: 'Space Grotesk', ui-sans-serif, sans-serif;
+  font-size: 76px; font-weight: 700; letter-spacing: -.02em; line-height: 1.04;
+  color: var(--port-ink); border: none; margin: 0 0 14px;
+}
+.port-deck h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 40px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 10px;
+}
+.port-deck p, .port-deck li { font-size: 32px; }
+.port-deck strong, .port-deck b { color: var(--port-ink); font-weight: 700; }
+.port-deck em { color: var(--port-teal); font-style: normal; }
+.port-deck code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .86em;
+  color: var(--port-teal);
+  background: var(--port-deep);
+  border: 1px solid var(--port-line);
+  border-radius: 7px;
+  padding: .06em .42em;
+}
+.port-deck .pi,
+.port-deck [class^="i-"],
+.port-deck [class^="ph-"] { display: inline-block; vertical-align: -0.16em; }
+
+/* ---- type accents -------------------------------------------------- */
+.port-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 132px; font-weight: 700; letter-spacing: -.03em; line-height: .98;
+}
+.port-sub    { font-size: 40px; color: var(--port-dim); font-weight: 400; }
+.port-small  { font-size: 25px; }
+.port-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--port-yellow); font-weight: 600;
+}
+.port-yellow { color: var(--port-yellow); }
+.port-teal   { color: var(--port-teal); }
+.port-rust   { color: var(--port-rust); }
+.port-blue   { color: var(--port-blue); }
+.port-good   { color: var(--port-good); }
+.port-bad    { color: var(--port-bad); }
+.port-dim    { color: var(--port-dim); }
+.port-mono   { font-family: 'JetBrains Mono', monospace; }
+
+/* ---- panels -------------------------------------------------------- */
+.port-card {
+  background: var(--port-panel);
+  border: 1px solid var(--port-line);
+  border-radius: 18px;
+  padding: 26px 30px;
+  text-align: left;
+}
+.port-card.deep { background: var(--port-deep); }
+.port-card.hot  { border-color: rgba(242,184,7,.55); box-shadow: 0 0 0 1px rgba(242,184,7,.12), 0 22px 60px rgba(0,0,0,.5); }
+.port-card.warm { border-color: rgba(215,89,63,.50); }
+.port-card.teal { border-color: rgba(47,179,163,.50); }
+.port-card.good { border-color: rgba(63,185,106,.45); }
+.port-card.bad  { border-color: rgba(215,64,43,.45); }
+.port-card .hd {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px; font-weight: 600; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+/* ---- chips / pills ------------------------------------------------- */
+.port-chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  background: var(--port-deep);
+  border: 1px solid var(--port-line);
+  border-radius: 999px;
+  padding: 8px 20px; color: var(--port-dim);
+}
+.port-chip.hot  { color: var(--port-yellow); border-color: rgba(242,184,7,.5); }
+.port-chip.warm { color: var(--port-rust);   border-color: rgba(215,89,63,.5); }
+.port-chip.teal { color: var(--port-teal);   border-color: rgba(47,179,163,.5); }
+.port-chip.good { color: var(--port-good);   border-color: rgba(63,185,106,.5); }
+
+/* numbered step badge — a stencilled container-ID tag */
+.port-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; flex-shrink: 0; border-radius: 10px;
+  background: var(--port-yellow); color: #0e1722;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 26px;
+}
+.port-badge.ghost { background: var(--port-deep); color: var(--port-yellow); border: 1px solid rgba(242,184,7,.5); }
+
+/* ---- hero stat ----------------------------------------------------- */
+.port-stat {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 110px; line-height: 1; color: var(--port-yellow); letter-spacing: -.02em;
+}
+
+/* ---- actor: role tile + label ------------------------------------- */
+.port-actor { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; max-width: 260px; }
+.port-actor .e {
+  display: flex; align-items: center; justify-content: center;
+  width: 116px; height: 116px; font-size: 52px;
+  color: var(--port-yellow);
+  background: var(--port-panel);
+  border: 1px solid var(--port-line);
+  border-radius: 22px;
+}
+.port-actor.warm .e { color: var(--port-rust); }
+.port-actor.teal .e { color: var(--port-teal); }
+.port-actor.good .e { color: var(--port-good); }
+.port-actor.dim  .e { color: var(--port-dim); }
+.port-actor .l { font-size: 25px; color: var(--port-dim); text-align: center; line-height: 1.3; }
+.port-actor .l b { color: var(--port-ink); display: block; }
+
+/* ---- flow row + connector ----------------------------------------- */
+.port-flow { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.port-arrow {
+  position: relative; width: 70px; height: 2px; flex-shrink: 0;
+  background: linear-gradient(90deg, rgba(242,184,7,.25), var(--port-yellow));
+}
+.port-arrow::after {
+  content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 11px solid var(--port-yellow);
+  border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+}
+
+/* ---- checklist lists ---------------------------------------------- */
+.port-list { list-style: none; padding: 0; margin: 0; }
+.port-list li {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 9px 0; font-size: 29px; line-height: 1.35;
+  border-bottom: 1px solid rgba(238,243,247,.06);
+}
+.port-list li:last-child { border-bottom: none; }
+.port-list .i-ok { color: var(--port-good); flex-shrink: 0; margin-top: 6px; }
+.port-list .i-no { color: var(--port-bad);  flex-shrink: 0; margin-top: 6px; }
+.port-list .i-be { color: var(--port-rust); flex-shrink: 0; margin-top: 6px; }
+.port-list .i-do { color: var(--port-yellow);flex-shrink: 0; margin-top: 6px; }
+.port-list.tight li { padding: 6px 0; font-size: 26px; }
+
+/* ---- generic table ------------------------------------------------- */
+.port-table { width: 100%; border-collapse: collapse; font-size: 28px; }
+.port-table th {
+  font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--port-dim); text-align: left;
+  padding: 12px 18px; border-bottom: 1px solid var(--port-line);
+}
+.port-table td { padding: 16px 18px; border-bottom: 1px solid rgba(238,243,247,.06); }
+.port-table tr:last-child td { border-bottom: none; }
+.port-table .band { font-family: 'JetBrains Mono', monospace; color: var(--port-teal); }
+.port-table .who  { color: var(--port-ink); font-weight: 600; }
+
+/* ===========================================================
+   PORT-SPECIFIC OBJECTS (the shipping-port world)
+   =========================================================== */
+
+/* ---- the shipping container — the core series object -------------- */
+/* corrugated steel box with a stencilled ID + tag panel on the side  */
+.port-container {
+  position: relative; display: inline-flex; flex-direction: column;
+  justify-content: center; gap: 6px;
+  min-width: 230px; padding: 26px 30px;
+  border-radius: 8px;
+  color: #0e1722;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 4px, transparent 4px 22px),
+    var(--port-teal);
+  box-shadow: inset 0 0 0 3px rgba(0,0,0,.18), 0 16px 40px rgba(0,0,0,.45);
+  font-family: 'JetBrains Mono', monospace;
+}
+.port-container.rust   { background: repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 4px, transparent 4px 22px), var(--port-rust); }
+.port-container.blue   { background: repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 4px, transparent 4px 22px), var(--port-blue); color:#eef3f7; }
+.port-container.yellow { background: repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 4px, transparent 4px 22px), var(--port-yellow); }
+.port-container .id  { font-size: 22px; font-weight: 700; letter-spacing: .12em; opacity: .85; }
+.port-container .ttl { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+.port-container.blue .id { opacity: .9; }
+
+/* a loose, un-standardized piece of old cargo (barrel/sack/crate)    */
+.port-cargo {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 22px 24px; min-width: 170px;
+  background: var(--port-deep);
+  border: 1px dashed rgba(238,243,247,.28);
+  border-radius: 12px; transform: rotate(var(--rot, 0deg));
+}
+.port-cargo .e { font-size: 46px; color: var(--port-dim); }
+.port-cargo .l { font-family: 'JetBrains Mono', monospace; font-size: 22px; color: var(--port-dim); }
+
+/* ---- the pallet stack — a layered image -------------------------- */
+/* each .port-layer is one sealed read-only pallet; flex-col-reverse  */
+/* stacks them bottom-to-top so the base sits at the floor.           */
+.port-layer {
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px 20px; border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 600;
+  color: #0e1722; text-align: center;
+  background: var(--port-teal);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.16), 0 8px 18px rgba(0,0,0,.35);
+}
+.port-layer.base  { background: var(--port-blue); color: #eef3f7; }
+.port-layer.top   { background: var(--port-yellow); }
+.port-layer.ro    { background: var(--port-deep); color: var(--port-dim);
+                    box-shadow: inset 0 0 0 1px rgba(238,243,247,.14); font-weight: 500; }
+.port-layer.sheet { background: transparent; color: var(--port-yellow);
+                    border: 2px dashed var(--port-yellow); box-shadow: none;
+                    padding: 10px 20px; font-size: 19px; }
+
+/* hazard-stripe divider — breaks the grid */
+.port-tape {
+  height: 18px; width: 100%; border-radius: 4px;
+  background: repeating-linear-gradient(45deg, var(--port-yellow) 0 22px, #0e1722 22px 44px);
+  opacity: .8;
+}
+
+/* ---- entrance + motion -------------------------------------------- */
+.port-rise { animation: port-rise .6s cubic-bezier(.16,1,.3,1) both; }
+@keyframes port-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.port-pop { animation: port-pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes port-pop {
+  from { opacity: 0; transform: scale(.85); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  to   { opacity: 1; transform: scale(1); }
+}
+/* crane-lift — the kinetic title moment (ONE per deck) */
+.port-kinetic { animation: port-lift .9s cubic-bezier(.16,1,.3,1) both; }
+@keyframes port-lift {
+  from { opacity: 0; transform: translateY(-46px) rotate(-1.5deg); }
+  60%  { opacity: 1; transform: translateY(6px) rotate(.4deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+/* ===========================================================
+   Kubernetes Explained additions — the FLEET objects.
+   The cargo port, zoomed out: ships (nodes), an HQ control
+   tower (control plane), a fleet layout, and HQ's ledger (etcd
+   / desired state). Reuses the .port-deck palette + fonts.
+   =========================================================== */
+
+/* a cargo ship = a NODE (worker machine); boxes ride on its deck */
+.port-ship {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 8px;
+  min-width: 220px;
+}
+.port-ship .deck {
+  display: flex; gap: 6px; justify-content: center; align-items: flex-end;
+  min-height: 26px;
+}
+.port-ship .deck .box {
+  width: 30px; height: 22px; border-radius: 3px;
+  background: var(--port-teal);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.16);
+}
+.port-ship .deck .box.rust   { background: var(--port-rust); }
+.port-ship .deck .box.blue   { background: var(--port-blue); }
+.port-ship .deck .box.yellow { background: var(--port-yellow); }
+.port-ship .hull {
+  width: 100%; padding: 13px 18px;
+  background: var(--port-deep); color: var(--port-ink);
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  letter-spacing: .08em; text-align: center;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.18), 0 14px 30px rgba(0,0,0,.4);
+}
+.port-ship .hull .sub {
+  display: block; margin-top: 3px; letter-spacing: 0;
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-size: 14px;
+  color: var(--port-dim);
+}
+
+/* harbor control tower = the CONTROL PLANE / HQ (the brains) */
+.port-tower { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
+.port-tower .beacon {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--port-yellow);
+  box-shadow: 0 0 16px 4px rgba(242,184,7,.55);
+}
+.port-tower .mast {
+  width: 150px; padding: 20px 16px; border-radius: 12px 12px 6px 6px;
+  background: linear-gradient(180deg, var(--port-panel), var(--port-deep));
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.06), 0 16px 36px rgba(0,0,0,.45);
+  text-align: center; color: var(--port-ink);
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .06em;
+}
+.port-tower .l {
+  font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 15px; color: var(--port-dim);
+}
+
+/* a row/grid of ships = the CLUSTER view */
+.port-fleet { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; align-items: flex-end; }
+
+/* HQ's logbook = etcd / the DESIRED-STATE ledger (lined-paper card) */
+.port-ledger {
+  position: relative; background: var(--port-panel); border-radius: 10px;
+  padding: 18px 22px; min-width: 280px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 12px 30px rgba(0,0,0,.4);
+  background-image: repeating-linear-gradient(180deg, transparent 0 33px, rgba(255,255,255,.05) 33px 34px);
+}
+.port-ledger .hd {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  font-family: 'Archivo', sans-serif; font-weight: 700; color: var(--port-yellow);
+}
+.port-ledger .row {
+  font-family: 'JetBrains Mono', monospace; font-size: 21px; line-height: 1.62; color: var(--port-ink);
+}

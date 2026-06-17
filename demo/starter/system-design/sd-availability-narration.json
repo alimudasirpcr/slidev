@@ -1,0 +1,421 @@
+{
+  "title": "Availability",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — System Design · Video 3",
+      "narration_text": "99% uptime sounds great, right? That's an A grade. But what does it actually mean?"
+    },
+    {
+      "index": 1,
+      "label": "S1 — 3.65 days. That's how long your system is down every...",
+      "narration_text": "3.65 days. That's how long your system is down every single year."
+    },
+    {
+      "index": 2,
+      "label": "S1 — For a hospital, that's 3.65 days of doors closed,...",
+      "narration_text": "For a hospital, that's 3.65 days of doors closed, ambulances turned away, patients untreated."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Push it to 99.9% and you're down 8.7 hours. Push it to...",
+      "narration_text": "Push it to 99.9% and you're down 8.7 hours. Push it to 99.99% and you're down 52 minutes. And 99.999%? Just 5 minutes."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Every nine you add cuts downtime by 10x.",
+      "narration_text": "Every nine you add cuts downtime by 10x."
+    },
+    {
+      "index": 5,
+      "label": "S1 — Today we're explaining availability — using a hospital...",
+      "narration_text": "Today we're explaining availability — using a hospital that never closes."
+    },
+    {
+      "index": 6,
+      "label": "S1 — This is video 3 of the System Design Explained series.",
+      "narration_text": "This is video 3 of the System Design Explained series."
+    },
+    {
+      "index": 7,
+      "label": "S1 — You'll want to have seen the Client-Server episode...",
+      "narration_text": "You'll want to have seen the Client-Server episode first — that's video 1."
+    },
+    {
+      "index": 8,
+      "label": "S1 — Because patients don't schedule emergencies. That...",
+      "narration_text": "Because patients don't schedule emergencies. That hospital must stay open 24/7."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda",
+      "narration_text": "Here's what we'll cover today."
+    },
+    {
+      "index": 10,
+      "label": "S2 — First, what availability actually means — in hospital...",
+      "narration_text": "First, what availability actually means — in hospital terms."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Then the math: how much downtime each nine really buys...",
+      "narration_text": "Then the math: how much downtime each nine really buys you."
+    },
+    {
+      "index": 12,
+      "label": "S2 — After that, redundancy and failover — the backup...",
+      "narration_text": "After that, redundancy and failover — the backup generator and the shift handover."
+    },
+    {
+      "index": 13,
+      "label": "S2 — Items 4 and 5 are locked because you need the...",
+      "narration_text": "Items 4 and 5 are locked because you need the foundation first."
+    },
+    {
+      "index": 14,
+      "label": "S2 — MTTR and the myth-bust come after we build that...",
+      "narration_text": "MTTR and the myth-bust come after we build that foundation."
+    },
+    {
+      "index": 15,
+      "label": "S2 — And the bonus: a dead-simple formula to calculate...",
+      "narration_text": "And the bonus: a dead-simple formula to calculate downtime from any percentage."
+    },
+    {
+      "index": 16,
+      "label": "S2 — Items 4 and 5 are locked — we'll earn them along the...",
+      "narration_text": "Items 4 and 5 are locked — we'll earn them along the way."
+    },
+    {
+      "index": 17,
+      "label": "S2 — About nine minutes. Let's go.",
+      "narration_text": "About nine minutes. Let's go."
+    },
+    {
+      "index": 18,
+      "label": "S3 — The cast",
+      "narration_text": "Here's the hospital and the system concepts it maps to."
+    },
+    {
+      "index": 19,
+      "label": "S3 — The doors being open — that's availability.",
+      "narration_text": "The doors being open — that's availability."
+    },
+    {
+      "index": 20,
+      "label": "S3 — The SLA sign on the wall — that's your posted...",
+      "narration_text": "The SLA sign on the wall — that's your posted guarantee to the outside world."
+    },
+    {
+      "index": 21,
+      "label": "S3 — The backup generator is redundancy.",
+      "narration_text": "The backup generator is redundancy."
+    },
+    {
+      "index": 22,
+      "label": "S3 — The shift handover is failover.",
+      "narration_text": "The shift handover is failover."
+    },
+    {
+      "index": 23,
+      "label": "S3 — And how fast the doors reopen after a closure — that's...",
+      "narration_text": "And how fast the doors reopen after a closure — that's MTTR, Mean Time To Recovery."
+    },
+    {
+      "index": 24,
+      "label": "S3 — The one rule: patients don't schedule emergencies. The...",
+      "narration_text": "The one rule: patients don't schedule emergencies. The doors must stay open."
+    },
+    {
+      "index": 25,
+      "label": "S3 — Doors closed means downtime. Doors open means...",
+      "narration_text": "Doors closed means downtime. Doors open means available."
+    },
+    {
+      "index": 26,
+      "label": "S3 — That's the core analogy: hospital doors equal system...",
+      "narration_text": "That's the core analogy: hospital doors equal system uptime. It carries us through the whole video."
+    },
+    {
+      "index": 27,
+      "label": "S4 — Concept 01",
+      "narration_text": "What is availability? It's the fraction of time your system is up and serving traffic. In hospital terms, it's whether the doors are open. If they're open, patients can enter. If they're closed, patients are turned away. That SLA sign on the wall says we're open 99.9% of the time — it's a contract, not a wish."
+    },
+    {
+      "index": 28,
+      "label": "S4 — In tech terms, availability equals uptime divided by...",
+      "narration_text": "In tech terms, availability equals uptime divided by uptime plus downtime, measured as a percentage. We usually state it as nines — 99%, 99.9%, 99.99%. Higher nines mean exponentially less downtime."
+    },
+    {
+      "index": 29,
+      "label": "S4 — The key insight: availability is not does it work —...",
+      "narration_text": "The key insight: availability is not does it work — it's what fraction of the time is it guaranteed to work?"
+    },
+    {
+      "index": 30,
+      "label": "S5 — Concept 01",
+      "narration_text": "Uptime divided by uptime plus downtime gives you the availability percentage."
+    },
+    {
+      "index": 31,
+      "label": "S5 — Look at the meter — 99.9% of the time, the hospital...",
+      "narration_text": "Look at the meter — 99.9% of the time, the hospital doors are open."
+    },
+    {
+      "index": 32,
+      "label": "S5 — That 0.1% gap? That's 8.7 hours of closed doors per...",
+      "narration_text": "That 0.1% gap? That's 8.7 hours of closed doors per year."
+    },
+    {
+      "index": 33,
+      "label": "S5 — 99% is not basically 100%.",
+      "narration_text": "99% is not basically 100%."
+    },
+    {
+      "index": 34,
+      "label": "S5 — 3.65 days of downtime at 99% — that's a long weekend...",
+      "narration_text": "3.65 days of downtime at 99% — that's a long weekend where your hospital doors are shut. Every single year."
+    },
+    {
+      "index": 35,
+      "label": "S6 — Concept 02",
+      "narration_text": "Here's the table. Two nines — 99% — means 3 days, 15 hours, 39 minutes of downtime per year. Three nines is 8 hours 45 minutes. Four nines — 52 minutes. Five nines — just 5 minutes."
+    },
+    {
+      "index": 36,
+      "label": "S6 — The formula is dead simple: downtime equals one minus...",
+      "narration_text": "The formula is dead simple: downtime equals one minus availability, times the period. For a year at 99.9%, that's 0.001 times 525,600 minutes — about 8 hours 45 minutes."
+    },
+    {
+      "index": 37,
+      "label": "S7 — Concept 02",
+      "narration_text": "Look at the bar chart — the drop from 99% to 99.9% is massive."
+    },
+    {
+      "index": 38,
+      "label": "S7 — Two nines means the hospital is closed for 3.65 days....",
+      "narration_text": "Two nines means the hospital is closed for 3.65 days. Three nines drops that to 8.7 hours."
+    },
+    {
+      "index": 39,
+      "label": "S7 — Four nines brings it down to 52 minutes. Five nines —...",
+      "narration_text": "Four nines brings it down to 52 minutes. Five nines — just 5 minutes."
+    },
+    {
+      "index": 40,
+      "label": "S7 — Going from 99% to 99.9% is not adding 0.9%. It's...",
+      "narration_text": "Going from 99% to 99.9% is not adding 0.9%. It's cutting downtime by 10x. Every single nine is an order of magnitude."
+    },
+    {
+      "index": 41,
+      "label": "S7 — Each nine means 10x less downtime.",
+      "narration_text": "Each nine means 10x less downtime."
+    },
+    {
+      "index": 42,
+      "label": "S8 — Concept 03",
+      "narration_text": "This is how the hospital stays open when things break. The backup generator is redundancy — when the power goes out, the generator kicks in. The hospital doesn't go dark. In tech, that means running duplicate servers, databases, networks. If one fails, another takes over."
+    },
+    {
+      "index": 43,
+      "label": "S8 — Shift handover is failover — the day shift ends, the...",
+      "narration_text": "Shift handover is failover — the day shift ends, the night shift takes over, and there's no gap in patient care. In tech, when the active server fails, the standby takes over with zero or near-zero downtime."
+    },
+    {
+      "index": 44,
+      "label": "S8 — The sequence: primary is serving, failure happens, a...",
+      "narration_text": "The sequence: primary is serving, failure happens, a health check detects it, and the backup takes over."
+    },
+    {
+      "index": 45,
+      "label": "S9 — Concept 03",
+      "narration_text": "Redundancy means having a backup. Failover means switching to it."
+    },
+    {
+      "index": 46,
+      "label": "S9 — Without redundancy, one server dies and the doors are...",
+      "narration_text": "Without redundancy, one server dies and the doors are closed until it's fixed. No backup, no failover, no availability."
+    },
+    {
+      "index": 47,
+      "label": "S9 — With redundancy, one server dies and the doors stay...",
+      "narration_text": "With redundancy, one server dies and the doors stay open. The backup takes over in seconds. Patients never notice."
+    },
+    {
+      "index": 48,
+      "label": "S9 — Redundancy plus failover equals high availability.",
+      "narration_text": "Redundancy plus failover equals high availability."
+    },
+    {
+      "index": 49,
+      "label": "S9 — Redundancy without failover is a backup that nobody...",
+      "narration_text": "Redundancy without failover is a backup that nobody switches to. Both must work together."
+    },
+    {
+      "index": 50,
+      "label": "S10 — If your SLA is 99.95%,",
+      "narration_text": "If your SLA is 99.95%, how much downtime per year?"
+    },
+    {
+      "index": 51,
+      "label": "S10 — Pause and actually calculate it before we reveal the...",
+      "narration_text": "Pause and actually calculate it before we reveal the answer."
+    },
+    {
+      "index": 52,
+      "label": "S10 — One minus 0.9995 times 525,600 minutes equals 262.8...",
+      "narration_text": "One minus 0.9995 times 525,600 minutes equals 262.8 minutes. That's 4 hours and 22 minutes. Right between 3 nines and 4 nines — exactly where you'd expect."
+    },
+    {
+      "index": 53,
+      "label": "S10 — You can interpolate between nines — the formula works...",
+      "narration_text": "You can interpolate between nines — the formula works for any percentage, not just the round numbers."
+    },
+    {
+      "index": 54,
+      "label": "S11 — Concept 04",
+      "narration_text": "MTTR — Mean Time To Recovery. This is the other half of the availability equation. In hospital terms: the backup generator fails at 2 AM. How fast can staff get it running again? 5 minutes — acceptable. 5 hours — patients at risk. MTTR is the time from doors closed to doors open."
+    },
+    {
+      "index": 55,
+      "label": "S11 — The formula: availability equals MTBF divided by MTBF...",
+      "narration_text": "The formula: availability equals MTBF divided by MTBF plus MTTR. MTBF is how often things break. MTTR is how fast you fix them. Lower MTTR means higher availability. Two levers: fail less often, or recover faster."
+    },
+    {
+      "index": 56,
+      "label": "S11 — You can't prevent every failure. What you can control...",
+      "narration_text": "You can't prevent every failure. What you can control is how fast you recover. A system that breaks but recovers in seconds has higher availability than one that rarely breaks but takes hours to fix."
+    },
+    {
+      "index": 57,
+      "label": "S12 — Concept 04",
+      "narration_text": "Fast recovery at 30 seconds gets you 99.99% availability."
+    },
+    {
+      "index": 58,
+      "label": "S12 — Slow recovery at 4 hours drops you all the way to...",
+      "narration_text": "Slow recovery at 4 hours drops you all the way to 99.5%. Same number of failures, but the recovery time makes all the difference."
+    },
+    {
+      "index": 59,
+      "label": "S12 — Fast recovery beats rare failures. Every time.",
+      "narration_text": "Fast recovery beats rare failures. Every time."
+    },
+    {
+      "index": 60,
+      "label": "S13 — Myth-bust",
+      "narration_text": "The myth: you should run five nines on everything. Five nines means 5 minutes of downtime per year — sounds perfect. But it costs 100 times more than four nines. You need geographic redundancy across data centers, automated failover with zero data loss, and a 24/7 on-call ops team for every service."
+    },
+    {
+      "index": 61,
+      "label": "S13 — The reality: match nines to business impact. Internal...",
+      "narration_text": "The reality: match nines to business impact. Internal tools? 99% is fine. Public SaaS? 99.9% is standard. Payments and healthcare? 99.99%. Life-critical systems? 99.999% — but only if lives depend on it."
+    },
+    {
+      "index": 62,
+      "label": "S14 — Myth-bust — continued",
+      "narration_text": "Nobody runs five nines on everything. The cost is insane."
+    },
+    {
+      "index": 63,
+      "label": "S14 — Five nines costs 100x more than four nines. Pick the...",
+      "narration_text": "Five nines costs 100x more than four nines. Pick the nines that match the risk."
+    },
+    {
+      "index": 64,
+      "label": "S14 — You don't need a trauma center's uptime for a walk-in...",
+      "narration_text": "You don't need a trauma center's uptime for a walk-in clinic. Match the guarantee to the stakes."
+    },
+    {
+      "index": 65,
+      "label": "S15 — What's the",
+      "narration_text": "What's the MTTR of a system you depend on?"
+    },
+    {
+      "index": 66,
+      "label": "S15 — Think about your own services: when they go down, how...",
+      "narration_text": "Think about your own services: when they go down, how fast do they come back?"
+    },
+    {
+      "index": 67,
+      "label": "S15 — Every system breaks. The question isn't will it break...",
+      "narration_text": "Every system breaks. The question isn't will it break — it's how fast does it recover. That number is half your availability equation."
+    },
+    {
+      "index": 68,
+      "label": "S15 — Recovery speed is a choice you engineer, not luck you...",
+      "narration_text": "Recovery speed is a choice you engineer, not luck you hope for."
+    },
+    {
+      "index": 69,
+      "label": "S16 — Cheat sheet",
+      "narration_text": "The full analogy-to-term mapping on one card. Doors open equals available. Doors closed equals down."
+    },
+    {
+      "index": 70,
+      "label": "S16 — The SLA sign on the wall equals your SLA guarantee....",
+      "narration_text": "The SLA sign on the wall equals your SLA guarantee. The backup generator equals redundancy."
+    },
+    {
+      "index": 71,
+      "label": "S16 — Shift handover equals failover. How fast the doors...",
+      "narration_text": "Shift handover equals failover. How fast the doors reopen equals MTTR."
+    },
+    {
+      "index": 72,
+      "label": "S16 — The 9s — 99%, 99.9%, 99.99% — are the downtime tiers....",
+      "narration_text": "The 9s — 99%, 99.9%, 99.99% — are the downtime tiers. And the five nines myth equals the cost versus business impact tradeoff."
+    },
+    {
+      "index": 73,
+      "label": "S16 — Pause and screenshot this — it's your decoder ring for...",
+      "narration_text": "Pause and screenshot this — it's your decoder ring for the whole episode."
+    },
+    {
+      "index": 74,
+      "label": "S16 — Coming up next: Scalability, explained with a Call...",
+      "narration_text": "Coming up next: Scalability, explained with a Call Center."
+    },
+    {
+      "index": 75,
+      "label": "S16 — Eight terms mapped, one analogy, one card.",
+      "narration_text": "Eight terms mapped, one analogy, one card."
+    },
+    {
+      "index": 76,
+      "label": "S17 — Bonus",
+      "narration_text": "One formula, works for any time period. Downtime equals one minus availability times the time period. The time period can be in whatever unit you want the answer in."
+    },
+    {
+      "index": 77,
+      "label": "S17 — Here's the table: for one day, one week, one month,...",
+      "narration_text": "Here's the table: for one day, one week, one month, one year, at both 99.9% and 99.99%."
+    },
+    {
+      "index": 78,
+      "label": "S18 — Bonus — continued",
+      "narration_text": "Quick mental shortcut for per year: each nine after the first two is roughly one-tenth of the previous tier. 99% is 3.65 days, 99.9% is 8.7 hours, 99.99% is 52 minutes, 99.999% is 5 minutes."
+    },
+    {
+      "index": 79,
+      "label": "S18 — POE pause: cost per minute of downtime",
+      "narration_text": "Think about it: what's the cost per minute of downtime for your system?"
+    },
+    {
+      "index": 80,
+      "label": "S19 — Comment Challenge",
+      "narration_text": "Comment challenge: what's the SLA of a system you rely on daily? Calculate its downtime and drop the number in the comments."
+    },
+    {
+      "index": 81,
+      "label": "S19 — Next: Scalability — Explained With a Call Center",
+      "narration_text": "Next video: Scalability — Explained With a Call Center. That's video 4, and it builds directly on this one. See you there."
+    },
+    {
+      "index": 82,
+      "label": "S19 — Video 3 of System Design Explained",
+      "narration_text": "This was video 3 of System Design Explained. If you haven't seen Client-Server yet, that's the prerequisite."
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "title": "How DNS Works — Explained With a Phonebook",
+  "note": "One entry per exported frame from `slidev export ./dns-works.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — you type a name",
+      "narration_text": "Last time, we met the waiter — the API that carries your order to the kitchen. But I skipped a step. Before your app can call the waiter… it has to find the restaurant. You type google dot com — a name."
+    },
+    {
+      "index": 1,
+      "label": "Hook — it travels",
+      "narration_text": "And that name heads out into the network…"
+    },
+    {
+      "index": 2,
+      "label": "Hook — mystery box",
+      "narration_text": "…into another mystery box…"
+    },
+    {
+      "index": 3,
+      "label": "Hook — servers speak numbers",
+      "narration_text": "…because here's the problem: servers don't have names. They have numbers — like 142, 250, 181, 46. Somebody translates every name you type into a number, in milliseconds, billions of times a day."
+    },
+    {
+      "index": 4,
+      "label": "Hook — title reveal",
+      "narration_text": "That somebody is DNS. And it works exactly like a phonebook."
+    },
+    {
+      "index": 5,
+      "label": "Cast — you",
+      "narration_text": "Three characters again. You — the browser, who only knows names."
+    },
+    {
+      "index": 6,
+      "label": "Cast — the contacts app",
+      "narration_text": "Your contacts app — that's the resolver, usually run by your internet provider. Its whole job: finding numbers for you."
+    },
+    {
+      "index": 7,
+      "label": "Cast — the publishers",
+      "narration_text": "And the phonebook publishers — the nameservers, the official sources where the numbers actually live."
+    },
+    {
+      "index": 8,
+      "label": "Cast — the rule",
+      "narration_text": "The rule: you never memorize numbers. You ask the book. Every single time."
+    },
+    {
+      "index": 9,
+      "label": "Cache — saved contacts",
+      "narration_text": "When you call your mom, you don't look her up — she's saved. Same here. Sites you visit often are already in the contacts. That's the cache — and your browser has one, your laptop has one, your resolver has one."
+    },
+    {
+      "index": 10,
+      "label": "Cache — instant",
+      "narration_text": "A cached answer is instant. No lookup at all."
+    },
+    {
+      "index": 11,
+      "label": "Cache — most lookups",
+      "narration_text": "And that's most of your lookups. The interesting part is what happens when the name is NOT in the book."
+    },
+    {
+      "index": 12,
+      "label": "Recursive — unknown name",
+      "narration_text": "You ask for a site nobody's heard of: anyone know newsite dot com?"
+    },
+    {
+      "index": 13,
+      "label": "Recursive — resolver asks",
+      "narration_text": "Your resolver checks its book — nothing. So it asks around."
+    },
+    {
+      "index": 14,
+      "label": "Recursive — the root",
+      "narration_text": "First, the root — the friend who knows everybody's area code. Dot com? Talk to the dot-com people."
+    },
+    {
+      "index": 15,
+      "label": "Recursive — the TLD",
+      "narration_text": "The dot-com directory points to the site's own publisher…"
+    },
+    {
+      "index": 16,
+      "label": "Recursive — the publisher",
+      "narration_text": "…and the publisher — the authoritative nameserver — has the actual number. Seventy-six, twenty-one, nine, four. Got it."
+    },
+    {
+      "index": 17,
+      "label": "Recursive — the name",
+      "narration_text": "Three hops. Friends asking friends, each one closer to the answer. That's a recursive lookup — and it's how every name on the internet gets found."
+    },
+    {
+      "index": 18,
+      "label": "TTL — note on the hand",
+      "narration_text": "After all that asking, you don't want to repeat it — so you write the number on your hand. But this ink is special."
+    },
+    {
+      "index": 19,
+      "label": "TTL — the ink fades",
+      "narration_text": "It fades. Every DNS answer comes with an expiry — twenty-four hours, an hour, sometimes sixty seconds. When it fades, you ask again."
+    },
+    {
+      "index": 20,
+      "label": "TTL — the name",
+      "narration_text": "That expiry is the TTL — time to live. How long everyone is allowed to trust the note. Why fade at all? Because numbers change. Which brings us to the classic DNS headache."
+    },
+    {
+      "index": 21,
+      "label": "Propagation — site moves",
+      "narration_text": "A site moves to a new server — new number. The publisher updates the book immediately."
+    },
+    {
+      "index": 22,
+      "label": "Propagation — old notes",
+      "narration_text": "So why does DNS propagation take hours? Because millions of hands still have the OLD number written on them — and nobody can erase a note early."
+    },
+    {
+      "index": 23,
+      "label": "Propagation — until TTL",
+      "narration_text": "Each cache trusts its note until the TTL runs out — so for a while, some visitors keep calling the old number."
+    },
+    {
+      "index": 24,
+      "label": "Propagation — the truth",
+      "narration_text": "Propagation isn't an update being pushed around the world. It's everyone's old ink slowly fading. That's why pros lower the TTL to sixty seconds before a migration — short notes, fast fades."
+    },
+    {
+      "index": 25,
+      "label": "Resolvers — the default book",
+      "narration_text": "Here's something most people never realize: the phonebook you use is a choice. By default, you get your internet provider's book."
+    },
+    {
+      "index": 26,
+      "label": "Resolvers — Google's book",
+      "narration_text": "But there are public ones. Google's, at eight-dot-eight-dot-eight-dot-eight…"
+    },
+    {
+      "index": 27,
+      "label": "Resolvers — Cloudflare's book",
+      "narration_text": "…and Cloudflare's, at one-dot-one-dot-one-dot-one."
+    },
+    {
+      "index": 28,
+      "label": "Resolvers — why switch",
+      "narration_text": "Some are faster. Some promise more privacy. Some even refuse to list scam and ad domains — that's how DNS-level ad blocking works. One setting swaps the book for your whole network."
+    },
+    {
+      "index": 29,
+      "label": "Recap — the full chain",
+      "narration_text": "The whole trick. You ask for a name. The book looks it up — from cache, or by asking around. The number comes back. The call connects."
+    },
+    {
+      "index": 30,
+      "label": "Recap — 30ms",
+      "narration_text": "All of it: around thirty milliseconds. Before every site, every app, every API call."
+    },
+    {
+      "index": 31,
+      "label": "Recap — restaurant callback",
+      "narration_text": "Remember the restaurant? This is how your app found the restaurant's address in the first place. DNS first — then the waiter. Every single time."
+    },
+    {
+      "index": 32,
+      "label": "Cheat sheet",
+      "narration_text": "The whole phonebook on one screen — pause and screenshot this. Contacts app, resolver. Asking around, recursive lookup. Fading ink, TTL. Old notes everywhere, propagation. The public books — eight-eight-eight-eight and one-one-one-one. And once the number's found, the waiter takes over. Next time a site won't load, you'll know exactly which part of the phonebook to blame."
+    },
+    {
+      "index": 33,
+      "label": "Bonus — nslookup typed",
+      "narration_text": "One more for the people who stayed — let's read the phonebook by hand. Open any terminal and type: nslookup google dot com."
+    },
+    {
+      "index": 34,
+      "label": "Bonus — which book answered",
+      "narration_text": "Two things come back. The server — that's WHICH phonebook answered you…"
+    },
+    {
+      "index": 35,
+      "label": "Bonus — the number",
+      "narration_text": "…and the address — the actual number."
+    },
+    {
+      "index": 36,
+      "label": "Bonus — you did it",
+      "narration_text": "You just read the internet's phonebook yourself — no browser needed. Try it on your own domain: that number is where your site really lives."
+    },
+    {
+      "index": 37,
+      "label": "Bonus — cliffhanger",
+      "narration_text": "And here's the cliffhanger. Now that your app has the number and the call connects… how does nobody listen in on the line? That's the next video — the sealed envelope."
+    },
+    {
+      "index": 38,
+      "label": "Outro",
+      "narration_text": "And that's DNS — one phonebook, every name on the internet. See that question on screen? Drop a comment with the next how-does-it-actually-work I should explain — I read every one. Like, subscribe — and the sealed envelope video is coming next."
+    }
+  ]
+}

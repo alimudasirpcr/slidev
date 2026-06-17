@@ -1,0 +1,471 @@
+{
+  "title": "Build, Run, Ship — Explained With the Port Workflow",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 93 frames total = 19 slides + 74 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: three-command terminal (build/run/push)",
+      "narration_text": "Three words. Build, run, push. That's it — those three commands cover about ninety percent of everything you will ever do with Docker."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'build·run·push = 90% of Docker' title (crane lift)",
+      "narration_text": "The other ten percent is just these three with extra flags bolted on. So today we walk one single box through the entire port, start to finish: cast it, run it, ship it."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "That's build, run, ship, explained with the port workflow."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 7 label appears",
+      "narration_text": "Welcome to Docker Explained — Video 7."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: stay-for-stop-4 teaser",
+      "narration_text": "And stay for stop four — because when you type the word run, you don't actually run anything. Someone else does."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1 & 2 (base)",
+      "narration_text": "Six stops, and we follow one box the whole way. One: build — cast the mold from the manifest. Two: run — drop a box on the ship and open it."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 push",
+      "narration_text": "Three: push — ship the mold off to the warehouse."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 crane operator (locked)",
+      "narration_text": "Stop four is locked: the crane operator — who really does the lifting."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 myth (locked)",
+      "narration_text": "Stop five is locked too: the myth that you run the container."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 bonus",
+      "narration_text": "And stop six, a bonus where we run one box through its whole life, live."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy subtitle",
+      "narration_text": "One analogy: a single day at the port, one box from cast to ship."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: locked note (4 & 5)",
+      "narration_text": "Stops four and five are locked because they reveal who's actually doing the work."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Recap: a Dockerfile is the manifest that builds the mold (base)",
+      "narration_text": "Last video you learned to write the manifest — the Dockerfile that builds the mold."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Recap: now what do you DO with it? (question)",
+      "narration_text": "But a manifest just sitting in a folder doesn't do anything. So what do you actually do with it, day to day? What are the commands that turn that file into a running app — and then send it across the world? That's today."
+    },
+    {
+      "index": 14,
+      "label": "S4 — Workflow: 'a day at the port in one line' (base)",
+      "narration_text": "Here's the entire day at the port in one line, and the three words map onto it perfectly."
+    },
+    {
+      "index": 15,
+      "label": "S4 — Workflow: manifest (Dockerfile) appears",
+      "narration_text": "You start with the manifest — your Dockerfile."
+    },
+    {
+      "index": 16,
+      "label": "S4 — Workflow: 'build' arrow appears",
+      "narration_text": "Build casts it into a mold."
+    },
+    {
+      "index": 17,
+      "label": "S4 — Workflow: mold (image) appears",
+      "narration_text": "That mold is an image."
+    },
+    {
+      "index": 18,
+      "label": "S4 — Workflow: 'run' arrow appears",
+      "narration_text": "Run drops a box off the mold and opens it."
+    },
+    {
+      "index": 19,
+      "label": "S4 — Workflow: box (container) appears",
+      "narration_text": "That box is a container."
+    },
+    {
+      "index": 20,
+      "label": "S4 — Workflow: 'push' arrow appears",
+      "narration_text": "And push sends the mold off to a shared warehouse."
+    },
+    {
+      "index": 21,
+      "label": "S4 — Workflow: warehouse (registry) appears",
+      "narration_text": "That warehouse is a registry. Manifest, mold, box, warehouse — build, run, push. Everything else today is just zooming into one of these arrows."
+    },
+    {
+      "index": 22,
+      "label": "S5 — Stop 1 build: build command (base)",
+      "narration_text": "Stop one: build. You type docker build, dash t myapp, dot."
+    },
+    {
+      "index": 23,
+      "label": "S5 — build: '# reads the Dockerfile' comment",
+      "narration_text": "The crew reads your Dockerfile and stacks the pallets, exactly as we saw last video."
+    },
+    {
+      "index": 24,
+      "label": "S5 — build: ✓ built image myapp",
+      "narration_text": "And out comes a finished mold — an image called myapp."
+    },
+    {
+      "index": 25,
+      "label": "S5 — build: card 'input: the manifest'",
+      "narration_text": "Notice the two ends of this command. The input is the manifest — your Dockerfile, read top to bottom."
+    },
+    {
+      "index": 26,
+      "label": "S5 — build: card 'output: a mold'",
+      "narration_text": "The output is a mold — a frozen image. And the key thing: nothing is running yet. Build only produces the mold; it doesn't start anything. For a running box, you need the next command."
+    },
+    {
+      "index": 27,
+      "label": "S6 — Stop 2 run: run command (base)",
+      "narration_text": "Stop two: run — the command you'll type most. docker run, then your image name."
+    },
+    {
+      "index": 28,
+      "label": "S6 — run: '# stamps a box and starts it' comment",
+      "narration_text": "It stamps a box from the mold and immediately starts it."
+    },
+    {
+      "index": 29,
+      "label": "S6 — run: ✓ container running",
+      "narration_text": "Out comes a live container, with its own ID."
+    },
+    {
+      "index": 30,
+      "label": "S6 — run: card 'callback DK04 — mold → live box'",
+      "narration_text": "That's the image-to-container step from video four, now as a single command: mold in, live box out."
+    },
+    {
+      "index": 31,
+      "label": "S6 — run: card '-d and -p flags'",
+      "narration_text": "Two flags show up constantly. Dash d runs the box in the background, so it doesn't hog your terminal. And dash p, 8080 colon 80, opens a door — mapping port 8080 on your machine to port 80 inside the box — so you can actually reach the app. Build once, run as many boxes as you like."
+    },
+    {
+      "index": 32,
+      "label": "S7 — Stop 2 ps: docker ps command (base)",
+      "narration_text": "Once boxes are running, you need to see what's on deck. docker ps prints exactly that."
+    },
+    {
+      "index": 33,
+      "label": "S7 — ps: column header",
+      "narration_text": "Container ID, which mold it came from, its status, and which ports are open."
+    },
+    {
+      "index": 34,
+      "label": "S7 — ps: running row a1b2c3",
+      "narration_text": "Here's our box: a1b2c3, from myapp, up two minutes, port 8080 mapped. Think of it as the deck manifest — a live list of boxes on the ship right now."
+    },
+    {
+      "index": 35,
+      "label": "S7 — ps: chip 'ps = boxes on deck'",
+      "narration_text": "So docker ps is the manifest of boxes currently on deck — the running ones."
+    },
+    {
+      "index": 36,
+      "label": "S7 — ps: chip '-a for stopped'",
+      "narration_text": "Add dash a and you also see boxes that have been stopped but not yet scrapped. ps is how you check the state of the port at a glance."
+    },
+    {
+      "index": 37,
+      "label": "S8 — Stop 2 stop & rm: 'lift off and scrap' (base)",
+      "narration_text": "Boxes don't live forever. Two commands end their life."
+    },
+    {
+      "index": 38,
+      "label": "S8 — stop card",
+      "narration_text": "docker stop powers a box down — it's no longer running, but it's still sitting on deck, and you can start it again."
+    },
+    {
+      "index": 39,
+      "label": "S8 — rm card",
+      "narration_text": "docker rm lifts the box off the ship and scraps it completely — gone for good."
+    },
+    {
+      "index": 40,
+      "label": "S8 — chip 'callback DK04: rm bins the scribbles'",
+      "narration_text": "And here's the callback to video four: when you rm a box, its scribbles — the writable layer — go in the bin with it. The mold is never touched."
+    },
+    {
+      "index": 41,
+      "label": "S8 — chip 'scrapped by mistake? run a fresh one'",
+      "narration_text": "Which means there's no real fear here. Scrap a box by accident, and you just run a fresh one from the same mold. Boxes are cheap and disposable; the mold is what's precious."
+    },
+    {
+      "index": 42,
+      "label": "S9 — box lifecycle: 'one box, cradle to grave' (base)",
+      "narration_text": "So here's the whole life of one box, cradle to grave."
+    },
+    {
+      "index": 43,
+      "label": "S9 — lifecycle: build → mold",
+      "narration_text": "Build casts the mold."
+    },
+    {
+      "index": 44,
+      "label": "S9 — lifecycle: arrow",
+      "narration_text": "Then..."
+    },
+    {
+      "index": 45,
+      "label": "S9 — lifecycle: run → box runs",
+      "narration_text": "Run stamps a box and starts it."
+    },
+    {
+      "index": 46,
+      "label": "S9 — lifecycle: arrow",
+      "narration_text": "Then..."
+    },
+    {
+      "index": 47,
+      "label": "S9 — lifecycle: stop → powered down",
+      "narration_text": "Stop powers it down."
+    },
+    {
+      "index": 48,
+      "label": "S9 — lifecycle: arrow",
+      "narration_text": "And finally..."
+    },
+    {
+      "index": 49,
+      "label": "S9 — lifecycle: rm → scrapped",
+      "narration_text": "rm scraps it. Build, run, stop, rm — four commands, one complete lifecycle. Master just these and you can already do real work. But there's a fifth command that takes your mold beyond your laptop."
+    },
+    {
+      "index": 50,
+      "label": "S10 — Stop 3 push: push command (base)",
+      "narration_text": "Stop three: push — the command that gets your mold off your laptop and out into the world. docker push."
+    },
+    {
+      "index": 51,
+      "label": "S10 — push: '# uploads the mold' comment",
+      "narration_text": "It uploads your image to a shared warehouse, called a registry."
+    },
+    {
+      "index": 52,
+      "label": "S10 — push: ✓ pushed",
+      "narration_text": "Once it's up there, anyone can pull it down."
+    },
+    {
+      "index": 53,
+      "label": "S10 — push: card 'push = send up'",
+      "narration_text": "Push sends your mold up to the warehouse."
+    },
+    {
+      "index": 54,
+      "label": "S10 — push: card 'pull = order down'",
+      "narration_text": "And pull orders it back down — any machine can pull it and run the exact same mold. That's how your laptop build ends up running on a server."
+    },
+    {
+      "index": 55,
+      "label": "S10 — push: subtitle 'the warehouse is the next video'",
+      "narration_text": "That's the answer to last video's cliffhanger: the mold travels by going through a warehouse. We'll spend the entire next video inside it — for now, just know push is how your box leaves home."
+    },
+    {
+      "index": 56,
+      "label": "S11 — POE #1: pause cue (base)",
+      "narration_text": "Quick prediction before the locked stops. You type docker run and hit enter."
+    },
+    {
+      "index": 57,
+      "label": "S11 — POE #1: question 'who actually starts the container?'",
+      "narration_text": "Who, or what, actually starts that container? Is it the docker command you just typed? Picture your answer — because the real one surprises almost every beginner."
+    },
+    {
+      "index": 58,
+      "label": "S12 — Stop 4 (locked): 'you don't lift the boxes' (base)",
+      "narration_text": "Stop four, the first locked one. On a real dock, you don't climb into the crane and lift containers yourself. You stand on the ground and call orders to a crane operator who does the lifting. Docker works exactly the same way."
+    },
+    {
+      "index": 59,
+      "label": "S12 — card 'the CLI = you shouting orders'",
+      "narration_text": "The docker command you type — the CLI — is just you shouting orders. It doesn't lift anything itself."
+    },
+    {
+      "index": 60,
+      "label": "S12 — card 'the daemon = the crane operator'",
+      "narration_text": "Behind it runs a background service called the daemon — that's the crane operator, and it does all the real work: building images, starting containers, managing them."
+    },
+    {
+      "index": 61,
+      "label": "S12 — dockerd actor appears",
+      "narration_text": "Its actual name is dockerd. It's running quietly in the background right now on any machine with Docker installed."
+    },
+    {
+      "index": 62,
+      "label": "S12 — chip 'you never touch the crane'",
+      "narration_text": "You never touch the crane directly. You just radio the order in, and the operator carries it out."
+    },
+    {
+      "index": 63,
+      "label": "S13 — Stop 4 architecture: 'how an order travels' (base)",
+      "narration_text": "Here's the path your order travels."
+    },
+    {
+      "index": 64,
+      "label": "S13 — architecture: docker CLI actor",
+      "narration_text": "You type into the docker CLI."
+    },
+    {
+      "index": 65,
+      "label": "S13 — architecture: API arrow",
+      "narration_text": "The CLI sends that order over an API..."
+    },
+    {
+      "index": 66,
+      "label": "S13 — architecture: dockerd actor",
+      "narration_text": "...to dockerd — the daemon, the crane operator."
+    },
+    {
+      "index": 67,
+      "label": "S13 — architecture: arrow",
+      "narration_text": "And the daemon is what actually does the lifting."
+    },
+    {
+      "index": 68,
+      "label": "S13 — architecture: boxes appear",
+      "narration_text": "It creates and runs the boxes. Three pieces: you call it in, the operator does it, the boxes appear. That little API hop in the middle is small — but it's the heart of the myth."
+    },
+    {
+      "index": 69,
+      "label": "S14 — Myth-bust (stop 5): '\"docker run runs the container\"' (base)",
+      "narration_text": "Stop five — the myth."
+    },
+    {
+      "index": 70,
+      "label": "S14 — Myth-bust: MYTH card",
+      "narration_text": "The myth: when I type docker run, the command I typed is what starts the container."
+    },
+    {
+      "index": 71,
+      "label": "S14 — Myth-bust: REALITY card",
+      "narration_text": "The reality: it isn't. The CLI just radios the order to the daemon, and the daemon does the starting. And once you see that split, something powerful falls out: the daemon doesn't have to be on your machine. Point your CLI at a daemon on a server in another country, and docker run starts a box over there — on a machine you never logged into."
+    },
+    {
+      "index": 72,
+      "label": "S14 — Myth-bust: unlocked chip",
+      "narration_text": "That's why the same docker commands drive your laptop and a remote production host. That unlocks stop five: the CLI gives orders, the daemon does the work."
+    },
+    {
+      "index": 73,
+      "label": "S15 — Cheat sheet: title + subtitle (base)",
+      "narration_text": "Your decoder ring for the whole workflow."
+    },
+    {
+      "index": 74,
+      "label": "S15 — Cheat sheet: build card",
+      "narration_text": "build casts the mold from the manifest."
+    },
+    {
+      "index": 75,
+      "label": "S15 — Cheat sheet: run card",
+      "narration_text": "run stamps and starts a box — image to container."
+    },
+    {
+      "index": 76,
+      "label": "S15 — Cheat sheet: ps card",
+      "narration_text": "ps lists the boxes on deck, with dash a for stopped ones."
+    },
+    {
+      "index": 77,
+      "label": "S15 — Cheat sheet: stop / rm card",
+      "narration_text": "stop and rm power down or scrap a box."
+    },
+    {
+      "index": 78,
+      "label": "S15 — Cheat sheet: push / pull card",
+      "narration_text": "push and pull ship or fetch a mold from the warehouse."
+    },
+    {
+      "index": 79,
+      "label": "S15 — Cheat sheet: daemon card",
+      "narration_text": "And underneath all of them, the daemon — the crane operator — does the actual lifting."
+    },
+    {
+      "index": 80,
+      "label": "S15 — Cheat sheet: pause-and-screenshot subtitle",
+      "narration_text": "Pause and screenshot this. This single card is your daily Docker — you'll use these every time you touch it."
+    },
+    {
+      "index": 81,
+      "label": "S16 — Bonus: build line (base)",
+      "narration_text": "Let's run one box through its entire life, live. Build myapp — the mold is cast."
+    },
+    {
+      "index": 82,
+      "label": "S16 — Bonus: run -d --name box1",
+      "narration_text": "Run it, dash d, named box1 — the box is on deck and running, with its ID."
+    },
+    {
+      "index": 83,
+      "label": "S16 — Bonus: docker ps shows box1 up",
+      "narration_text": "docker ps confirms it: box1, up three seconds."
+    },
+    {
+      "index": 84,
+      "label": "S16 — Bonus: docker stop box1",
+      "narration_text": "Now docker stop box1 — powered down."
+    },
+    {
+      "index": 85,
+      "label": "S16 — Bonus: docker rm box1",
+      "narration_text": "docker rm box1 — scrapped."
+    },
+    {
+      "index": 86,
+      "label": "S16 — Bonus: docker ps -a empty (mold remains)",
+      "narration_text": "And docker ps dash a shows the deck is empty: box1 is completely gone. But notice what's still here — the myapp mold. We can run a fresh box from it any time. The whole cycle, in six commands, on one screen."
+    },
+    {
+      "index": 87,
+      "label": "S17 — Bonus trace: 'what that proved' (base)",
+      "narration_text": "What did that prove? Three things."
+    },
+    {
+      "index": 88,
+      "label": "S17 — Bonus trace: three-point card",
+      "narration_text": "Build makes a mold and run makes a box — they're different steps, and confusing them is the classic beginner stumble. Boxes are disposable; scrapping one never harms the mold underneath. And every command you typed was an order handed to the daemon — the crane operator did the work, not you."
+    },
+    {
+      "index": 89,
+      "label": "S17 — Bonus trace: 'just these few commands' subtitle",
+      "narration_text": "That's the whole mental model. You can drive Docker all day long with just these few commands."
+    },
+    {
+      "index": 90,
+      "label": "S18 — Takeaway: 'build the mold, run the box, ship it' (base only)",
+      "narration_text": "So here's the whole video in one line. Build the mold, run the box, ship it to the world — and behind every order, a crane operator does the lifting. Three words cover ninety percent of Docker, and you now know all three, plus the architecture nobody told you about. Build, run, ship."
+    },
+    {
+      "index": 91,
+      "label": "S19 — Outro: comment challenge (base)",
+      "narration_text": "Challenge before you go: you can type docker run nginx right now, without ever writing a Dockerfile or building anything — and a full web server appears. So where did that mold come from? Who built it, and where was it stored? Drop your guess in the comments."
+    },
+    {
+      "index": 92,
+      "label": "S19 — Outro: next-video tease (Registries & Docker Hub)",
+      "narration_text": "Next video we walk into the giant shared warehouse that holds millions of pre-built molds for the entire planet. That's Registries and Docker Hub, explained with a central warehouse. See you on the dock."
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "title": "Attention (Q·K·V): How Words Look at Each Other",
+  "subtitle": "V4 of Math Powers LLMs series",
+  "note": "Frame-accurate narration. 102 frames total = 21 slides + 81 v-clicks. Index 0-based, matches exported reveal order. Behavior-first hook (bank disambiguation, kinetic title). Q/K/V via library-search analogy (S6), from W_Q/W_K/W_V (V2 callback, S7). 4-step math worked with real numbers: Q·K [4,2,0] (S8), ÷√d_k (S9), softmax weights .76/.19/.05 (V3 callback, S10), weighted sum of V → [1.14,3.61] (S11). Formula earned (S12). Multi-head (S16), myth-bust (S14), mid-video comment (S15), cheat sheet + grid-break pipeline (S18), trace-along (S17). Finale closes the full forward loop (S21). Bonus: causal masking (S19) + a labelled attention heatmap whose rows sum to 1 and whose bank row matches the worked .76 (S20). Outro trailers V5.",
+  "timing_guide": {
+    "total_frames": 102,
+    "per_slide": "S1:4 S2:2 S3:5 S4:4 S5:3 S6:4 S7:4 S8:4 S9:3 S10:3 S11:5 S12:3 S13:3 S14:2 S15:1 S16:4 S17:7 S18:4 S19:5 S20:4 S21:7",
+    "hook_frames": "0-18 (behavior-first hook spans slides 1-4, locked bonus teased on slide 4)",
+    "cheat_sheet_frame": 78,
+    "bonus_segment": "slides 19-20 (frames 83-93): causal masking + labelled attention heatmap, after the cheat sheet",
+    "comment_prompts": "mid-video frame 64 + outro frame 101",
+    "myth_bust": "slide 14 (frames 60-62): attention != understanding, it is weighted averaging",
+    "series_convergence": "dot products (V1), W_Q/W_K/W_V matrices (V2), softmax (V3) all reused; finale closes the full forward-pass loop",
+    "estimated_duration_minutes": 19
+  },
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 base — Hook: bank = finance",
+      "narration_text": "'I deposited money in the bank.' A financial institution."
+    },
+    {
+      "index": 1,
+      "label": "S1 v1 — bank = riverside",
+      "narration_text": "'I sat on the river bank.' The edge of a river. Same five letters, opposite meanings."
+    },
+    {
+      "index": 2,
+      "label": "S1 v2 — same letters, opposite meanings",
+      "narration_text": "No dictionary entry tells the model which one you mean — the word 'bank' is identical in both."
+    },
+    {
+      "index": 3,
+      "label": "S1 v3 — it looks at its neighbors",
+      "narration_text": "So how does it know? It lets the word 'bank' look at its neighbors — 'money' in one sentence, 'river' in the other — and absorb their meaning."
+    },
+    {
+      "index": 4,
+      "label": "S1 v4 — kinetic reveal: Attention",
+      "narration_text": "That looking-at-neighbors mechanism has a name: attention. It's the engine of every modern language model, and today we take it completely apart."
+    },
+    {
+      "index": 5,
+      "label": "S2 base — every word looks at every word",
+      "narration_text": "Here's the one-sentence version. Attention lets every word look at every other word in the sentence and absorb context from them."
+    },
+    {
+      "index": 6,
+      "label": "S2 v1 — same word → different vector by context",
+      "narration_text": "So the same word 'bank' comes out as a different vector depending on the words around it — its meaning is computed on the fly, not looked up."
+    },
+    {
+      "index": 7,
+      "label": "S2 v2 — three roles: Query/Key/Value",
+      "narration_text": "And it does this through three roles every word plays at the same time: Query, Key, and Value. By the end you'll know exactly what each one does."
+    },
+    {
+      "index": 8,
+      "label": "S3 base — sentence 1, bank as querier",
+      "narration_text": "Let's see it. Here's sentence one, with 'bank' as the word doing the looking."
+    },
+    {
+      "index": 9,
+      "label": "S3 v1 — attention bars, height = weight",
+      "narration_text": "Attention draws a connection from 'bank' to every other word, and gives each connection a weight — drawn here as line thickness."
+    },
+    {
+      "index": 10,
+      "label": "S3 v2 — attends to deposited+money → finance",
+      "narration_text": "In this sentence, the thick lines go to 'deposited' and 'money'. 'Bank' attends most to those — so its meaning shifts toward finance."
+    },
+    {
+      "index": 11,
+      "label": "S3 v3 — sentence 2: river bank",
+      "narration_text": "Now sentence two: 'I sat on the river bank.'"
+    },
+    {
+      "index": 12,
+      "label": "S3 v4 — attends to river+sat → land",
+      "narration_text": "Same word, but now the heavy attention lands on 'river' and 'sat' — so 'bank' shifts toward land and water."
+    },
+    {
+      "index": 13,
+      "label": "S3 v5 — same word, diff neighbors, diff meaning",
+      "narration_text": "Same word, different neighbors, different meaning. That dynamic re-weighting is the whole idea of attention. Now let's open it up."
+    },
+    {
+      "index": 14,
+      "label": "S4 base — agenda 1: Q/K/V",
+      "narration_text": "Here's the plan. First: Query, Key, and Value — the three roles — with an analogy that makes them obvious."
+    },
+    {
+      "index": 15,
+      "label": "S4 v1 — agenda 2: the 4-step math",
+      "narration_text": "Second: the four-step attention math — score, scale, softmax, weighted sum — and we'll do it with real numbers, as always."
+    },
+    {
+      "index": 16,
+      "label": "S4 v2 — agenda 3: trace-along",
+      "narration_text": "Third: a trace-along — we'll watch 'bank' literally become a finance-flavored vector, step by step."
+    },
+    {
+      "index": 17,
+      "label": "S4 v3 — LOCKED bonus: masking + heatmap",
+      "narration_text": "And a bonus after the cheat sheet: how models mask the future during generation, plus the attention heatmap that visualizes the whole thing."
+    },
+    {
+      "index": 18,
+      "label": "S4 v4 — ties V1/V2/V3 together",
+      "narration_text": "Heads up — this video ties the whole series together. Dot products from the vectors video, the weight matrices from the matrices video, and softmax from the softmax video all show up here."
+    },
+    {
+      "index": 19,
+      "label": "S5 base — word rebuilds itself from relevant words",
+      "narration_text": "The core idea, stated plainly: every word builds a new version of itself by mixing in the words it finds relevant."
+    },
+    {
+      "index": 20,
+      "label": "S5 v1 — relevant computed fresh each time",
+      "narration_text": "And 'relevant' is not hard-coded. It's computed fresh for every word, in every sentence — which is why the same word behaves differently in different contexts."
+    },
+    {
+      "index": 21,
+      "label": "S5 v2 — weights sum to 1",
+      "narration_text": "Each neighbor gets a weight — some high, most low — and, because we'll use softmax, those weights always sum to one. It's a weighted blend."
+    },
+    {
+      "index": 22,
+      "label": "S5 v3 — context baked into the vector",
+      "narration_text": "So 'bank' surrounded by 'money' literally ends up as a different vector than 'bank' surrounded by 'river'. Context gets baked right into the numbers."
+    },
+    {
+      "index": 23,
+      "label": "S6 base — Query = sticky note of what I want",
+      "narration_text": "Query, Key, and Value sound abstract, so picture a library search. The Query is a sticky note of what you're looking for — for 'bank', something like 'I need money-related context.'"
+    },
+    {
+      "index": 24,
+      "label": "S6 v1 — Key = label on the spine",
+      "narration_text": "The Key is the label on each book's spine — what that book is about. Every other word in the sentence has one."
+    },
+    {
+      "index": 25,
+      "label": "S6 v2 — Value = the contents",
+      "narration_text": "And the Value is the actual contents inside the book — the information you'd take away if you opened it."
+    },
+    {
+      "index": 26,
+      "label": "S6 v3 — match Query vs every Key → scores",
+      "narration_text": "The search works in two moves. First, match your Query against every Key — that gives a relevance score for each word."
+    },
+    {
+      "index": 27,
+      "label": "S6 v4 — weighted blend of Values",
+      "narration_text": "Then take a weighted blend of the Values — mostly from the books whose Keys matched your Query best. That blend is the word's new, context-aware vector."
+    },
+    {
+      "index": 28,
+      "label": "S7 base — embedding × W_Q/W_K/W_V (V2)",
+      "narration_text": "So where do a word's Query, Key, and Value actually come from? This is the payoff to the matrices video. You take the word's embedding vector and multiply it by three separate learned weight matrices — and a weight matrix, remember, is just a learned grid of numbers."
+    },
+    {
+      "index": 29,
+      "label": "S7 v1 — × W_Q → Query",
+      "narration_text": "Multiply the embedding by W-Q, and you get its Query vector."
+    },
+    {
+      "index": 30,
+      "label": "S7 v2 — × W_K → Key",
+      "narration_text": "Multiply the same embedding by W-K, and you get its Key."
+    },
+    {
+      "index": 31,
+      "label": "S7 v3 — × W_V → Value",
+      "narration_text": "Multiply by W-V, and you get its Value."
+    },
+    {
+      "index": 32,
+      "label": "S7 v4 — 3 matmuls, learned matrices",
+      "narration_text": "Three matrix multiplications turn one word into its Query, Key, and Value. And remember — those three matrices were learned during training. That's what the model actually learns: how to ask, how to advertise, and what to share."
+    },
+    {
+      "index": 33,
+      "label": "S8 base — score = Query · Key (V1)",
+      "narration_text": "Step one: scoring. We take 'bank' 's Query vector — let's say two, zero — and dot it with every word's Key. Straight out of the vectors video: the dot product measures how aligned two vectors are."
+    },
+    {
+      "index": 34,
+      "label": "S8 v1 — vs money [2,0] = 4",
+      "narration_text": "Query dot 'money' 's Key, two-zero: two times two plus zero is four. High — they point the same way."
+    },
+    {
+      "index": 35,
+      "label": "S8 v2 — vs deposited [1,1] = 2",
+      "narration_text": "Query dot 'deposited' 's Key, one-one: that's two. Moderate."
+    },
+    {
+      "index": 36,
+      "label": "S8 v3 — vs the [0,1] = 0",
+      "narration_text": "Query dot 'the' 's Key, zero-one: zero. Orthogonal — 'the' is irrelevant to this query."
+    },
+    {
+      "index": 37,
+      "label": "S8 v4 — raw scores [4,2,0]",
+      "narration_text": "So the raw attention scores are four, two, zero. A high dot product just means 'this word's Key answers my Query.' This is literally the vectors video doing attention's job."
+    },
+    {
+      "index": 38,
+      "label": "S9 base — scale by √d_k",
+      "narration_text": "This next step is quick, but it quietly keeps the whole thing stable. Step two: scale. Before we do anything else, divide every score by the square root of d-k — the dimension of the Key vectors."
+    },
+    {
+      "index": 39,
+      "label": "S9 v1 — √2 ≈ 1.41 → [2.8,1.4,0]",
+      "narration_text": "Here our Keys are two-dimensional, so d-k is two and the square root is about one-point-four-one. Our scores four, two, zero become two-point-eight, one-point-four, zero."
+    },
+    {
+      "index": 40,
+      "label": "S9 v2 — why: big d_k saturates softmax",
+      "narration_text": "Why bother? In a real model d-k is sixty-four or more, and the dot products can get enormous. Feed enormous numbers into softmax and it saturates — one word grabs essentially all the attention, and learning stalls."
+    },
+    {
+      "index": 41,
+      "label": "S9 v3 — keeps scores sane, a stabilizer",
+      "narration_text": "Dividing by root-d-k keeps the scores in a sane range so the softmax stays smooth and the gradients stay healthy. It's a stabilizer — nothing more, but it matters."
+    },
+    {
+      "index": 42,
+      "label": "S10 base — softmax → weights (V3)",
+      "narration_text": "Step three: softmax — and yes, this is exactly the softmax video. We turn those scaled scores into a clean set of weights that sum to one."
+    },
+    {
+      "index": 43,
+      "label": "S10 v1 — exp → 16.4/4.1/1.0, sum 21.5",
+      "narration_text": "Exponentiate: e-to-the-two-point-eight is about sixteen-point-four, e-to-the-one-point-four about four-point-one, e-to-the-zero is one. The sum is about twenty-one-point-five."
+    },
+    {
+      "index": 44,
+      "label": "S10 v2 — weights .76/.19/.05 bars",
+      "narration_text": "Divide through and you get the weights: 'money' point-seven-six, 'deposited' point-one-nine, 'the' point-oh-five."
+    },
+    {
+      "index": 45,
+      "label": "S10 v3 — bank = 76% money, 19% deposited",
+      "narration_text": "These are the attention weights. They tell us 'bank' is going to be built from seventy-six percent 'money', nineteen percent 'deposited', and a sliver of 'the'. Softmax turned raw similarity into a recipe."
+    },
+    {
+      "index": 46,
+      "label": "S11 base — weighted sum of Values",
+      "narration_text": "Step four: the payoff. We take each word's Value vector and blend them, weighted by the attention weights we just computed."
+    },
+    {
+      "index": 47,
+      "label": "S11 v1 — .76 × money[1,4]",
+      "narration_text": "Seventy-six percent of 'money' 's Value, one-four, gives point-seven-six, three-point-oh-four."
+    },
+    {
+      "index": 48,
+      "label": "S11 v2 — .19 × deposited[2,3]",
+      "narration_text": "Nineteen percent of 'deposited' 's Value, two-three, gives point-three-eight, point-five-seven."
+    },
+    {
+      "index": 49,
+      "label": "S11 v3 — .05 × the[0,0]",
+      "narration_text": "Five percent of 'the' 's Value — which is basically zero — contributes nothing."
+    },
+    {
+      "index": 50,
+      "label": "S11 v4 — sum = [1.14, 3.61]",
+      "narration_text": "Add them up: one-point-one-four, three-point-six-one. That is 'bank' 's brand-new, context-aware vector."
+    },
+    {
+      "index": 51,
+      "label": "S11 v5 — pulled toward money → finance",
+      "narration_text": "'Bank' walked in as a generic embedding and walked out pulled hard toward 'money' 's direction — that big second number. The model now represents this 'bank' as a finance bank. That's attention, end to end."
+    },
+    {
+      "index": 52,
+      "label": "S12 base — the attention formula",
+      "narration_text": "Here it is — the famous attention formula, the one at the heart of the Transformer paper. Attention of Q, K, V equals softmax of Q K-transpose over root d-k, times V."
+    },
+    {
+      "index": 53,
+      "label": "S12 v1 — symbol → step mapping",
+      "narration_text": "And you've earned every symbol. Q K-transpose is step one — every Query dotted with every Key. Dividing by root d-k is step two, the scale. Softmax is step three, the weights. And multiplying by V is step four, the weighted sum of Values."
+    },
+    {
+      "index": 54,
+      "label": "S12 v2 — done entirely by hand",
+      "narration_text": "That's one line of math you have now done, in full, entirely by hand."
+    },
+    {
+      "index": 55,
+      "label": "S12 v3 — score, scale, softmax, blend",
+      "narration_text": "The intimidating formula was always just four friendly steps: score, scale, softmax, blend."
+    },
+    {
+      "index": 56,
+      "label": "S13 base — money bank → [1.14,3.61] finance",
+      "narration_text": "Here's why this is such a big deal. In our sentence, 'bank' came out as one-point-one-four, three-point-six-one — the finance direction."
+    },
+    {
+      "index": 57,
+      "label": "S13 v1 — river bank → [3.20,0.90] land",
+      "narration_text": "Run the very same word through 'I sat on the river bank,' and now 'river' wins the attention. The Values blend differently, and 'bank' comes out as something like three-point-two, zero-point-nine — the land-and-water direction."
+    },
+    {
+      "index": 58,
+      "label": "S13 v2 — same embedding, diff neighbors",
+      "narration_text": "Same starting embedding, same word — but different neighbors won the attention, so the output vector is different."
+    },
+    {
+      "index": 59,
+      "label": "S13 v3 — meaning negotiated every time",
+      "narration_text": "Which means no word has a fixed meaning anymore. Its meaning is negotiated with its sentence, every single time. That's what makes Transformers understand language instead of just matching keywords."
+    },
+    {
+      "index": 60,
+      "label": "S14 base — MYTH: attention = understanding/focus",
+      "narration_text": "Let's bust the big myth. Because it's called 'attention,' people imagine the model consciously focusing, even understanding, the way a person reads."
+    },
+    {
+      "index": 61,
+      "label": "S14 v1 — REALITY: weighted average by similarity",
+      "narration_text": "The reality is humbler and far more elegant. Attention is a weighted average. Each word's new vector is just a blend of the other words' Value vectors, weighted by how well their Keys matched the Query."
+    },
+    {
+      "index": 62,
+      "label": "S14 v2 — no spotlight, just which vectors point my way",
+      "narration_text": "There's no spotlight and no comprehension in there — only a very fast question, asked in parallel for every word: 'which vectors point my way, and how much of each should I mix in?' That's it."
+    },
+    {
+      "index": 63,
+      "label": "S15 base — comment prompt setup",
+      "narration_text": "Quick one for the comments before we go further."
+    },
+    {
+      "index": 64,
+      "label": "S15 v1 — your favorite context-flipping word?",
+      "narration_text": "What's a sentence where one word's meaning completely flips depending on the words around it? 'Bank', 'bat', 'lead', 'left' — drop your favorite ambiguous word below. I'll pin the best ones, and they're exactly the cases attention was built to handle."
+    },
+    {
+      "index": 65,
+      "label": "S16 base — multi-head: many attentions in parallel",
+      "narration_text": "You now know the full mechanism — here's the one upgrade real models bolt on top. Multi-head attention. A single set of Q, K, V can only capture one kind of relationship at a time. So real models don't run one attention — they run many in parallel, called heads."
+    },
+    {
+      "index": 66,
+      "label": "S16 v1 — each head its own W_Q/W_K/W_V",
+      "narration_text": "Each head gets its own W-Q, W-K, and W-V, so each one learns to look for a different pattern."
+    },
+    {
+      "index": 67,
+      "label": "S16 v2 — heads learn different patterns",
+      "narration_text": "One head might track which words sit nearby; another might link subjects to their verbs; another might connect a pronoun like 'it' back to the noun it refers to. Different heads, different jobs."
+    },
+    {
+      "index": 68,
+      "label": "S16 v3 — concatenate, mix with W_O",
+      "narration_text": "They all run at the same time, their outputs get concatenated, and one final matrix — W-O, from the matrices video — mixes them back together."
+    },
+    {
+      "index": 69,
+      "label": "S16 v4 — dozens of heads per layer",
+      "narration_text": "A GPT-style model uses dozens of heads in every layer — dozens of simultaneous viewpoints on the same sentence. That's where a lot of the richness comes from."
+    },
+    {
+      "index": 70,
+      "label": "S17 base — trace: bank in money sentence",
+      "narration_text": "Let's put all four steps together in one trace, for 'bank' in 'money in the bank'."
+    },
+    {
+      "index": 71,
+      "label": "S17 v1 — embedding → Q/K/V",
+      "narration_text": "First, multiply 'bank' 's embedding by W-Q, W-K, W-V to get its Query — two, zero — and do the same for every word to get all the Keys and Values."
+    },
+    {
+      "index": 72,
+      "label": "S17 v2 — score Q·K → 4/2/0",
+      "narration_text": "Step one, score: Query dotted with each Key gives money four, deposited two, the zero."
+    },
+    {
+      "index": 73,
+      "label": "S17 v3 — scale ÷√2 → [2.8,1.4,0]",
+      "narration_text": "Step two, scale: divide by root-two to get two-point-eight, one-point-four, zero."
+    },
+    {
+      "index": 74,
+      "label": "S17 v4 — softmax → .76/.19/.05",
+      "narration_text": "Step three, softmax: that becomes weights — money point-seven-six, deposited point-one-nine, the point-oh-five."
+    },
+    {
+      "index": 75,
+      "label": "S17 v5 — blend Values → [1.14,3.61]",
+      "narration_text": "Step four, blend the Values by those weights, and 'bank' comes out as one-point-one-four, three-point-six-one."
+    },
+    {
+      "index": 76,
+      "label": "S17 v6 — bank is now finance; runs every word/layer",
+      "narration_text": "'Bank' is now a finance vector — and crucially, this exact computation runs for every word in the sentence, in every layer, all at once."
+    },
+    {
+      "index": 77,
+      "label": "S17 v7 — score·scale·softmax·blend",
+      "narration_text": "Score, scale, softmax, blend — burn those four words in. That's attention, for every token."
+    },
+    {
+      "index": 78,
+      "label": "S18 base — cheat sheet pipeline (grid-break)",
+      "narration_text": "Pause and screenshot — the whole video on one screen. The pipeline: Q dot K-transpose, divide by root d-k, softmax, times V, out comes a context vector."
+    },
+    {
+      "index": 79,
+      "label": "S18 v1 — Q/K/V meanings",
+      "narration_text": "Query is what I want, Key is what I offer, Value is what I give."
+    },
+    {
+      "index": 80,
+      "label": "S18 v2 — the 4 steps",
+      "narration_text": "Score is the Q-K dot product; scale is dividing by root d-k; the weights are a softmax; the output is the weighted sum of Values."
+    },
+    {
+      "index": 81,
+      "label": "S18 v3 — multi-head",
+      "narration_text": "Multi-head means many of these running in parallel, each with its own Q, K, and V, then concatenated."
+    },
+    {
+      "index": 82,
+      "label": "S18 v4 — big idea: blend of neighbors",
+      "narration_text": "And the one big idea: a word's meaning is a weighted blend of its neighbors, computed fresh every time."
+    },
+    {
+      "index": 83,
+      "label": "S19 base — bonus: must not peek ahead",
+      "narration_text": "Bonus round — unlocked. Here's something the basic picture leaves out. When a model is generating text, its whole job is to predict the next word. So it must not be allowed to peek at words it hasn't written yet."
+    },
+    {
+      "index": 84,
+      "label": "S19 v1 — can attend to words already written",
+      "narration_text": "Say it's working at the word 'the' in 'money in the bank.' It's allowed to attend to everything up to and including 'the' — 'money', 'in', 'the' — the words already on the page."
+    },
+    {
+      "index": 85,
+      "label": "S19 v2 — future word = cheating",
+      "narration_text": "But if it could attend to 'bank' — the word still in the future — it would be cheating, because that's exactly the word it's trying to predict next."
+    },
+    {
+      "index": 86,
+      "label": "S19 v3 — causal mask: future scores → −∞",
+      "narration_text": "The fix is the causal mask. Before the softmax, you set every future word's score to negative infinity. After softmax, e-to-the-minus-infinity is zero — so those future words get exactly zero attention weight."
+    },
+    {
+      "index": 87,
+      "label": "S19 v4 — only blends words to its left",
+      "narration_text": "The result: every word can only ever blend in words to its left. That single trick is what turns attention into a left-to-right text generator."
+    },
+    {
+      "index": 88,
+      "label": "S19 v5 — same math, upper-right blacked out",
+      "narration_text": "And notice — it's the same four-step math we already learned. We just black out the upper-right triangle of the score grid first. Which is a perfect segue to seeing that grid."
+    },
+    {
+      "index": 89,
+      "label": "S20 base — attention heatmap (money in the bank)",
+      "narration_text": "And here's the picture that ties it all together — the attention heatmap. Every word is a row, attending to every word as a column. The brighter the cell, the more attention."
+    },
+    {
+      "index": 90,
+      "label": "S20 v1 — every row sums to 1",
+      "narration_text": "Look along any row and the weights sum to one — that's a single word's entire attention budget, divided up among the others."
+    },
+    {
+      "index": 91,
+      "label": "S20 v2 — empty upper-right = causal mask",
+      "narration_text": "See the empty upper-right triangle? That's the causal mask we just built. Every one of those future cells is zero — no word is allowed to look ahead."
+    },
+    {
+      "index": 92,
+      "label": "S20 v3 — bank row brightest on money (.76)",
+      "narration_text": "And the bottom row, 'bank,' lights up brightest on 'money' — that's the exact seventy-six percent weight we computed by hand. The other cells just fill out the fuller sentence."
+    },
+    {
+      "index": 93,
+      "label": "S20 v4 — the tool researchers actually use",
+      "narration_text": "This heatmap is the real tool — it's what researchers actually stare at to figure out what each head in a model has learned to do."
+    },
+    {
+      "index": 94,
+      "label": "S21 base — recap 1: weighted blend by similarity",
+      "narration_text": "Let's lock it in. One: attention is a weighted blend by similarity — score with Q dot K, scale, softmax, then sum the Values. Four steps, nothing more."
+    },
+    {
+      "index": 95,
+      "label": "S21 v1 — recap 2: meaning is dynamic",
+      "narration_text": "Two: it makes meaning dynamic. A word's vector is negotiated with its sentence, every time — there's no fixed dictionary entry anymore."
+    },
+    {
+      "index": 96,
+      "label": "S21 v2 — recap 3: the Transformer engine",
+      "narration_text": "Three: this is the Transformer's engine. Run it multi-headed, mask the future, stack it about eighty times, and you have the architecture behind every modern language model."
+    },
+    {
+      "index": 97,
+      "label": "S21 v3 — and then what? the full forward loop",
+      "narration_text": "And then what? 'Bank' 's new vector doesn't stop here. It flows into a feed-forward network — more matrices, from the matrices video — then up to the next layer, about eighty times over, until a final unembedding and a softmax pick the next word, just like the softmax video. Attention is one powerful stage inside that bigger loop."
+    },
+    {
+      "index": 98,
+      "label": "S21 v4 — V1/V2/V3 converge in attention",
+      "narration_text": "And notice what just happened across the whole stack — dot products from the vectors video, matrices from the matrices video, and softmax from the softmax video all came together right here, in attention. This was the convergence point."
+    },
+    {
+      "index": 99,
+      "label": "S21 v5 — you learned attention",
+      "narration_text": "You just learned attention — genuinely the hardest and most important idea in the series."
+    },
+    {
+      "index": 100,
+      "label": "S21 v6 — trailer: V5 embeddings & position",
+      "narration_text": "Next up: Embeddings and Positional Encoding. Here's the puzzle it solves — attention looks at all the words at once, in parallel, so how does it know their order? How does it tell 'dog bites man' from 'man bites dog'?"
+    },
+    {
+      "index": 101,
+      "label": "S21 v7 — video 4 of 7 + comment CTA",
+      "narration_text": "This is video four of seven. Drop your favorite context-flipping word in the comments — and I'll see you in the next one — embeddings and positional encoding."
+    }
+  ]
+}

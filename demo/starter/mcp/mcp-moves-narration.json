@@ -1,0 +1,331 @@
+{
+  "title": "Connect Claude Code to Everything — 10 MCP Moves That Kill Copy-Paste",
+  "note": "One entry per exported frame from `slidev export ./mcp-moves.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — prompt typed",
+      "narration_text": "One prompt. Production is throwing errors — find it, fix it."
+    },
+    {
+      "index": 1,
+      "label": "Hook — Sentry",
+      "narration_text": "Claude checks Sentry and finds the top error — twelve hundred events today."
+    },
+    {
+      "index": 2,
+      "label": "Hook — GitHub",
+      "narration_text": "It finds the GitHub issue reporting the same crash…"
+    },
+    {
+      "index": 3,
+      "label": "Hook — Postgres",
+      "narration_text": "…queries the database, and confirms two hundred fourteen users are affected."
+    },
+    {
+      "index": 4,
+      "label": "Hook — the twist",
+      "narration_text": "Then it proposes the fix. And I never opened a single browser tab."
+    },
+    {
+      "index": 5,
+      "label": "Hook — title reveal",
+      "narration_text": "That's MCP. Here are ten moves to wire Claude Code into your entire stack — and number nine lets you build your own."
+    },
+    {
+      "index": 6,
+      "label": "Agenda",
+      "narration_text": "Ten moves, one screen each — and two I'm keeping locked until we get there. Let's go."
+    },
+    {
+      "index": 7,
+      "label": "Move 1 — protocol diagram",
+      "narration_text": "Move one — the idea, in thirty seconds. MCP, the Model Context Protocol, is one open standard that connects Claude Code to the outside world."
+    },
+    {
+      "index": 8,
+      "label": "Move 1 — servers appear",
+      "narration_text": "GitHub, your database, your error tracker, a real browser, your docs — hundreds of servers already exist."
+    },
+    {
+      "index": 9,
+      "label": "Move 1 — zero copy-paste",
+      "narration_text": "One protocol. Hundreds of tools. Zero copy-paste."
+    },
+    {
+      "index": 10,
+      "label": "Move 1 — payoff",
+      "narration_text": "The rule of thumb: if you're pasting from a dashboard into chat, there's probably a server for that."
+    },
+    {
+      "index": 11,
+      "label": "Move 2 — add command",
+      "narration_text": "Move two — setup is one line. Claude mcp add, the transport type, a name, and the URL."
+    },
+    {
+      "index": 12,
+      "label": "Move 2 — OAuth once",
+      "narration_text": "Hosted servers open the browser exactly once for sign-in, and you're connected."
+    },
+    {
+      "index": 13,
+      "label": "Move 2 — mcp list",
+      "narration_text": "Claude mcp list shows everything you've connected…"
+    },
+    {
+      "index": 14,
+      "label": "Move 2 — connected",
+      "narration_text": "…with a checkmark when it's live."
+    },
+    {
+      "index": 15,
+      "label": "Move 2 — payoff",
+      "narration_text": "And inside a session, slash mcp shows status and handles authentication. That's the whole setup story."
+    },
+    {
+      "index": 16,
+      "label": "Move 3 — GitHub connected",
+      "narration_text": "Move three — GitHub, without the browser tab. One add command and Claude is plugged into your repos."
+    },
+    {
+      "index": 17,
+      "label": "Move 3 — ask about PRs",
+      "narration_text": "Ask it to summarize the open PRs that touch auth…"
+    },
+    {
+      "index": 18,
+      "label": "Move 3 — reads PRs",
+      "narration_text": "…and it doesn't guess. It reads all seven, and tells you two are waiting on your review."
+    },
+    {
+      "index": 19,
+      "label": "Move 3 — links issue",
+      "narration_text": "It even notices an issue describing the same bug as an open PR — and links them."
+    },
+    {
+      "index": 20,
+      "label": "Move 3 — payoff",
+      "narration_text": "The killer prompt: fix the bug in issue twelve-eighty-seven and open a PR. One sentence, end to end."
+    },
+    {
+      "index": 21,
+      "label": "Move 4 — db connected",
+      "narration_text": "Move four — time to unlock the first one. Connect a database server with a connection string…"
+    },
+    {
+      "index": 22,
+      "label": "Move 4 — plain English question",
+      "narration_text": "…and you talk to your data in plain English. How many users hit the checkout bug this week?"
+    },
+    {
+      "index": 23,
+      "label": "Move 4 — SQL runs",
+      "narration_text": "Claude writes the SQL, runs it — two hundred fourteen users."
+    },
+    {
+      "index": 24,
+      "label": "Move 4 — the answer",
+      "narration_text": "And it answers like a colleague: two-fourteen this week, eighty percent on mobile. Want the list?"
+    },
+    {
+      "index": 25,
+      "label": "Move 4 — read-only rule",
+      "narration_text": "One rule: hand it a read-only connection string. Claude gets answers — not write access."
+    },
+    {
+      "index": 26,
+      "label": "Move 5 — Sentry connected",
+      "narration_text": "Move five pays off the intro. Connect Sentry, and Claude reads production errors directly."
+    },
+    {
+      "index": 27,
+      "label": "Move 5 — top error",
+      "narration_text": "What's our top error today?"
+    },
+    {
+      "index": 28,
+      "label": "Move 5 — real stack trace",
+      "narration_text": "It pulls the real stack trace — twelve hundred events, started at nine fourteen this morning."
+    },
+    {
+      "index": 29,
+      "label": "Move 5 — correlates commit",
+      "narration_text": "Then it correlates the trace with your recent commits and points at the exact PR that broke it — fix included."
+    },
+    {
+      "index": 30,
+      "label": "Move 5 — payoff",
+      "narration_text": "By the time you'd have typed your dashboard password, it's done."
+    },
+    {
+      "index": 31,
+      "label": "Move 6 — Playwright connected",
+      "narration_text": "Move six — give Claude eyes. The Playwright server hands it a real browser."
+    },
+    {
+      "index": 32,
+      "label": "Move 6 — test the flow",
+      "narration_text": "Tell it: open the app and test the signup flow."
+    },
+    {
+      "index": 33,
+      "label": "Move 6 — clicks through",
+      "narration_text": "It launches the browser, fills the form, clicks submit…"
+    },
+    {
+      "index": 34,
+      "label": "Move 6 — catches the error",
+      "narration_text": "…screenshots every step, and catches a console error a unit test would never see."
+    },
+    {
+      "index": 35,
+      "label": "Move 6 — payoff",
+      "narration_text": "Then it goes and fixes what it found. Frontend QA, in a prompt."
+    },
+    {
+      "index": 36,
+      "label": "Move 7 — Notion connected",
+      "narration_text": "Move seven — stop summarizing your own specs. Connect your docs."
+    },
+    {
+      "index": 37,
+      "label": "Move 7 — build from spec",
+      "narration_text": "Build the feature from the Q3 Checkout spec."
+    },
+    {
+      "index": 38,
+      "label": "Move 7 — reads the doc",
+      "narration_text": "Claude reads the actual document — fourteen requirements, two edge cases you'd have forgotten to mention."
+    },
+    {
+      "index": 39,
+      "label": "Move 7 — nothing lost",
+      "narration_text": "It implements from the source. Nothing lost in translation."
+    },
+    {
+      "index": 40,
+      "label": "Move 7 — payoff",
+      "narration_text": "Same pattern works for Asana, Linear, your tracker of choice. Point at the ticket. Say: build this."
+    },
+    {
+      "index": 41,
+      "label": "Move 8 — scope project",
+      "narration_text": "Move eight is quick — and it sets up the one you've been waiting for. Add dash dash scope project to any server…"
+    },
+    {
+      "index": 42,
+      "label": "Move 8 — .mcp.json written",
+      "narration_text": "…and the config lands in a dot mcp json file at the repo root."
+    },
+    {
+      "index": 43,
+      "label": "Move 8 — commit it",
+      "narration_text": "Commit it, and every teammate gets the same connected tools on their next pull."
+    },
+    {
+      "index": 44,
+      "label": "Move 8 — approve once",
+      "narration_text": "They approve it once on first run — that's a security feature — and then it just works."
+    },
+    {
+      "index": 45,
+      "label": "Move 8 — payoff + bridge",
+      "narration_text": "Use environment variable expansion so secrets never touch the file. Now — let's unlock number nine."
+    },
+    {
+      "index": 46,
+      "label": "Move 9 — 20 lines of code",
+      "narration_text": "Move nine — the second lock, and the pro move. This is a complete MCP server. About twenty lines with the SDK."
+    },
+    {
+      "index": 47,
+      "label": "Move 9 — add it",
+      "narration_text": "Add it like any other server…"
+    },
+    {
+      "index": 48,
+      "label": "Move 9 — ask staging",
+      "narration_text": "…and now ask: is staging healthy?"
+    },
+    {
+      "index": 49,
+      "label": "Move 9 — real answer",
+      "narration_text": "Claude calls your deploy API and answers from your own infrastructure: staging's green, version two-forty-one, deployed at two oh two."
+    },
+    {
+      "index": 50,
+      "label": "Move 9 — payoff",
+      "narration_text": "Deploy status, feature flags, your admin panel — any internal API becomes a tool Claude can call. This is the move that separates using Claude from building with it."
+    },
+    {
+      "index": 51,
+      "label": "Move 10 — intro",
+      "narration_text": "Move ten — the one that keeps you out of trouble. Four rules."
+    },
+    {
+      "index": 52,
+      "label": "Move 10 — read-only",
+      "narration_text": "Databases get read-only credentials. Always."
+    },
+    {
+      "index": 53,
+      "label": "Move 10 — approval",
+      "narration_text": "Project-scoped servers need explicit approval before they first run — that's by design, don't bypass it."
+    },
+    {
+      "index": 54,
+      "label": "Move 10 — env secrets",
+      "narration_text": "Secrets go in environment variables — never hardcoded in the committed file."
+    },
+    {
+      "index": 55,
+      "label": "Move 10 — untrusted input",
+      "narration_text": "And treat third-party server output as untrusted input — a malicious server can try to inject instructions."
+    },
+    {
+      "index": 56,
+      "label": "Move 10 — payoff",
+      "narration_text": "An MCP server is code with access to your stuff. Trust it the way you'd trust a dependency — because that's what it is."
+    },
+    {
+      "index": 57,
+      "label": "Cheat sheet",
+      "narration_text": "Everything on one screen — pause and grab a screenshot. One command to connect, http or stdio, scope project to share with your team, env vars for secrets, slash mcp for status, the SDK to build your own — and read-only credentials as the golden rule."
+    },
+    {
+      "index": 58,
+      "label": "Bonus — the combo prompt",
+      "narration_text": "One more, for the people who stayed. Combine today's video with the subagents trick from the last one. Investigate the checkout bug — use subagents with our MCP tools."
+    },
+    {
+      "index": 59,
+      "label": "Bonus — agent 1 Sentry",
+      "narration_text": "Agent one pulls today's stack traces from Sentry…"
+    },
+    {
+      "index": 60,
+      "label": "Bonus — agent 2 Postgres",
+      "narration_text": "…agent two measures user impact in the database…"
+    },
+    {
+      "index": 61,
+      "label": "Bonus — agent 3 browser",
+      "narration_text": "…and agent three reproduces the bug in a real browser."
+    },
+    {
+      "index": 62,
+      "label": "Bonus — merged report",
+      "narration_text": "Three parallel investigations, merged into one answer: root cause, fix, and exactly who's affected."
+    },
+    {
+      "index": 63,
+      "label": "Bonus — tease next video",
+      "narration_text": "MCP gives Claude hands. Subagents give it teammates. And building full agent teams? That's the next video."
+    },
+    {
+      "index": 64,
+      "label": "Outro",
+      "narration_text": "That's the toolkit — your whole stack, wired into Claude Code. Start with one server today; GitHub takes two minutes. And see that question on screen? Drop a comment with the tool I should connect next — I read every one. Like, subscribe — and the agent-teams video is coming next."
+    }
+  ]
+}

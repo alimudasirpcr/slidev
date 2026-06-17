@@ -1,0 +1,258 @@
+{
+  "title": "Client-Server Architecture — Explained With a Post Office",
+  "subtitle": "Video 1 of System Design Explained series",
+  "note": "Frame-accurate narration. 48 frames total = 11 slides + 37 v-clicks. Post office analogy covers: client (sender), server (sorting facility), request (outgoing letter), response (return letter), IP address (mailing address), port (department number), DNS (address book), network (mail routes). Includes hook (terminal showing real HTTP request), agenda with 2 locked items, POE pause (who initiates?), myth-bust (servers don't push), cheat-sheet decoder ring, bonus (curl -v live), and outro CTA.",
+  "timing_guide": {
+    "total_frames": 48,
+    "per_slide": "S1:6 S2:5 S3:4 S4:3 S5:6 S6:4 S7:3 S8:3 S9:2 S10:10 S11:2",
+    "hook_frames": "0-5 (the ~45-second terminal demo + title reveal)",
+    "pause_points": "frame 23 (PAUSE POINT 1: who initiates the conversation?)",
+    "cheat_sheet_frame": 34,
+    "bonus_segment": "frames 36-45 (curl -v live demo)",
+    "comment_prompts": "frame 47 (outro question: what system seems to push data?)",
+    "myth_bust": "frames 28-30 (myth: servers push data)",
+    "estimated_duration_minutes": 10
+  },
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 base -- Hook: terminal demo",
+      "narration_text": "You type a URL. You press enter. A web page appears. That feels instant — but what actually happened? Your computer sent a letter to a sorting facility across the world, and that facility sent a letter back. That letter traveled through undersea cables, through routers, through data centers — and your computer never spoke to the website. It spoke to a sorting facility that answered back. That's client-server architecture, and by the end of this video, you'll understand every piece of it."
+    },
+    {
+      "index": 1,
+      "label": "S1 v1 -- terminal output",
+      "narration_text": "Here's the proof. A simple curl command. Your computer sends a GET request to example.com — that's the outgoing letter. The server sends back 200 OK with 1256 bytes of content — that's the return letter. And it took just 48 milliseconds."
+    },
+    {
+      "index": 2,
+      "label": "S1 v2 -- the question",
+      "narration_text": "Now watch what actually traveled."
+    },
+    {
+      "index": 3,
+      "label": "S1 v3 -- title reveal",
+      "narration_text": "Welcome to the System Design Explained series — episode one. Client-Server Architecture, explained with a post office."
+    },
+    {
+      "index": 4,
+      "label": "S1 v4 -- gradient title",
+      "narration_text": "Client-Server Architecture — Explained With a Post Office."
+    },
+    {
+      "index": 5,
+      "label": "S1 v5 -- subtitle",
+      "narration_text": "Every term gets explained the moment it appears. Stick around, because item four on the agenda is the one that surprises most people."
+    },
+    {
+      "index": 6,
+      "label": "S2 base -- Agenda: items 1-2",
+      "narration_text": "Here's the journey. First, the model: client, server, request, response — four concepts, one post office. Second, the network: IP address, port, DNS — how letters find their way."
+    },
+    {
+      "index": 7,
+      "label": "S2 v1 -- Agenda item 3: myth",
+      "narration_text": "Third, the myth: most people think servers push data to you."
+    },
+    {
+      "index": 8,
+      "label": "S2 v2 -- Agenda item 4: locked answer",
+      "narration_text": "Fourth — and this is locked — the real answer: servers sit idle until a letter arrives. We'll unlock that halfway through."
+    },
+    {
+      "index": 9,
+      "label": "S2 v3 -- Agenda items 5-6",
+      "narration_text": "Then the cheat sheet — your decoder ring that maps every post office object to its protocol term. And a live bonus where we watch a real request travel across the internet."
+    },
+    {
+      "index": 10,
+      "label": "S2 v4 -- Bottom line",
+      "narration_text": "One analogy, one post office — every concept maps to an object in that world. Let's start with the model."
+    },
+    {
+      "index": 11,
+      "label": "S3 base -- The post office model (flow)",
+      "narration_text": "Think of it like a post office. You — the sender — write a letter and drop it in the mailbox. That letter is the request. It travels to a sorting facility that processes it and sends a return letter back. That return letter is the response."
+    },
+    {
+      "index": 12,
+      "label": "S3 v1 -- Client = sender",
+      "narration_text": "The sender is the client. The client initiates the request. Your browser, your phone app, your curl command — those are all clients."
+    },
+    {
+      "index": 13,
+      "label": "S3 v2 -- Server = sorting facility",
+      "narration_text": "The sorting facility is the server. It sits there until a letter arrives. It doesn't push. It doesn't broadcast. It processes the request and sends a response back."
+    },
+    {
+      "index": 14,
+      "label": "S3 v3 -- Bottom line: client always writes first",
+      "narration_text": "Two critical things about this model. One: the client always writes first. Two: the server sits there doing absolutely nothing until a letter arrives. Let's make this concrete."
+    },
+    {
+      "index": 15,
+      "label": "S4 base -- What travels in the letter",
+      "narration_text": "What actually travels in these letters? On the left: the request letter. It has three things: the method — GET, POST, PUT, DELETE — which tells the sorting facility what to do. The path — slash index dot html — which tells it which shelf to look at. And the host — example.com — which tells it which facility to deliver to. On the right: the response letter. It has a status code — 200 means here's your letter, everything's fine. 404 means I couldn't find that shelf. 500 means my sorting machine caught fire. And a body — the actual content you asked for."
+    },
+    {
+      "index": 16,
+      "label": "S4 v1 -- Request must have method, path, host",
+      "narration_text": "Every request must have a method, a path, and a host. That's the contract."
+    },
+    {
+      "index": 17,
+      "label": "S4 v2 -- Response must have status code and body",
+      "narration_text": "And every response must have a status code and a body. That's the entire HTTP contract in two slides."
+    },
+    {
+      "index": 18,
+      "label": "S5 base -- Network: IP address = mailing address",
+      "narration_text": "So the letter is written. How does it find the sorting facility? Three more pieces. Five: the IP address — the mailing address. Every server on the internet has a unique number."
+    },
+    {
+      "index": 19,
+      "label": "S5 v1 -- IP address card",
+      "narration_text": "93.184.216.34 — that's the address the network needs. The name you type — example.com — is for humans. The number is for computers."
+    },
+    {
+      "index": 20,
+      "label": "S5 v2 -- Port = department number",
+      "narration_text": "Six: the port — the department number. A building can have many departments. Port 443 is the HTTPS department. Port 80 is the HTTP department. The address tells you which building. The port tells you which desk inside."
+    },
+    {
+      "index": 21,
+      "label": "S5 v3 -- Port card",
+      "narration_text": "93.184.216.34 port 443 — that's the full address. Building number plus department number."
+    },
+    {
+      "index": 22,
+      "label": "S5 v4 -- DNS = address book",
+      "narration_text": "Seven: DNS — the address book. You remember names, not numbers. DNS is the phone book that translates example.com into 93.184.216.34. Your computer does a DNS lookup before it even writes the letter."
+    },
+    {
+      "index": 23,
+      "label": "S5 v5 -- DNS card",
+      "narration_text": "You don't memorize 93.184.216.34. You remember example.com. DNS translates the name into the address — and that translation happens before the letter is even written."
+    },
+    {
+      "index": 24,
+      "label": "S6 base -- PAUSE: who initiates?",
+      "narration_text": "Time for your first prediction. When you open a website, who initiates the conversation? Think about it."
+    },
+    {
+      "index": 25,
+      "label": "S6 v1 -- Card reveals with wrong answer",
+      "narration_text": "The most common answer is: the server pushes the page to you. That's wrong."
+    },
+    {
+      "index": 26,
+      "label": "S6 v2 -- Correct answer appears",
+      "narration_text": "Your computer — the client — sends a request first. The client always initiates."
+    },
+    {
+      "index": 27,
+      "label": "S6 v3 -- Explanation: server never starts",
+      "narration_text": "The server sits idle until your letter arrives. It never starts the conversation. This is the single most important thing to understand about client-server."
+    },
+    {
+      "index": 28,
+      "label": "S7 base -- Myth-bust: servers don't push",
+      "narration_text": "This is the myth I hear most often. The website sends me the page. My phone gets pushed notifications. The server streams video to my computer. None of these are push."
+    },
+    {
+      "index": 29,
+      "label": "S7 v1 -- Reality: client always initiates",
+      "narration_text": "The server never initiates. Every byte you receive was requested by your client first. Even push notifications work this way: your phone opens a long-lived connection and keeps asking anything for me? The server says yes, here's a notification — as a response."
+    },
+    {
+      "index": 30,
+      "label": "S7 v2 -- Push notification card",
+      "narration_text": "Your phone opened the connection. Your phone asked the question. The server answered. It's still client-server. The client initiated. Always."
+    },
+    {
+      "index": 31,
+      "label": "S8 base -- Full post office flow",
+      "narration_text": "Here's the full journey, end to end. You write a letter. DNS looks up the address. The request letter carries the address and the port number. The server processes it and sends a response letter back."
+    },
+    {
+      "index": 32,
+      "label": "S8 v1 -- Badge number summary",
+      "narration_text": "Every number in your badge list maps to an object in the post office. Client is the sender. IP address is the mailing address. Port is the department. DNS is the address book. Server is the sorting facility. Response is the return letter. Request is the outgoing letter. And the network is the mail routes between offices."
+    },
+    {
+      "index": 33,
+      "label": "S8 v2 -- That's the cheat sheet",
+      "narration_text": "That's the cheat sheet. Let's see it laid out properly."
+    },
+    {
+      "index": 34,
+      "label": "S9 base -- Cheat sheet: 8 terms",
+      "narration_text": "Client maps to letter sender — initiates the request. Server maps to sorting facility — processes and responds. Request maps to outgoing letter — carries the question. Response maps to return letter — carries the answer. IP address maps to mailing address — unique location. Port maps to department number — which desk at the address. DNS maps to address book — name to address lookup. Network maps to mail routes — roads between offices."
+    },
+    {
+      "index": 35,
+      "label": "S9 v1 -- Screenshot line",
+      "narration_text": "Pause and screenshot this — your decoder ring for client-server architecture. Eight terms, one analogy, every concept accounted for."
+    },
+    {
+      "index": 36,
+      "label": "S10 base -- Bonus: curl -v header",
+      "narration_text": "Now let's watch a real request travel across the internet. We type curl -v https example.com."
+    },
+    {
+      "index": 37,
+      "label": "S10 v1 -- DNS resolved",
+      "narration_text": "First: DNS resolves the name to an IP address. The address book just told us the mailing address: 93.184.216.34."
+    },
+    {
+      "index": 38,
+      "label": "S10 v2 -- Connected to port",
+      "narration_text": "Second: we connect to that IP address on port 443. The letter is headed to the HTTPS department."
+    },
+    {
+      "index": 39,
+      "label": "S10 v3 -- GET request",
+      "narration_text": "Third: we send the request — GET slash HTTP/2."
+    },
+    {
+      "index": 40,
+      "label": "S10 v4 -- Host header",
+      "narration_text": "Host: example.com. That's the outgoing letter, fully addressed."
+    },
+    {
+      "index": 41,
+      "label": "S10 v5 -- 200 response",
+      "narration_text": "Fourth: the server responds — 200 OK."
+    },
+    {
+      "index": 42,
+      "label": "S10 v6 -- Content-Type",
+      "narration_text": "Content-Type: text/html."
+    },
+    {
+      "index": 43,
+      "label": "S10 v7 -- Content-Length",
+      "narration_text": "Content-Length: 1256 bytes. That's the return letter, with the page inside."
+    },
+    {
+      "index": 44,
+      "label": "S10 v8 -- Success line",
+      "narration_text": "Letter sent, response received — the client initiated, the server answered. Every step matches the post office model."
+    },
+    {
+      "index": 45,
+      "label": "S10 v9 -- Bottom line",
+      "narration_text": "DNS lookup, connection, request letter, response letter. The client always writes first."
+    },
+    {
+      "index": 46,
+      "label": "S11 base -- Outro: recap flow",
+      "narration_text": "Sender, address book, letters, sorting facility — the post office model covers everything about client-server architecture. The server never starts the conversation. The client does."
+    },
+    {
+      "index": 47,
+      "label": "S11 v1 -- Comment CTA + next video tease",
+      "narration_text": "That's the single most important thing to take away from this episode. Drop a comment: what's one system where the server DOES seem to push data? Think about it — and I'll explain why that's still client-server in the next video. Next up: Latency vs Throughput — Explained With a Highway. Those post office letters had a travel time, and that's where things get interesting. See you there."
+    }
+  ]
+}

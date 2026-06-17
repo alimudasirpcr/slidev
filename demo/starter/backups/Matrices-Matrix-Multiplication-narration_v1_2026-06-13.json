@@ -1,0 +1,519 @@
+{
+  "title": "Matrices & Matrix Multiplication: The Bottleneck of Inference",
+  "subtitle": "V2 of Math Powers LLMs series",
+  "note": "Frame-accurate narration. 101 frames total = 19 slides + 82 v-clicks. Index is 0-based and matches the exported reveal order. Behavior-first hook (7B vs 70B latency). Computational examples throughout: matrix x vector and matrix x matrix worked with real numbers (S7, S8), a real dot product to feel the cost (S9), the sigma formula introduced only after the hand-worked picture (S10), real matrix dimensions inside a Transformer (S12), a dedicated memory-bandwidth myth-bust (S16), and a fully computational Hello trace-along (S18).",
+  "timing_guide": {
+    "total_frames": 101,
+    "per_slide": "S1:4 S2:2 S3:4 S4:3 S5:4 S6:3 S7:5 S8:6 S9:5 S10:3 S11:4 S12:5 S13:4 S14:5 S15:2 S16:4 S17:5 S18:8 S19:6",
+    "hook_frames": "0-16 (the ~60-second behavior-first hook spans slides 1-4)",
+    "pause_points": "rhetorical myth-bust setups at frame 73 (a 70B model should be quick... right?) and frame 74 (MYTH banner)",
+    "estimated_duration_minutes": 17
+  },
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 base — Hook: 7B vs 70B latency",
+      "narration_text": "Ask a 7-billion-parameter model a question, and the answer streams back almost instantly. Ask a 70-billion model the same thing — and you wait."
+    },
+    {
+      "index": 1,
+      "label": "S1 v1 — 10x params, 10x wait",
+      "narration_text": "Ten times the parameters, and roughly ten times the wait."
+    },
+    {
+      "index": 2,
+      "label": "S1 v2 — not because logic is harder",
+      "narration_text": "And here's the thing — it's not because the bigger model's logic is somehow harder."
+    },
+    {
+      "index": 3,
+      "label": "S1 v3 — thousands of matmuls per token",
+      "narration_text": "Every single token it writes costs thousands of massive matrix multiplications."
+    },
+    {
+      "index": 4,
+      "label": "S1 v4 — promise: size = slowness",
+      "narration_text": "Today we look at that one operation — the math behind why size equals slowness."
+    },
+    {
+      "index": 5,
+      "label": "S2 base — inside an LLM: no loops/ifs",
+      "narration_text": "Peek inside a running language model and you find something strange. There are no loops. No if-statements. No branching logic of the kind you'd write in code."
+    },
+    {
+      "index": 6,
+      "label": "S2 v1 — just matrices hitting matrices",
+      "narration_text": "It's just matrices hitting matrices, billions of times over."
+    },
+    {
+      "index": 7,
+      "label": "S2 v2 — one operation: matrix multiplication",
+      "narration_text": "The entire output — every word it picks — is shaped by one operation: matrix multiplication."
+    },
+    {
+      "index": 8,
+      "label": "S3 base — 3x3 times 3x2 in miniature",
+      "narration_text": "Here's the whole idea in miniature. A three-by-three matrix, A, times a three-by-two matrix, B."
+    },
+    {
+      "index": 9,
+      "label": "S3 v1 — row x column to the gold cell",
+      "narration_text": "To get the first cell of the answer, you take one row from the left, one column from the right, multiply the pairs, and sum them — that gold cell."
+    },
+    {
+      "index": 10,
+      "label": "S3 v2 — a single multiply-and-add",
+      "narration_text": "That's it — one row, one column, one result cell. A single multiply-and-add."
+    },
+    {
+      "index": 11,
+      "label": "S3 v3 — scale to 10,000x10,000",
+      "narration_text": "Now scale that up. In a real model these grids are ten thousand by ten thousand."
+    },
+    {
+      "index": 12,
+      "label": "S3 v4 — x1000s per token",
+      "narration_text": "And you do thousands of these multiplications for every single token. That's where the time goes."
+    },
+    {
+      "index": 13,
+      "label": "S4 base — agenda 1: what a matrix is",
+      "narration_text": "In the next fifteen minutes, three things. First: what a matrix actually is — and why, inside a neural net, it's really a transformation."
+    },
+    {
+      "index": 14,
+      "label": "S4 v1 — agenda 2: why size = slowness",
+      "narration_text": "Second: why size equals slowness — why more parameters literally means more multiplications."
+    },
+    {
+      "index": 15,
+      "label": "S4 v2 — agenda 3: the trace-along",
+      "narration_text": "Third: we trace a single token, 'Hello', through a real weight matrix, step by step."
+    },
+    {
+      "index": 16,
+      "label": "S4 v3 — promise: why your GPU screams",
+      "narration_text": "By the end, you'll know exactly why your GPU is screaming when you run inference."
+    },
+    {
+      "index": 17,
+      "label": "S5 base — a grid of numbers",
+      "narration_text": "So, what is a matrix? At its simplest, just a grid of numbers in rows and columns. That's the whole definition — nothing scary."
+    },
+    {
+      "index": 18,
+      "label": "S5 v1 — rows by columns (2x3)",
+      "narration_text": "We describe its shape as rows by columns — this one is two rows, three columns: a two-by-three."
+    },
+    {
+      "index": 19,
+      "label": "S5 v2 — its a transformation",
+      "narration_text": "But inside a neural network, a matrix isn't just storage. It's a transformation."
+    },
+    {
+      "index": 20,
+      "label": "S5 v3 — vector in, vector out",
+      "narration_text": "You feed a vector in, and it hands you back a new, reshaped vector — rotated, stretched, projected into a new space."
+    },
+    {
+      "index": 21,
+      "label": "S5 v4 — grid = weights = knowledge",
+      "narration_text": "And those numbers filling the grid are the weights — the exact values the model learned during training. The matrix IS the knowledge."
+    },
+    {
+      "index": 22,
+      "label": "S6 base — input vector into W",
+      "narration_text": "Let's make 'transformation' concrete. Here's an input vector — say, the embedding for a word — about to go into a weight matrix W."
+    },
+    {
+      "index": 23,
+      "label": "S6 v1 — a new vector out",
+      "narration_text": "Out comes a new vector. Same idea as a function — input in, output out — but it acts on a whole list of numbers at once."
+    },
+    {
+      "index": 24,
+      "label": "S6 v2 — rotate, stretch, project",
+      "narration_text": "Geometrically, W can rotate it, stretch it, and project it into a space that's more useful for whatever comes next."
+    },
+    {
+      "index": 25,
+      "label": "S6 v3 — no rules, just numbers",
+      "narration_text": "And notice — there are no hand-written rules anywhere. It's purely numbers multiplied by numbers. That's all a layer does."
+    },
+    {
+      "index": 26,
+      "label": "S7 base — W times x setup",
+      "narration_text": "Now the operation an LLM runs constantly: a matrix times a vector. Weight matrix W, times an input vector x."
+    },
+    {
+      "index": 27,
+      "label": "S7 v1 — one row at a time",
+      "narration_text": "We go one row of W at a time."
+    },
+    {
+      "index": 28,
+      "label": "S7 v2 — row1 . x = 8 (a dot product)",
+      "narration_text": "Row one — 1, 0, 2 — paired with x — 2, 1, 3 — multiply matching entries and add: that's a dot product, straight from the vectors video. It gives the first output number, 8."
+    },
+    {
+      "index": 29,
+      "label": "S7 v3 — row2 . x = 4",
+      "narration_text": "Row two with x — another dot product — gives 4."
+    },
+    {
+      "index": 30,
+      "label": "S7 v4 — row3 . x = 9",
+      "narration_text": "Row three with x gives 9. The output vector fills in, one entry per row."
+    },
+    {
+      "index": 31,
+      "label": "S7 v5 — a stack of dot products",
+      "narration_text": "So matrix-times-vector is just a stack of dot products — one per row. Hold that thought; it's why this gets expensive."
+    },
+    {
+      "index": 32,
+      "label": "S8 base — A times B setup",
+      "narration_text": "Scale once more: matrix times matrix. Matrix A, two by three, times matrix B, three by two."
+    },
+    {
+      "index": 33,
+      "label": "S8 v1 — each column of B is a vector",
+      "narration_text": "Why multiply two matrices? Because you rarely transform just one vector — you transform a whole batch at once. Each column of B is its own vector."
+    },
+    {
+      "index": 34,
+      "label": "S8 v2 — C[0,0] = 2",
+      "narration_text": "Top-left cell: row one of A — 1, 2, 0 — dotted with column one of B — 2, 0, 1 — equals 2."
+    },
+    {
+      "index": 35,
+      "label": "S8 v3 — C[0,1] = 3",
+      "narration_text": "Row one with column two of B gives the top-right cell: 3."
+    },
+    {
+      "index": 36,
+      "label": "S8 v4 — C[1,0] = 3",
+      "narration_text": "Row two with column one gives the bottom-left: 3."
+    },
+    {
+      "index": 37,
+      "label": "S8 v5 — C[1,1] = 1",
+      "narration_text": "Row two with column two, the bottom-right: 1."
+    },
+    {
+      "index": 38,
+      "label": "S8 v6 — every cell is a dot product",
+      "narration_text": "Every cell of the answer is one dot product — a row from the left, a column from the right. Same move, repeated across the grid."
+    },
+    {
+      "index": 39,
+      "label": "S9 base — real dot-product setup",
+      "narration_text": "Let's actually feel the cost. Each cell of the answer is one row dotted with one column — here's a real one."
+    },
+    {
+      "index": 40,
+      "label": "S9 v1 — [2,1,0,3].[1,0,2,1] = 5",
+      "narration_text": "Row 2, 1, 0, 3 dotted with column 1, 0, 2, 1: two times one is two; one times zero is zero; zero times two is zero; three times one is three. Add them — five. That's one cell."
+    },
+    {
+      "index": 41,
+      "label": "S9 v2 — a second dot product = 3",
+      "narration_text": "Do another: one, two, one, zero against the same column — one plus zero plus two plus zero — that's three. Two cells down."
+    },
+    {
+      "index": 42,
+      "label": "S9 v3 — the 4x4 grid fills",
+      "narration_text": "Keep going and the whole four-by-four lights up — sixteen cells."
+    },
+    {
+      "index": 43,
+      "label": "S9 v4 — 16 cells = 16 dot products",
+      "narration_text": "Sixteen cells means sixteen separate dot products, each its own chain of multiply-and-adds."
+    },
+    {
+      "index": 44,
+      "label": "S9 v5 — scale: 100M per token",
+      "narration_text": "Now scale it: a real ten-thousand by ten-thousand matrix is a hundred million of these dot products — for every single token."
+    },
+    {
+      "index": 45,
+      "label": "S10 base — numeric row . col = 11",
+      "narration_text": "Now the formula — and you've earned it, because you've already been doing it by hand. Row one, two dotted with column three, four: one times three plus two times four — eleven."
+    },
+    {
+      "index": 46,
+      "label": "S10 v1 — the sigma shorthand",
+      "narration_text": "Textbooks write that exact operation as a piece of shorthand: C-i-j equals the sum over k of A-i-k times B-k-j. And here's the secret to never fearing it — every symbol maps to the picture you just drew."
+    },
+    {
+      "index": 47,
+      "label": "S10 v2 — symbol-to-picture mapping",
+      "narration_text": "C-i-j is the cell you're filling. The big sigma just means 'add up the pairs' — that IS the dot product. A-i-k is row i. B-k-j is column j. That's the whole thing."
+    },
+    {
+      "index": 48,
+      "label": "S10 v3 — forget subscripts, keep the picture",
+      "narration_text": "Same move you already know. So forget the subscripts; keep the picture — a row, dotted with a column."
+    },
+    {
+      "index": 49,
+      "label": "S11 base — shape rule: inner must match",
+      "narration_text": "Two practical rules before we step inside a model. First, the shape rule: you can only multiply A by B if A's columns match B's rows — the inner numbers must be equal."
+    },
+    {
+      "index": 50,
+      "label": "S11 v1 — answer shape = outer dims",
+      "narration_text": "When they match, the answer's shape is the outer numbers: a two-by-three times a three-by-two gives a two-by-two."
+    },
+    {
+      "index": 51,
+      "label": "S11 v2 — mismatch = undefined",
+      "narration_text": "If the inner numbers don't match — two-by-three times two-by-two — the multiplication is simply undefined. Shapes are everything."
+    },
+    {
+      "index": 52,
+      "label": "S11 v3 — cost = rows x cols x inner",
+      "narration_text": "Second, the cost. The number of multiply-adds is roughly rows times columns times that shared inner dimension — three numbers multiplied together."
+    },
+    {
+      "index": 53,
+      "label": "S11 v4 — double dims -> 8x work",
+      "narration_text": "Which means doubling every dimension doesn't double the work — it roughly eight-folds it. Size punishes you fast."
+    },
+    {
+      "index": 54,
+      "label": "S12 base — embedding 32k x 4096",
+      "narration_text": "So where do these live, and how big are they? It starts with the embedding matrix — for a 7-billion model, roughly thirty-two thousand by four thousand ninety-six. Vocabulary size, by model width."
+    },
+    {
+      "index": 55,
+      "label": "S12 v1 — W_Q/K/V 4096 x 4096",
+      "narration_text": "Attention needs three weight matrices per layer — W-Q, W-K, W-V — each four thousand ninety-six squared. That's about sixteen million numbers apiece, per layer."
+    },
+    {
+      "index": 56,
+      "label": "S12 v2 — W_O output projection",
+      "narration_text": "Then the output projection, W-O — same four-thousand-square."
+    },
+    {
+      "index": 57,
+      "label": "S12 v3 — FF W1/W2, the biggest",
+      "narration_text": "The feed-forward network is the heavyweight: W-one is four thousand ninety-six by eleven thousand, and W-two is its mirror. These are the biggest matrices in the model, and they dominate the compute."
+    },
+    {
+      "index": 58,
+      "label": "S12 v4 — unembedding -> vocab scores",
+      "narration_text": "And an unembedding matrix at the end — width by vocabulary — turns the final vector into a score for every possible token."
+    },
+    {
+      "index": 59,
+      "label": "S12 v5 — stack ~32-80x; dims = params",
+      "narration_text": "Stack that whole block around thirty-two times for a 7B model, eighty-plus for a 70B. Those dimensions, multiplied out across every layer, ARE the parameter count."
+    },
+    {
+      "index": 60,
+      "label": "S13 base — token flows down the stack",
+      "narration_text": "Picture the model as a tall stack of these blocks, and a token flowing straight down through all of them."
+    },
+    {
+      "index": 61,
+      "label": "S13 v1 — width = matrix size",
+      "narration_text": "The width of the model is how big each matrix is — the dimension of the vectors."
+    },
+    {
+      "index": 62,
+      "label": "S13 v2 — depth = layers (80+)",
+      "narration_text": "The depth is how many layers you stack — often eighty or more."
+    },
+    {
+      "index": 63,
+      "label": "S13 v3 — total = depth x per-layer",
+      "narration_text": "Total work per token is depth times the matmuls in each layer. Both knobs multiply the cost."
+    },
+    {
+      "index": 64,
+      "label": "S13 v4 — no early exit, every token",
+      "narration_text": "And none of it is skippable. No early exit, no shortcut — every token runs the entire stack, every single time."
+    },
+    {
+      "index": 65,
+      "label": "S14 base — 7B = 7 billion numbers",
+      "narration_text": "Now we can answer the opening mystery. That '7B' label means seven billion numbers, filling all those weight matrices."
+    },
+    {
+      "index": 66,
+      "label": "S14 v1 — 70B = 10x the entries",
+      "narration_text": "'70B' means seventy billion. Ten times as many entries in the grids."
+    },
+    {
+      "index": 67,
+      "label": "S14 v2 — every entry touched per token",
+      "narration_text": "And every entry is touched by the multiply-adds on every token. More entries, more arithmetic — there's no way around it."
+    },
+    {
+      "index": 68,
+      "label": "S14 v3 — ~14 vs ~140 GFLOP/token",
+      "narration_text": "Roughly, each token costs about two floating-point operations per parameter — so 7 billion params is around fourteen gigaflops a token, and 70 billion is about a hundred forty."
+    },
+    {
+      "index": 69,
+      "label": "S14 v4 — 10x ops -> 10x latency",
+      "narration_text": "Ten times the operations, ten times the latency. That's the whole reason the bigger model is slower — not smarter struggling, just more multiplication."
+    },
+    {
+      "index": 70,
+      "label": "S14 v5 — 1.2s vs 12s payoff",
+      "narration_text": "One-point-two seconds versus twelve. The size, made of matrices, is the wait."
+    },
+    {
+      "index": 71,
+      "label": "S15 base — CPU vs GPU",
+      "narration_text": "This is why language models run on GPUs, not regular CPUs. A CPU does a handful of multiplications at a time; a model needs billions per token."
+    },
+    {
+      "index": 72,
+      "label": "S15 v1 — GPU = parallel multiply-adds",
+      "narration_text": "A GPU is built for precisely this — thousands of multiply-and-adds in parallel, across enormous grids."
+    },
+    {
+      "index": 73,
+      "label": "S15 v2 — so math is fast... right?",
+      "narration_text": "So the raw math is fast. Which means a 70-billion model should still feel quick… right?"
+    },
+    {
+      "index": 74,
+      "label": "S16 base — MYTH: fast GPU = quick model",
+      "narration_text": "Here's a myth worth busting: 'GPUs are fast, so a big model should still be quick.'"
+    },
+    {
+      "index": 75,
+      "label": "S16 v1 — bottleneck is the memory highway",
+      "narration_text": "Wrong. The bottleneck usually isn't the math at all — it's the memory highway."
+    },
+    {
+      "index": 76,
+      "label": "S16 v2 — Ferrari / gas-station analogy",
+      "narration_text": "Think of the GPU as a Ferrari, and the weights as fuel at a gas station across town. Every single token, the car has to drive over and haul all the weights back before it can compute."
+    },
+    {
+      "index": 77,
+      "label": "S16 v3 — 140GB vs 80GB",
+      "narration_text": "Real numbers: a 70-billion model in half-precision is about a hundred forty gigabytes of weights. A top-end A100 holds eighty."
+    },
+    {
+      "index": 78,
+      "label": "S16 v4 — doesnt fit -> memory-bound",
+      "narration_text": "A hundred forty is bigger than eighty — the model doesn't even fit on one chip. And every token has to stream all of it through. That's why inference is 'memory-bound': the Ferrari sits idling at the pump, waiting for fuel. The math was never the problem."
+    },
+    {
+      "index": 79,
+      "label": "S17 base — the power-law curve",
+      "narration_text": "A quick aside on why we even build the slow giants. Plot model size against error on a log-log scale, and the points fall on a remarkably straight line."
+    },
+    {
+      "index": 80,
+      "label": "S17 v1 — more params -> lower loss",
+      "narration_text": "It's a power law — as parameters go up, loss predictably comes down."
+    },
+    {
+      "index": 81,
+      "label": "S17 v2 — buys genuinely better answers",
+      "narration_text": "Those extra billions of matrix entries genuinely buy better answers."
+    },
+    {
+      "index": 82,
+      "label": "S17 v3 — MYTH: bigger always worth it (diminishing returns)",
+      "narration_text": "But here's a second myth to retire: 'bigger is always worth it.' The curve bends — each doubling of size buys less and less improvement per dollar. Returns diminish."
+    },
+    {
+      "index": 83,
+      "label": "S17 v4 — quality up, speed down, cost up",
+      "narration_text": "So it's a three-way tradeoff: bigger means higher quality, but slower and more expensive. You can't max all three."
+    },
+    {
+      "index": 84,
+      "label": "S17 v5 — a point chosen on the curve",
+      "narration_text": "Every model you use — and every serving decision behind it — is a point chosen on that curve."
+    },
+    {
+      "index": 85,
+      "label": "S18 base — Hello: watch the real math",
+      "narration_text": "Now the real thing — let's trace 'Hello' through a weight matrix with actual numbers. One token."
+    },
+    {
+      "index": 86,
+      "label": "S18 v1 — embedding x = [.7,.1,.9]",
+      "narration_text": "Step one, the embedding lookup from the vectors video: 'Hello' becomes a vector — point-seven, point-one, point-nine."
+    },
+    {
+      "index": 87,
+      "label": "S18 v2 — weight matrix W appears",
+      "narration_text": "Step two: it meets a weight matrix W — a real three-by-three, with learned values like point-five, minus point-two, and so on."
+    },
+    {
+      "index": 88,
+      "label": "S18 v3 — row1 . x = .42",
+      "narration_text": "Row one dotted with the vector: point-five times point-seven is point-three-five; minus point-two times point-one is minus point-oh-two; point-one times point-nine is point-oh-nine. Add them — point-four-two. That's the first output number."
+    },
+    {
+      "index": 89,
+      "label": "S18 v4 — row2 . x = -.07",
+      "narration_text": "Row two: point-two-one plus point-oh-eight minus point-three-six — that comes to minus point-oh-seven."
+    },
+    {
+      "index": 90,
+      "label": "S18 v5 — row3 . x = .17",
+      "narration_text": "Row three: minus point-oh-seven plus point-oh-six plus point-one-eight — point-one-seven."
+    },
+    {
+      "index": 91,
+      "label": "S18 v6 — y = [.42,-.07,.17]",
+      "narration_text": "Stack those three results and 'Hello' is now a brand-new vector: point-four-two, minus point-oh-seven, point-one-seven. Transformed."
+    },
+    {
+      "index": 92,
+      "label": "S18 v7 — one matrix, block ~6, ~80 layers",
+      "narration_text": "And that was just one matrix. A single transformer block uses around six of them, and the model stacks roughly eighty layers."
+    },
+    {
+      "index": 93,
+      "label": "S18 v8 — ~480 matmuls for one token",
+      "narration_text": "So that's on the order of four hundred eighty matrix multiplications — for this one token. The 'thousands per token' from the opening, now fully visible, every multiply accounted for."
+    },
+    {
+      "index": 94,
+      "label": "S19 base — recap 1: matmul is THE op",
+      "narration_text": "Let's lock it in. One: matrix multiplication is the operation inside an LLM — not loops, not logic, just rows dotted with columns."
+    },
+    {
+      "index": 95,
+      "label": "S19 v1 — recap 2: size = compute = latency",
+      "narration_text": "Two: a model's size is the number of entries in its matrices, and that directly sets the compute and the latency per token."
+    },
+    {
+      "index": 96,
+      "label": "S19 v2 — recap 3: memory is the bottleneck",
+      "narration_text": "Three: at inference, moving those weights through memory is often the real bottleneck — the GPU waits on data."
+    },
+    {
+      "index": 97,
+      "label": "S19 v3 — V1 meaning, V2 transformation",
+      "narration_text": "In the vectors video, distance in space was meaning. In this one, transformation is a matrix — and those vectors are exactly what these matrices act on."
+    },
+    {
+      "index": 98,
+      "label": "S19 v4 — you learned matrices",
+      "narration_text": "You just learned matrices and matrix multiplication — the engine, and the bottleneck, of inference."
+    },
+    {
+      "index": 99,
+      "label": "S19 v5 — trailer: V3 softmax & temperature",
+      "narration_text": "Next up: Softmax and Temperature — how the model turns that final pile of numbers into an actual word, and what the temperature slider really does."
+    },
+    {
+      "index": 100,
+      "label": "S19 v6 — video 2 of 7, watch in order",
+      "narration_text": "This is the second video in the series, and each one builds on the last. Follow along, and I'll see you in the next one — softmax and temperature."
+    }
+  ]
+}

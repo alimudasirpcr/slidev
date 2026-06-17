@@ -1,0 +1,461 @@
+{
+  "title": "Registries & Docker Hub — Explained With a Central Warehouse",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 91 frames total = 21 slides + 70 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: 'docker run nginx' → server appears terminal",
+      "narration_text": "You type docker run nginx, and two seconds later a full, production-grade web server is running on your machine. You didn't write a Dockerfile. You didn't build anything."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'you ordered it from a warehouse' title (crane lift)",
+      "narration_text": "So where did it come from? You ordered it — from a warehouse holding millions of pre-packed molds, shared by the entire planet. That warehouse is called a registry."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "That's registries and Docker Hub, explained with a central warehouse."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 8 label appears",
+      "narration_text": "Welcome to Docker Explained — Video 8."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: ':latest' teaser",
+      "narration_text": "And stay for stop four — the single word that silently breaks production builds: latest."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1 & 2 (base)",
+      "narration_text": "Six stops at the warehouse. One: what a registry actually is. Two: Docker Hub, the big public warehouse everyone shares."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 the crate label",
+      "narration_text": "Three: the crate label — how to read an image's full name."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 :latest trap (locked)",
+      "narration_text": "Stop four is locked: the latest trap."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 trust (locked)",
+      "narration_text": "Stop five is locked too: trust — who actually packed this crate?"
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 bonus",
+      "narration_text": "And stop six, a live demo where we pull, tag, and push a crate ourselves."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy subtitle",
+      "narration_text": "One analogy throughout: a giant shared warehouse of molds, each crate labelled."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: locked note (4 & 5)",
+      "narration_text": "Stops four and five are locked because they're the two ways beginners get burned."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Recap: push & pull move molds (base)",
+      "narration_text": "Last video we met push and pull — the commands that move molds to and from a warehouse."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Recap: what IS the warehouse, and how was nginx in it? (question)",
+      "narration_text": "But we left two questions hanging. What exactly is that warehouse? And how did an image like nginx end up sitting in it, ready for anyone to pull, when none of us built it?"
+    },
+    {
+      "index": 14,
+      "label": "S4 — Stop 1: 'First, the warehouse' (base)",
+      "narration_text": "Stop one: the warehouse."
+    },
+    {
+      "index": 15,
+      "label": "S4 — warehouse actor appears",
+      "narration_text": "Picture a giant warehouse whose only job is to hold molds for everyone."
+    },
+    {
+      "index": 16,
+      "label": "S4 — card 'the real word: a registry'",
+      "narration_text": "The real word is a registry — a server whose entire job is to store and serve images. It doesn't run anything; it's a shelf."
+    },
+    {
+      "index": 17,
+      "label": "S4 — card 'callback: push & pull'",
+      "narration_text": "You push a mold up to it, and anyone with access can pull a copy down. That's the push and pull from last video, now with a place to point at. Registry just means warehouse for molds."
+    },
+    {
+      "index": 18,
+      "label": "S5 — Stop 2: Docker Hub the default warehouse (base)",
+      "narration_text": "Stop two: Docker Hub — the big public registry, the default warehouse, holding millions of molds shared by the whole planet: databases, web servers, language runtimes, you name it."
+    },
+    {
+      "index": 19,
+      "label": "S5 — card 'why nginx just worked'",
+      "narration_text": "And this answers last video's cliffhanger. When you typed docker run nginx, Docker quietly pulled that image from Docker Hub."
+    },
+    {
+      "index": 20,
+      "label": "S5 — card 'it's the default'",
+      "narration_text": "You didn't specify a warehouse, so Docker assumed the default — Docker Hub."
+    },
+    {
+      "index": 21,
+      "label": "S5 — chip 'ready in seconds'",
+      "narration_text": "That's the whole reason an image you never built was up and running in seconds. Someone packed that crate, shipped it to the warehouse, and you just ordered it down."
+    },
+    {
+      "index": 22,
+      "label": "S6 — round trip: 'push up, pull down' (base)",
+      "narration_text": "Here's the round trip in one picture."
+    },
+    {
+      "index": 23,
+      "label": "S6 — your machine actor",
+      "narration_text": "You build a mold on your machine."
+    },
+    {
+      "index": 24,
+      "label": "S6 — push/pull arrow",
+      "narration_text": "And push it up to the registry, Docker Hub."
+    },
+    {
+      "index": 25,
+      "label": "S6 — registry actor",
+      "narration_text": "Now it's sitting on a shared shelf."
+    },
+    {
+      "index": 26,
+      "label": "S6 — pull arrow",
+      "narration_text": "Any server, anywhere, can pull that exact mold down..."
+    },
+    {
+      "index": 27,
+      "label": "S6 — any server actor",
+      "narration_text": "...and run it. That's how your laptop build reaches production: not by copying files around, but by going up to the warehouse and back down somewhere else. One shelf in the middle, and the whole world can reach it."
+    },
+    {
+      "index": 28,
+      "label": "S7 — Stop 3: 'read an image's full name' (base)",
+      "narration_text": "Stop three: that little word you usually skip past is actually a four-part address. Take docker.io slash library slash nginx colon 1.27."
+    },
+    {
+      "index": 29,
+      "label": "S7 — name piece: docker.io/",
+      "narration_text": "The first part, docker.io..."
+    },
+    {
+      "index": 30,
+      "label": "S7 — name piece: library/",
+      "narration_text": "...then library..."
+    },
+    {
+      "index": 31,
+      "label": "S7 — name piece: nginx",
+      "narration_text": "...then nginx..."
+    },
+    {
+      "index": 32,
+      "label": "S7 — name piece: :1.27",
+      "narration_text": "...and finally colon 1.27."
+    },
+    {
+      "index": 33,
+      "label": "S7 — label: registry (which warehouse)",
+      "narration_text": "docker.io is the registry — which warehouse."
+    },
+    {
+      "index": 34,
+      "label": "S7 — label: namespace (whose shelf)",
+      "narration_text": "library is the namespace — whose shelf; library is Docker's own official namespace."
+    },
+    {
+      "index": 35,
+      "label": "S7 — label: repository (which shelf)",
+      "narration_text": "nginx is the repository — which shelf."
+    },
+    {
+      "index": 36,
+      "label": "S7 — label: tag (which crate)",
+      "narration_text": "And 1.27 is the tag — which exact crate on that shelf. When you just type nginx, Docker fills in the rest with defaults — and those defaults are where things get interesting."
+    },
+    {
+      "index": 37,
+      "label": "S8 — Stop 3: 'the name picks the shelf' (base)",
+      "narration_text": "Let's zoom in on the name itself, because it tells you something important."
+    },
+    {
+      "index": 38,
+      "label": "S8 — card 'a bare name'",
+      "narration_text": "A bare name, like nginx with no slash, points at an official shelf — Docker's own library namespace, the verified stuff."
+    },
+    {
+      "index": 39,
+      "label": "S8 — card 'a name with a slash'",
+      "narration_text": "But a name with a slash, like yourname slash app, points at someone's personal shelf — a specific user or organization's account."
+    },
+    {
+      "index": 40,
+      "label": "S8 — chip 'the slash tells you whose'",
+      "narration_text": "So the slash is a quick tell: no slash means official, a slash means it's a user's crate. Keep that in mind — it matters a lot when we get to trust."
+    },
+    {
+      "index": 41,
+      "label": "S9 — Stop 3: 'the tag picks the crate' (base)",
+      "narration_text": "Now the tag — the part after the colon."
+    },
+    {
+      "index": 42,
+      "label": "S9 — crate :1.27 appears",
+      "narration_text": "One shelf, nginx, can hold a crate labelled 1.27..."
+    },
+    {
+      "index": 43,
+      "label": "S9 — crate :1.25 appears",
+      "narration_text": "...another labelled 1.25..."
+    },
+    {
+      "index": 44,
+      "label": "S9 — crate :alpine appears",
+      "narration_text": "...another labelled alpine, and dozens more."
+    },
+    {
+      "index": 45,
+      "label": "S9 — chip 'same shelf, different labels'",
+      "narration_text": "Same shelf, different versions. The tag is simply how you say which exact crate you want."
+    },
+    {
+      "index": 46,
+      "label": "S9 — chip 'the tag grabs the exact crate'",
+      "narration_text": "docker pull nginx colon 1.27 grabs that specific crate; nginx colon alpine grabs the slim one. Without a tag, you're not pointing at any particular crate — and that's where people get burned."
+    },
+    {
+      "index": 47,
+      "label": "S10 — POE #1: pause cue (base)",
+      "narration_text": "Quick prediction. You type docker pull nginx — just the shelf name, no colon, no version label."
+    },
+    {
+      "index": 48,
+      "label": "S10 — POE #1: question 'no tag — which crate?'",
+      "narration_text": "Which crate comes down off that shelf? The newest one? A random one? Picture your answer, because the real behavior trips up almost everyone."
+    },
+    {
+      "index": 49,
+      "label": "S11 — Stop 4 (locked): 'no tag? you get :latest' + default-label card (base)",
+      "narration_text": "Stop four, the first locked one. When you pull nginx with no tag, Docker doesn't pick the newest version. It silently fills in a default tag called latest — so docker pull nginx is really docker pull nginx colon latest."
+    },
+    {
+      "index": 50,
+      "label": "S11 — card 'here's the trap'",
+      "narration_text": "And here is the trap, the thing the word actively lies about: latest does not mean newest. It's just a label — a piece of text someone chose to stick on one particular crate, exactly like 1.27 or alpine."
+    },
+    {
+      "index": 51,
+      "label": "S11 — chip ':latest is a default, not a promise'",
+      "narration_text": "Nothing forces latest to point at the most recent build. It's a default name, not a promise about the version."
+    },
+    {
+      "index": 52,
+      "label": "S12 — Stop 4: 'why :latest breaks builds' (base)",
+      "narration_text": "So why does that bite? Because latest is a moving label — the crate it points to gets reassigned whenever the maintainer publishes a new build."
+    },
+    {
+      "index": 53,
+      "label": "S12 — card 'same word, two crates'",
+      "narration_text": "Pull latest today, pull it again next month, and you can silently get two completely different images — with no warning."
+    },
+    {
+      "index": 54,
+      "label": "S12 — card 'works on my machine returns'",
+      "narration_text": "Worse, your laptop and your production server might pull latest on different days, and suddenly that works-on-my-machine problem from video one is back, in a new disguise."
+    },
+    {
+      "index": 55,
+      "label": "S12 — card 'the fix: pin a real tag'",
+      "narration_text": "The fix is simple and non-negotiable for production: always pin a real, specific tag. Write nginx colon 1.27, never nginx colon latest. Name the exact crate you tested."
+    },
+    {
+      "index": 56,
+      "label": "S13 — Myth-bust: '\":latest means the newest version\"' (base)",
+      "narration_text": "Let's make it a clean myth-bust."
+    },
+    {
+      "index": 57,
+      "label": "S13 — Myth-bust: MYTH card",
+      "narration_text": "The myth: latest always gives me the most recent version of the image."
+    },
+    {
+      "index": 58,
+      "label": "S13 — Myth-bust: REALITY card",
+      "narration_text": "The reality: latest is just the default label Docker uses when you don't type one. It points wherever the maintainer last decided to stick it — usually recent, but never guaranteed, and it can change under you at any time. If you need certainty, pin a real tag."
+    },
+    {
+      "index": 59,
+      "label": "S13 — Myth-bust: unlocked chip",
+      "narration_text": "That unlocks stop four: latest is a default, not newest. Burn that into memory and you've dodged one of the nastiest beginner traps."
+    },
+    {
+      "index": 60,
+      "label": "S14 — POE #2: pause cue stop #5 (base)",
+      "narration_text": "Here's the prediction for the second locked stop. We said push uploads a mold to the warehouse — and Docker Hub is open: basically anyone can create an account and push images to it."
+    },
+    {
+      "index": 61,
+      "label": "S14 — POE #2: question 'can you trust the crate?'",
+      "narration_text": "So when you pull a crate down and run it, can you actually trust what's inside? Who packed it? Hold that thought."
+    },
+    {
+      "index": 62,
+      "label": "S15 — Stop 5 (locked): 'who packed this crate?' (base)",
+      "narration_text": "Stop five, the second locked one: trust. The warehouse has three tiers of crate."
+    },
+    {
+      "index": 63,
+      "label": "S15 — card 'Official Images'",
+      "narration_text": "At the top, Official Images — curated and verified by Docker itself, living on that library shelf: nginx, postgres, python. These are your safest default."
+    },
+    {
+      "index": 64,
+      "label": "S15 — card 'Verified Publishers'",
+      "narration_text": "Next, Verified Publishers — known companies, like grafana or bitnami, with a checked badge proving the account is really them."
+    },
+    {
+      "index": 65,
+      "label": "S15 — card 'everyone else'",
+      "narration_text": "And then everyone else: a random user-slash-app crate, which could be excellent, or could be malware. For those, do a little due diligence — check the pull count, the stars, and whether it links to real source code."
+    },
+    {
+      "index": 66,
+      "label": "S15 — unlocked chip",
+      "narration_text": "That unlocks stop five: prefer official or verified crates, and treat random ones with care. You're running this code on your machine — know who packed it."
+    },
+    {
+      "index": 67,
+      "label": "S16 — Stop 5: 'public shelf or your own locked one' (base)",
+      "narration_text": "One more distinction before the cheat sheet."
+    },
+    {
+      "index": 68,
+      "label": "S16 — card 'public (Docker Hub)'",
+      "narration_text": "Docker Hub is public — anyone can pull from it, which is perfect for open-source tools and sharing."
+    },
+    {
+      "index": 69,
+      "label": "S16 — card 'private registry'",
+      "narration_text": "But companies don't want their proprietary app images on a public shelf. So they run a private registry: a locked warehouse — on AWS, Google Cloud, GitHub, or self-hosted — that only their team can reach."
+    },
+    {
+      "index": 70,
+      "label": "S16 — chip 'same commands, different warehouse'",
+      "narration_text": "And the nice part: it's the exact same push and pull commands you already know. You just point them at a different warehouse address. Public or private, the mechanics never change."
+    },
+    {
+      "index": 71,
+      "label": "S17 — Cheat sheet: title + subtitle (base)",
+      "narration_text": "Your decoder ring for the warehouse."
+    },
+    {
+      "index": 72,
+      "label": "S17 — Cheat sheet: registry card",
+      "narration_text": "A registry is a warehouse that stores molds."
+    },
+    {
+      "index": 73,
+      "label": "S17 — Cheat sheet: Docker Hub card",
+      "narration_text": "Docker Hub is the default public one."
+    },
+    {
+      "index": 74,
+      "label": "S17 — Cheat sheet: name card",
+      "narration_text": "The name picks the shelf — bare names are official, names with a slash are a user's."
+    },
+    {
+      "index": 75,
+      "label": "S17 — Cheat sheet: tag card",
+      "narration_text": "The tag picks the exact crate, like colon 1.27."
+    },
+    {
+      "index": 76,
+      "label": "S17 — Cheat sheet: :latest card",
+      "narration_text": "Latest is just a default label, not newest — never rely on it in production."
+    },
+    {
+      "index": 77,
+      "label": "S17 — Cheat sheet: official/verified card",
+      "narration_text": "And prefer official or verified crates before random ones."
+    },
+    {
+      "index": 78,
+      "label": "S17 — Cheat sheet: pause-and-screenshot subtitle",
+      "narration_text": "Pause and screenshot this — and remember the golden rule: always pin a real tag in production."
+    },
+    {
+      "index": 79,
+      "label": "S18 — Bonus: docker pull nginx:1.27 (base)",
+      "narration_text": "Let's do the full round trip ourselves. First, docker pull nginx colon 1.27 — we grab that exact crate, no latest guesswork."
+    },
+    {
+      "index": 80,
+      "label": "S18 — Bonus: docker tag line",
+      "narration_text": "Next, docker tag: we take that image and stick our own label on it — yourname slash web colon 1.0."
+    },
+    {
+      "index": 81,
+      "label": "S18 — Bonus: '# relabel the crate' comment",
+      "narration_text": "Tagging doesn't copy anything; it just adds a name pointing at the same image, ready for our shelf."
+    },
+    {
+      "index": 82,
+      "label": "S18 — Bonus: docker push line",
+      "narration_text": "Then docker push yourname slash web colon 1.0."
+    },
+    {
+      "index": 83,
+      "label": "S18 — Bonus: 'push refers to repository' line",
+      "narration_text": "Docker uploads it to our Docker Hub repository..."
+    },
+    {
+      "index": 84,
+      "label": "S18 — Bonus: ✓ pushed, on your shelf",
+      "narration_text": "...and done. That crate is now on our shelf in the warehouse, and anyone we allow can pull it down and run it. Pull, tag, push: the whole life of a crate, in three commands."
+    },
+    {
+      "index": 85,
+      "label": "S19 — Bonus trace: 'what that proved' (base)",
+      "narration_text": "What did that prove? Three things."
+    },
+    {
+      "index": 86,
+      "label": "S19 — Bonus trace: three-point card",
+      "narration_text": "Images live in a registry — you push to share them and pull to use them. A tag names the exact crate, so pin a real one and never lean on latest. And tagging just adds a name to an existing image — it never copies or duplicates it."
+    },
+    {
+      "index": 87,
+      "label": "S19 — Bonus trace: 'one mold reaches every machine' subtitle",
+      "narration_text": "Put it together and you see the registry's real role: it's how one mold, built once, reaches every machine on Earth. That's the backbone of how Docker ships software."
+    },
+    {
+      "index": 88,
+      "label": "S20 — Takeaway: 'a registry is a warehouse' (base only)",
+      "narration_text": "So here's the whole video in one line. A registry is a shared warehouse for molds, Docker Hub is the default public one, and every image wears a label — so pull the exact crate you mean, not whatever latest happens to point at today. Build once, push to the warehouse, pull and run anywhere."
+    },
+    {
+      "index": 89,
+      "label": "S21 — Outro: comment challenge (base)",
+      "narration_text": "Challenge before you go: you pull a database image from the warehouse, run it, add a thousand rows of data, then restart the container — and every row is gone. This terrifies every beginner the first time. Why does it happen? Drop your theory in the comments. Here's the clue from earlier: a box's scribbles get scrapped with the box."
+    },
+    {
+      "index": 90,
+      "label": "S21 — Outro: next-video tease (Volumes & Persistent Data)",
+      "narration_text": "Next video we give your data a real home that outlives any container. That's Volumes and Persistent Data, explained with a dockside warehouse. See you on the dock."
+    }
+  ]
+}

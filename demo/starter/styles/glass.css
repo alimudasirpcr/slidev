@@ -1,0 +1,310 @@
+/* ===========================================================
+   NEON GLASS theme (.glass-deck) — neomorphic dark-UI
+   glassmorphism: deep-space background with neon glow blobs +
+   faint blueprint grid, frosted translucent panels (backdrop
+   blur), neon circuit lines with travelling pulses, gradient
+   display text, premium IDE window mock. Fireship-adjacent.
+   Standalone theme (do NOT combine with other deck classes).
+   Fonts: 'Inter' (sans) + 'JetBrains Mono' (mono).
+   =========================================================== */
+.slidev-layout.glass-deck {
+  /* element library mapping */
+  --el-bg:      #0B0F1A;
+  --el-panel:   #111827;
+  --el-raised:  #1A1F35;
+  --el-ink:     #E2E8F0;
+  --el-ink-2:   #CBD5E1;
+  --el-ink-3:   #7C8CA6;
+  --el-accent:  #22D3EE;
+  --el-accent-2:#A78BFA;
+  --el-good:    #A3E635;
+  --el-bad:     #F472B6;
+  --el-dim:     #7C8CA6;
+  --el-line:    rgba(148,163,184,.12);
+  --el-line-2:  rgba(148,163,184,.18);
+  --el-radius:  16px;
+  background:
+    radial-gradient(ellipse 620px 430px at 16% 10%, rgba(167, 139, 250, .15), transparent 60%),
+    radial-gradient(ellipse 660px 470px at 86% 88%, rgba(34, 211, 238, .12), transparent 60%),
+    radial-gradient(ellipse 420px 300px at 72% 18%, rgba(244, 114, 182, .08), transparent 60%),
+    #0B0F1A;
+  color: #E2E8F0;
+  font-family: 'Inter', ui-sans-serif, sans-serif;
+  padding: 2.4rem 3rem;
+  position: relative;
+}
+/* faint blueprint grid, fading at the edges */
+.slidev-layout.glass-deck::before {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, .055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 82%);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 82%);
+}
+.slidev-layout.glass-deck > * { position: relative; z-index: 2; }
+
+.glass-deck h1 {
+  font-size: 2.15rem; font-weight: 800; letter-spacing: -.02em;
+  color: #F1F5F9; border: none; margin-bottom: .25rem;
+}
+.glass-deck b { color: #fff; font-weight: 700; }
+.glass-deck code {
+  font-family: 'JetBrains Mono', monospace;
+  color: #67E8F9;
+  background: rgba(34, 211, 238, .1);
+  border: 1px solid rgba(34, 211, 238, .2);
+  border-radius: 6px;
+  padding: .05em .4em;
+  font-size: .9em;
+}
+
+/* neon text (with glow) + dim */
+.neon-cyan   { color: #22D3EE; text-shadow: 0 0 16px rgba(34, 211, 238, .5); }
+.neon-violet { color: #A78BFA; text-shadow: 0 0 16px rgba(167, 139, 250, .5); }
+.neon-pink   { color: #F472B6; text-shadow: 0 0 16px rgba(244, 114, 182, .5); }
+.neon-lime   { color: #A3E635; text-shadow: 0 0 16px rgba(163, 230, 53, .45); }
+.glass-dim   { color: #7C8CA6; }
+.glass-mono  { font-family: 'JetBrains Mono', monospace; }
+
+/* gradient display text — for THE word in a heading */
+.gradient-text {
+  background: linear-gradient(90deg, #22D3EE, #A78BFA 55%, #F472B6);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+
+/* frosted glass panel (+ neon-edge variants) */
+.glass-card {
+  background: rgba(148, 163, 184, .07);
+  border: 1px solid rgba(226, 232, 240, .14);
+  border-radius: 18px;
+  padding: 1rem 1.4rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.glass-card.cyan   { border-color: rgba(34, 211, 238, .5);  box-shadow: 0 0 28px rgba(34, 211, 238, .15), 0 18px 48px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.glass-card.violet { border-color: rgba(167, 139, 250, .5); box-shadow: 0 0 28px rgba(167, 139, 250, .15), 0 18px 48px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.glass-card.pink   { border-color: rgba(244, 114, 182, .5); box-shadow: 0 0 28px rgba(244, 114, 182, .15), 0 18px 48px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08); }
+
+/* small glass pill chip (+ neon variants) */
+.glass-chip {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8rem;
+  background: rgba(148, 163, 184, .08);
+  border: 1px solid rgba(226, 232, 240, .16);
+  border-radius: 999px;
+  padding: .3rem .85rem;
+  color: #CBD5E1;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.glass-chip.cyan   { color: #22D3EE; border-color: rgba(34, 211, 238, .45); }
+.glass-chip.violet { color: #A78BFA; border-color: rgba(167, 139, 250, .45); }
+.glass-chip.pink   { color: #F472B6; border-color: rgba(244, 114, 182, .45); }
+
+/* actor — neon icon in a frosted square + label */
+.glass-actor { display: inline-flex; flex-direction: column; align-items: center; gap: .5rem; max-width: 175px; }
+.glass-actor .e {
+  display: flex; align-items: center; justify-content: center;
+  width: 80px; height: 80px;
+  font-size: 2.3rem;
+  color: #22D3EE;
+  background: rgba(148, 163, 184, .07);
+  border: 1px solid rgba(34, 211, 238, .4);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 22px rgba(34, 211, 238, .18), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.glass-actor.violet .e { color: #A78BFA; border-color: rgba(167, 139, 250, .4); box-shadow: 0 0 22px rgba(167, 139, 250, .18), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.glass-actor.pink .e   { color: #F472B6; border-color: rgba(244, 114, 182, .4); box-shadow: 0 0 22px rgba(244, 114, 182, .18), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.glass-actor .l { font-size: .82rem; color: #7C8CA6; text-align: center; line-height: 1.4; }
+.glass-actor .l b { color: #E2E8F0; }
+
+/* flow row + neon circuit line with travelling pulse */
+.glass-flow { display: flex; align-items: center; justify-content: center; gap: .9rem; }
+.neon-line {
+  --n: #22D3EE;
+  position: relative;
+  width: 84px; height: 2px; flex-shrink: 0;
+  background: linear-gradient(90deg, transparent, var(--n));
+  opacity: .75;
+  border-radius: 2px;
+}
+.neon-line.violet { --n: #A78BFA; }
+.neon-line.pink   { --n: #F472B6; }
+.neon-line::after {            /* terminal node dot */
+  content: "";
+  position: absolute; right: -3px; top: 50%; transform: translateY(-50%);
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--n);
+  box-shadow: 0 0 10px var(--n);
+}
+.neon-line .pulse {            /* travelling packet */
+  position: absolute; top: -2px; left: 0;
+  width: 14px; height: 6px; border-radius: 99px;
+  background: var(--n);
+  box-shadow: 0 0 12px var(--n);
+  animation: neon-travel 1.4s linear infinite;
+}
+@keyframes neon-travel { from { left: 0; opacity: .3; } 30% { opacity: 1; } to { left: calc(100% - 14px); opacity: .3; } }
+/* reverse line — verification flowing BACK through telemetry (closes the loop) */
+.neon-line.rev { background: linear-gradient(270deg, transparent, var(--n)); }
+.neon-line.rev::after { right: auto; left: -3px; }
+.neon-line.rev .pulse { animation: neon-travel-rev 1.4s linear infinite; }
+@keyframes neon-travel-rev { from { left: calc(100% - 14px); opacity: .3; } 30% { opacity: 1; } to { left: 0; opacity: .3; } }
+
+/* premium IDE window */
+.glass-win {
+  background: rgba(11, 15, 26, .72);
+  border: 1px solid rgba(226, 232, 240, .14);
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07);
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-ligatures: none;
+  text-align: left;
+}
+.glass-win .bar {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .5rem .8rem;
+  background: rgba(148, 163, 184, .06);
+  border-bottom: 1px solid rgba(226, 232, 240, .1);
+}
+.glass-win .dot { width: 11px; height: 11px; border-radius: 50%; }
+.glass-win .dot.r { background: #F87171; }
+.glass-win .dot.y { background: #FBBF24; }
+.glass-win .dot.g { background: #34D399; }
+.glass-win .ti { margin-left: .5rem; color: #7C8CA6; font-size: .75rem; }
+.glass-win .body { padding: .95rem 1.25rem; font-size: .88rem; line-height: 1.8; }
+/* syntax tokens */
+.t-k { color: #A78BFA; }   /* keyword */
+.t-f { color: #22D3EE; }   /* function */
+.t-s { color: #A3E635; }   /* string */
+.t-n { color: #F472B6; }   /* number / hot value */
+.t-c { color: #64748B; }   /* comment */
+
+/* gradient hero stat */
+.glass-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 4.2rem;
+  line-height: 1.05;
+  background: linear-gradient(90deg, #22D3EE, #A78BFA 55%, #F472B6);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(167, 139, 250, .35));
+}
+
+/* gradient badge (numbered steps) */
+.glass-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.2rem; height: 2.2rem; flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22D3EE, #A78BFA);
+  color: #0B0F1A;
+  font-weight: 800; font-size: 1rem;
+  box-shadow: 0 0 18px rgba(34, 211, 238, .35);
+}
+
+/* entrance: rise out of frost — pair with v-click */
+.glass-rise { animation: glass-rise .7s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes glass-rise {
+  from { opacity: 0; transform: translateY(22px); filter: blur(8px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+/* infinite breathing glow — for THE element on the slide */
+.neon-pulse { animation: neon-pulse 1.9s ease-in-out infinite; }
+@keyframes neon-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(34, 211, 238, .35)); }
+  50%      { filter: drop-shadow(0 0 16px rgba(34, 211, 238, .75)); }
+}
+
+/* math-deck: vector transform — morph vectors on screen */
+.vector-transform { animation: vec-morph 2s ease-in-out forwards; }
+@keyframes vec-morph {
+  from { opacity: 0; transform: scaleY(0.1) translateY(20px); }
+  50%  { opacity: 1; }
+  to   { opacity: 1; transform: scaleY(1) translateY(0); }
+}
+
+/* math-deck: equation build — reveal equation term-by-term */
+.equation-build {
+  animation: eq-reveal 1.2s ease-out forwards;
+  display: inline-block;
+}
+@keyframes eq-reveal {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+.equation-build.term1 { animation-delay: 0s; }
+.equation-build.term2 { animation-delay: 0.4s; }
+.equation-build.term3 { animation-delay: 0.8s; }
+.equation-build.term4 { animation-delay: 1.2s; }
+.equation-build.term5 { animation-delay: 1.6s; }
+
+/* glass-deck: kinetic type — one punchy title-word reveal per deck */
+.glass-kinetic { display: inline-block; animation: glass-kinetic .8s cubic-bezier(.2, 1.3, .3, 1) both; }
+@keyframes glass-kinetic {
+  0%   { opacity: 0; transform: scale(.6) translateY(10px); letter-spacing: .3em; filter: blur(6px); }
+  60%  { opacity: 1; transform: scale(1.06); letter-spacing: 0; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* glass-deck: binary-odometer bit cells (positional-encoding "why waves" visual) */
+.glass-deck .ev-bit {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 7px;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .8rem;
+}
+.glass-deck .ev-bit.o { background: #FBBF24; color: #0B0F1A; box-shadow: 0 0 12px rgba(251, 191, 36, .5); }
+.glass-deck .ev-bit.z { background: rgba(148, 163, 184, .1); color: #475569; border: 1px solid rgba(226, 232, 240, .1); }
+
+/* math-deck: matrix grid — colored cell grids for matrix-multiplication viz.
+   Set --cols on .matrix-grid; color cells with .cyan/.lime/.violet/.gold.
+   .mtx-row / .mtx-col mark a highlighted row/column; .ans is the result cell. */
+.matrix-grid {
+  display: inline-grid;
+  grid-template-columns: repeat(var(--cols, 3), 1fr);
+  gap: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(148, 163, 184, .06);
+  border: 1px solid rgba(226, 232, 240, .12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.mtx-cell {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem; font-weight: 700;
+  color: #CBD5E1;
+  background: rgba(148, 163, 184, .08);
+  border: 1px solid rgba(226, 232, 240, .14);
+  border-radius: 9px;
+}
+.mtx-cell.sm { width: 26px; height: 26px; font-size: .62rem; border-radius: 6px; }
+.mtx-cell.cyan   { color: #0B0F1A; background: #22D3EE; border-color: #22D3EE; box-shadow: 0 0 14px rgba(34, 211, 238, .4); }
+.mtx-cell.lime   { color: #0B0F1A; background: #A3E635; border-color: #A3E635; box-shadow: 0 0 14px rgba(163, 230, 53, .4); }
+.mtx-cell.violet { color: #0B0F1A; background: #A78BFA; border-color: #A78BFA; box-shadow: 0 0 14px rgba(167, 139, 250, .4); }
+.mtx-cell.gold   { color: #0B0F1A; background: #FBBF24; border-color: #FBBF24; box-shadow: 0 0 18px rgba(251, 191, 36, .55); }
+.mtx-cell.dim    { opacity: .35; }
+/* label tag above/beside a matrix */
+.mtx-label { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: #7C8CA6; letter-spacing: .04em; }
+/* a result cell popping into existence — pair with v-click */
+.cell-pop { animation: cell-pop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes cell-pop {
+  from { opacity: 0; transform: scale(.4); }
+  60%  { opacity: 1; transform: scale(1.18); }
+  to   { opacity: 1; transform: scale(1); }
+}
+

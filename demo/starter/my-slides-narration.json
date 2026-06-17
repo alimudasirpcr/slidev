@@ -1,0 +1,351 @@
+{
+  "title": "10 Claude Code Tricks the Pros Use",
+  "note": "One entry per exported frame from `slidev export ./my-slides.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — prompt typed",
+      "narration_text": "Watch this. In plain English, I ask Claude Code to build a login page — with tests."
+    },
+    {
+      "index": 1,
+      "label": "Hook — files created",
+      "narration_text": "A few seconds later, eight files are written for me."
+    },
+    {
+      "index": 2,
+      "label": "Hook — tests pass",
+      "narration_text": "Fourteen tests, all passing. And I didn't write a single one."
+    },
+    {
+      "index": 3,
+      "label": "Hook — the twist",
+      "narration_text": "And honestly? That was the easy part. Most people only ever scratch the surface of what this tool can do."
+    },
+    {
+      "index": 4,
+      "label": "Hook — title reveal",
+      "narration_text": "So here are ten tricks the pros use to unlock the rest. Stick around — numbers four and ten are the real game changers."
+    },
+    {
+      "index": 5,
+      "label": "Agenda",
+      "narration_text": "Here's the plan: ten quick tips, one screen each — though a couple I'm keeping under wraps until we get there. Let's go."
+    },
+    {
+      "index": 6,
+      "label": "Tip 1 — /init typed",
+      "narration_text": "Tip one. When you open a brand new project, type slash init."
+    },
+    {
+      "index": 7,
+      "label": "Tip 1 — scanning",
+      "narration_text": "Claude reads through your entire codebase…"
+    },
+    {
+      "index": 8,
+      "label": "Tip 1 — analyzed",
+      "narration_text": "…every file, your settings, and your tests."
+    },
+    {
+      "index": 9,
+      "label": "Tip 1 — file created",
+      "narration_text": "Then it writes a short guide to your project in a file called CLAUDE dot M D."
+    },
+    {
+      "index": 10,
+      "label": "Tip 1 — payoff",
+      "narration_text": "From then on, it reads that guide every session — so you never have to re-explain the basics again."
+    },
+    {
+      "index": 11,
+      "label": "Tip 2 — teach with #",
+      "narration_text": "Tip two. Whenever you correct Claude, you can make it remember. Here, I tell it exactly how I like my tests run."
+    },
+    {
+      "index": 12,
+      "label": "Tip 2 — saved",
+      "narration_text": "Just start the line with the hash symbol, and it's saved to memory."
+    },
+    {
+      "index": 13,
+      "label": "Tip 2 — next session",
+      "narration_text": "Now jump to a completely new session…"
+    },
+    {
+      "index": 14,
+      "label": "Tip 2 — ask again",
+      "narration_text": "…and I simply say, run the tests."
+    },
+    {
+      "index": 15,
+      "label": "Tip 2 — remembered",
+      "narration_text": "And it already remembers my preference — because I taught it just once."
+    },
+    {
+      "index": 16,
+      "label": "Tip 2 — payoff",
+      "narration_text": "It's perfect for your conventions and your 'never do this' rules. Say it one time, and it sticks."
+    },
+    {
+      "index": 17,
+      "label": "Tip 3 — context full",
+      "narration_text": "Tip three. Think of Claude's context as its short term memory. After a long task it fills up, and old, unrelated stuff starts getting in the way."
+    },
+    {
+      "index": 18,
+      "label": "Tip 3 — /clear",
+      "narration_text": "So when you switch to something new, type slash clear."
+    },
+    {
+      "index": 19,
+      "label": "Tip 3 — reset",
+      "narration_text": "It wipes the slate clean…"
+    },
+    {
+      "index": 20,
+      "label": "Tip 3 — fresh",
+      "narration_text": "…fresh, focused, and faster."
+    },
+    {
+      "index": 21,
+      "label": "Tip 3 — compact tip",
+      "narration_text": "Want to keep the conversation but trim it down? Use slash compact instead — it summarizes rather than erasing."
+    },
+    {
+      "index": 22,
+      "label": "Tip 4 — plan mode on",
+      "narration_text": "Tip four, and this one's a favourite. Press shift and tab to turn on Plan Mode."
+    },
+    {
+      "index": 23,
+      "label": "Tip 4 — big ask",
+      "narration_text": "Now ask for something big — like, add rate limiting to the API."
+    },
+    {
+      "index": 24,
+      "label": "Tip 4 — shows plan",
+      "narration_text": "Instead of charging straight in, Claude shows you its plan first — and changes nothing."
+    },
+    {
+      "index": 25,
+      "label": "Tip 4 — steps",
+      "narration_text": "You see every step it intends to take."
+    },
+    {
+      "index": 26,
+      "label": "Tip 4 — approve",
+      "narration_text": "If it looks right, you approve. If not, you fix the plan before a single line of code is touched."
+    },
+    {
+      "index": 27,
+      "label": "Tip 4 — payoff",
+      "narration_text": "It's the easiest way to avoid nasty surprises on anything bigger than a quick edit."
+    },
+    {
+      "index": 28,
+      "label": "Tip 5 — ask to think",
+      "narration_text": "Tip five. For a tough problem, just ask Claude to think."
+    },
+    {
+      "index": 29,
+      "label": "Tip 5 — thinking",
+      "narration_text": "Add the word 'think', and it slows down and reasons more deeply before answering."
+    },
+    {
+      "index": 30,
+      "label": "Tip 5 — finds cause",
+      "narration_text": "That's often the difference between a quick guess and the real cause of a bug."
+    },
+    {
+      "index": 31,
+      "label": "Tip 5 — dial up",
+      "narration_text": "And you can dial it up."
+    },
+    {
+      "index": 32,
+      "label": "Tip 5 — levels",
+      "narration_text": "Think… think hard… think harder… all the way to ultrathink. Each one gives it more room to reason."
+    },
+    {
+      "index": 33,
+      "label": "Tip 5 — when to use",
+      "narration_text": "Save it for the hard stuff — tricky bugs and big decisions. For simple edits, you won't need it."
+    },
+    {
+      "index": 34,
+      "label": "Tip 6 — use subagents",
+      "narration_text": "Tip six. When you need to explore a lot at once, ask Claude to use subagents."
+    },
+    {
+      "index": 35,
+      "label": "Tip 6 — agent 1",
+      "narration_text": "It sends out helpers that all work at the same time — one digs into the login code…"
+    },
+    {
+      "index": 36,
+      "label": "Tip 6 — agent 2",
+      "narration_text": "…another into billing…"
+    },
+    {
+      "index": 37,
+      "label": "Tip 6 — agent 3",
+      "narration_text": "…and another into email."
+    },
+    {
+      "index": 38,
+      "label": "Tip 6 — merged",
+      "narration_text": "Then it hands you one clean summary — far faster than checking each part one by one."
+    },
+    {
+      "index": 39,
+      "label": "Tip 6 — payoff",
+      "narration_text": "And because each helper works on its own, your main chat stays clean and uncluttered."
+    },
+    {
+      "index": 40,
+      "label": "Tip 7 — saved command file",
+      "narration_text": "Tip seven. Got a prompt you type over and over? Save it once. Here, a code review checklist lives in a simple text file."
+    },
+    {
+      "index": 41,
+      "label": "Tip 7 — /review",
+      "narration_text": "Now you just type slash review…"
+    },
+    {
+      "index": 42,
+      "label": "Tip 7 — runs it",
+      "narration_text": "…and Claude runs your entire checklist automatically."
+    },
+    {
+      "index": 43,
+      "label": "Tip 7 — payoff",
+      "narration_text": "Add these files to your project, and your whole team gets the same shortcuts. You turn a paragraph into a single word."
+    },
+    {
+      "index": 44,
+      "label": "Tip 8 — intro both panels",
+      "narration_text": "Tip eight — two power features, side by side. On the left, connecting Claude to your other tools. On the right, automating the boring steps."
+    },
+    {
+      "index": 45,
+      "label": "Tip 8 — connect tools",
+      "narration_text": "With one quick command, you plug Claude into things like GitHub, your database, or your error tracker."
+    },
+    {
+      "index": 46,
+      "label": "Tip 8 — reads data",
+      "narration_text": "Now it can read your issues and your data directly — no more copy and paste."
+    },
+    {
+      "index": 47,
+      "label": "Tip 8 — hook command",
+      "narration_text": "On the right are hooks: your own commands that run automatically. For example, tidy up my code…"
+    },
+    {
+      "index": 48,
+      "label": "Tip 8 — auto format",
+      "narration_text": "…after every single edit. Completely hands free."
+    },
+    {
+      "index": 49,
+      "label": "Tip 8 — payoff",
+      "narration_text": "So: connect Claude to your world, and let it handle the routine work for you."
+    },
+    {
+      "index": 50,
+      "label": "Tip 9 — continue",
+      "narration_text": "Tip nine is quick — and it sets up the pro move that's coming next. Closed your terminal by accident? No problem. Type claude, then continue."
+    },
+    {
+      "index": 51,
+      "label": "Tip 9 — resumed",
+      "narration_text": "It reopens your last session, exactly where you left off."
+    },
+    {
+      "index": 52,
+      "label": "Tip 9 — resume",
+      "narration_text": "Or type claude resume…"
+    },
+    {
+      "index": 53,
+      "label": "Tip 9 — pick session",
+      "narration_text": "…and pick any earlier conversation from a list."
+    },
+    {
+      "index": 54,
+      "label": "Tip 9 — payoff",
+      "narration_text": "Your work is never lost. Step away, come back tomorrow, and just keep going."
+    },
+    {
+      "index": 55,
+      "label": "Tip 10 — worktree A",
+      "narration_text": "Tip ten — the pro move. With one command, you make a second copy of your project in its own folder."
+    },
+    {
+      "index": 56,
+      "label": "Tip 10 — Claude 1",
+      "narration_text": "Now one Claude can build a new feature over here…"
+    },
+    {
+      "index": 57,
+      "label": "Tip 10 — worktree B",
+      "narration_text": "…while you make another copy…"
+    },
+    {
+      "index": 58,
+      "label": "Tip 10 — Claude 2",
+      "narration_text": "…and a second Claude fixes a bug over there."
+    },
+    {
+      "index": 59,
+      "label": "Tip 10 — no conflicts",
+      "narration_text": "Two Claudes, working at the same time, never bumping into each other."
+    },
+    {
+      "index": 60,
+      "label": "Tip 10 — payoff",
+      "narration_text": "That's how you go from helping with one task to running several in parallel."
+    },
+    {
+      "index": 61,
+      "label": "Cheat sheet",
+      "narration_text": "And there's your whole toolkit on a single screen. Pause here and grab a screenshot — this is your cheat sheet for everything we just covered."
+    },
+    {
+      "index": 62,
+      "label": "Bonus — pipe prompt typed",
+      "narration_text": "One more, for everyone who stuck around. First trick: you can pipe almost anything straight into Claude. Here I take an error log and pipe it in with dash p."
+    },
+    {
+      "index": 63,
+      "label": "Bonus — reads the log",
+      "narration_text": "It reads all four thousand lines and traces the stack for you…"
+    },
+    {
+      "index": 64,
+      "label": "Bonus — works with anything",
+      "narration_text": "…and that works with any file, log, or command's output — no copy and paste, no opening anything."
+    },
+    {
+      "index": 65,
+      "label": "Bonus — skip permissions",
+      "narration_text": "Second trick, and handle this one with care. Dangerously skip permissions runs Claude with no approval prompts at all."
+    },
+    {
+      "index": 66,
+      "label": "Bonus — container superpower",
+      "narration_text": "Inside a throwaway container or a CI job, that's a superpower — it'll work through a whole task on its own."
+    },
+    {
+      "index": 67,
+      "label": "Bonus — the warning",
+      "narration_text": "But never on your main machine. Use it only where a mistake simply can't hurt you."
+    },
+    {
+      "index": 68,
+      "label": "Outro",
+      "narration_text": "That's all ten. Open a project and try one today. And see that question on screen? Drop a comment with what I should break down next — I read every one. Like, subscribe, and I'll see you in the next video."
+    }
+  ]
+}

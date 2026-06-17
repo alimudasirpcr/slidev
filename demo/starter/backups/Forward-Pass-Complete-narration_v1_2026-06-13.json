@@ -1,0 +1,477 @@
+{
+  "title": "A Full Forward Pass: One Token Through the Whole Model",
+  "subtitle": "V6 of Math Powers LLMs series",
+  "note": "Frame-accurate narration. 92 frames total = 21 slides + 71 v-clicks. Index 0-based, matches exported reveal order. The capstone: trace one token end-to-end (embed -> +position -> attention -> feed-forward matrices -> output layer -> softmax -> sample), each stage a topic-name callback to the prior videos. The loop (one pass per token), myth-bust (one token at a time, no plan), mid-video comment, cheat sheet + grid-break pipeline, trace-along, and a KV-cache bonus. HTML/CSS visuals only. Outro trailers Scaling Laws.",
+  "timing_guide": {
+    "total_frames": 92,
+    "per_slide": "S1:4 S2:2 S3:3 S4:4 S5:3 S6:2 S7:3 S8:4 S9:3 S10:3 S11:3 S12:2 S13:2 S14:3 S15:2 S16:2 S17:7 S18:5 S19:4 S20:4 S21:6",
+    "hook_frames": "0-18 (behavior-first hook spans slides 1-4, locked bonus teased on slide 4)",
+    "cheat_sheet_frame": 75,
+    "bonus_segment": "slide 20 (frames 80-84): the KV-cache, after the cheat sheet",
+    "comment_prompts": "mid-video frame 60 + outro frame 91",
+    "myth_bust": "slide 15 (frames 56-58): the model does not plan ahead",
+    "estimated_duration_minutes": 18
+  },
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 base — You type a prompt into a chatbot: 'Explain",
+      "narration_text": "You type a prompt into a chatbot: 'Explain quantum entanglement.' Hit enter, and words start streaming back. But what actually happens in that instant?"
+    },
+    {
+      "index": 1,
+      "label": "S1 v1 — We're going to follow one single word —",
+      "narration_text": "We're going to follow one single word — 'Explain' — on its complete journey."
+    },
+    {
+      "index": 2,
+      "label": "S1 v2 — All the way through the network, watching every",
+      "narration_text": "All the way through the network, watching every piece of math from the last five videos fire in sequence."
+    },
+    {
+      "index": 3,
+      "label": "S1 v3 — That whole journey, from a word going in",
+      "narration_text": "That whole journey, from a word going in to the next word coming out, is called one forward pass."
+    },
+    {
+      "index": 4,
+      "label": "S1 v4 — This is the capstone. Everything — vectors, matrices",
+      "narration_text": "This is the capstone. Everything — vectors, matrices, softmax, attention, positional encoding — finally working together in one place."
+    },
+    {
+      "index": 5,
+      "label": "S2 base — Here's the shape of it. One forward pass",
+      "narration_text": "Here's the shape of it. One forward pass takes a word in and produces the next word out — and it always runs through the same seven fixed stages, in order."
+    },
+    {
+      "index": 6,
+      "label": "S2 v1 — Embed, add position, attention, feed-forward, output, softmax, sample",
+      "narration_text": "Embed, add position, attention, feed-forward, output, softmax, sample. Seven steps — and every one is a video you've already watched."
+    },
+    {
+      "index": 7,
+      "label": "S2 v2 — Then the model runs all seven again, from",
+      "narration_text": "Then the model runs all seven again, from the top, for the word after that. One pass per word."
+    },
+    {
+      "index": 8,
+      "label": "S3 base — Zoom all the way out first. A forward",
+      "narration_text": "Zoom all the way out first. A forward pass takes one word in, and produces… not a word, but a number for every possible next word."
+    },
+    {
+      "index": 9,
+      "label": "S3 v1 — The whole network, however deep, is a function",
+      "narration_text": "The whole network, however deep, is a function: word in, a probability for every word out."
+    },
+    {
+      "index": 10,
+      "label": "S3 v2 — Here, after seeing 'Explain', the top guesses are",
+      "narration_text": "Here, after seeing 'Explain', the top guesses are 'quantum' at forty-one percent, 'the' at twelve, 'how' at seven."
+    },
+    {
+      "index": 11,
+      "label": "S3 v3 — So the output isn't a single word —",
+      "narration_text": "So the output isn't a single word — it's a guess spread across the entire fifty-thousand-word vocabulary. The model picks from that. Now let's open the box."
+    },
+    {
+      "index": 12,
+      "label": "S4 base — Here's the plan. First: the seven stages of",
+      "narration_text": "Here's the plan. First: the seven stages of a forward pass — and each one is a video you've already watched, just slotted into order."
+    },
+    {
+      "index": 13,
+      "label": "S4 v1 — Second: the loop — why this whole pass",
+      "narration_text": "Second: the loop — why this whole pass runs again for every single word the model writes."
+    },
+    {
+      "index": 14,
+      "label": "S4 v2 — Third: the trace-along — we'll push 'Explain' all",
+      "narration_text": "Third: the trace-along — we'll push 'Explain' all the way to 'quantum', end to end."
+    },
+    {
+      "index": 15,
+      "label": "S4 v3 — And a bonus after the cheat sheet: the",
+      "narration_text": "And a bonus after the cheat sheet: the KV-cache, the trick that makes each new word cheaper to generate than the one before."
+    },
+    {
+      "index": 16,
+      "label": "S4 v4 — This is the episode where vectors, matrices, softmax",
+      "narration_text": "This is the episode where vectors, matrices, softmax, attention, and positional encoding all finally meet."
+    },
+    {
+      "index": 17,
+      "label": "S5 base — Here's your whole map — the seven stages",
+      "narration_text": "Here's your whole map — the seven stages of a forward pass, each tagged with the video that taught it. Embedding, position, attention, feed-forward, output, softmax, sample."
+    },
+    {
+      "index": 18,
+      "label": "S5 v1 — Two of them — stages three and four",
+      "narration_text": "Two of them — stages three and four, attention and feed-forward — form one block that's repeated about eighty times over."
+    },
+    {
+      "index": 19,
+      "label": "S5 v2 — And the forward pass itself? Here's the key",
+      "narration_text": "And the forward pass itself? Here's the key idea: it's all seven stages, run once, turning one word into the next."
+    },
+    {
+      "index": 20,
+      "label": "S5 v3 — Then it loops — all seven again —",
+      "narration_text": "Then it loops — all seven again — for the word after that. Now let's walk each stage and meet the old friends."
+    },
+    {
+      "index": 21,
+      "label": "S6 base — Stage one. The word 'Explain' is first turned",
+      "narration_text": "Stage one. The word 'Explain' is first turned into a vector by a simple table lookup — its embedding."
+    },
+    {
+      "index": 22,
+      "label": "S6 v1 — Out comes a learned vector — here just",
+      "narration_text": "Out comes a learned vector — here just four numbers, but about fifteen hundred in a real model."
+    },
+    {
+      "index": 23,
+      "label": "S6 v2 — Straight from the vectors video: a word becomes",
+      "narration_text": "Straight from the vectors video: a word becomes a point in meaning-space. That's the entry door to the whole network."
+    },
+    {
+      "index": 24,
+      "label": "S7 base — Stage two: we add the positional encoding —",
+      "narration_text": "Stage two: we add the positional encoding — the sine-and-cosine stamp — so the network knows 'Explain' is the first word, not the fifth."
+    },
+    {
+      "index": 25,
+      "label": "S7 v1 — Embedding plus position, added dimension by dimension…",
+      "narration_text": "Embedding plus position, added dimension by dimension…"
+    },
+    {
+      "index": 26,
+      "label": "S7 v2 — …gives one combined vector that carries both meaning",
+      "narration_text": "…gives one combined vector that carries both meaning and place."
+    },
+    {
+      "index": 27,
+      "label": "S7 v3 — That's the positional-encoding video, doing its one job",
+      "narration_text": "That's the positional-encoding video, doing its one job right here at the front of the line."
+    },
+    {
+      "index": 28,
+      "label": "S8 base — Stage three, the centerpiece: attention. Our 'Explain' vector",
+      "narration_text": "Stage three, the centerpiece: attention. Our 'Explain' vector looks at every other word and asks how relevant each one is. Quick — predict which two it will focus on."
+    },
+    {
+      "index": 29,
+      "label": "S8 v1 — First it scores them with query-dot-key — straight",
+      "narration_text": "First it scores them with query-dot-key — straight from the attention video. 'Quantum' scores one-point-eight, 'entanglement' one-point-one, the rest near zero."
+    },
+    {
+      "index": 30,
+      "label": "S8 v2 — Then softmax turns those scores into weights —",
+      "narration_text": "Then softmax turns those scores into weights — point-six, point-three, point-one — and they sum to one. There's your number to check by hand: softmax of one-point-eight, one-point-one, and zero really is sixty, thirty, ten percent."
+    },
+    {
+      "index": 31,
+      "label": "S8 v3 — Now blend the words' value vectors by those",
+      "narration_text": "Now blend the words' value vectors by those weights — mostly 'quantum', some 'entanglement' — and 'Explain' comes out context-aware."
+    },
+    {
+      "index": 32,
+      "label": "S8 v4 — That's the entire attention video, compressed into a",
+      "narration_text": "That's the entire attention video, compressed into a single stage: query dot key, softmax, weighted sum of values."
+    },
+    {
+      "index": 33,
+      "label": "S9 base — Stage four: the feed-forward network. The context-aware vector",
+      "narration_text": "Stage four: the feed-forward network. The context-aware vector gets pushed through two large weight matrices — expanded, then projected back down."
+    },
+    {
+      "index": 34,
+      "label": "S9 v1 — Each token, on its own, reshaped by those",
+      "narration_text": "Each token, on its own, reshaped by those matrices…"
+    },
+    {
+      "index": 35,
+      "label": "S9 v2 — …and these are the biggest matrices in the",
+      "narration_text": "…and these are the biggest matrices in the model. This is the matrices video — where most of the parameters, and most of the compute, actually live."
+    },
+    {
+      "index": 36,
+      "label": "S9 v3 — Attention mixes words together; the feed-forward then thinks",
+      "narration_text": "Attention mixes words together; the feed-forward then thinks hard about each one individually."
+    },
+    {
+      "index": 37,
+      "label": "S10 base — Now the crucial structural fact. Attention and feed-forward",
+      "narration_text": "Now the crucial structural fact. Attention and feed-forward together form one block."
+    },
+    {
+      "index": 38,
+      "label": "S10 v1 — And the model doesn't run that block once",
+      "narration_text": "And the model doesn't run that block once — it stacks it. Layer one feeds layer two, feeds layer three…"
+    },
+    {
+      "index": 39,
+      "label": "S10 v2 — …about eighty times over in a large model",
+      "narration_text": "…about eighty times over in a large model. Our 'Explain' vector gets refined a little more at every single layer."
+    },
+    {
+      "index": 40,
+      "label": "S10 v3 — No shortcuts, no early exit — the token",
+      "narration_text": "No shortcuts, no early exit — the token rides the full stack, top to bottom, every time. By the end, it's a deeply contextual representation."
+    },
+    {
+      "index": 41,
+      "label": "S11 base — Stage five. After eighty layers, the final 'Explain'",
+      "narration_text": "Stage five. After eighty layers, the final 'Explain' vector hits one last matrix — the output, or 'unembedding', layer."
+    },
+    {
+      "index": 42,
+      "label": "S11 v1 — It produces a raw score for every word",
+      "narration_text": "It produces a raw score for every word in the vocabulary — fifty thousand numbers."
+    },
+    {
+      "index": 43,
+      "label": "S11 v2 — These are the logits from the softmax video",
+      "narration_text": "These are the logits from the softmax video: raw, unbounded, and not yet probabilities."
+    },
+    {
+      "index": 44,
+      "label": "S11 v3 — One vector in, fifty thousand scores out —",
+      "narration_text": "One vector in, fifty thousand scores out — the model's gut feeling about every possible next word."
+    },
+    {
+      "index": 45,
+      "label": "S12 base — Stage six: softmax. It takes those fifty thousand",
+      "narration_text": "Stage six: softmax. It takes those fifty thousand raw logits and squashes them into clean probabilities that sum to one."
+    },
+    {
+      "index": 46,
+      "label": "S12 v1 — 'Quantum' forty-one percent, 'mechanics' eighteen, 'the' twelve, and",
+      "narration_text": "'Quantum' forty-one percent, 'mechanics' eighteen, 'the' twelve, and so on down the list."
+    },
+    {
+      "index": 47,
+      "label": "S12 v2 — That's the softmax video — and if you",
+      "narration_text": "That's the softmax video — and if you nudged the temperature, this is exactly where it would sharpen or flatten the distribution before the pick."
+    },
+    {
+      "index": 48,
+      "label": "S13 base — Stage seven, the finish line: sample. We roll",
+      "narration_text": "Stage seven, the finish line: sample. We roll a weighted die over the distribution."
+    },
+    {
+      "index": 49,
+      "label": "S13 v1 — And 'quantum' comes out — the model's first",
+      "narration_text": "And 'quantum' comes out — the model's first output token after 'Explain'."
+    },
+    {
+      "index": 50,
+      "label": "S13 v2 — Usually it's the top word, but not always",
+      "narration_text": "Usually it's the top word, but not always — that little bit of randomness is where the model's voice and variety come from. One word in, one word out — a full pass complete."
+    },
+    {
+      "index": 51,
+      "label": "S14 base — Here's the loop that turns one word into",
+      "narration_text": "Here's the loop that turns one word into a whole answer. We had 'Explain' go in and 'quantum' come out."
+    },
+    {
+      "index": 52,
+      "label": "S14 v1 — Now append 'quantum' to the prompt and run",
+      "narration_text": "Now append 'quantum' to the prompt and run the entire pass again — all eighty layers — and out comes 'entanglement'."
+    },
+    {
+      "index": 53,
+      "label": "S14 v2 — Append that, run it all again, and get",
+      "narration_text": "Append that, run it all again, and get 'is'. Again, and again."
+    },
+    {
+      "index": 54,
+      "label": "S14 v3 — Every single word a model writes is one",
+      "narration_text": "Every single word a model writes is one complete forward pass through the whole network. The answer is built one token at a time, left to right."
+    },
+    {
+      "index": 55,
+      "label": "S15 base — Time to bust the biggest misconception about how",
+      "narration_text": "Time to bust the biggest misconception about how this all works. The myth: the model thinks up the whole answer, then types it out."
+    },
+    {
+      "index": 56,
+      "label": "S15 v1 — The reality: it only ever predicts the very",
+      "narration_text": "The reality: it only ever predicts the very next token. When it writes the word 'the', it genuinely does not yet know what comes after it."
+    },
+    {
+      "index": 57,
+      "label": "S15 v2 — The 'plan' you sense in a good answer",
+      "narration_text": "The 'plan' you sense in a good answer is an illusion — coherence emerges from predicting one solid next word, over and over, each pass conditioned on everything written so far."
+    },
+    {
+      "index": 58,
+      "label": "S16 base — Quick one for the comments — and actually",
+      "narration_text": "Quick one for the comments — and actually guess before the hint."
+    },
+    {
+      "index": 59,
+      "label": "S16 v1 — A two-hundred-word answer takes roughly how many complete",
+      "narration_text": "A two-hundred-word answer takes roughly how many complete forward passes through the network? Take a real guess."
+    },
+    {
+      "index": 60,
+      "label": "S16 v2 — About one per token — so a few",
+      "narration_text": "About one per token — so a few hundred trips through all eighty layers, just for one reply. Drop your number, and your jaw, in the comments."
+    },
+    {
+      "index": 61,
+      "label": "S17 base — Let's run the whole thing in one breath",
+      "narration_text": "Let's run the whole thing in one breath — 'Explain' all the way to 'quantum'."
+    },
+    {
+      "index": 62,
+      "label": "S17 v1 — One: embed 'Explain' into a vector — the",
+      "narration_text": "One: embed 'Explain' into a vector — the vectors video."
+    },
+    {
+      "index": 63,
+      "label": "S17 v2 — Two: add its position — meaning and place",
+      "narration_text": "Two: add its position — meaning and place fused — the positional-encoding video."
+    },
+    {
+      "index": 64,
+      "label": "S17 v3 — Three: attention blends in 'quantum' and 'entanglement' —",
+      "narration_text": "Three: attention blends in 'quantum' and 'entanglement' — the attention video."
+    },
+    {
+      "index": 65,
+      "label": "S17 v4 — Four: the feed-forward network reshapes it with two",
+      "narration_text": "Four: the feed-forward network reshapes it with two big matrices — the matrices video — and that block runs eighty times."
+    },
+    {
+      "index": 66,
+      "label": "S17 v5 — Five: the output layer fires out fifty thousand",
+      "narration_text": "Five: the output layer fires out fifty thousand logits."
+    },
+    {
+      "index": 67,
+      "label": "S17 v6 — Six: softmax turns them into probabilities, we sample",
+      "narration_text": "Six: softmax turns them into probabilities, we sample, and 'quantum' comes out — the softmax video."
+    },
+    {
+      "index": 68,
+      "label": "S17 v7 — Five videos, one unbroken chain — and the",
+      "narration_text": "Five videos, one unbroken chain — and the model immediately runs the whole thing again for the next word. That's a forward pass."
+    },
+    {
+      "index": 69,
+      "label": "S18 base — Let's count the matrices our one token actually",
+      "narration_text": "Let's count the matrices our one token actually touched. It starts at the embedding matrix."
+    },
+    {
+      "index": 70,
+      "label": "S18 v1 — Then, in attention, four matrices per layer: W-Q",
+      "narration_text": "Then, in attention, four matrices per layer: W-Q, W-K, W-V, and the output projection W-O."
+    },
+    {
+      "index": 71,
+      "label": "S18 v2 — Then the two feed-forward matrices, W-one and W-two",
+      "narration_text": "Then the two feed-forward matrices, W-one and W-two."
+    },
+    {
+      "index": 72,
+      "label": "S18 v3 — And finally the output matrix at the very",
+      "narration_text": "And finally the output matrix at the very end."
+    },
+    {
+      "index": 73,
+      "label": "S18 v4 — That's six big matrices in every layer —",
+      "narration_text": "That's six big matrices in every layer — four for attention, two for the feed-forward — times about eighty layers, plus the embedding and output matrices at the two ends. And every single number in all of them was learned during training."
+    },
+    {
+      "index": 74,
+      "label": "S18 v5 — So a forward pass is really just your",
+      "narration_text": "So a forward pass is really just your data flowing through a giant stack of frozen, trained matrices. No magic — just multiplication, in a very particular order."
+    },
+    {
+      "index": 75,
+      "label": "S19 base — Pause and screenshot — the whole model on",
+      "narration_text": "Pause and screenshot — the whole model on one screen. The seven stages: embed, add position, attention, feed-forward, output, softmax, sample — with stages three and four repeating about eighty times. All seven together are one forward pass."
+    },
+    {
+      "index": 76,
+      "label": "S19 v1 — A forward pass is one word in, a",
+      "narration_text": "A forward pass is one word in, a probability for every word out."
+    },
+    {
+      "index": 77,
+      "label": "S19 v2 — Every stage is a video you've watched: vectors",
+      "narration_text": "Every stage is a video you've watched: vectors, position, attention, matrices, softmax."
+    },
+    {
+      "index": 78,
+      "label": "S19 v3 — The model writes one token per pass, then",
+      "narration_text": "The model writes one token per pass, then loops for the next."
+    },
+    {
+      "index": 79,
+      "label": "S19 v4 — And the big idea to keep: what looks",
+      "narration_text": "And the big idea to keep: what looks like 'thinking' is data flowing through frozen, trained matrices, in a fixed order."
+    },
+    {
+      "index": 80,
+      "label": "S20 base — Bonus round — unlocked. If every new word",
+      "narration_text": "Bonus round — unlocked. If every new word reruns the entire sentence through eighty layers, that sounds horribly wasteful. It would be — so models cheat, cleverly."
+    },
+    {
+      "index": 81,
+      "label": "S20 v1 — Here's the insight. Attention needs the Keys and",
+      "narration_text": "Here's the insight. Attention needs the Keys and Values of every earlier word. But those Keys and Values don't change once a word is written."
+    },
+    {
+      "index": 82,
+      "label": "S20 v2 — So the model computes each word's K and",
+      "narration_text": "So the model computes each word's K and V exactly once, and stores them. That store is called the KV-cache."
+    },
+    {
+      "index": 83,
+      "label": "S20 v3 — Each new token then only computes its own",
+      "narration_text": "Each new token then only computes its own query, key, and value, and reuses everything cached. Far less work per step."
+    },
+    {
+      "index": 84,
+      "label": "S20 v4 — It's exactly why the first token of a",
+      "narration_text": "It's exactly why the first token of a reply feels slow — filling the cache — and then the rest stream out fast. Same forward pass; you just never recompute what you already know."
+    },
+    {
+      "index": 85,
+      "label": "S21 base — Let's lock it in. One: a single pipeline",
+      "narration_text": "Let's lock it in. One: a single pipeline explains the entire model — embed, add position, attention, feed-forward matrices, softmax, sample."
+    },
+    {
+      "index": 86,
+      "label": "S21 v1 — Two: it runs one token at a time",
+      "narration_text": "Two: it runs one token at a time. Every word is a full pass, and the answer is built left to right, each step seeing everything before it."
+    },
+    {
+      "index": 87,
+      "label": "S21 v2 — Three: it's all learned matrices. No hand-written rules",
+      "narration_text": "Three: it's all learned matrices. No hand-written rules, no logic branches — just trained numbers, multiplied in a fixed order."
+    },
+    {
+      "index": 88,
+      "label": "S21 v3 — Vectors, matrices, softmax, attention, positional encoding — you",
+      "narration_text": "Vectors, matrices, softmax, attention, positional encoding — you have now seen the whole machine, end to end."
+    },
+    {
+      "index": 89,
+      "label": "S21 v4 — You can genuinely read a forward pass",
+      "narration_text": "You can genuinely read a forward pass."
+    },
+    {
+      "index": 90,
+      "label": "S21 v5 — Which leaves one last question. If this is",
+      "narration_text": "Which leaves one last question. If this is one brain — why do bigger brains get reliably smarter, and by how much?"
+    },
+    {
+      "index": 91,
+      "label": "S21 v6 — That's the finale: Scaling Laws. This is video",
+      "narration_text": "That's the finale: Scaling Laws. This is video six of seven — drop your forward-pass guess in the comments, and I'll see you for the last one."
+    }
+  ]
+}

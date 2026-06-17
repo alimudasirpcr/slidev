@@ -1,0 +1,431 @@
+{
+  "title": "Client-Server Architecture — Explained With a Post Office",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: curl terminal",
+      "narration_text": "You type a URL. You press enter. A web page appears. That feels instant — but what actually happened?"
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: GET line appears",
+      "narration_text": "Your computer sent a letter — a request — to a sorting facility across the world."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: 200 OK line appears",
+      "narration_text": "And that facility sent a letter back. 200 OK, 1256 bytes, in 48 milliseconds."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: title reveal",
+      "narration_text": "That's client-server architecture — and today we're explaining it with a post office."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: Video 1 label",
+      "narration_text": "Welcome to the System Design Explained series — Video 1. Every term gets explained the moment it appears."
+    },
+    {
+      "index": 5,
+      "label": "S1 — Hook: hook text",
+      "narration_text": "Your computer never spoke to the website. It spoke to a sorting facility that answered back. Stick around, because the one thing that surprises most people comes later."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: items 1+2 visible",
+      "narration_text": "Here's the journey — eight terms, one post office. Two are always on screen: the model, covering client, server, request, and response. And the network, covering IP address, port, and DNS."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: item 3 myth appears",
+      "narration_text": "Item three — the myth. The one thing most people get wrong about how servers work."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: item 4 locked appears",
+      "narration_text": "Item four is locked for now. It's the payoff of this whole video, and it's the one that surprises most people. We'll earn it."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: item 5 cheat sheet appears",
+      "narration_text": "Item five — the cheat sheet. Your decoder ring mapping every post office object to a real protocol term."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: item 6 bonus appears",
+      "narration_text": "Item six — the bonus. We'll watch a real request travel live in the terminal, every step labeled."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: one-analogy sub appears",
+      "narration_text": "One analogy, one post office — every single concept in this video maps to an object in that world. Nothing outside it."
+    },
+    {
+      "index": 12,
+      "label": "S2 — Agenda: item-4-locked note appears",
+      "narration_text": "Item four stays locked. Keep an eye on it — we'll unlock it together later in the video."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Cast: heading visible",
+      "narration_text": "Think of it like a post office. There are three players in every exchange, and every one of them maps to something you already know."
+    },
+    {
+      "index": 14,
+      "label": "S3 — Cast: sender actor appears",
+      "narration_text": "First: the sender. That's you — writing a letter and dropping it in the mailbox. In the protocol world, that's the client."
+    },
+    {
+      "index": 15,
+      "label": "S3 — Cast: first arrow appears",
+      "narration_text": "That letter travels outward along this path."
+    },
+    {
+      "index": 16,
+      "label": "S3 — Cast: request actor appears",
+      "narration_text": "The letter itself is the request — the outgoing message headed to the sorting facility."
+    },
+    {
+      "index": 17,
+      "label": "S3 — Cast: second arrow appears",
+      "narration_text": "And it keeps going — all the way to the sorting facility."
+    },
+    {
+      "index": 18,
+      "label": "S3 — Cast: server actor appears",
+      "narration_text": "Until it reaches the server — the sorting facility that processes it and sends a return letter back."
+    },
+    {
+      "index": 19,
+      "label": "S3 — Cast: sender-starts tagline appears",
+      "narration_text": "Here's the key pattern: the sender starts every conversation. The sorting facility just answers. That's why it's called a server — it serves."
+    },
+    {
+      "index": 20,
+      "label": "S4 — Model: request card visible",
+      "narration_text": "What actually travels in these letters? The request has three things: the method — GET, POST, PUT, DELETE — telling the facility what to do. The path, which shelf to look at. And the host, which facility to deliver to."
+    },
+    {
+      "index": 21,
+      "label": "S4 — Model: response card appears",
+      "narration_text": "The response comes back with three things: a status code, headers, and the body — the actual content you asked for."
+    },
+    {
+      "index": 22,
+      "label": "S4 — Model: every-request chip appears",
+      "narration_text": "Every request must have a method, a path, and a host — those are the three things your outgoing letter needs."
+    },
+    {
+      "index": 23,
+      "label": "S4 — Model: every-response chip appears",
+      "narration_text": "And every response must have a status code and a body — that's what comes back in the return letter."
+    },
+    {
+      "index": 24,
+      "label": "S5 — Contract: callout visible",
+      "narration_text": "The contract is simple: the request says 'I want this,' and the response says 'here it is' or 'here's why I can't.' That's the entire deal."
+    },
+    {
+      "index": 25,
+      "label": "S5 — Contract: no-request chip appears",
+      "narration_text": "And here's the part most people miss — no request means no response. The server doesn't talk until spoken to. It just waits, like a sorting facility sitting idle until your letter arrives."
+    },
+    {
+      "index": 26,
+      "label": "S5 — Contract: outgoing-letter chip appears",
+      "narration_text": "Request and response — outgoing letter and return letter. That's the complete client-server contract. Everything else is logistics."
+    },
+    {
+      "index": 27,
+      "label": "S6 — Envelope: request HTTP visible",
+      "narration_text": "What's inside these envelopes? The request letter carries three things: the method, the path, and the host. That's everything the sorting facility needs to process your letter."
+    },
+    {
+      "index": 28,
+      "label": "S6 — Envelope: response HTTP appears",
+      "narration_text": "The response letter comes back with three things: a status code, headers, and the body — the actual content you asked for."
+    },
+    {
+      "index": 29,
+      "label": "S6 — Envelope: two summary chips appear",
+      "narration_text": "Method plus path plus host. Status plus headers plus body. That's the full structure of every single exchange between client and server."
+    },
+    {
+      "index": 30,
+      "label": "S6 — Envelope: contract chip appears",
+      "narration_text": "That's the entire client-server contract — everything else is logistics."
+    },
+    {
+      "index": 31,
+      "label": "S7 — Status codes: 200/404/500 card visible",
+      "narration_text": "And those status codes? They're the sorting facility's stamp on the return envelope. 200 means everything's fine. 404 means they couldn't find that shelf. 500 means the sorting machine caught fire."
+    },
+    {
+      "index": 32,
+      "label": "S7 — Status codes: stamp chip appears",
+      "narration_text": "Status codes are just the sorting facility's stamp on the return envelope. A quick signal on every response telling you exactly what happened."
+    },
+    {
+      "index": 33,
+      "label": "S8 — IP/Port: heading + IP badge visible",
+      "narration_text": "The IP address is the mailing address — every server on the internet has a unique number. You don't type that number. You type a name. Something has to translate."
+    },
+    {
+      "index": 34,
+      "label": "S8 — IP/Port: IP address card appears",
+      "narration_text": "You type 'example.com' — but the network needs a number. example.com maps to 93.184.216.34. That's the actual mailing address the network delivers to."
+    },
+    {
+      "index": 35,
+      "label": "S8 — IP/Port: port badge + text appears",
+      "narration_text": "But an IP address just tells you which building. The port is the department number inside that building."
+    },
+    {
+      "index": 36,
+      "label": "S8 — IP/Port: port card appears",
+      "narration_text": "93.184.216.34 colon 443 — the building AND the department. The address tells you which facility, the port tells you which desk inside."
+    },
+    {
+      "index": 37,
+      "label": "S8 — IP/Port: port table appears",
+      "narration_text": "Port 443 — the HTTPS department. Port 80 — the HTTP front desk. Port 22 — the SSH back entrance. The address tells you which building, the port tells you which department."
+    },
+    {
+      "index": 38,
+      "label": "S9 — DNS: card visible",
+      "narration_text": "You don't memorize numbers — you remember names. DNS is the address book. It translates 'example.com' into 93.184.216.34 — the address the network actually needs. Before your computer even writes the letter, it checks the address book."
+    },
+    {
+      "index": 39,
+      "label": "S9 — DNS: callout appears (no-DNS=no-letter)",
+      "narration_text": "Before your computer even writes the letter, it does a DNS lookup. The address book tells it where to send it. No DNS, no letter — the whole thing stops right here."
+    },
+    {
+      "index": 40,
+      "label": "S9 — DNS: network=mail-routes chip appears",
+      "narration_text": "And item eight: the network itself — those are the mail routes. The roads and flights that carry letters between post offices."
+    },
+    {
+      "index": 41,
+      "label": "S10 — POE pause: cue visible",
+      "narration_text": "Before I show you the answer — think about it. Every exchange we've talked about starts somewhere."
+    },
+    {
+      "index": 42,
+      "label": "S10 — POE pause: question appears",
+      "narration_text": "When you open a website, who initiates the conversation? Your browser, or the server? Think before the answer appears."
+    },
+    {
+      "index": 43,
+      "label": "S10 — POE pause: MYTH card appears",
+      "narration_text": "Most people say: the server pushes the page to you. That's the myth. And it's wrong."
+    },
+    {
+      "index": 44,
+      "label": "S11 — Answer: REALITY card visible",
+      "narration_text": "Your computer — the client — sends a request letter first. Always. The sorting facility sits there, idle, waiting for a letter. It never starts the conversation."
+    },
+    {
+      "index": 45,
+      "label": "S11 — Answer: server-sits-idle sub appears",
+      "narration_text": "The server sits idle until your letter arrives. It never initiates. That's the fundamental rule: the client always writes first, the server always answers."
+    },
+    {
+      "index": 46,
+      "label": "S11 — Answer: single-most-important note appears",
+      "narration_text": "This is the single most important thing to understand about client-server architecture: the client always initiates. The server responds. Never the other way around."
+    },
+    {
+      "index": 47,
+      "label": "S12 — Myth-bust",
+      "narration_text": "Let's bust a myth about servers pushing data to you."
+    },
+    {
+      "index": 48,
+      "label": "S12 — Myth-bust: MYTH card appears",
+      "narration_text": "The website sends me the page. My phone gets push notifications. The server streams video. All of these sound like the server is pushing — but none of them are."
+    },
+    {
+      "index": 49,
+      "label": "S12 — Myth-bust: REALITY card appears",
+      "narration_text": "In the classic request-response model, every single byte you receive was requested by your client first. The server never initiates."
+    },
+    {
+      "index": 50,
+      "label": "S13 — Push notif: phone card visible",
+      "narration_text": "Even push notifications follow the same rule. Your phone opens a long-lived connection to the server and keeps asking — anything for me? The server says yes, here's a notification — as a response. Your phone started that conversation, not the server."
+    },
+    {
+      "index": 51,
+      "label": "S13 — Push notif: client-initiates chip appears",
+      "narration_text": "The client initiates. Always. That's literally why it's called a server — it serves."
+    },
+    {
+      "index": 52,
+      "label": "S13 — Push notif: item4-unlocked chip appears",
+      "narration_text": "And that unlocks item four from our agenda: servers sit idle until a letter arrives."
+    },
+    {
+      "index": 53,
+      "label": "S14 — Full journey: Client node visible",
+      "narration_text": "Here's the full journey, end to end. Step one — you, the client, write a letter."
+    },
+    {
+      "index": 54,
+      "label": "S14 — Full journey: DNS node appears",
+      "narration_text": "Step two — DNS looks up the address, just like checking the address book before you mail it."
+    },
+    {
+      "index": 55,
+      "label": "S14 — Full journey: Request node appears",
+      "narration_text": "Step three — the request letter carries the address and the port number on its way to the facility."
+    },
+    {
+      "index": 56,
+      "label": "S14 — Full journey: Server node appears",
+      "narration_text": "Step four — the server, the sorting facility, processes your letter."
+    },
+    {
+      "index": 57,
+      "label": "S14 — Full journey: Response node appears",
+      "narration_text": "Step five — the response letter comes back with the page you asked for."
+    },
+    {
+      "index": 58,
+      "label": "S14 — Full journey: caption appears",
+      "narration_text": "Every step matches an object in the post office — here's the cheat sheet."
+    },
+    {
+      "index": 59,
+      "label": "S15 — Cheat mapped: first row visible",
+      "narration_text": "The first half of the cheat sheet: client writes the letter, IP address points to the building, port tells you which department inside."
+    },
+    {
+      "index": 60,
+      "label": "S15 — Cheat mapped: second row appears",
+      "narration_text": "And here's the rest — DNS is the address book, the server is the sorting facility, and the response and request are the return and outgoing letters."
+    },
+    {
+      "index": 61,
+      "label": "S15 — Cheat mapped: complete-journey callout appears",
+      "narration_text": "String it all together: DNS lookup, connect using the IP address and port, send the request letter, the server processes it, sends back the response letter, and the client renders the page."
+    },
+    {
+      "index": 62,
+      "label": "S15 — Cheat mapped: note appears",
+      "narration_text": "Every single badge number maps to an object in the post office. That's your cheat sheet — keep it handy."
+    },
+    {
+      "index": 63,
+      "label": "S16 — Cheat pt1: client+server cards visible",
+      "narration_text": "And here's your decoder ring — the cheat sheet. The model side first. Client and server are always visible: letter sender and sorting facility."
+    },
+    {
+      "index": 64,
+      "label": "S16 — Cheat pt1: request card appears",
+      "narration_text": "Request — the outgoing letter. The thing your client writes and drops in the mailbox."
+    },
+    {
+      "index": 65,
+      "label": "S16 — Cheat pt1: response card appears",
+      "narration_text": "And the response — that's the return letter coming back from the sorting facility."
+    },
+    {
+      "index": 66,
+      "label": "S16 — Cheat pt1: first-four-terms sub appears",
+      "narration_text": "These four terms — client, server, request, response — make up the model. The core of client-server architecture."
+    },
+    {
+      "index": 67,
+      "label": "S17 — Cheat pt2: IP+port cards visible",
+      "narration_text": "Now the network side of your decoder ring. IP address: mailing address — the unique number every server has. Port: department number — which desk inside the building."
+    },
+    {
+      "index": 68,
+      "label": "S17 — Cheat pt2: DNS card appears",
+      "narration_text": "DNS: the address book. The phone book that translates 'example.com' into the IP address the network needs to actually deliver your letter."
+    },
+    {
+      "index": 69,
+      "label": "S17 — Cheat pt2: network card appears",
+      "narration_text": "Network: mail routes. The roads and flights that carry every letter between every post office on the planet."
+    },
+    {
+      "index": 70,
+      "label": "S17 — Cheat pt2: screenshot sub appears",
+      "narration_text": "Pause and screenshot this — your complete decoder ring. Eight terms, one post office. Every concept in client-server architecture mapped."
+    },
+    {
+      "index": 71,
+      "label": "S18 — Bonus: curl command visible",
+      "narration_text": "Time for the bonus round — let's watch a real request travel across the internet. We type curl -v, and our letter starts its journey."
+    },
+    {
+      "index": 72,
+      "label": "S18 — Bonus: DNS resolved line appears",
+      "narration_text": "First stop — the address book. DNS just resolved example.com into its actual mailing address, 93.184.216.34, port 443."
+    },
+    {
+      "index": 73,
+      "label": "S18 — Bonus: Connected line appears",
+      "narration_text": "Connected. The letter is now heading to that address, straight to the secure desk on port 443."
+    },
+    {
+      "index": 74,
+      "label": "S18 — Bonus: GET line appears",
+      "narration_text": "Here's our outgoing letter — GET slash HTTP 1.1. We're asking the sorting facility for the homepage."
+    },
+    {
+      "index": 75,
+      "label": "S18 — Bonus: Host line appears",
+      "narration_text": "And the Host header — that tells the facility which website we're looking for."
+    },
+    {
+      "index": 76,
+      "label": "S18 — Bonus: 200 line appears",
+      "narration_text": "Now the return letter arrives. 200 — the sorting facility stamped it: everything's fine."
+    },
+    {
+      "index": 77,
+      "label": "S18 — Bonus: Content-Type line appears",
+      "narration_text": "Content-Type text/html — they're sending a web page back in the envelope."
+    },
+    {
+      "index": 78,
+      "label": "S18 — Bonus: Content-Length line appears",
+      "narration_text": "Content-Length 1256 bytes — that's how thick the return envelope is."
+    },
+    {
+      "index": 79,
+      "label": "S18 — Bonus: checkmark line appears",
+      "narration_text": "Letter sent, response received. The client always writes first — that's not an implementation detail, that's the model."
+    },
+    {
+      "index": 80,
+      "label": "S19 — Bonus trace: 4-item list visible",
+      "narration_text": "Every step in that terminal output matches the post office. DNS lookup — the address book just told us the mailing address. Connection — the letter is headed to the HTTPS department. Request sent — that's the outgoing letter. Response received — that's the return letter."
+    },
+    {
+      "index": 81,
+      "label": "S19 — Bonus trace: summary line appears",
+      "narration_text": "DNS lookup, connection, request letter, response letter. The client always writes first. That's not an implementation detail — that's the fundamental model of client-server architecture."
+    },
+    {
+      "index": 82,
+      "label": "S20 — Takeaway: flow + display visible",
+      "narration_text": "Sender, address book, letters, sorting facility — the post office model covers everything about client-server architecture. The server never starts the conversation. The client does. That's the single most important thing to take away from this episode."
+    },
+    {
+      "index": 83,
+      "label": "S21 — Outro: challenge visible",
+      "narration_text": "Here's your challenge: name one system where the server really does seem to push data to you. Drop it in the comments — and while you're typing, think about why that's still client-server under the hood."
+    },
+    {
+      "index": 84,
+      "label": "S21 — Outro: next-video tease appears",
+      "narration_text": "Next up: Latency vs Throughput — Explained With a Highway. Those post office letters had a travel time, and that's where things get interesting. See you there."
+    }
+  ]
+}

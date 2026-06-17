@@ -1,0 +1,416 @@
+{
+  "title": "Why Kubernetes Exists — Explained With Outgrowing One Port",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 82 frames total = 20 slides + 62 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: 3am one-machine-down terminal",
+      "narration_text": "Your app runs perfectly — on one machine. Then at three in the morning, that machine reboots, and your app goes down… and stays down until you wake up and notice."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'one port → a whole shipping line' title (crane lift)",
+      "narration_text": "Now here's the thing: big companies don't have this problem. A service crashes at 3am and it's replaced in seconds, by nobody. That's not magic — it's a thing called orchestration, and it's the entire reason Kubernetes exists."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "This is Why Kubernetes Exists, explained with outgrowing one port."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 1 label appears",
+      "narration_text": "Welcome to Kubernetes Explained — Video 1."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: stop #3 teaser",
+      "narration_text": "And stay for stop three, where 'run my container' becomes 'run a thousand of them, and heal them automatically.'"
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1 & 2 (base)",
+      "narration_text": "Six stops, from one port to a fleet. One: where Docker left you — everything on a single machine. Two: the cracks — what actually breaks when you grow."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 the shipping line (locked)",
+      "narration_text": "Stop three is locked: the shipping line — what orchestration really means."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 what the line does",
+      "narration_text": "Four: what that line does for you, day to day."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 the myth (locked)",
+      "narration_text": "Stop five is locked too: the big myth that Kubernetes replaces Docker."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 bonus",
+      "narration_text": "And six: we spin up your very first cluster, live."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy subtitle",
+      "narration_text": "One analogy the whole way: a single port growing into a coordinated shipping line."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: locked note (3 & 5)",
+      "narration_text": "Stops three and five are locked — what orchestration is, and what it isn't."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Where we are: Docker gave you the box (base)",
+      "narration_text": "Quick grounding. If you've seen the Docker series, you've got the box — a container, a standardized unit of software that runs the same everywhere. And if you haven't, that's the one idea to hold."
+    },
+    {
+      "index": 13,
+      "label": "S3 — but it all runs on one machine (question)",
+      "narration_text": "Here's the quiet limitation behind all of it: everything we built — the boxes, their storage, their network, even a whole Compose file — runs on one machine. One port on the dock. And for a lot of work that's fine… until it isn't."
+    },
+    {
+      "index": 14,
+      "label": "S4 — Stop 1: 'one port = one machine' + one-dock card (base)",
+      "narration_text": "Stop one: one port equals one machine. Picture everything you run today on a single dock — your containers, their storage, the network between them, all on one host."
+    },
+    {
+      "index": 15,
+      "label": "S4 — chip 'perfect for small things'",
+      "narration_text": "And honestly, that's perfect for a lot of things: a side project, a demo, a small app with modest traffic."
+    },
+    {
+      "index": 16,
+      "label": "S4 — chip 'Compose runs the whole fleet on one dock'",
+      "narration_text": "A tool like Docker Compose can bring up your whole multi-container app with one command — but it brings it up on that one dock. Every box you own sits on the same pier. Hold that picture, because it's also the weakness."
+    },
+    {
+      "index": 17,
+      "label": "S5 — Stop 1: 'one dock, one point of failure' (base)",
+      "narration_text": "Here's the catch."
+    },
+    {
+      "index": 18,
+      "label": "S5 — the boxes on one dock (flow)",
+      "narration_text": "All your boxes — web, database, cache — sitting on the same dock. Convenient, until you ask the uncomfortable question."
+    },
+    {
+      "index": 19,
+      "label": "S5 — subtitle 'all on the same dock…'",
+      "narration_text": "What happens to all of them if that one dock has a bad day?"
+    },
+    {
+      "index": 20,
+      "label": "S5 — chip 'dock down → every box down'",
+      "narration_text": "They're all on the same machine, so they share the same fate. The dock goes down, and every single box goes down with it."
+    },
+    {
+      "index": 21,
+      "label": "S5 — chip 'no backup pier'",
+      "narration_text": "There's no backup pier, no second machine ready to catch them. One point of failure, holding your entire app. So let's name exactly what breaks."
+    },
+    {
+      "index": 22,
+      "label": "S6 — Stop 2: 'three cracks at scale' (base)",
+      "narration_text": "Stop two: the three cracks that show up the moment you grow."
+    },
+    {
+      "index": 23,
+      "label": "S6 — crack 1: the machine dies",
+      "narration_text": "Crack one: the machine dies — a reboot, a hardware fault, a kernel panic — and because everything lives there, your whole app is offline."
+    },
+    {
+      "index": 24,
+      "label": "S6 — crack 2: traffic 10×'s",
+      "narration_text": "Crack two: traffic ten-x's overnight — a launch, a viral post — and one dock can only hold so many boxes; it simply buckles under the load."
+    },
+    {
+      "index": 25,
+      "label": "S6 — crack 3: a box crashes at 3am",
+      "narration_text": "Crack three, the cruel one: a single box crashes at three in the morning. On one machine, nothing is watching, nothing restarts it, and you're down until a human happens to notice."
+    },
+    {
+      "index": 26,
+      "label": "S6 — chip 'one root cause: one machine'",
+      "narration_text": "And notice — all three cracks have the same root cause: everything lives on one machine."
+    },
+    {
+      "index": 27,
+      "label": "S7 — POE #1: pause cue (base)",
+      "narration_text": "Quick prediction, and be honest about today's reality. One of your containers crashes at three in the morning."
+    },
+    {
+      "index": 28,
+      "label": "S7 — POE #1: question 'who brings it back?'",
+      "narration_text": "On a single machine, with the tools we've covered so far — who, or what, notices it's gone, and who brings a replacement up? Picture the actual answer."
+    },
+    {
+      "index": 29,
+      "label": "S8 — Stop 2: 'the honest answer' (base)",
+      "narration_text": "The honest answer?"
+    },
+    {
+      "index": 30,
+      "label": "S8 — 'You do.'",
+      "narration_text": "You do. You, at three in the morning, woken by an alert, fumbling for your laptop to restart a container by hand."
+    },
+    {
+      "index": 31,
+      "label": "S8 — subtitle 'that's the system today'",
+      "narration_text": "That's genuinely the system for a lot of teams on one machine — a human as the recovery mechanism. And it doesn't scale: humans sleep, humans make mistakes, and you can't babysit a hundred boxes across many machines."
+    },
+    {
+      "index": 32,
+      "label": "S8 — small 'there has to be something better'",
+      "narration_text": "There has to be something that watches your boxes and fixes them for you, automatically, forever. And there is."
+    },
+    {
+      "index": 33,
+      "label": "S9 — Stop 3 (locked): 'from one port to a shipping line' (base)",
+      "narration_text": "Stop three, the locked one. A single port handles its own boxes and nothing more."
+    },
+    {
+      "index": 34,
+      "label": "S9 — the shipping-line actor appears",
+      "narration_text": "But a global shipping line coordinates a whole fleet — dozens of ports and ships — deciding where every box goes, rerouting around storms, and replacing anything lost overboard."
+    },
+    {
+      "index": 35,
+      "label": "S9 — card 'the real word: orchestration'",
+      "narration_text": "That coordination layer, for your software, has a real name: orchestration. It's software that runs your containers across many machines and manages them as a single system."
+    },
+    {
+      "index": 36,
+      "label": "S9 — card 'it answers all three cracks'",
+      "narration_text": "And look how cleanly it answers our three cracks: a machine dies, so it moves those boxes to another ship; load spikes, so it adds more; a box crashes at 3am, so it replaces it on its own — no human, no alarm clock. That is why orchestration exists."
+    },
+    {
+      "index": 37,
+      "label": "S10 — Stop 3: 'meet Kubernetes' (base)",
+      "narration_text": "So what's the shipping line called?"
+    },
+    {
+      "index": 38,
+      "label": "S10 — card 'the line that won (K8s)'",
+      "narration_text": "Kubernetes — the orchestration platform that, frankly, won."
+    },
+    {
+      "index": 39,
+      "label": "S10 — chip 'K8s shorthand'",
+      "narration_text": "You'll constantly see it written K8s: that's just K, then eight letters, then s — shorthand for a word nobody enjoys typing."
+    },
+    {
+      "index": 40,
+      "label": "S10 — chip 'the one you'll see everywhere'",
+      "narration_text": "It's not the only orchestrator — there's Nomad, there's Docker Swarm — but Kubernetes is the one in nearly every job posting and every cloud, so it's the one worth understanding deeply."
+    },
+    {
+      "index": 41,
+      "label": "S11 — Stop 3: 'what the fleet looks like' (base)",
+      "narration_text": "Here's the shape of the whole thing — and we'll zoom into each piece over the next videos."
+    },
+    {
+      "index": 42,
+      "label": "S11 — the HQ control tower appears",
+      "narration_text": "At the top, a control tower: that's headquarters, the brains that coordinate everything."
+    },
+    {
+      "index": 43,
+      "label": "S11 — the fleet of ships appears",
+      "narration_text": "Below it, a fleet of ships — each ship is just a machine — and your boxes ride on their decks."
+    },
+    {
+      "index": 44,
+      "label": "S11 — subtitle 'many machines run as one'",
+      "narration_text": "The magic is you stop thinking about individual machines at all. You hand the fleet to headquarters, say what you want running, and it spreads your boxes across the ships and keeps them healthy. Many machines, run as one — that's the spine of this whole series."
+    },
+    {
+      "index": 45,
+      "label": "S12 — Stop 4: 'what the line does for you' (base)",
+      "narration_text": "Stop four: what that line actually buys you — a quick tour of features we'll unpack across the series."
+    },
+    {
+      "index": 46,
+      "label": "S12 — self-healing card",
+      "narration_text": "Self-healing: a crashed box is replaced automatically — our 3am problem, solved."
+    },
+    {
+      "index": 47,
+      "label": "S12 — scaling card",
+      "narration_text": "Scaling: it adds more boxes, and more ships under them, when the harbor gets busy — and removes them when it's quiet."
+    },
+    {
+      "index": 48,
+      "label": "S12 — spread-load card",
+      "narration_text": "Spreading load: your boxes are distributed across many machines, so no single one is overwhelmed, and no single one is fatal."
+    },
+    {
+      "index": 49,
+      "label": "S12 — zero-downtime updates card",
+      "narration_text": "And zero-downtime updates: it swaps your app to a new version while live traffic keeps flowing."
+    },
+    {
+      "index": 50,
+      "label": "S12 — subtitle 'you describe what you want'",
+      "narration_text": "And the thread tying all four together — the single most important idea in Kubernetes — is this: you describe what you want, and the line works continuously to keep reality matching it. You state the goal; it maintains it."
+    },
+    {
+      "index": 51,
+      "label": "S13 — POE #2: pause cue stop #5 (base)",
+      "narration_text": "Here's the prediction for the locked myth. Kubernetes sounds enormous — it heals, it scales, it runs across thousands of machines."
+    },
+    {
+      "index": 52,
+      "label": "S13 — POE #2: question 'does it replace Docker?'",
+      "narration_text": "So the natural question: does Kubernetes replace Docker? If you're learning containers, did you just learn the wrong tool? Hold your answer — this is the most important takeaway of the video."
+    },
+    {
+      "index": 53,
+      "label": "S14 — Myth-bust: '\"Kubernetes replaces Docker\"' (base)",
+      "narration_text": "Stop five — the myth."
+    },
+    {
+      "index": 54,
+      "label": "S14 — Myth-bust: MYTH card",
+      "narration_text": "The myth: Kubernetes is the real thing, and it replaces Docker once you get serious."
+    },
+    {
+      "index": 55,
+      "label": "S14 — Myth-bust: REALITY card",
+      "narration_text": "The reality: not even close. The boxes Kubernetes moves around are still containers — built from images, run by a container runtime, exactly the Docker world. Kubernetes is the shipping line that decides which ship each box rides and what to do when one sinks. Orchestration sits on top of containers."
+    },
+    {
+      "index": 56,
+      "label": "S14 — Myth-bust: unlocked chip",
+      "narration_text": "That's precisely why you learn Docker first: you can't coordinate boxes you don't understand. That unlocks stop five: Kubernetes coordinates containers — it does not replace them."
+    },
+    {
+      "index": 57,
+      "label": "S15 — Stop 5: 'partners, not rivals' (base)",
+      "narration_text": "So picture them as partners, layered — not rivals."
+    },
+    {
+      "index": 58,
+      "label": "S15 — Docker actor",
+      "narration_text": "Docker lives at the bottom: it builds your box and knows how to run one."
+    },
+    {
+      "index": 59,
+      "label": "S15 — arrow",
+      "narration_text": "And on top of it…"
+    },
+    {
+      "index": 60,
+      "label": "S15 — Kubernetes actor",
+      "narration_text": "Kubernetes takes those boxes and runs thousands of them across many machines, healing and scaling as it goes."
+    },
+    {
+      "index": 61,
+      "label": "S15 — subtitle 'Docker makes the box, K8s runs the fleet'",
+      "narration_text": "One makes the box; the other runs the fleet. Everything in the rest of this series is Kubernetes coordinating the very containers you already know — so nothing you learned about Docker is wasted. It's the foundation."
+    },
+    {
+      "index": 62,
+      "label": "S16 — Cheat sheet: title + subtitle (base)",
+      "narration_text": "Your decoder ring for this whole video."
+    },
+    {
+      "index": 63,
+      "label": "S16 — card 'one machine = single point of failure'",
+      "narration_text": "One machine is a single point of failure."
+    },
+    {
+      "index": 64,
+      "label": "S16 — card 'a cluster = many run as one'",
+      "narration_text": "A cluster is many machines run as one."
+    },
+    {
+      "index": 65,
+      "label": "S16 — card 'you restart it → it self-heals'",
+      "narration_text": "Where you used to restart things by hand, the cluster self-heals."
+    },
+    {
+      "index": 66,
+      "label": "S16 — card 'fixed capacity → scales'",
+      "narration_text": "Where you had fixed capacity, it scales on demand."
+    },
+    {
+      "index": 67,
+      "label": "S16 — card 'orchestration = the coordination layer'",
+      "narration_text": "Orchestration is the name of that coordination layer, and Kubernetes is the one that won."
+    },
+    {
+      "index": 68,
+      "label": "S16 — card 'Kubernetes runs containers, not replaces Docker'",
+      "narration_text": "And the line to never forget: Kubernetes runs containers — it does not replace Docker."
+    },
+    {
+      "index": 69,
+      "label": "S16 — pause-and-screenshot subtitle",
+      "narration_text": "Pause and screenshot this one. It's the 'why' that every other video in this series builds on top of."
+    },
+    {
+      "index": 70,
+      "label": "S17 — Bonus: 'kind create cluster' (base)",
+      "narration_text": "Let's make it real — you can do this on your laptop today. With a tool like kind — Kubernetes-in-Docker, and notice, it literally runs on Docker — you type kind create cluster."
+    },
+    {
+      "index": 71,
+      "label": "S17 — Bonus: ✓ cluster created",
+      "narration_text": "A few seconds later, you have a real Kubernetes cluster."
+    },
+    {
+      "index": 72,
+      "label": "S17 — Bonus: kubectl get nodes",
+      "narration_text": "Then the command you'll type more than any other: kubectl get nodes. kubectl is how you talk to headquarters."
+    },
+    {
+      "index": 73,
+      "label": "S17 — Bonus: NAME / STATUS / ROLES header",
+      "narration_text": "It lists every machine in your cluster, with its role."
+    },
+    {
+      "index": 74,
+      "label": "S17 — Bonus: control-plane node = HQ",
+      "narration_text": "One node is marked control-plane — that's your HQ tower."
+    },
+    {
+      "index": 75,
+      "label": "S17 — Bonus: worker nodes = ships",
+      "narration_text": "And a couple of worker nodes — those are your ships. A complete shipping line, headquarters and fleet, running on one laptop."
+    },
+    {
+      "index": 76,
+      "label": "S18 — Bonus trace: 'what that proved' (base)",
+      "narration_text": "What did that prove? Three things."
+    },
+    {
+      "index": 77,
+      "label": "S18 — Bonus trace: three-point card",
+      "narration_text": "A cluster is just machines — nodes — acting as one, an HQ plus its ships. It ran on Docker, proving again that Kubernetes sits on top of the container world. And you spoke to the entire fleet through a single tool, kubectl, never logging into an individual machine."
+    },
+    {
+      "index": 78,
+      "label": "S18 — Bonus trace: 'you talked to the whole line' subtitle",
+      "narration_text": "That's the shift: you stop managing servers one by one and start telling the whole line what you want. Which is exactly where the next videos take us."
+    },
+    {
+      "index": 79,
+      "label": "S19 — Takeaway: 'outgrow one machine, you need a shipping line' (base only)",
+      "narration_text": "So here's the whole video in one line. Everything on one machine shares one fate — one point of failure, manual recovery, fixed capacity. The moment you outgrow that, you need something coordinating many machines as one: orchestration, and the line that won is Kubernetes. It doesn't replace Docker — it runs the very boxes Docker builds, across a fleet, and keeps them healthy."
+    },
+    {
+      "index": 80,
+      "label": "S20 — Outro: comment challenge (base)",
+      "narration_text": "Challenge before you go: we keep saying headquarters coordinates the whole fleet — but what is actually inside HQ? What are the parts that decide where boxes go, store what you asked for, and notice when a ship sinks? Drop your guess in the comments."
+    },
+    {
+      "index": 81,
+      "label": "S20 — Outro: next-video tease (The Cluster)",
+      "narration_text": "Next video we crack open the control tower and walk every ship — the cluster, piece by piece. That's The Cluster, explained with the shipping-line HQ and its ships. See you on the dock."
+    }
+  ]
+}

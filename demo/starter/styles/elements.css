@@ -1,0 +1,792 @@
+/* ===========================================================
+   ELEMENT LIBRARY (el-) — theme-agnostic reusable components
+   ===========================================================
+   Every class uses --el-* CSS custom properties that each
+   theme maps on its root scope.  Drop an .el-* class on any
+   themed slide and it picks up the right colors automatically.
+
+   Theme authors: add the --el-* variable block to your theme
+   root (see mappings in each theme's .css).  The defaults
+   below are dark-theme fallbacks.
+
+   Class naming: .el-<component> (never clashes with theme-
+   specific prefixes like sig-, paper-, chalk-, etc.)
+
+   Import: add `@import './elements.css';` after theme imports
+   in style.css.
+   =========================================================== */
+
+/* ---- shared variables (dark fallback) ----------------------- */
+/* Each theme overrides these on its root scope.               */
+.slidev-layout {
+  --el-bg:      #0c0c0e;
+  --el-panel:   #161619;
+  --el-raised:  #1f1f24;
+  --el-ink:     #f4f1ec;
+  --el-ink-2:   #a8a6a0;
+  --el-ink-3:   #6f6e69;
+  --el-accent:  #ff5c38;
+  --el-accent-2:#ffc857;
+  --el-good:    #34d399;
+  --el-bad:     #f87171;
+  --el-dim:     #8a8a93;
+  --el-line:    rgba(244,241,236,.12);
+  --el-line-2:  rgba(244,241,236,.18);
+  --el-radius:  18px;
+}
+
+
+/* ==========================================================
+   TYPOGRAPHY
+   ========================================================== */
+
+.el-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px; font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--el-accent);
+  display: flex; align-items: center; gap: 16px;
+}
+.el-kicker .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--el-accent); }
+.el-kicker.amber { color: var(--el-accent-2); }
+.el-kicker.amber .dot { background: var(--el-accent-2); }
+
+.el-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 132px; font-weight: 700; line-height: .96;
+  letter-spacing: -.03em; text-wrap: balance;
+}
+
+.el-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 76px; font-weight: 700; line-height: 1.02;
+  letter-spacing: -.02em; text-wrap: balance;
+}
+
+.el-subtitle { font-size: 40px; line-height: 1.25; color: var(--el-ink-2); font-weight: 400; }
+
+.el-body     { font-size: 32px; line-height: 1.4; color: var(--el-ink-2); font-weight: 400; }
+
+.el-small    { font-size: 25px; line-height: 1.4; color: var(--el-ink-2); }
+
+.el-hl       { color: var(--el-ink); font-weight: 600; }
+.el-hl-accent{ color: var(--el-accent); }
+.el-hl-amber { color: var(--el-accent-2); }
+
+
+/* ==========================================================
+   TOKEN CHIPS  (word-piece + ID)
+   ========================================================== */
+
+.el-token {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 25px; font-weight: 500;
+  padding: 14px 18px; border-radius: 12px;
+  background: var(--el-raised); border: 1px solid var(--el-line-2);
+  color: var(--el-ink); display: inline-flex;
+  flex-direction: column; align-items: center;
+  gap: 6px; line-height: 1;
+}
+.el-token .id { font-size: 24px; color: var(--el-ink-3); font-weight: 400; }
+
+
+/* ==========================================================
+   PROBABILITY BARS
+   ========================================================== */
+
+.el-bars    { display: flex; flex-direction: column; gap: 18px; width: 100%; }
+.el-bar-row { display: flex; align-items: center; gap: 22px; }
+.el-bar-word{
+  font-family: 'JetBrains Mono', monospace; font-size: 32px;
+  width: 150px; text-align: right; color: var(--el-ink); flex: none;
+}
+.el-bar-track{ flex: 1; height: 44px; background: var(--el-raised); border-radius: 10px; overflow: hidden; position: relative; }
+.el-bar-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, color-mix(in srgb, var(--el-accent) 70%, white), var(--el-accent)); }
+.el-bar-fill.dim { background: var(--el-panel); border: 1px solid var(--el-line-2); }
+.el-bar-pct  { font-family: 'JetBrains Mono', monospace; font-size: 25px; width: 84px; color: var(--el-ink-2); flex: none; }
+
+
+/* ==========================================================
+   PANELS & CARDS
+   ========================================================== */
+
+.el-panel {
+  background: var(--el-panel); border: 1px solid var(--el-line);
+  border-radius: var(--el-radius); padding: 34px 38px;
+}
+
+.el-card {
+  background: var(--el-panel); border: 1px solid var(--el-line);
+  border-radius: var(--el-radius); padding: 26px 30px; text-align: left;
+}
+.el-card.deep   { background: var(--el-raised); }
+.el-card.hot    { border-color: rgba(255,92,56,.55); box-shadow: 0 0 0 1px rgba(255,92,56,.12), 0 22px 60px rgba(0,0,0,.5); }
+.el-card.warm   { border-color: rgba(255,200,87,.45); }
+.el-card.good   { border-color: rgba(52,211,153,.45); }
+.el-card.bad    { border-color: rgba(248,113,113,.40); }
+.el-card .hd {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px; font-weight: 600; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+
+/* ==========================================================
+   PAUSE CUE (pause-and-think)
+   ========================================================== */
+
+.el-cue {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 16px 26px 16px 20px; border-radius: 999px;
+  background: rgba(255,200,87,.10); border: 1px solid rgba(255,200,87,.35);
+  color: var(--el-accent-2);
+  font-family: 'JetBrains Mono', monospace; font-size: 25px;
+  font-weight: 500; letter-spacing: .04em;
+}
+.el-cue.accent { background: rgba(255,92,56,.08); border-color: rgba(255,92,56,.3); color: var(--el-accent); }
+.el-cue .ico {
+  width: 36px; height: 36px; border-radius: 50%; flex: none;
+  border: 2px solid currentColor; display: flex;
+  align-items: center; justify-content: center; position: relative;
+}
+.el-cue .ico::before, .el-cue .ico::after { content: ""; position: absolute; width: 5px; height: 15px; border-radius: 2px; background: currentColor; }
+.el-cue .ico::before { transform: translateX(-4px); }
+.el-cue .ico::after  { transform: translateX(4px); }
+
+
+/* ==========================================================
+   COMMENT CHALLENGE
+   ========================================================== */
+
+.el-challenge {
+  background: linear-gradient(180deg, rgba(255,92,56,.14), rgba(255,92,56,.05));
+  border: 1px solid rgba(255,92,56,.45);
+  border-radius: var(--el-radius); padding: 32px 38px;
+}
+.el-challenge .tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 25px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--el-accent); display: flex;
+  align-items: center; gap: 14px; margin-bottom: 16px;
+}
+.el-challenge .tag .arrow {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--el-accent); display: flex;
+  align-items: center; justify-content: center; color: #fff;
+}
+
+
+/* ==========================================================
+   INTERACTIVE QUIZ
+   ========================================================== */
+
+.el-quiz-opt {
+  font-family: 'Archivo', sans-serif; font-size: 32px;
+  text-align: left; color: var(--el-ink);
+  background: var(--el-panel); border: 1px solid var(--el-line-2);
+  border-radius: 14px; padding: 22px 26px; cursor: pointer;
+  display: flex; align-items: center; gap: 22px;
+  transition: border-color .18s, background .18s, transform .12s;
+}
+.el-quiz-opt:hover { background: var(--el-raised); transform: translateX(4px); }
+.el-quiz-opt .key {
+  font-family: 'JetBrains Mono', monospace;
+  width: 46px; height: 46px; border-radius: 10px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--el-raised); border: 1px solid var(--el-line-2);
+  color: var(--el-ink-2); font-size: 24px; font-weight: 500;
+}
+.el-quiz-opt.correct { border-color: var(--el-good); background: rgba(52,211,153,.12); }
+.el-quiz-opt.correct .key { background: var(--el-good); border-color: var(--el-good); color: #06281c; }
+.el-quiz-opt.wrong  { border-color: var(--el-accent); background: rgba(255,92,56,.10); opacity: .85; }
+.el-quiz-opt.wrong .key  { background: var(--el-accent); border-color: var(--el-accent); color: #2a0d06; }
+.el-quiz-opt.locked { pointer-events: none; }
+.el-quiz-opt.locked:not(.correct):not(.wrong) { opacity: .4; }
+
+
+/* ==========================================================
+   PLAY CHIP (video timer / label)
+   ========================================================== */
+
+.el-play-chip {
+  display: inline-flex; align-items: center; gap: 16px;
+  font-family: 'JetBrains Mono', monospace; font-size: 25px;
+  color: var(--el-ink-2);
+}
+.el-play-chip .tri {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--el-accent); flex: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.el-play-chip .tri::after {
+  content: ""; border-left: 16px solid #fff;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent; margin-left: 4px;
+}
+
+
+/* ==========================================================
+   PROGRESS RAIL (static sample)
+   ========================================================== */
+
+.el-rail { display: flex; align-items: center; gap: 20px; }
+.el-rail .ticks { display: flex; align-items: center; gap: 10px; }
+.el-rail .tick  { width: 34px; height: 6px; border-radius: 3px; background: var(--el-raised); }
+.el-rail .tick.done { background: var(--el-ink-3); }
+.el-rail .tick.now  { background: var(--el-accent); width: 48px; }
+.el-rail .label {
+  font-family: 'JetBrains Mono', monospace; font-size: 25px;
+  color: var(--el-ink-2); letter-spacing: .06em;
+}
+.el-rail .label b { color: var(--el-ink); font-weight: 700; }
+
+
+/* ==========================================================
+   SECTION DIVIDER
+   ========================================================== */
+
+.el-divider { display: flex; flex-direction: column; gap: 20px; }
+.el-divider .part {
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--el-accent);
+}
+.el-divider .idx {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 180px; line-height: .82; letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 2px var(--el-accent);
+}
+.el-divider .d-title {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 64px; letter-spacing: -.02em;
+}
+.el-divider .d-rule { width: 120px; height: 5px; border-radius: 3px; background: var(--el-accent); }
+
+
+/* ==========================================================
+   PROCESS FLOW / NODES
+   ========================================================== */
+
+.el-flow { display: flex; align-items: stretch; }
+.el-node {
+  flex: 1; background: var(--el-panel); border: 1px solid var(--el-line);
+  border-radius: var(--el-radius); padding: 30px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.el-node .n-step {
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  color: var(--el-accent); letter-spacing: .1em;
+}
+.el-node .n-title {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+  font-size: 34px; color: var(--el-ink);
+}
+.el-node .n-desc { font-size: 24px; color: var(--el-ink-2); line-height: 1.35; }
+.el-flow-arrow {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--el-accent); font-size: 46px; flex: none; padding: 0 22px;
+}
+
+
+/* ==========================================================
+   COMPARISON CARDS (myth vs reality)
+   ========================================================== */
+
+.el-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+.el-compare-card {
+  border-radius: var(--el-radius); padding: 34px 38px;
+  border: 1px solid var(--el-line); background: var(--el-panel);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.el-compare-card.no  { border-color: rgba(248,113,113,.4); background: rgba(248,113,113,.06); }
+.el-compare-card.yes { border-color: rgba(52,211,153,.45); background: rgba(52,211,153,.07); }
+.el-compare-card .badge {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.el-compare-card.no .badge  { color: var(--el-accent); }
+.el-compare-card.yes .badge { color: var(--el-good); }
+.el-compare-card .mk {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex: none; color: #0c0c0e; font-weight: 700;
+}
+.el-compare-card.no .mk  { background: var(--el-accent); }
+.el-compare-card.yes .mk { background: var(--el-good); }
+
+
+/* ==========================================================
+   STAT STRIP & METERS
+   ========================================================== */
+
+.el-stat-strip { display: flex; align-items: stretch; }
+.el-stat-cell {
+  flex: 1; display: flex; flex-direction: column;
+  gap: 10px; padding: 6px 44px;
+}
+.el-stat-cell + .el-stat-cell { border-left: 1px solid var(--el-line); }
+.el-stat-cell .fig {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 74px; line-height: 1; color: var(--el-accent-2);
+  letter-spacing: -.02em;
+}
+.el-stat-cell .cap { font-size: 25px; color: var(--el-ink-2); line-height: 1.3; }
+
+.el-meter { display: flex; flex-direction: column; gap: 14px; }
+.el-meter .m-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: 'JetBrains Mono', monospace; font-size: 25px; color: var(--el-ink);
+}
+.el-meter .m-head .v { color: var(--el-accent); }
+.el-meter-track { height: 18px; background: var(--el-raised); border-radius: 999px; overflow: hidden; }
+.el-meter-fill  { height: 100%; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--el-accent) 70%, white), var(--el-accent)); }
+
+
+/* ==========================================================
+   PULL QUOTE
+   ========================================================== */
+
+.el-quote {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+  font-size: 58px; line-height: 1.14; letter-spacing: -.02em;
+  color: var(--el-ink); text-wrap: balance;
+}
+.el-quote .mark { color: var(--el-accent); }
+.el-quote-by {
+  font-family: 'JetBrains Mono', monospace; font-size: 25px;
+  color: var(--el-ink-2); letter-spacing: .06em; margin-top: 30px;
+}
+
+
+/* ==========================================================
+   CALLOUT / TIP
+   ========================================================== */
+
+.el-callout {
+  display: flex; gap: 24px; align-items: flex-start;
+  background: var(--el-panel); border: 1px solid var(--el-line-2);
+  border-radius: var(--el-radius); padding: 28px 34px;
+}
+.el-callout .c-ico {
+  width: 50px; height: 50px; border-radius: 13px;
+  background: rgba(255,200,87,.14); color: var(--el-accent-2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 30px; flex: none;
+}
+.el-callout .c-body { font-size: 30px; line-height: 1.4; color: var(--el-ink); }
+.el-callout .c-body b { color: var(--el-accent-2); font-weight: 600; }
+
+
+/* ==========================================================
+   MEDIA PLACEHOLDER
+   ========================================================== */
+
+.el-media {
+  border: 1px dashed var(--el-line-2); border-radius: var(--el-radius);
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 16px, transparent 16px 32px);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 16px; color: var(--el-ink-3);
+  min-height: 200px;
+}
+.el-media .m-ico {
+  width: 56px; height: 56px; border-radius: 12px;
+  border: 2px solid var(--el-ink-3); position: relative;
+}
+.el-media .m-ico::before {
+  content: ""; position: absolute; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--el-ink-3); top: 11px; left: 11px;
+}
+.el-media .m-ico::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 9px;
+  height: 14px; background: var(--el-ink-3);
+  clip-path: polygon(0 100%, 35% 35%, 60% 70%, 80% 45%, 100% 100%);
+}
+.el-media .m-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+
+
+/* ==========================================================
+   LOWER THIRD (YouTube name plate)
+   ========================================================== */
+
+.el-lower-third {
+  display: inline-flex; align-items: stretch; border-radius: 14px;
+  overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.5);
+}
+.el-lower-third .lt-bar  { width: 8px; background: var(--el-accent); flex: none; }
+.el-lower-third .lt-body {
+  background: rgba(22,22,25,.96); padding: 22px 32px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.el-lower-third .lt-name {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 38px; color: var(--el-ink);
+}
+.el-lower-third .lt-role {
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  color: var(--el-accent); letter-spacing: .08em; text-transform: uppercase;
+}
+
+
+/* ==========================================================
+   PILLS & GLOSSARY
+   ========================================================== */
+
+.el-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 11px 22px; border-radius: 999px;
+  background: var(--el-raised); border: 1px solid var(--el-line-2);
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  color: var(--el-ink-2);
+}
+.el-pill.accent { color: var(--el-accent); border-color: rgba(255,92,56,.4); background: rgba(255,92,56,.08); }
+.el-pill.amber  { color: var(--el-accent-2); border-color: rgba(255,200,87,.4); background: rgba(255,200,87,.08); }
+
+.el-term {
+  background: var(--el-panel); border: 1px solid var(--el-line);
+  border-radius: 14px; padding: 26px 30px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.el-term .t-word {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 32px; color: var(--el-accent);
+}
+.el-term .t-def { font-size: 25px; color: var(--el-ink-2); line-height: 1.35; }
+
+
+/* ==========================================================
+   BAR / COLUMN CHART (pure CSS)
+   ========================================================== */
+
+.el-chart {
+  display: flex; align-items: flex-end; gap: 30px;
+  height: 320px; border-bottom: 2px solid var(--el-line-2);
+}
+.el-chart .col-item {
+  flex: 1; height: 100%; display: flex;
+  align-items: flex-end; justify-content: center;
+}
+.el-chart .col-bar {
+  width: 100%; max-width: 108px; border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--el-accent) 70%, white), var(--el-accent));
+  position: relative;
+}
+.el-chart .col-bar.amber {
+  background: linear-gradient(180deg, #ffd98a, var(--el-accent-2));
+}
+.el-chart .col-bar .val {
+  position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  color: var(--el-ink); white-space: nowrap;
+}
+.el-chart-x { display: flex; gap: 30px; margin-top: 16px; }
+.el-chart-x span {
+  flex: 1; text-align: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  color: var(--el-ink-2);
+}
+
+
+/* ==========================================================
+   AREA / LINE CHART (pure CSS)
+   ========================================================== */
+
+.el-area {
+  position: relative; height: 300px;
+  border-left: 2px solid var(--el-line-2);
+  border-bottom: 2px solid var(--el-line-2);
+  background: repeating-linear-gradient(to top, transparent 0 59px, var(--el-line) 59px 60px);
+}
+.el-area .fill {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,92,56,.45), rgba(255,92,56,.02));
+}
+.el-area .dot {
+  position: absolute; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--el-accent);
+  border: 3px solid var(--el-bg); transform: translate(-50%,-50%);
+}
+
+
+/* ==========================================================
+   DONUT / GAUGE (pure CSS conic-gradient)
+   ========================================================== */
+
+.el-donut {
+  width: 248px; height: 248px; border-radius: 50%; position: relative;
+  background: conic-gradient(var(--el-accent) 0 62%, var(--el-accent-2) 62% 84%, var(--el-raised) 84% 96%, var(--el-dim) 96% 100%);
+}
+.el-donut::after {
+  content: ""; position: absolute; inset: 34px;
+  border-radius: 50%; background: var(--el-bg);
+}
+.el-donut .d-center {
+  position: absolute; inset: 0; display: flex;
+  flex-direction: column; align-items: center;
+  justify-content: center; z-index: 1;
+}
+.el-donut .d-center .big {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 52px; color: var(--el-ink);
+}
+.el-donut .d-center .lbl {
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  color: var(--el-ink-2);
+}
+
+.el-ring {
+  width: 224px; height: 224px; border-radius: 50%; position: relative;
+  background: conic-gradient(var(--el-accent) 0 72%, var(--el-raised) 0);
+}
+.el-ring::after {
+  content: ""; position: absolute; inset: 26px;
+  border-radius: 50%; background: var(--el-bg);
+}
+.el-ring .r-center {
+  position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 54px; color: var(--el-accent);
+}
+
+
+/* ==========================================================
+   LEGEND & STACK
+   ========================================================== */
+
+.el-legend { display: flex; flex-direction: column; gap: 16px; }
+.el-legend.row-legend { flex-direction: row; gap: 34px; flex-wrap: wrap; }
+.el-legend .lg {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 25px; color: var(--el-ink-2); white-space: nowrap;
+}
+.el-legend .sw { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+
+.el-stack { display: flex; height: 56px; border-radius: 12px; overflow: hidden; }
+.el-stack .seg {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  font-weight: 600; color: #0c0c0e;
+}
+
+
+/* ==========================================================
+   ARCHITECTURE: LAYER STACK
+   ========================================================== */
+
+.el-arch-stack { display: flex; flex-direction: column; gap: 10px; width: 560px; }
+.el-arch-layer {
+  background: var(--el-panel); border: 1px solid var(--el-line);
+  border-radius: 14px; padding: 20px 26px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.el-arch-layer.accent { border-color: rgba(255,92,56,.5); background: rgba(255,92,56,.09); }
+.el-arch-layer .a-name {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+  font-size: 29px; color: var(--el-ink);
+}
+.el-arch-layer .a-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  color: var(--el-ink-2);
+}
+.el-arch-up { display: flex; justify-content: center; color: var(--el-ink-3); font-size: 26px; line-height: .6; }
+
+
+/* ==========================================================
+   ARCHITECTURE: TRANSFORMER BLOCK
+   ========================================================== */
+
+.el-arch-block {
+  border: 1px solid rgba(255,92,56,.45); background: rgba(255,92,56,.05);
+  border-radius: 16px; padding: 22px;
+  display: flex; flex-direction: column; gap: 12px; width: 480px;
+}
+.el-arch-sub {
+  background: var(--el-panel); border: 1px solid var(--el-line);
+  border-radius: 12px; padding: 18px 22px;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+  font-size: 28px; color: var(--el-ink); text-align: center;
+}
+.el-arch-sub.soft {
+  background: var(--el-raised);
+  font-family: 'JetBrains Mono', monospace; font-weight: 400;
+  font-size: 24px; color: var(--el-ink-2);
+}
+
+
+/* ==========================================================
+   ARCHITECTURE: PIPELINE
+   ========================================================== */
+
+.el-arch-flow { display: flex; align-items: center; justify-content: center; }
+.el-arch-box {
+  flex: none; background: var(--el-panel); border: 1px solid var(--el-line);
+  border-radius: 12px; padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 8px;
+  align-items: center; text-align: center; min-width: 158px;
+}
+.el-arch-box.accent { border-color: rgba(255,92,56,.5); background: rgba(255,92,56,.09); }
+.el-arch-box .ab-t {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+  font-size: 27px; color: var(--el-ink);
+}
+.el-arch-box .ab-s {
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  color: var(--el-ink-2);
+}
+.el-arch-link {
+  flex: none; width: 40px; height: 2px; background: var(--el-accent); position: relative;
+}
+.el-arch-link::after {
+  content: ""; position: absolute; right: -1px; top: 50%;
+  transform: translateY(-50%);
+  border-left: 9px solid var(--el-accent);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+
+
+/* ==========================================================
+   TIMELINE (pure CSS)
+   ========================================================== */
+
+.el-timeline { position: relative; display: flex; justify-content: space-between; gap: 30px; }
+.el-timeline::before {
+  content: ""; position: absolute; left: 11px; right: 11px;
+  top: 11px; height: 3px; background: var(--el-line-2);
+}
+.el-tl-item {
+  position: relative; flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 20px; text-align: center;
+}
+.el-tl-dot {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--el-accent); border: 4px solid var(--el-bg);
+  position: relative; z-index: 1;
+}
+.el-tl-dot.now { background: var(--el-accent-2); box-shadow: 0 0 0 6px rgba(255,200,87,.18); }
+.el-tl-year {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 34px; color: var(--el-accent);
+}
+.el-tl-label { font-size: 25px; color: var(--el-ink-2); line-height: 1.3; max-width: 24ch; }
+
+
+/* ==========================================================
+   CHIP (inline pill, lighter than .el-pill)
+   ========================================================== */
+
+.el-chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  background: var(--el-raised); border: 1px solid var(--el-line);
+  border-radius: 999px; padding: 8px 20px; color: var(--el-dim);
+}
+.el-chip.hot  { color: var(--el-accent);  border-color: rgba(255,92,56,.5); }
+.el-chip.warm { color: var(--el-accent-2); border-color: rgba(255,200,87,.5); }
+.el-chip.good { color: var(--el-good);    border-color: rgba(52,211,153,.5); }
+
+
+/* ==========================================================
+   BADGE (numbered step)
+   ========================================================== */
+
+.el-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px;
+  background: var(--el-accent); color: #0c0c0e;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px;
+}
+.el-badge.ghost {
+  background: var(--el-raised); color: var(--el-accent);
+  border: 1px solid rgba(255,92,56,.5);
+}
+
+
+/* ==========================================================
+   HERO STAT
+   ========================================================== */
+
+.el-stat {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 110px; line-height: 1; color: var(--el-accent);
+  letter-spacing: -.02em;
+}
+
+
+/* ==========================================================
+   SWATCH (color palette display)
+   ========================================================== */
+
+.el-swatch { display: flex; flex-direction: column; gap: 14px; }
+.el-swatch .chip { height: 120px; border-radius: 14px; border: 1px solid var(--el-line); }
+.el-swatch .nm { font-family: 'JetBrains Mono', monospace; font-size: 25px; color: var(--el-ink); }
+.el-swatch .hex { font-family: 'JetBrains Mono', monospace; font-size: 24px; color: var(--el-ink-3); }
+
+
+/* ==========================================================
+   CATALOG SCAFFOLDING (for reference-deck builds)
+   ========================================================== */
+
+.el-cat {
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--el-accent); display: flex; align-items: center; gap: 14px;
+}
+.el-cat .num { color: var(--el-ink-3); }
+.el-lib-title {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 54px; letter-spacing: -.02em; margin: 18px 0 0;
+}
+.el-spec-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 24px;
+  color: var(--el-ink-3); letter-spacing: .06em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.el-spec-label .cls {
+  color: var(--el-ink-2); background: var(--el-raised);
+  border: 1px solid var(--el-line); padding: 5px 13px;
+  border-radius: 8px; font-size: 24px; letter-spacing: 0; text-transform: none;
+}
+.el-spec-item { display: flex; flex-direction: column; gap: 18px; }
+
+.el-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px; }
+.el-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 34px; }
+.el-grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 36px 40px; }
+
+
+/* ==========================================================
+   LAYOUT HELPERS (complement Slidev utilities)
+   ========================================================== */
+
+.el-frame {
+  position: absolute; inset: 0;
+  padding: 88px 120px 80px;
+  display: flex; flex-direction: column;
+}
+.el-row { display: flex; }
+.el-col  { display: flex; flex-direction: column; }
+.el-grow { flex: 1; }
+.el-between { justify-content: space-between; }
+.el-center  { align-items: center; }
+.el-wrap    { flex-wrap: wrap; }
+
+
+/* ==========================================================
+   ENTRANCE ANIMATIONS
+   ========================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .el-rise  { animation: el-rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  .el-rise2 { animation: el-rise .5s .07s cubic-bezier(.2,.7,.2,1) both; }
+  .el-pop   { animation: el-pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+}
+@keyframes el-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes el-pop  { from { opacity: 0; transform: scale(.85); } 60% { opacity: 1; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
+
+@media print {
+  .el-rise, .el-rise2, .el-pop { animation: none !important; opacity: 1 !important; transform: none !important; }
+}

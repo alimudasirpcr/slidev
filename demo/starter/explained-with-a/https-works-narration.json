@@ -1,0 +1,226 @@
+{
+  "title": "How HTTPS Works — Explained With a Sealed Envelope",
+  "note": "One entry per exported frame from `slidev export ./https-works.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — the postcard",
+      "narration_text": "Right now, picture your message crossing the internet: transfer five hundred dollars to account four-four-seven-one. Written on a postcard. Because that's what plain HTTP is — a postcard."
+    },
+    {
+      "index": 1,
+      "label": "Hook — the mailman reads it",
+      "narration_text": "And the mailman reads it."
+    },
+    {
+      "index": 2,
+      "label": "Hook — everyone on the route",
+      "narration_text": "So does the café wifi. Your internet provider. Anyone standing along the route."
+    },
+    {
+      "index": 3,
+      "label": "Hook — title reveal",
+      "narration_text": "The fix is one letter — the S in HTTPS. And it works exactly like a sealed envelope."
+    },
+    {
+      "index": 4,
+      "label": "Cast — you",
+      "narration_text": "Three characters. You — the browser, writing letters."
+    },
+    {
+      "index": 5,
+      "label": "Cast — the mail",
+      "narration_text": "The mail — the network: every wifi router, cable and server your message passes through."
+    },
+    {
+      "index": 6,
+      "label": "Cast — the bank",
+      "narration_text": "And the bank — the website you're talking to."
+    },
+    {
+      "index": 7,
+      "label": "Cast — the rule + notary tease",
+      "narration_text": "Here's the thing about the mail: it always delivers. But it has eyes — everything you send, it can look at. Oh, and later in the story, a notary drops by. Remember that."
+    },
+    {
+      "index": 8,
+      "label": "Postcard vs envelope — the postcard",
+      "narration_text": "The fix sounds simple: seal the message."
+    },
+    {
+      "index": 9,
+      "label": "Postcard vs envelope — gibberish",
+      "narration_text": "Same words — but scrambled. Encrypted. The postcard becomes an envelope."
+    },
+    {
+      "index": 10,
+      "label": "Postcard vs envelope — same mailman",
+      "narration_text": "The mailman still carries it. Same route, same delivery… he just can't read it anymore. But hold on — to scramble and unscramble, both sides need the same secret code. And that creates a beautiful puzzle."
+    },
+    {
+      "index": 11,
+      "label": "Puzzle — mail the code?",
+      "narration_text": "Obvious idea: mail the bank your secret code first, then write in code."
+    },
+    {
+      "index": 12,
+      "label": "Puzzle — the mailman copies it",
+      "narration_text": "Except the code travels by mail too. The mailman copies it on the way past — and now he reads every 'sealed' letter you send."
+    },
+    {
+      "index": 13,
+      "label": "Puzzle — the question",
+      "narration_text": "So here's the puzzle that stumped the world for centuries: how do you share a secret… through someone who reads everything? The answer is one of the cleverest ideas humans ever had."
+    },
+    {
+      "index": 14,
+      "label": "Two keys — the open padlock",
+      "narration_text": "The trick: a padlock with two keys. The bank makes thousands of OPEN padlocks — that's the public key — and hands them to anyone who asks. Anyone can snap one shut."
+    },
+    {
+      "index": 15,
+      "label": "Two keys — the private key",
+      "narration_text": "But once it clicks… only the bank's private key opens it. And that key never, ever leaves the bank."
+    },
+    {
+      "index": 16,
+      "label": "Two keys — lock vs open",
+      "narration_text": "Snapping it shut needs no secret at all. Opening it — that's the bank, and only the bank."
+    },
+    {
+      "index": 17,
+      "label": "Two keys — the mailman is stuck",
+      "narration_text": "Now watch what this does to our mailman: he can copy the open padlock all day long. Doesn't matter. It only locks. It never opens."
+    },
+    {
+      "index": 18,
+      "label": "Handshake — step 1",
+      "narration_text": "So here's the dance. Step one: you invent your own secret recipe, put it in a box, and snap the bank's padlock onto it."
+    },
+    {
+      "index": 19,
+      "label": "Handshake — step 2",
+      "narration_text": "Step two: the mailman carries it — and for the first time in history, he's furious. Can't open it."
+    },
+    {
+      "index": 20,
+      "label": "Handshake — step 3",
+      "narration_text": "Step three: the bank unlocks the box with its private key. Now you BOTH know a secret the mailman never saw."
+    },
+    {
+      "index": 21,
+      "label": "Handshake — named",
+      "narration_text": "From here on, every envelope is sealed with that shared recipe — fast, simple, private. That whole dance is the TLS handshake, and it happens in about a blink, before every secure site loads."
+    },
+    {
+      "index": 22,
+      "label": "Wax seal — the hole",
+      "narration_text": "One hole left — and it's the sneaky one. That open padlock arrived by mail too. What if an impostor swapped it for THEIR padlock… while claiming to be the bank?"
+    },
+    {
+      "index": 23,
+      "label": "Wax seal — the certificate",
+      "narration_text": "Enter the notary I promised. Every padlock arrives stamped with a wax seal — a certificate — from a notary who verified: I checked. This padlock really belongs to the bank."
+    },
+    {
+      "index": 24,
+      "label": "Wax seal — trusted notaries",
+      "narration_text": "Your browser ships with a short list of notaries it trusts — the certificate authorities."
+    },
+    {
+      "index": 25,
+      "label": "Wax seal — talk or scream",
+      "narration_text": "Seal checks out: you talk. Seal wrong: your browser screams."
+    },
+    {
+      "index": 26,
+      "label": "Scream — the warning",
+      "narration_text": "And you HAVE heard that scream. 'Your connection is not private.' Now you can actually read it."
+    },
+    {
+      "index": 27,
+      "label": "Scream — what it means",
+      "narration_text": "The wax seal didn't check out — it expired, the name doesn't match, or it's forged."
+    },
+    {
+      "index": 28,
+      "label": "Scream — innocent or impostor",
+      "narration_text": "Maybe it's innocent — somebody forgot to renew. Or maybe — the reason this warning exists — someone between you is holding a forged seal, pretending to be the bank. That's a man-in-the-middle."
+    },
+    {
+      "index": 29,
+      "label": "Scream — respect it",
+      "narration_text": "So that scary page is the system working. Respect it — and never click past it on wifi you don't own."
+    },
+    {
+      "index": 30,
+      "label": "Myth — the claim",
+      "narration_text": "Now the myth — the one fact most people get wrong. The padlock does NOT mean 'this site is safe.'"
+    },
+    {
+      "index": 31,
+      "label": "Myth — what it does mean",
+      "narration_text": "It means the conversation is private — nobody on the route can read it. That's all."
+    },
+    {
+      "index": 32,
+      "label": "Myth — private chat with a thief",
+      "narration_text": "A scam site can buy a perfect envelope too. And then you have a beautifully private conversation… with a thief."
+    },
+    {
+      "index": 33,
+      "label": "Myth — the two questions",
+      "narration_text": "The padlock answers exactly one question: is anyone listening in? It never answers: should I trust them? Check the name in the address bar for that."
+    },
+    {
+      "index": 34,
+      "label": "Decoder ring — the basics",
+      "narration_text": "Decoder ring time — screenshot it as it builds. The basics: postcard is HTTP, the sealed envelope is HTTPS, the open padlock is the public key, and its one-and-only opener is the private key."
+    },
+    {
+      "index": 35,
+      "label": "Decoder ring — the clever part",
+      "narration_text": "The clever part: the shared recipe is the session key, agreed in that little dance — the TLS handshake — with every padlock stamped by a wax seal, the certificate, vouched by a notary your browser trusts."
+    },
+    {
+      "index": 36,
+      "label": "Decoder ring — the dangers",
+      "narration_text": "And the dangers: a forged seal is a man-in-the-middle, and the scream is a certificate error."
+    },
+    {
+      "index": 37,
+      "label": "Decoder ring — the reminder",
+      "narration_text": "One last time, the myth: the padlock means private — not trustworthy."
+    },
+    {
+      "index": 38,
+      "label": "Bonus — click the padlock",
+      "narration_text": "One more for the people who stayed — go look at a real wax seal. Click the padlock in your address bar and open the certificate."
+    },
+    {
+      "index": 39,
+      "label": "Bonus — the certificate card",
+      "narration_text": "There it is. Issued to — the site. Issued by — the notary. Valid until — a real expiry date."
+    },
+    {
+      "index": 40,
+      "label": "Bonus — curl -v",
+      "narration_text": "Terminal fans: curl dash v, any https address — and watch it say 'SSL certificate verify ok.' That's the seal being checked, in plain text."
+    },
+    {
+      "index": 41,
+      "label": "Bonus — cliffhanger",
+      "narration_text": "And here's your cliffhanger. Tomorrow you revisit that site… and it loads instantly. Suspiciously instantly. Who remembered you? The barista knows. Next video."
+    },
+    {
+      "index": 42,
+      "label": "Outro — the board",
+      "narration_text": "And that's HTTPS — one envelope, every secret on the internet."
+    },
+    {
+      "index": 43,
+      "label": "Outro — comment CTA",
+      "narration_text": "See that question on the board? Drop a comment with the everyday object I should use to explain the next concept — I read every one. Like, subscribe — and the barista video is coming next."
+    }
+  ]
+}

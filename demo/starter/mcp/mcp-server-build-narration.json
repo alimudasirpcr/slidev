@@ -1,0 +1,216 @@
+{
+  "title": "Make Your Own MCP Server — Explained With a Workbench",
+  "note": "One entry per exported frame from `slidev export ./mcp-server-build.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — your AI is plugged into everything",
+      "narration_text": "So your AI has plugs now. GitHub — plugged. Slack — plugged. Your database — plugged."
+    },
+    {
+      "index": 1,
+      "label": "Hook — but YOUR tool has no plug",
+      "narration_text": "But the tool you ACTUALLY need — your company's internal wiki, that twenty-year-old inventory system, the cursed Excel export — has no plug."
+    },
+    {
+      "index": 2,
+      "label": "Hook — nobody is coming to build it",
+      "narration_text": "And here's the hard truth: nobody is coming to build it. Too niche. Too internal. Too yours."
+    },
+    {
+      "index": 3,
+      "label": "Hook — 5 steps, build it with me, test on Claude",
+      "narration_text": "So today we build one together. Five steps, about fifteen lines of code — and at the end, we plug it into Claude and watch it work, live."
+    },
+    {
+      "index": 4,
+      "label": "Hook — title reveal",
+      "narration_text": "This is how you make your own MCP server — explained with a workbench. Type along."
+    },
+    {
+      "index": 5,
+      "label": "Workbench — your tool (no plug)",
+      "narration_text": "Four things on the bench. Your tool — the thing with no plug. An internal API, a database, a folder of files."
+    },
+    {
+      "index": 6,
+      "label": "Workbench — the mold = the SDK",
+      "narration_text": "The mold — that's the MCP SDK. It casts the standard plug shape FOR you, so you never carve it by hand."
+    },
+    {
+      "index": 7,
+      "label": "Workbench — the label maker = descriptions",
+      "narration_text": "The label maker — tool descriptions. Stay with this one — it's the twist of the whole build."
+    },
+    {
+      "index": 8,
+      "label": "Workbench — the wires = your code",
+      "narration_text": "And the wires — your code. The ordinary code that connects the plug to the real action."
+    },
+    {
+      "index": 9,
+      "label": "Workbench — rule: the mold guarantees the standard",
+      "narration_text": "One rule at this workbench: you never shape the plug yourself. The mold guarantees the standard. You only write the labels and the wires."
+    },
+    {
+      "index": 10,
+      "label": "Build plan — today: a todo plug, two buttons",
+      "narration_text": "Here's today's build: a todo plug. Two buttons — add a task, list my tasks. Zero API keys, runs on any machine, and you'll actually use it."
+    },
+    {
+      "index": 11,
+      "label": "Build plan — steps 1–4",
+      "narration_text": "Five steps. One: install the mold. Two: cast an empty plug. Three: label and wire the buttons. Four: test it on the bench."
+    },
+    {
+      "index": 12,
+      "label": "Build plan — step 5 locked (the magic moment)",
+      "narration_text": "And step five — plugging it into Claude and watching it think — that one stays locked until our plug passes the bench."
+    },
+    {
+      "index": 13,
+      "label": "Build plan — ~15 lines, type along",
+      "narration_text": "The whole thing is about fifteen lines, and every one of them is real. Type along."
+    },
+    {
+      "index": 14,
+      "label": "Step 1 — pip install mcp[cli]",
+      "narration_text": "Step one — install the mold. pip install mcp, with the CLI extras. One line, done."
+    },
+    {
+      "index": 15,
+      "label": "Step 2 — server.py: FastMCP('todo') + run",
+      "narration_text": "Step two — cast the empty plug. New file, server.py: import FastMCP from the SDK, create the plug, name it \"todo\", and run it."
+    },
+    {
+      "index": 16,
+      "label": "Step 2 — an empty plug that already runs",
+      "narration_text": "Three lines of code — and this already runs. It's an empty plug: perfect standard shape, speaks the protocol fluently… and has no buttons yet. Let's add them."
+    },
+    {
+      "index": 17,
+      "label": "Step 3 — first button: add_todo (the code)",
+      "narration_text": "Step three — the first button. One decorator: at-mcp-dot-tool. A function: add_todo, takes a task. The body is plain Python — open a file, append the task, done."
+    },
+    {
+      "index": 18,
+      "label": "Step 3 — POE pause: which line does Claude READ?",
+      "narration_text": "But before we move on — here's the question that decides whether your plug is great or useless, and actually pause and guess: Claude will pick this button on its own. Which line does it READ to decide?"
+    },
+    {
+      "index": 19,
+      "label": "Step 3 — POE payoff: the docstring + dead vs hot label",
+      "narration_text": "The docstring. That one sentence — \"Add a task to my todo list\" — is the ONLY thing Claude sees. Label it \"does stuff\" and you've built a dead plug. Same wires, different label."
+    },
+    {
+      "index": 20,
+      "label": "Step 3 — write the label for the AI",
+      "narration_text": "The docstring isn't a comment. It's the manual Claude reads. Write it for the AI."
+    },
+    {
+      "index": 21,
+      "label": "Step 3 — second button: list_todos (the code)",
+      "narration_text": "Second button, same recipe. Decorator, function, label — \"Show everything on my todo list\" — and the wires: open the file, read it, hand it back."
+    },
+    {
+      "index": 22,
+      "label": "Step 3 — ordinary wires, swappable later",
+      "narration_text": "Notice what the wires are: completely ordinary code. Today it's a text file — tomorrow you swap in a database query or an API call, and the plug doesn't change at all."
+    },
+    {
+      "index": 23,
+      "label": "Step 3 — myth-bust: dumb wiring, smart host",
+      "narration_text": "Which busts the big myth before anyone asks: an MCP server is not an AI. It's dumb wiring — proudly dumb. All the intelligence stays in Claude. Your plug just does what it's told."
+    },
+    {
+      "index": 24,
+      "label": "Step 4 — mcp dev server.py",
+      "narration_text": "Step four — test it on the bench, BEFORE it goes anywhere near Claude. One command: mcp dev server.py."
+    },
+    {
+      "index": 25,
+      "label": "Step 4 — the MCP Inspector: press your own buttons",
+      "narration_text": "A browser pops up — the MCP Inspector. Think of it as the test rig on the workbench: you see your plug exactly the way an AI will see it — the buttons, the labels — and you can press them yourself. Call add_todo, type \"buy milk\", watch the answer come back. If something's broken, you find out here, in ten seconds."
+    },
+    {
+      "index": 26,
+      "label": "Step 4 — bench first, Claude second",
+      "narration_text": "Never hand anyone an untested plug. Bench first. Claude second."
+    },
+    {
+      "index": 27,
+      "label": "Step 5 — claude mcp add todo (unlocked)",
+      "narration_text": "The bench says it works — time to unlock step five. One line: claude mcp add, a name, then the command that runs your plug — python server.py. That's it, it's registered."
+    },
+    {
+      "index": 28,
+      "label": "Step 5 — /mcp shows connected, 2 tools",
+      "narration_text": "Open Claude Code and type slash-m-c-p: there it is — todo, connected, two tools."
+    },
+    {
+      "index": 29,
+      "label": "Step 5 — YOUR plug introduces itself",
+      "narration_text": "And look at what just happened: your plug introduced itself. \"Hi — I'm todo. I can add a task, and list your tasks.\" Capability discovery — and this time, it's YOUR plug doing the talking. On Claude Desktop? Same plug — run \"mcp install server.py\" instead. Now… the magic moment."
+    },
+    {
+      "index": 30,
+      "label": "Magic moment — 'add buy milk to my list'",
+      "narration_text": "The test. I type, in plain English: add \"buy milk\" to my list."
+    },
+    {
+      "index": 31,
+      "label": "Magic moment — Claude presses add_todo",
+      "narration_text": "Watch. Claude presses the button — add_todo, \"buy milk\" — and the answer comes back: added."
+    },
+    {
+      "index": 32,
+      "label": "Magic moment — 'what's on my list?' → list_todos",
+      "narration_text": "Now: what's on my list? It presses the OTHER button — list_todos — and there it is. One: buy milk."
+    },
+    {
+      "index": 33,
+      "label": "Magic moment — you never named the tool",
+      "narration_text": "Now notice the thing that makes this magic: I never named the tool. I never said \"use add_todo.\" Claude read the labels we wrote in step three — and CHOSE the right button, both times. That's the whole trick. That's why the label matters more than the wires."
+    },
+    {
+      "index": 34,
+      "label": "Decoder ring — row 1 (workbench, mold, label, wires)",
+      "narration_text": "Decoder ring — screenshot as it fills in. The workbench is building an MCP server, the mold is the SDK — FastMCP, the label is the docstring, and the wires are your handler code."
+    },
+    {
+      "index": 35,
+      "label": "Decoder ring — row 2 (tools, Inspector, mcp add, discovery)",
+      "narration_text": "Buttons are tools, the bench test is mcp dev — the Inspector, plugging it in is claude mcp add, and \"hi, here's what I can do\" is capability discovery."
+    },
+    {
+      "index": 36,
+      "label": "Decoder ring — row 3 (dumb wiring + swap the wires) + screenshot",
+      "narration_text": "The rule: dumb wiring, smart host. And \"swap the wires\" — that's your NEXT plug. Which is exactly what the bonus is about. Stay."
+    },
+    {
+      "index": 37,
+      "label": "Bonus — the whole server on one screen",
+      "narration_text": "One more for the people who stayed — the entire server, on one screen. Thirteen lines. Pause and screenshot it; this is your template."
+    },
+    {
+      "index": 38,
+      "label": "Bonus — keep the shape, swap the wires",
+      "narration_text": "And here's what to do with it: keep the shape, swap the wires. Point add and list at your wiki. At your database. At the cursed Excel export. The labels change, the wires change — the plug shape NEVER changes."
+    },
+    {
+      "index": 39,
+      "label": "Bonus — stdio today, HTTP when the team asks",
+      "narration_text": "One last practical note: what you built today plugs in with a cable — stdio, running on your machine. When your team wants it too, the same plug can go over the air with HTTP. Cable today. Wireless when they ask."
+    },
+    {
+      "index": 40,
+      "label": "Outro — don't wait for the plug, mold it",
+      "narration_text": "So that's the whole move. Your tool, a molded plug, two honest labels — and Claude pressing your buttons like it's known them forever. Don't wait for the plug. Mold it."
+    },
+    {
+      "index": 41,
+      "label": "Outro — comments CTA + health inspector tease",
+      "narration_text": "Drop a comment with the first plug you're going to mold — I read every one. And next time: your AI is doing all this work… but who checks the work is any GOOD? The health inspector. See you there."
+    }
+  ]
+}

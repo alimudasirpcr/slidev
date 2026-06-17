@@ -1,0 +1,226 @@
+{
+  "title": "How AI Learns — Explained With a Blame Game",
+  "note": "One entry per exported frame from `slidev export ./training-works.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame; slide 4 uses explicit v-click order so blame arrows appear right-to-left). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — a photo of a cat (standalone)",
+      "narration_text": "Here's a photo of a cat."
+    },
+    {
+      "index": 1,
+      "label": "Hook — hand it to a brand-new AI",
+      "narration_text": "Hand it to a brand-new AI — fresh, untrained, random."
+    },
+    {
+      "index": 2,
+      "label": "Hook — toaster, 92% confident",
+      "narration_text": "Its answer: toaster. Ninety-two percent confident."
+    },
+    {
+      "index": 3,
+      "label": "Hook — every AI started this dumb",
+      "narration_text": "Every AI on earth started exactly this dumb. And nobody — nobody — programs the fix in. It has to learn. From being wrong."
+    },
+    {
+      "index": 4,
+      "label": "Hook — title reveal",
+      "narration_text": "How? A blame game. Possibly the most productive blame game ever invented."
+    },
+    {
+      "index": 5,
+      "label": "Players — the committee = network (quick recap)",
+      "narration_text": "The players. A committee — that's the network: members listening to members, passing opinions forward. If you saw the committee video, welcome back; if not, that one sentence is all you need."
+    },
+    {
+      "index": 6,
+      "label": "Players — trust dials = weights",
+      "narration_text": "Trust dials — the weights. How much each member listens to each voice. These dials are the ONLY thing that can ever change."
+    },
+    {
+      "index": 7,
+      "label": "Players — the answer key = labels",
+      "narration_text": "The answer key — training labels. Millions of photos where someone already wrote down the right answer."
+    },
+    {
+      "index": 8,
+      "label": "Players — the blame = error signal",
+      "narration_text": "And the blame — the error signal. The star of this episode."
+    },
+    {
+      "index": 9,
+      "label": "Players — corrected, never taught",
+      "narration_text": "One rule: the committee is never taught. It's corrected."
+    },
+    {
+      "index": 10,
+      "label": "Guess — photo in, toaster out",
+      "narration_text": "Round one: the guess. The photo goes in, opinions flow forward — and the answer that comes out is: toaster."
+    },
+    {
+      "index": 11,
+      "label": "Guess — everyone contributed",
+      "narration_text": "Notice: every member contributed something to that answer. Ears guy shouted a little, whiskers gal shrugged, shiny-metal guy yelled TOASTER — each with their own confidence."
+    },
+    {
+      "index": 12,
+      "label": "Guess — answer key: CAT, missed",
+      "narration_text": "Now open the answer key: CAT. The guess missed — and we can measure by exactly how much."
+    },
+    {
+      "index": 13,
+      "label": "Guess — the loss",
+      "narration_text": "That measurable miss has a name: the loss. A guess plus an answer key equals a number that says HOW wrong. Hold that number."
+    },
+    {
+      "index": 14,
+      "label": "Blame — was it really his fault?",
+      "narration_text": "Now the game. The final member made the bad call — but was it really his fault?"
+    },
+    {
+      "index": 15,
+      "label": "Blame — first hop backwards",
+      "narration_text": "He looks at who he listened to: \"I trusted the wrong people.\" And he passes the blame one layer back."
+    },
+    {
+      "index": 16,
+      "label": "Blame — and back again",
+      "narration_text": "And each of THEM looks at who they trusted — and passes it back again. Layer by layer, all the way to the start."
+    },
+    {
+      "index": 17,
+      "label": "Blame — everyone knows their share",
+      "narration_text": "By the end, every single member knows exactly how much THEY contributed to the miss. Not roughly — mathematically."
+    },
+    {
+      "index": 18,
+      "label": "Blame — backpropagation",
+      "narration_text": "Blame flowing backwards through the committee, member by member: that's backpropagation. The most important algorithm you've never heard of."
+    },
+    {
+      "index": 19,
+      "label": "Nudge — trust her a bit more",
+      "narration_text": "So everyone's been blamed. Now what? Each member adjusts their trust — slightly. Whiskers gal was actually helpful? Trust her a bit more: zero-point-three-oh becomes zero-point-three-two."
+    },
+    {
+      "index": 20,
+      "label": "Nudge — trust him a bit less",
+      "narration_text": "Shiny-metal guy caused the toaster? A bit less. Every dial, a tiny shift, in the direction the blame suggests."
+    },
+    {
+      "index": 21,
+      "label": "Nudge — why tiny",
+      "narration_text": "Why tiny? Because if you overreact to ONE cat photo, you wreck everything the committee already knew. One bad meeting shouldn't rewrite the whole org chart."
+    },
+    {
+      "index": 22,
+      "label": "Nudge — the learning rate",
+      "narration_text": "The size of that nudge is the learning rate. Remember the name — it's about to matter."
+    },
+    {
+      "index": 23,
+      "label": "Loop — guess, miss, blame, nudge",
+      "narration_text": "And… that's the whole loop. Guess. Miss. Blame. Nudge."
+    },
+    {
+      "index": 24,
+      "label": "Loop — a million rounds",
+      "narration_text": "Now run it again — new photo. And again. Millions of rounds. That's not a metaphor — it's literally millions."
+    },
+    {
+      "index": 25,
+      "label": "Loop — toaster → furry thing → animal → cat",
+      "narration_text": "Watch the answers drift: toaster… furry thing… some kind of animal… cat. Nobody inserted the right answer anywhere. The blame carved it in."
+    },
+    {
+      "index": 26,
+      "label": "Loop — that's training",
+      "narration_text": "That's training. Nothing but this loop, repeated until the guesses stop missing."
+    },
+    {
+      "index": 27,
+      "label": "Learning rate — a treacherous dial",
+      "narration_text": "About that nudge size — it's a real dial, and it's treacherous."
+    },
+    {
+      "index": 28,
+      "label": "Learning rate — too hard: panic",
+      "narration_text": "Too hard, and the committee panics: every photo rewrites everything. It overshoots, forgets, oscillates. Chaos."
+    },
+    {
+      "index": 29,
+      "label": "Learning rate — too soft: glacial",
+      "narration_text": "Too soft, and learning is glacial — a million rounds and it's barely moved."
+    },
+    {
+      "index": 30,
+      "label": "Learning rate — just right",
+      "narration_text": "Just right: steady, stable improvement. And finding that setting? Honestly — that's half of an AI engineer's job."
+    },
+    {
+      "index": 31,
+      "label": "Knowledge — where is 'cat' stored?",
+      "narration_text": "One last question — and it's the deep one. After all those rounds… WHERE is the knowledge? Where does it keep \"cat\"?"
+    },
+    {
+      "index": 32,
+      "label": "Knowledge — no rules file",
+      "narration_text": "Look inside: no rules file. No cat definition. Nothing you could read."
+    },
+    {
+      "index": 33,
+      "label": "Knowledge — frozen trust dials",
+      "narration_text": "Just millions of trust dials, each frozen at the exact position the blame game left it."
+    },
+    {
+      "index": 34,
+      "label": "Knowledge — the weights ARE the knowledge",
+      "narration_text": "The weights ARE the knowledge. That's what an AI model actually IS: the final position of every dial. A few gigabytes of trust settings — and somehow, \"cat\" lives in there."
+    },
+    {
+      "index": 35,
+      "label": "Decoder ring — row 1 (network, weights, labels, loss)",
+      "narration_text": "Decoder ring — screenshot as it fills in. The committee is the network, trust dials are the weights, the answer key is the training data, and the measurable miss is the loss."
+    },
+    {
+      "index": 36,
+      "label": "Decoder ring — row 2 (backprop, gradient step, learning rate, training)",
+      "narration_text": "Blame passed backwards is backpropagation, the tiny adjustment is a gradient step, the nudge size is the learning rate, and millions of rounds is training."
+    },
+    {
+      "index": 37,
+      "label": "Decoder ring — row 3 (the model, words tease) + screenshot",
+      "narration_text": "The final dial positions — that's the model itself. And one mystery left on the card: how it ever understands WORDS. That's next. Bonus first."
+    },
+    {
+      "index": 38,
+      "label": "Bonus — round 1: loss 2.31, toaster",
+      "narration_text": "One more for the people who stayed — you can watch the blame shrink, live. Train any model and it prints this. Round one: loss two-point-three-one. Guess: toaster."
+    },
+    {
+      "index": 39,
+      "label": "Bonus — round 10,000: loss 0.84, animal?",
+      "narration_text": "Round ten thousand: loss zero-point-eight-four. Guess: animal… question mark. It's getting warmer."
+    },
+    {
+      "index": 40,
+      "label": "Bonus — round 1M: loss 0.03, cat",
+      "narration_text": "Round one million: loss zero-point-zero-three. Cat. The number that measured the miss has almost nothing left to measure."
+    },
+    {
+      "index": 41,
+      "label": "Bonus — loss curves = blame shrinking",
+      "narration_text": "When AI people stare at \"loss curves\" all day, this is what they're watching: blame, shrinking. That's all training a model means."
+    },
+    {
+      "index": 42,
+      "label": "Outro — learns by being blamed",
+      "narration_text": "So AI doesn't learn by being right. It learns by being blamed — precisely, mathematically, millions of times."
+    },
+    {
+      "index": 43,
+      "label": "Outro — comments CTA + words/supermarket cliffhanger (E4)",
+      "narration_text": "Drop a comment with the AI mystery I should explain next — I read every one. And the cliffhanger: the committee can now learn almost anything… but it eats NUMBERS. So how does it ever understand WORDS? Turns out every word you know has a shelf address in the AI's supermarket. That's the next video. See you there."
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "title": "Why AI Finds What You MEAN — Explained With a Librarian",
+  "note": "One entry per exported frame from `slidev export ./semantic-search-works.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — the question (standalone)",
+      "narration_text": "You search your company wiki: \"how do I get reimbursed for travel?\""
+    },
+    {
+      "index": 1,
+      "label": "Hook — keyword search: 0 results",
+      "narration_text": "Zero results. You scroll, you rephrase, you give up — and ask a colleague."
+    },
+    {
+      "index": 2,
+      "label": "Hook — Expense_Policy.pdf existed all along",
+      "narration_text": "Who sends you… a document that was there the whole time: the Expense Policy. Search failed because the doc never contains the word \"reimbursed.\""
+    },
+    {
+      "index": 3,
+      "label": "Hook — words didn't match, meaning did",
+      "narration_text": "The words didn't match. The MEANING did."
+    },
+    {
+      "index": 4,
+      "label": "Hook — title reveal",
+      "narration_text": "Today: how AI search finds meaning instead of words — and it comes down to one very good librarian."
+    },
+    {
+      "index": 5,
+      "label": "Cast — your question, in your words",
+      "narration_text": "The cast. Your question — asked in YOUR words, not the document's."
+    },
+    {
+      "index": 6,
+      "label": "Cast — old librarian = keyword search",
+      "narration_text": "The old librarian — she matches exact words, nothing more. You know her as Ctrl+F."
+    },
+    {
+      "index": 7,
+      "label": "Cast — new librarian = semantic search",
+      "narration_text": "The new librarian — she actually understands what you're asking."
+    },
+    {
+      "index": 8,
+      "label": "Cast — the library = your documents",
+      "narration_text": "And the library — your documents: wikis, PDFs, meeting notes, contracts."
+    },
+    {
+      "index": 9,
+      "label": "Cast — two very different librarians",
+      "narration_text": "Same library, same books. Two very different librarians. Watch them take the same question."
+    },
+    {
+      "index": 10,
+      "label": "Keyword — she scans, doesn't think",
+      "narration_text": "The old librarian first. You ask about being reimbursed."
+    },
+    {
+      "index": 11,
+      "label": "Keyword — letter-by-letter scan, 0 matches",
+      "narration_text": "She doesn't think — she scans. R-E-I-M-B-U-R-S-E-D, letter by letter, through every page. Zero matches. Because the document says \"expense,\" not \"reimburse.\""
+    },
+    {
+      "index": 12,
+      "label": "Keyword — synonyms break her",
+      "narration_text": "Says \"trip,\" not \"travel.\" Synonyms break her completely."
+    },
+    {
+      "index": 13,
+      "label": "Keyword — takeaway",
+      "narration_text": "That's keyword search: it matches letters, not meaning. Brilliant when you know the exact string — an order number, an error code. Terrible for questions asked like a human."
+    },
+    {
+      "index": 14,
+      "label": "Semantic — docs have shelf addresses (E4 callback)",
+      "narration_text": "Now the new librarian — and if you saw the supermarket video, you already know her secret. Every document has a shelf address in the store of meaning: an embedding."
+    },
+    {
+      "index": 15,
+      "label": "Semantic — your question gets an address too",
+      "narration_text": "Her trick? Your QUESTION gets an address too. Same store, same coordinates."
+    },
+    {
+      "index": 16,
+      "label": "Semantic — walk to the shelf, neighbors are answers",
+      "narration_text": "Then she simply walks to your question's shelf — and looks at the neighbors. \"Expense policy\" sits centimeters from \"how do I get reimbursed,\" because they MEAN the same thing."
+    },
+    {
+      "index": 17,
+      "label": "Semantic — takeaway",
+      "narration_text": "That's semantic search: find the shelves nearest to your question. No words compared. Ever."
+    },
+    {
+      "index": 18,
+      "label": "Chunking — one address for a whole book?",
+      "narration_text": "One problem before she can shelve anything. An eighty-page employee handbook with ONE address? Where would it even go — it's about vacation AND expenses AND security. Too blurry to find anything."
+    },
+    {
+      "index": 19,
+      "label": "Chunking — tear it into pieces",
+      "narration_text": "So the librarian does something that sounds barbaric: she tears the book apart. Chapters, sections, paragraphs."
+    },
+    {
+      "index": 20,
+      "label": "Chunking — each piece gets its own address",
+      "narration_text": "Each piece gets its OWN shelf address. Now page twelve — the expense policy — is findable all by itself."
+    },
+    {
+      "index": 21,
+      "label": "Chunking — chunk size matters",
+      "narration_text": "Chapters, sections, paragraphs — the chunk size depends on your documents. Too-small? Too much noise. Too-large? Everything lumped together. Find the sweet spot."
+    },
+    {
+      "index": 22,
+      "label": "Chunking — takeaway",
+      "narration_text": "That's chunking: tearing books into findable pieces. Every chat-with-your-docs product does this before anything else."
+    },
+    {
+      "index": 23,
+      "label": "Full walk — the question again",
+      "narration_text": "Put it together — the full walk. Your question gets its address."
+    },
+    {
+      "index": 24,
+      "label": "Full walk — top-k nearest chunks",
+      "narration_text": "The librarian walks the aisles to that exact spot and pulls the nearest shelves — typically the top three, sometimes more. The expense policy, distance zero-point-eight-nine. The travel request form. The per-diem table."
+    },
+    {
+      "index": 25,
+      "label": "Full walk — ranked by similarity score",
+      "narration_text": "Ranked by closeness — that's the similarity score from the supermarket video doing its job."
+    },
+    {
+      "index": 26,
+      "label": "Full walk — similarity threshold guidance",
+      "narration_text": "Scores above 0.75 are generally reliable. Below that, there might not be a good answer in your documents at all."
+    },
+    {
+      "index": 27,
+      "label": "Full walk — zero shared words",
+      "narration_text": "Look at what just happened: the right documents, found by meaning, with ZERO shared words between your question and the answer."
+    },
+    {
+      "index": 28,
+      "label": "RAG — chunks on the desk is homework",
+      "narration_text": "She could just dump three chunks on your desk — here, read these. That's homework, not an answer."
+    },
+    {
+      "index": 29,
+      "label": "RAG — she answers FROM the open books",
+      "narration_text": "So the good librarian does one more thing: she opens the books on the desk and writes your answer FROM them — quoting the page."
+    },
+    {
+      "index": 30,
+      "label": "RAG — the cited answer",
+      "narration_text": "\"File form T-4 within thirty days, attach receipts over twenty-five dollars. Source: expense policy, page twelve.\""
+    },
+    {
+      "index": 31,
+      "label": "RAG — takeaway: retrieve, then generate",
+      "narration_text": "That pattern has a name: RAG — retrieval-augmented generation. Retrieve the right pages first, THEN generate the answer from exactly those pages. Every chat-with-your-docs product you've ever used is this librarian."
+    },
+    {
+      "index": 32,
+      "label": "Why — intro: why the desk matters",
+      "narration_text": "Why is answer-from-the-open-books such a big deal? Three reasons."
+    },
+    {
+      "index": 33,
+      "label": "Why — private docs",
+      "narration_text": "One: your private documents. The AI never trained on your contracts or your wiki — the desk brings them in."
+    },
+    {
+      "index": 34,
+      "label": "Why — freshness",
+      "narration_text": "Two: freshness. Yesterday's meeting notes are searchable today — no retraining, just a new book on the shelf."
+    },
+    {
+      "index": 35,
+      "label": "Why — receipts/grounding (hallucination setup)",
+      "narration_text": "And three — the big one: receipts. When the answer comes from pages on the desk, with citations, it's harder to make things up. But here's the catch: if the wrong pages land on the desk, citations just make hallucinations sound credible. Hold that thought… we're about to fix it in the next episode."
+    },
+    {
+      "index": 36,
+      "label": "Decoder ring — row 1 (keyword, semantic, embedding, chunking)",
+      "narration_text": "Decoder ring — screenshot as it fills in. Matching exact words is keyword search, the understanding librarian is semantic search, the shelf address is an embedding, and tearing the books is chunking."
+    },
+    {
+      "index": 37,
+      "label": "Decoder ring — row 2 (vector search, vector DB, RAG, grounding)",
+      "narration_text": "The nearest shelves are vector search — top-k, the whole library is a vector database with fast indexing, answering from open books is RAG, and page citations are grounding."
+    },
+    {
+      "index": 38,
+      "label": "Decoder ring — row 3 (last/next episode) + screenshot",
+      "narration_text": "The supermarket was last episode… and the voice doing the answering? Next episode. Bonus first."
+    },
+    {
+      "index": 39,
+      "label": "Bonus — setup: split + embed + store",
+      "narration_text": "One more for the people who stayed — you can build this librarian yourself, and it's shockingly small. Line one: split the handbook into chunks — tear the book. Line two: embed and store them with indexing — shelve every piece. That's the setup, done once."
+    },
+    {
+      "index": 40,
+      "label": "Bonus — ask the question",
+      "narration_text": "Then every question: get the question's address, find the nearest chunks…"
+    },
+    {
+      "index": 41,
+      "label": "Bonus — match + cited answer",
+      "narration_text": "…and answer from them — with the page attached."
+    },
+    {
+      "index": 42,
+      "label": "Bonus — four lines",
+      "narration_text": "Billion-dollar products, four lines of logic. The hard part was never the code — it was the idea of the store. And you already know the store."
+    },
+    {
+      "index": 43,
+      "label": "Outro — the full pipeline recap",
+      "narration_text": "So that's the librarian: your question gets an address, she walks to its shelf, opens the right books on the desk, and hands you a cited answer. She doesn't match your words — she understands them."
+    },
+    {
+      "index": 44,
+      "label": "Outro — comments CTA + ONE-game cliffhanger (E6)",
+      "narration_text": "Drop a comment with the AI mystery I should explain next — I read every one. And the cliffhanger: the voice that writes that final answer — the one doing the talking? It only knows ONE game. One. And once you know the game, you'll never read AI text the same way again. Next time: how LLMs actually work. See you there."
+    }
+  ]
+}

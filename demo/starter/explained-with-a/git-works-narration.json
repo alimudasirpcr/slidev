@@ -1,0 +1,216 @@
+{
+  "title": "What Is Git, Really — Explained With a Time Machine",
+  "note": "One entry per exported frame from `slidev export ./git-works.md --with-clicks`. index is 0-based and matches frame order (each v-click = next frame). 'label' is just a human hint. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "Hook — 11:58 PM, it worked an hour ago (horror story)",
+      "narration_text": "11:58 PM. Deadline at nine. Your code worked an hour ago — and now it doesn't."
+    },
+    {
+      "index": 1,
+      "label": "Hook — the final_v2_REAL 'backup system'",
+      "narration_text": "So you do what we've all done: final dot js… final underscore v2… final underscore REAL underscore final."
+    },
+    {
+      "index": 2,
+      "label": "Hook — none of them work",
+      "narration_text": "None of them work. You can't remember what you changed. There's no way back."
+    },
+    {
+      "index": 3,
+      "label": "Hook — what if you could go back?",
+      "narration_text": "But what if there was? What if you could jump back to ANY moment your project ever worked?"
+    },
+    {
+      "index": 4,
+      "label": "Hook — title reveal",
+      "narration_text": "That machine exists. It's on your computer right now. It's called Git — and it's a time machine."
+    },
+    {
+      "index": 5,
+      "label": "Cast — you, in the present",
+      "narration_text": "Four pieces. You — the author, living in the present."
+    },
+    {
+      "index": 6,
+      "label": "Cast — the time machine = git",
+      "narration_text": "The time machine — Git, a little program watching your project folder."
+    },
+    {
+      "index": 7,
+      "label": "Cast — the photo album = history",
+      "narration_text": "The photo album — your project's entire history. Every moment worth keeping."
+    },
+    {
+      "index": 8,
+      "label": "Cast — the shared album = remote",
+      "narration_text": "And the shared album in the cloud — where the whole team's photos meet. That part goes by GitHub."
+    },
+    {
+      "index": 9,
+      "label": "Cast — the rule: whole-project photos + prediction question",
+      "narration_text": "One rule changes everything: Git doesn't save versions of files. It photographs your WHOLE project. Quick prediction before we move on — drop it in the comments: when you photograph a second time, does Git save the whole project again… or just what changed? Lock in your answer. It's coming in thirty seconds."
+    },
+    {
+      "index": 10,
+      "label": "Commits — photograph moments worth keeping",
+      "narration_text": "Here's the heart of it. Whenever your project reaches a moment worth keeping — you photograph it."
+    },
+    {
+      "index": 11,
+      "label": "Commits — the timeline of photos",
+      "narration_text": "Ten-oh-two: login works — click. Eleven-fifteen: paywall added — click. Each photo goes in the album, in order."
+    },
+    {
+      "index": 12,
+      "label": "Commits — git commit = the shutter",
+      "narration_text": "Pressing the shutter has a name: git commit. And the message is the caption on the photo."
+    },
+    {
+      "index": 13,
+      "label": "Commits — whole project, not a diff (prediction payoff)",
+      "narration_text": "And here's the answer to the prediction: each photo captures your WHOLE project at that moment. Every file, exactly as it was. Not just what changed. If you guessed 'whole project' — you already think like Git."
+    },
+    {
+      "index": 14,
+      "label": "Time travel — back at the disaster, album in hand",
+      "narration_text": "Back to the 2 a.m. disaster — except now the album exists. The current photo is the broken one."
+    },
+    {
+      "index": 15,
+      "label": "Time travel — git checkout",
+      "narration_text": "One command: git checkout, and the photo's name. Flip the album back to eleven-fifteen…"
+    },
+    {
+      "index": 16,
+      "label": "Time travel — the folder becomes the past",
+      "narration_text": "…and your folder — the real files on your disk — instantly becomes that moment. Open your editor: it's all there, working."
+    },
+    {
+      "index": 17,
+      "label": "Time travel — nothing good is ever lost + design-thinking question",
+      "narration_text": "That's the core promise: once a moment is photographed, you can always come back to it. Nothing good is ever lost. Now, before the next part — think about this for a second: how would YOU design a way to try a wild, risky idea… without ever touching the version that works? Hold that thought. Here's Git's answer."
+    },
+    {
+      "index": 18,
+      "label": "Branches — the main universe",
+      "narration_text": "Now the feature nobody else has: parallel universes. Say you want to try a risky redesign."
+    },
+    {
+      "index": 19,
+      "label": "Branches — splitting off a universe",
+      "narration_text": "Instead of risking the main universe, you split off a copy of reality. Same history up to this photo — then the universes go their own ways."
+    },
+    {
+      "index": 20,
+      "label": "Branches — switching universes",
+      "narration_text": "The boring universe is usually called main. Your experiment gets its own name. And you switch between them in one second — the folder reshapes itself each time."
+    },
+    {
+      "index": 21,
+      "label": "Branches — takeaway",
+      "narration_text": "That's a branch: a parallel universe for your project. Experiment as wildly as you want. Main never feels a thing."
+    },
+    {
+      "index": 22,
+      "label": "Merge — two universes, you want one",
+      "narration_text": "So the redesign worked. Now you've got two universes — and you want one."
+    },
+    {
+      "index": 23,
+      "label": "Merge — git merge rejoins them",
+      "narration_text": "git merge: the universes rejoin. Photos from both timelines flow into one album, and history continues as a single stream."
+    },
+    {
+      "index": 24,
+      "label": "Merge — branch, work, merge",
+      "narration_text": "Both stories become one history. This is how software gets built: branch, work, merge — thousands of times a day, all over the world."
+    },
+    {
+      "index": 25,
+      "label": "Conflict — same sentence, two universes",
+      "narration_text": "But sometimes the universes disagree. You changed a sentence to blue. In the other universe, your teammate changed the SAME sentence to red."
+    },
+    {
+      "index": 26,
+      "label": "Conflict — the markers",
+      "narration_text": "Merge those, and Git stops — and shows you this. Both versions, marked. Scary looking? It's just a fill-in-the-blank."
+    },
+    {
+      "index": 27,
+      "label": "Conflict — git never guesses",
+      "narration_text": "Git doesn't guess. It will never silently throw away someone's work — it asks YOU to choose."
+    },
+    {
+      "index": 28,
+      "label": "Conflict — it's a question, not an error + comment prompt",
+      "narration_text": "So a merge conflict isn't an error. It's a question: two humans disagreed — which one is right? And be honest in the comments — were merge conflicts scary to you before this? Are they still? I read every one."
+    },
+    {
+      "index": 29,
+      "label": "Remote — your album, the shared album, her album",
+      "narration_text": "Last piece: the team. Your album lives on your machine. The shared album lives in the cloud."
+    },
+    {
+      "index": 30,
+      "label": "Remote — push and pull",
+      "narration_text": "git push — paste your new photos into the shared album. git pull — grab the photos your teammates added."
+    },
+    {
+      "index": 31,
+      "label": "Remote — GitHub is the bookshelf",
+      "narration_text": "And GitHub? Not the same thing as Git — it's just the bookshelf where shared albums live."
+    },
+    {
+      "index": 32,
+      "label": "Remote — distributed: everyone has the full album",
+      "narration_text": "Here's the beautiful part: every teammate holds a complete copy of the album. That's why it's called distributed — no single machine can lose the history."
+    },
+    {
+      "index": 33,
+      "label": "Decoder ring — row 1 (commit, repo, checkout, branch)",
+      "narration_text": "Decoder ring — screenshot as it fills in. A photograph is a commit, the album is your repository, flipping back is checkout, and a parallel universe is a branch."
+    },
+    {
+      "index": 34,
+      "label": "Decoder ring — row 2 (merge, conflict, push, pull)",
+      "narration_text": "Universes rejoining is a merge, the same-sentence fight is a conflict, push adds your photos, pull grabs theirs."
+    },
+    {
+      "index": 35,
+      "label": "Decoder ring — row 3 (remote, reflog tease)",
+      "narration_text": "The shared album is the remote — and that last one, reflog, Git's secret diary… that's the bonus. Stay with me."
+    },
+    {
+      "index": 36,
+      "label": "Bonus — git reflog, the secret diary",
+      "narration_text": "One more for the people who stayed — because here's the question that haunted the 2 a.m. story: what if you delete a commit? Type git reflog. Git's secret diary: every single state your project has EVER been in — even ones you deleted."
+    },
+    {
+      "index": 37,
+      "label": "Bonus — checkout HEAD@{2}",
+      "narration_text": "Find the moment it still worked… check it out…"
+    },
+    {
+      "index": 38,
+      "label": "Bonus — deleted commits stay ~90 days",
+      "narration_text": "…and you're back. Because deleted commits aren't really deleted — they stay in the album for about ninety days. Git is the most forgiving software you own."
+    },
+    {
+      "index": 39,
+      "label": "Bonus — the rescue pill",
+      "narration_text": "Lost work tonight? git reflog. The 2 a.m. story ends here."
+    },
+    {
+      "index": 40,
+      "label": "Outro — photograph time",
+      "narration_text": "So stop copying folders. That's what Git really is: a camera, an album, parallel universes — a time machine for your work."
+    },
+    {
+      "index": 41,
+      "label": "Outro — comments CTA + meat grinder tease",
+      "narration_text": "Drop a comment with the tech mystery I should explain next — I read every one. Like, subscribe — and next time: when you type a password into a website… where does it actually GO? The meat grinder. See you there."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "FABLE 5 ",
+  "slides": [
+    {
+      "index": 0,
+      "narration_text": "narration about landing slide "
+    },
+    {
+      "index": 2,
+      "narration_text": "narration about after first click"
+    }
+  ]
+}

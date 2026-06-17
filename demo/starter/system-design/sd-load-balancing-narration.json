@@ -1,0 +1,311 @@
+{
+  "title": "Load Balancing",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — 10,000 guests",
+      "narration_text": "Ten thousand guests walk into a hotel — all at once."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Five clerks",
+      "narration_text": "Five clerks stand at the front desk. But who decides which guest goes to which clerk?"
+    },
+    {
+      "index": 2,
+      "label": "S1 — One manager decides",
+      "narration_text": "One manager decides who goes where. That manager is the load balancer — and the algorithm it uses determines whether your users get served in milliseconds or stuck in line forever."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Round-robin, least-connections, weighted routing",
+      "narration_text": "Round-robin, least-connections, weighted routing — these are the strategies the manager uses. We'll unpack each one."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Video 5 of System Design Explained",
+      "narration_text": "Welcome to Video 5 of System Design Explained — every term explained the moment it appears."
+    },
+    {
+      "index": 5,
+      "label": "S2 — The journey",
+      "narration_text": "Here's the journey. The model — what a load balancer is and why you need one. The algorithms — how it decides who goes where."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Health check + sticky session",
+      "narration_text": "Then health check and sticky session — the safety nets that keep the system running."
+    },
+    {
+      "index": 7,
+      "label": "S2 — The myth about round-robin",
+      "narration_text": "Item four is locked — it's the myth about round-robin. That one surprises most people."
+    },
+    {
+      "index": 8,
+      "label": "S2 — The cheat sheet",
+      "narration_text": "The cheat sheet maps every front desk object to a load balancer concept."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Live bonus: nginx config",
+      "narration_text": "And a live bonus — we'll look at a real nginx config."
+    },
+    {
+      "index": 10,
+      "label": "S2 — One analogy, one hotel",
+      "narration_text": "One analogy, one hotel — every concept maps to an object in that world."
+    },
+    {
+      "index": 11,
+      "label": "S3 — The cast",
+      "narration_text": "Here are the actors in our hotel. The guest walks in — that's the incoming request. The manager at the front desk — that's the load balancer. The clerks behind the desk — those are your servers. And all the clerks on duty — that's the server pool."
+    },
+    {
+      "index": 12,
+      "label": "S3 — The guest never picks a clerk",
+      "narration_text": "The guest never picks a clerk. The manager does. That decision, and the rules behind it, is the entire video."
+    },
+    {
+      "index": 13,
+      "label": "S4 — Without a load balancer",
+      "narration_text": "Without a load balancer, guests pick a clerk at random. One clerk gets forty guests while another sits idle. A clerk goes on break and guests still line up at their empty desk. VIPs wait behind a tour group. No coordination means chaos — some clerks idle, others drowning."
+    },
+    {
+      "index": 14,
+      "label": "S4 — No coordination = chaos",
+      "narration_text": "No coordination equals chaos. Some clerks idle, others drowning."
+    },
+    {
+      "index": 15,
+      "label": "S5 — With a load balancer",
+      "narration_text": "With a load balancer — the manager — every guest is distributed evenly. No single clerk is overwhelmed. A clerk goes on break? The manager redirects instantly. VIPs get the senior clerk."
+    },
+    {
+      "index": 16,
+      "label": "S5 — The load balancer sits between",
+      "narration_text": "The load balancer sits between the client and the server pool. It is the single entry point."
+    },
+    {
+      "index": 17,
+      "label": "S6 — Round-robin: guest 1 → clerk A",
+      "narration_text": "Round-robin is the simplest algorithm. Guest one goes to clerk A."
+    },
+    {
+      "index": 18,
+      "label": "S6 — Guest 2 → clerk B",
+      "narration_text": "Guest two goes to clerk B."
+    },
+    {
+      "index": 19,
+      "label": "S6 — Guest 3 → clerk C",
+      "narration_text": "Guest three goes to clerk C."
+    },
+    {
+      "index": 20,
+      "label": "S6 — Guest 4 → clerk A again",
+      "narration_text": "Guest four wraps around — back to clerk A. Simple, fair, predictable."
+    },
+    {
+      "index": 21,
+      "label": "S7 — Round-robin: the problem",
+      "narration_text": "But here's the problem. Guest one is asking for a room change — that takes two minutes. Guest four just needs a new key — ten seconds. But clerk A is still busy with guest one when guest four arrives. Round-robin ignores how busy each clerk is."
+    },
+    {
+      "index": 22,
+      "label": "S7 — It distributes position evenly, not load",
+      "narration_text": "It distributes position evenly — not load. That's the key distinction."
+    },
+    {
+      "index": 23,
+      "label": "S8 — Least-connections: shortest line wins",
+      "narration_text": "Least-connections fixes this. Instead of rotating blindly, the manager checks: how many guests does each clerk have right now? Clerk A has seven. Clerk B has three."
+    },
+    {
+      "index": 24,
+      "label": "S8 — Clerk C has the shortest line",
+      "narration_text": "Clerk C has one — the shortest line."
+    },
+    {
+      "index": 25,
+      "label": "S8 — New guest → Clerk C",
+      "narration_text": "The new guest goes to clerk C — the shortest line."
+    },
+    {
+      "index": 26,
+      "label": "S8 — Manager checks who is least busy",
+      "narration_text": "Instead of rotating blindly, the manager checks who has the fewest guests right now."
+    },
+    {
+      "index": 27,
+      "label": "S9 — Why least-connections wins",
+      "narration_text": "Why it wins: it tracks active connections per server. New request goes to the server with the fewest active connections. Slow requests are handled naturally — busy servers get fewer new guests."
+    },
+    {
+      "index": 28,
+      "label": "S9 — Key insight: self-correcting",
+      "narration_text": "A slow server's connection count stays high, so the algorithm self-corrects without any manual tuning. This is why least-connections almost always beats round-robin in real traffic."
+    },
+    {
+      "index": 29,
+      "label": "S10 — Pause: prediction challenge",
+      "narration_text": "Time for a prediction. Three clerks. A finishes in 50 milliseconds, B in 100, C in 200. Round-robin sends equal traffic to all three. Which clerk becomes the bottleneck?"
+    },
+    {
+      "index": 30,
+      "label": "S10 — Think about it",
+      "narration_text": "C is four times slower. In round-robin, C gets the same number of guests as A — but each guest ties C up four times longer. C's line grows while A sits idle between guests. Least-connections would fix this automatically."
+    },
+    {
+      "index": 31,
+      "label": "S11 — Weighted routing: Clerk A weight 1",
+      "narration_text": "Weighted routing acknowledges that not all clerks are equal. Clerk A is junior — weight one, gets 20 percent of guests."
+    },
+    {
+      "index": 32,
+      "label": "S11 — Clerk B weight 2",
+      "narration_text": "Clerk B is senior — weight two, gets 40 percent."
+    },
+    {
+      "index": 33,
+      "label": "S11 — Clerk C weight 2",
+      "narration_text": "Clerk C is also senior — weight two, another 40 percent."
+    },
+    {
+      "index": 34,
+      "label": "S11 — Weighted round-robin explained",
+      "narration_text": "In weighted round-robin: A gets every fifth guest, B and C each get two out of five. More capable servers handle more traffic."
+    },
+    {
+      "index": 35,
+      "label": "S11 — Weighted least-connections",
+      "narration_text": "And weighted least-connections combines both ideas — weight multiplied by active connections determines who gets the next guest."
+    },
+    {
+      "index": 36,
+      "label": "S12 — Health check",
+      "narration_text": "Two pieces keep the system alive. First, health check — the manager pings each clerk every five seconds: still at your desk?"
+    },
+    {
+      "index": 37,
+      "label": "S12 — Response = alive, no response = remove",
+      "narration_text": "Response means alive. No response means remove from the pool."
+    },
+    {
+      "index": 38,
+      "label": "S12 — Guests never sent to a broken clerk",
+      "narration_text": "Guests never get sent to a clerk who went on break."
+    },
+    {
+      "index": 39,
+      "label": "S12 — Sticky session",
+      "narration_text": "Second, sticky session — a returning guest goes back to the same clerk who helped them before. That clerk remembers their preferences, no need to re-explain. But if that server dies, the session is lost."
+    },
+    {
+      "index": 40,
+      "label": "S13 — Failover",
+      "narration_text": "Failover — what happens when a clerk leaves mid-conversation? The manager immediately reroutes that guest to the next available clerk."
+    },
+    {
+      "index": 41,
+      "label": "S13 — In systems: redirect instantly",
+      "narration_text": "In systems, if a server goes down, the load balancer redirects traffic to healthy servers instantly."
+    },
+    {
+      "index": 42,
+      "label": "S13 — Health checks detect, failover acts",
+      "narration_text": "Health checks detect the failure. Failover acts on it — they work as a pair."
+    },
+    {
+      "index": 43,
+      "label": "S13 — Together they keep the hotel running",
+      "narration_text": "Together, health checks, sticky sessions, and failover keep your hotel running even when clerks go on break."
+    },
+    {
+      "index": 44,
+      "label": "S14 — Myth: round-robin is good enough",
+      "narration_text": "Round-robin distributes traffic evenly, it's simple and fair, good enough for most systems — that's the myth. The reality: round-robin distributes position evenly, not load. One slow server becomes a bottleneck that round-robin keeps sending traffic to, while least-connections adapts to actual server load and almost always wins."
+    },
+    {
+      "index": 45,
+      "label": "S14 — When round-robin IS fine",
+      "narration_text": "When is round-robin actually fine? When all servers are identical and all requests take the same time — static content behind a CDN, for example. But for APIs with varying request complexity, round-robin is the worst choice."
+    },
+    {
+      "index": 46,
+      "label": "S15 — How the front desk chooses",
+      "narration_text": "Here is how the front desk chooses — all four algorithms side by side."
+    },
+    {
+      "index": 47,
+      "label": "S15 — Round-robin row",
+      "narration_text": "Round-robin: next guest to next clerk. Works fine when servers are identical and requests are the same size — but it ignores load entirely."
+    },
+    {
+      "index": 48,
+      "label": "S15 — Least-connections",
+      "narration_text": "Least-connections sends the next guest to the clerk with the fewest active guests. Best general-purpose choice when request sizes vary."
+    },
+    {
+      "index": 49,
+      "label": "S15 — Weighted",
+      "narration_text": "Weighted routing multiplies weight by connections. Great for mixed server capacities — but someone has to configure those weights by hand."
+    },
+    {
+      "index": 50,
+      "label": "S15 — IP hash (sticky)",
+      "narration_text": "IP hash always sends the same guest back to the same clerk — that's sticky session. Good for stateful sessions, but uneven if some IPs send way more traffic."
+    },
+    {
+      "index": 51,
+      "label": "S15 — Least-connections is the default",
+      "narration_text": "Least-connections is the default in nginx, HAProxy, and AWS ALB for a reason. It works."
+    },
+    {
+      "index": 52,
+      "label": "S16 — Cheat sheet part 1",
+      "narration_text": "Here's your decoder ring — pause and screenshot this. Every concept maps straight back to the hotel. Front desk manager is your load balancer. Clerk is server. All clerks on duty is the server pool. Next guest next clerk is round-robin. Shortest line is least-connections. Senior clerk for VIPs is weighted routing."
+    },
+    {
+      "index": 53,
+      "label": "S17 — Cheat sheet part 2",
+      "narration_text": "Part two of the cheat sheet. Still at your desk — that's a health check. Same clerk for returning guest — sticky session. Redirect when a clerk leaves — that's failover."
+    },
+    {
+      "index": 54,
+      "label": "S17 — Nine terms, one analogy",
+      "narration_text": "Nine terms, one analogy — every concept accounted for. Now let's see this in action with a real config."
+    },
+    {
+      "index": 55,
+      "label": "S18 — nginx config",
+      "narration_text": "Here's a real load balancer — nginx, the most widely used one on the internet. Six lines of config. The upstream block defines your server pool: clerk A at weight one, B at weight two, C at weight two. The server block says: proxy every request to that pool."
+    },
+    {
+      "index": 56,
+      "label": "S18 — Expected distribution",
+      "narration_text": "Expected distribution: clerk A gets 20 percent, B and C each get 40 percent. Nginx defaults to least-connections with weights, and health checks are built in."
+    },
+    {
+      "index": 57,
+      "label": "S18 — Production load balancer in 6 lines",
+      "narration_text": "That is a production load balancer in six lines of config. The hotel is real — and it's running most of the internet behind the scenes."
+    },
+    {
+      "index": 58,
+      "label": "S19 — Comment challenge",
+      "narration_text": "Here's the comment challenge for this video: what algorithm does your production load balancer actually use? Check your nginx or ALB config — is it round-robin?"
+    },
+    {
+      "index": 59,
+      "label": "S19 — Video 5",
+      "narration_text": "After what you've learned today, you might want to change it. This is Video 5 — Load Balancing, Explained With a Hotel Front Desk."
+    },
+    {
+      "index": 60,
+      "label": "S19 — Next up: Caching",
+      "narration_text": "Next up: Caching — Explained With a Desk Drawer. Your processor does a billion operations per second, but without a cache, it starves 90 percent of the time. The desk drawer fixes that. See you there."
+    }
+  ]
+}

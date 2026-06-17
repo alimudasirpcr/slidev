@@ -1,0 +1,486 @@
+{
+  "title": "Proxies",
+  "note": "One entry per v-click frame. 96 frames total (17 slides + 79 v-click directives). index is 0-based and matches frame order (each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — System Design · Proxies",
+      "narration_text": "Every time you use a VPN at work,"
+    },
+    {
+      "index": 1,
+      "label": "S1 — you're using a forward proxy.",
+      "narration_text": "you're using a forward proxy."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Every time you hit a website,",
+      "narration_text": "Every time you hit a website,"
+    },
+    {
+      "index": 3,
+      "label": "S1 — you're hitting a reverse proxy.",
+      "narration_text": "you're hitting a reverse proxy."
+    },
+    {
+      "index": 4,
+      "label": "S1 — They sound identical. They are opposites.",
+      "narration_text": "They sound identical. They are complete opposites. One hides you from the server. The other hides the server from you."
+    },
+    {
+      "index": 5,
+      "label": "S1 — Proxies, Explained With a Concierge",
+      "narration_text": "Today we're untangling this with a single analogy: a hotel concierge. By the end, you'll never mix them up again."
+    },
+    {
+      "index": 6,
+      "label": "S1 — chips: forward, reverse, anonymity",
+      "narration_text": "Forward proxy, reverse proxy, anonymity — that's the core triangle."
+    },
+    {
+      "index": 7,
+      "label": "S1 — chips: SSL termination, caching, load balancing",
+      "narration_text": "Plus SSL termination, caching, and load balancing — the three things both proxies can do, but in opposite directions."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda",
+      "narration_text": "Here's what we're covering today."
+    },
+    {
+      "index": 9,
+      "label": "S2 — The concierge analogy — forward vs reverse",
+      "narration_text": "The concierge analogy that makes forward and reverse proxy click."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Anonymity — who's hiding whom?",
+      "narration_text": "Anonymity — who's hiding whom."
+    },
+    {
+      "index": 11,
+      "label": "S2 — SSL termination, caching, load balancing",
+      "narration_text": "SSL termination, caching, and load balancing through the same lens."
+    },
+    {
+      "index": 12,
+      "label": "S2 — Myth-bust: they are NOT the same thing",
+      "narration_text": "The myth-bust: forward and reverse proxy are not the same thing."
+    },
+    {
+      "index": 13,
+      "label": "S2 — Bonus: curl through both proxies",
+      "narration_text": "A bonus where we curl through both kinds of proxy."
+    },
+    {
+      "index": 14,
+      "label": "S2 — Cheat sheet + next video tease",
+      "narration_text": "And a cheat sheet to finish."
+    },
+    {
+      "index": 15,
+      "label": "S2 — Items 4 through 6 are locked until we earn them.",
+      "narration_text": "Items four, five, and six are locked right now — we have to earn them. By the time we unlock them, you'll be the person in the room who actually knows the difference."
+    },
+    {
+      "index": 16,
+      "label": "S3 — Who plays who in the hotel",
+      "narration_text": "Here's our cast of characters."
+    },
+    {
+      "index": 17,
+      "label": "S3 — Guest = the client",
+      "narration_text": "The guest is you — the client making a request."
+    },
+    {
+      "index": 18,
+      "label": "S3 — Concierge = forward proxy",
+      "narration_text": "The concierge is the forward proxy — you send them out to fetch things and you stay hidden in your room."
+    },
+    {
+      "index": 19,
+      "label": "S3 — Front Desk = reverse proxy",
+      "narration_text": "The front desk is the reverse proxy — it directs incoming guests to the right floor, and the kitchen stays hidden behind the lobby."
+    },
+    {
+      "index": 20,
+      "label": "S3 — Kitchen = the origin server",
+      "narration_text": "The kitchen is the origin server doing the real work."
+    },
+    {
+      "index": 21,
+      "label": "S3 — concierge goes out / front desk directs in",
+      "narration_text": "Both the concierge and the front desk sit between you and the kitchen — but they face opposite directions. One faces outward on your behalf. The other faces inward on the server's behalf."
+    },
+    {
+      "index": 22,
+      "label": "S3 — anonymity, caching, SSL, load balancing chips",
+      "narration_text": "Both can do anonymity, caching, SSL termination, and load balancing — we'll unlock those one by one."
+    },
+    {
+      "index": 23,
+      "label": "S3 — Same building. Two different desks. Two different jobs.",
+      "narration_text": "Same building, two different desks, two completely different jobs."
+    },
+    {
+      "index": 24,
+      "label": "S4 — Forward proxy — the concierge you send out",
+      "narration_text": "Forward proxy. You're in your hotel room and you want something from the store across the street."
+    },
+    {
+      "index": 25,
+      "label": "S4 — You want something from the store",
+      "narration_text": "You want something from the store across the street."
+    },
+    {
+      "index": 26,
+      "label": "S4 — You send the concierge",
+      "narration_text": "You don't go yourself — you send the concierge."
+    },
+    {
+      "index": 27,
+      "label": "S4 — The store sees the concierge, not you",
+      "narration_text": "The store sees the concierge walk in, not you — and the concierge brings it back to your room."
+    },
+    {
+      "index": 28,
+      "label": "S4 — Client sends request to the forward proxy",
+      "narration_text": "In system terms: your browser sends the request to the forward proxy."
+    },
+    {
+      "index": 29,
+      "label": "S4 — Forward proxy opens connection to origin",
+      "narration_text": "The proxy opens a brand-new connection to the origin server."
+    },
+    {
+      "index": 30,
+      "label": "S4 — Server sees the proxy's IP, not yours",
+      "narration_text": "The server sees the proxy's IP address — not yours — and the proxy forwards the response back to you."
+    },
+    {
+      "index": 31,
+      "label": "S4 — The server never knows who really made the request",
+      "narration_text": "The server never knows who really made the request."
+    },
+    {
+      "index": 32,
+      "label": "S4 — Key direction: forward proxy sits closer to the client",
+      "narration_text": "The key direction: a forward proxy sits closer to the client. The client configures it, the client chooses it, and the server has no idea it exists. That's why your corporate VPN is a forward proxy — your company chose it and configured it on your laptop."
+    },
+    {
+      "index": 33,
+      "label": "S5 — Reverse proxy — the front desk that manages who comes in",
+      "narration_text": "Reverse proxy. Now flip it."
+    },
+    {
+      "index": 34,
+      "label": "S5 — A guest arrives at the hotel entrance",
+      "narration_text": "A guest arrives at the hotel entrance."
+    },
+    {
+      "index": 35,
+      "label": "S5 — The front desk greets them and sends them to the right floor",
+      "narration_text": "The front desk greets them, checks them in, and sends them to the right floor."
+    },
+    {
+      "index": 36,
+      "label": "S5 — The guest never sees the kitchen behind the desk",
+      "narration_text": "The guest never sees the kitchen behind the desk."
+    },
+    {
+      "index": 37,
+      "label": "S5 — Client connects to the reverse proxy IP",
+      "narration_text": "In system terms: your browser connects to the reverse proxy's IP — that's the only address you know."
+    },
+    {
+      "index": 38,
+      "label": "S5 — Reverse proxy terminates and opens a new connection to origin",
+      "narration_text": "The proxy terminates your connection, opens a brand-new one to the right origin server, and sends the response back."
+    },
+    {
+      "index": 39,
+      "label": "S5 — Client never sees the real server IP",
+      "narration_text": "You never see the real server's IP."
+    },
+    {
+      "index": 40,
+      "label": "S5 — The client never knows which real server answered",
+      "narration_text": "The client never knows which real server answered."
+    },
+    {
+      "index": 41,
+      "label": "S5 — Key direction: reverse proxy sits closer to the server",
+      "narration_text": "The key direction: a reverse proxy sits closer to the server. The server deploys it, the server owns it, and the client has no idea it exists. That's why when you hit a big site, you're actually hitting a reverse proxy the company deploys."
+    },
+    {
+      "index": 42,
+      "label": "S6 — Pause and predict",
+      "narration_text": "Pause here. Before I tell you, think about it."
+    },
+    {
+      "index": 43,
+      "label": "S6 — If the concierge goes out and the front desk manages in...",
+      "narration_text": "The concierge goes out on your behalf. The front desk manages who comes in on the server's behalf."
+    },
+    {
+      "index": 44,
+      "label": "S6 — which one is your VPN?",
+      "narration_text": "Your VPN — which direction does it face? Does it hide you from the website, or hide the website from you?"
+    },
+    {
+      "index": 45,
+      "label": "S6 — Pause cue — think before the next slide",
+      "narration_text": "Take a second. The answer is the concierge — a VPN faces outward on your behalf, so the sites you visit see the VPN server's IP, not yours. That's a forward proxy."
+    },
+    {
+      "index": 46,
+      "label": "S7 — Myth-bust: NOT the same thing",
+      "narration_text": "This is the myth that catches people. Forward proxy and reverse proxy are not the same thing."
+    },
+    {
+      "index": 47,
+      "label": "S7 — The myth",
+      "narration_text": "The myth: they're basically the same thing because they both sit in the middle. That's exactly what gets people into trouble in interviews."
+    },
+    {
+      "index": 48,
+      "label": "S7 — The reality",
+      "narration_text": "The reality: one hides YOU from the server, the other hides the SERVER from you. Same position, opposite direction, opposite owner."
+    },
+    {
+      "index": 49,
+      "label": "S8 — Same seat, opposite direction",
+      "narration_text": "Here's the breakdown — same seat, opposite direction."
+    },
+    {
+      "index": 50,
+      "label": "S8 — Forward / Reverse / What they share",
+      "narration_text": "The forward proxy: the client configures it, it faces outward, it hides the client. The reverse proxy: the server deploys it, it faces inward, it hides the server. What they share: both sit between client and server, both can cache, log, and filter, and both terminate a connection."
+    },
+    {
+      "index": 51,
+      "label": "S8 — Same seat. Opposite direction. That's the entire difference.",
+      "narration_text": "But the direction and the owner are what make them opposites. Same seat, opposite direction — that's the entire difference."
+    },
+    {
+      "index": 52,
+      "label": "S9 — What else they do — Anonymity",
+      "narration_text": "Now, what else do they do? First up, anonymity."
+    },
+    {
+      "index": 53,
+      "label": "S9 — Anonymity card",
+      "narration_text": "The concierge doesn't tell the store who sent them — the store only sees the concierge. That maps to the X-Forwarded-For header on a forward proxy, but here's the catch: X-Forwarded-For actually reveals the client IP, which breaks the anonymity. The front desk doesn't tell the guest which kitchen is cooking — that maps to the Via header on a reverse proxy, which keeps the real server hidden."
+    },
+    {
+      "index": 54,
+      "label": "S10 — What else they do — Caching",
+      "narration_text": "Caching. The concierge remembers what the store had last time and doesn't go back if they already have it — a forward proxy caches responses to save client-side bandwidth."
+    },
+    {
+      "index": 55,
+      "label": "S10 — Caching card",
+      "narration_text": "The front desk keeps extra towels at the desk so they don't have to page the laundry each time — a reverse proxy caches to save load on the origin server."
+    },
+    {
+      "index": 56,
+      "label": "S10 — Remember Video 6? callout",
+      "narration_text": "Remember Video 6? The cache in your desk drawer kept hot data close so you didn't walk to the basement. A reverse proxy does the same thing — it keeps responses close so the origin doesn't have to re-cook them."
+    },
+    {
+      "index": 57,
+      "label": "S11 — SSL Termination (Concierge)",
+      "narration_text": "SSL termination — and there are two kinds of forward proxy here."
+    },
+    {
+      "index": 58,
+      "label": "S11 — SSL termination concierge card",
+      "narration_text": "The concierge handles the encrypted conversation with the store so you don't have to speak the language. An intercepting proxy terminates TLS — client-to-proxy is encrypted, but proxy-to-server may not be, so the proxy can inspect your traffic. A VPN proxy tunnels TLS — the client-to-server encryption stays end-to-end, and the proxy just relays bytes."
+    },
+    {
+      "index": 59,
+      "label": "S11 — Two kinds of forward proxy callout",
+      "narration_text": "Two kinds of forward proxy, two TLS behaviors. Intercepting proxy terminates — it decrypts your traffic and can inspect it. VPN proxy tunnels — it relays the encrypted bytes without ever seeing inside."
+    },
+    {
+      "index": 60,
+      "label": "S12 — SSL Termination (Front Desk)",
+      "narration_text": "And the front desk always terminates TLS — that's the reverse proxy offloading crypto from the origin servers."
+    },
+    {
+      "index": 61,
+      "label": "S12 — front desk SSL card",
+      "narration_text": "The kitchen — the origin — only sees plain HTTP internally, with no crypto overhead."
+    },
+    {
+      "index": 62,
+      "label": "S12 — One direction, one job callout",
+      "narration_text": "One direction, one job. The reverse proxy always terminates TLS because it faces the internet — it takes the crypto hit so the origin servers don't have to. That's how Nginx and Cloudflare work: they terminate TLS at the edge."
+    },
+    {
+      "index": 63,
+      "label": "S13 — What else they do — Load Balancing",
+      "narration_text": "And then there's load balancing — the front desk's signature move."
+    },
+    {
+      "index": 64,
+      "label": "S13 — load balancing card",
+      "narration_text": "The front desk spreads guests across floors so no single kitchen gets overwhelmed. A reverse proxy distributes incoming requests across multiple origin servers. And here's the critical distinction: forward proxies don't load balance — they serve one client."
+    },
+    {
+      "index": 65,
+      "label": "S13 — Remember Video 5? callout",
+      "narration_text": "Remember Video 5? The front desk manager spreading guests across clerks — that's a load balancer, and that manager is a reverse proxy. Load balancing is a reverse proxy function. That's why Nginx does both."
+    },
+    {
+      "index": 66,
+      "label": "S13 — Prediction cue: DDoS",
+      "narration_text": "Prediction time: which proxy type would you deploy to protect against a DDoS attack?"
+    },
+    {
+      "index": 67,
+      "label": "S13 — Answer",
+      "narration_text": "The answer is the reverse proxy. It faces the internet — it can absorb, filter, and distribute the flood before traffic ever reaches your origin servers."
+    },
+    {
+      "index": 68,
+      "label": "S14 — Cheat sheet",
+      "narration_text": "This is your decoder ring. Every hotel object on the left maps to a system term on the right."
+    },
+    {
+      "index": 69,
+      "label": "S14 — Guest = Client row",
+      "narration_text": "The guest is the client."
+    },
+    {
+      "index": 70,
+      "label": "S14 — Concierge = Forward proxy row",
+      "narration_text": "The concierge is the forward proxy — configured by the client, facing outward."
+    },
+    {
+      "index": 71,
+      "label": "S14 — Front desk = Reverse proxy row",
+      "narration_text": "The front desk is the reverse proxy — deployed by the server, facing inward."
+    },
+    {
+      "index": 72,
+      "label": "S14 — Anonymity (forward, XFF) row",
+      "narration_text": "Anonymity on the forward side — the concierge doesn't tell the store who sent them, though X-Forwarded-For can reveal the client IP."
+    },
+    {
+      "index": 73,
+      "label": "S14 — Anonymity (reverse, Via) row",
+      "narration_text": "And anonymity on the reverse side — the front desk doesn't tell the guest which kitchen is cooking. Both directions, opposite reasons."
+    },
+    {
+      "index": 74,
+      "label": "S15 — Cheat sheet (continued)",
+      "narration_text": "Continuing the cheat sheet — the operations."
+    },
+    {
+      "index": 75,
+      "label": "S15 — Caching (forward) row",
+      "narration_text": "The concierge remembering what the store had maps to forward proxy caching — it saves client bandwidth."
+    },
+    {
+      "index": 76,
+      "label": "S15 — Caching (reverse) row",
+      "narration_text": "The front desk keeping extra towels at the desk maps to reverse proxy caching — it saves origin server load."
+    },
+    {
+      "index": 77,
+      "label": "S15 — SSL termination row",
+      "narration_text": "SSL termination — the intercepting forward proxy terminates, while the reverse proxy offloads crypto from the origin."
+    },
+    {
+      "index": 78,
+      "label": "S15 — Load balancing (reverse only) row",
+      "narration_text": "And load balancing? That's the reverse proxy's signature move — the front desk spreading guests across floors. Forward proxies serve one client; they don't load balance."
+    },
+    {
+      "index": 79,
+      "label": "S15 — Pause and screenshot this",
+      "narration_text": "Pause and screenshot this — it's your decoder ring for the whole video. You'll want it when someone asks you the difference in an interview."
+    },
+    {
+      "index": 80,
+      "label": "S16 — See it in action — curl through both proxies",
+      "narration_text": "Let's see this in action."
+    },
+    {
+      "index": 81,
+      "label": "S16 — forward proxy curl: GET line",
+      "narration_text": "On the left, a curl request through a forward proxy. You pass the -x flag with the proxy address, and it issues the GET."
+    },
+    {
+      "index": 82,
+      "label": "S16 — forward proxy: X-Forwarded-For header",
+      "narration_text": "Notice the X-Forwarded-For header — it reveals the real client IP, but only if the proxy chooses to add it."
+    },
+    {
+      "index": 83,
+      "label": "S16 — forward proxy: Via header",
+      "narration_text": "The Via header says which proxy forwarded it."
+    },
+    {
+      "index": 84,
+      "label": "S16 — forward proxy: 200 OK",
+      "narration_text": "And the request comes back 200 OK."
+    },
+    {
+      "index": 85,
+      "label": "S16 — forward proxy takeaway",
+      "narration_text": "So the X-Forwarded-For header reveals the real client IP — only if the proxy adds it."
+    },
+    {
+      "index": 86,
+      "label": "S16 — reverse proxy curl: GET line",
+      "narration_text": "On the right, a regular curl to a site behind a reverse proxy. You don't pass any proxy flag — you're hitting the reverse proxy's IP directly."
+    },
+    {
+      "index": 87,
+      "label": "S16 — reverse proxy: Host header",
+      "narration_text": "It sends a normal GET with the Host header."
+    },
+    {
+      "index": 88,
+      "label": "S16 — reverse proxy: Via header",
+      "narration_text": "The Via header now reveals the reverse proxy itself — nginx in this case."
+    },
+    {
+      "index": 89,
+      "label": "S16 — reverse proxy: X-Real-IP hidden",
+      "narration_text": "And X-Real-IP is hidden — the origin server's address stays out of sight."
+    },
+    {
+      "index": 90,
+      "label": "S16 — reverse proxy: 200 OK",
+      "narration_text": "It also comes back 200 OK."
+    },
+    {
+      "index": 91,
+      "label": "S16 — reverse proxy takeaway",
+      "narration_text": "The Via header reveals the proxy itself, but the origin server stays hidden."
+    },
+    {
+      "index": 92,
+      "label": "S16 — The tell callout",
+      "narration_text": "The tell: X-Forwarded-For leaks the client. Via leaks the proxy. Both are informational headers — a proxy can strip or add either one. The direction is what matters, not the headers themselves."
+    },
+    {
+      "index": 93,
+      "label": "S17 — Comment Challenge",
+      "narration_text": "Here's the comment challenge for today: have you ever used a forward proxy without realizing it was one? Your corporate VPN, that PAC file your IT department pushed to your browser, the parental controls on your kid's device — all forward proxies. Tell us in the comments what it was."
+    },
+    {
+      "index": 94,
+      "label": "S17 — Next video: Hashing and Consistent Hashing",
+      "narration_text": "Next video, we're doing Hashing and Consistent Hashing — explained with a coat check. When you hand your coat to the attendant and they put it on hook number 47, that's a hash function. When the coat rack fills up and they add a new row of hooks, consistent hashing is how they avoid moving every single coat."
+    },
+    {
+      "index": 95,
+      "label": "S17 — Video 8 of 50 chips",
+      "narration_text": "That's Video 8 of 50. See you there."
+    }
+  ]
+}

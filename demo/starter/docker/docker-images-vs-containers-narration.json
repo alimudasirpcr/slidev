@@ -1,0 +1,316 @@
+{
+  "title": "Images vs Containers — Explained With a Mold and the Boxes It Stamps",
+  "note": "One entry per v-click frame. index is 0-based and matches frame order (frame 0 = slide base, each v-click = next frame). label starts with S{slideNo} for per-slide filtering. Read narration_text as the voice-over for that frame. 62 frames total = 17 slides + 45 v-clicks.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Hook: same image run 3 times terminal",
+      "narration_text": "Run the same image three times and you get three separate containers — call them box A, box B, and box C. Now edit a file inside box A. Boxes B and C don't change at all."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Hook: 'one mold, three boxes' title (crane lift)",
+      "narration_text": "How can three things made from the exact same source behave independently? Because one of them is a mold — and the other three are boxes stamped from it."
+    },
+    {
+      "index": 2,
+      "label": "S1 — Hook: subtitle appears",
+      "narration_text": "That's images versus containers, explained with a mold and the boxes it stamps."
+    },
+    {
+      "index": 3,
+      "label": "S1 — Hook: Video 4 label appears",
+      "narration_text": "Welcome to Docker Explained — Video 4."
+    },
+    {
+      "index": 4,
+      "label": "S1 — Hook: teaser line appears",
+      "narration_text": "Stick around for stop four — confusing these two is the single most common mistake beginners make."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Agenda: stops 1+2 visible",
+      "narration_text": "Six stops at the stamping press. First, the mold — what an image is. Second, the stamped box — what a container is."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Agenda: stop 3 myth appears",
+      "narration_text": "Stop three — the myth: that editing a container edits the image."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Agenda: stop 4 locked appears",
+      "narration_text": "Stop four is locked. It's the real answer, and it untangles the number one beginner mix-up."
+    },
+    {
+      "index": 8,
+      "label": "S2 — Agenda: stop 5 cheat sheet appears",
+      "narration_text": "Stop five — the cheat sheet: mold and box, mapped to image and container."
+    },
+    {
+      "index": 9,
+      "label": "S2 — Agenda: stop 6 bonus appears",
+      "narration_text": "And stop six — the bonus, where we watch a file vanish, live."
+    },
+    {
+      "index": 10,
+      "label": "S2 — Agenda: one-analogy sub appears",
+      "narration_text": "One analogy throughout: a mold, and the boxes it stamps."
+    },
+    {
+      "index": 11,
+      "label": "S2 — Agenda: stop-4-locked note appears",
+      "narration_text": "Stop four stays locked until we've earned it."
+    },
+    {
+      "index": 12,
+      "label": "S3 — Recap: container is a running process chip",
+      "narration_text": "Last time we cracked open the box: a container is just a running process, fenced off and capped."
+    },
+    {
+      "index": 13,
+      "label": "S3 — Recap: 'where does the box come from' appears",
+      "narration_text": "But we skipped a question. Before that box is running — before there's any process at all — where does the box itself come from? What is it stamped out of? That template is today's whole story."
+    },
+    {
+      "index": 14,
+      "label": "S4 — Mold: heading visible",
+      "narration_text": "Stop one: the mold."
+    },
+    {
+      "index": 15,
+      "label": "S4 — Mold: mold actor appears",
+      "narration_text": "In a factory, a mold is the master template — carved once, frozen, and never changed during production."
+    },
+    {
+      "index": 16,
+      "label": "S4 — Mold: 'an image' card appears",
+      "narration_text": "In Docker, that mold is called an image. An image is a frozen, read-only blueprint that just sits in storage."
+    },
+    {
+      "index": 17,
+      "label": "S4 — Mold: 'it isn't running' card appears",
+      "narration_text": "And here's the part beginners miss: an image is not running. It does nothing on its own. It's a recipe sitting on a shelf, waiting to be used."
+    },
+    {
+      "index": 18,
+      "label": "S5 — Stamped box: heading visible",
+      "narration_text": "Stop two: the stamped box."
+    },
+    {
+      "index": 19,
+      "label": "S5 — Stamped box: docker run + box appears",
+      "narration_text": "When you type docker run, Docker presses the mold and stamps out a box."
+    },
+    {
+      "index": 20,
+      "label": "S5 — Stamped box: 'a container' card appears",
+      "narration_text": "That box is a container — a running instance made from the image, alive and doing actual work."
+    },
+    {
+      "index": 21,
+      "label": "S5 — Stamped box: one-line difference card appears",
+      "narration_text": "So here's the whole distinction in one line: the image is the mold, static and frozen; the container is the box, running and alive. Same source, totally different states."
+    },
+    {
+      "index": 22,
+      "label": "S6 — Many boxes: heading visible",
+      "narration_text": "And one mold can stamp many boxes."
+    },
+    {
+      "index": 23,
+      "label": "S6 — Many boxes: one image -> 3 boxes flow appears",
+      "narration_text": "From a single image, you can run box A, box B, box C — as many containers as you want, all from the same blueprint."
+    },
+    {
+      "index": 24,
+      "label": "S6 — Many boxes: 'independent and alive' chip appears",
+      "narration_text": "Each box is independent and alive: its own processes, its own scribbles, its own little life."
+    },
+    {
+      "index": 25,
+      "label": "S6 — Many boxes: 'hundreds' chip appears",
+      "narration_text": "This is exactly how a website handles a traffic spike — it stamps out hundreds of identical containers from one image. One mold, hundreds of boxes."
+    },
+    {
+      "index": 26,
+      "label": "S7 — POE pause 1: cue visible",
+      "narration_text": "Quick prediction."
+    },
+    {
+      "index": 27,
+      "label": "S7 — POE pause 1: question appears",
+      "narration_text": "You go into box A — one running container — and edit a file inside it. What happens to box B, which came from the same image? And what happens to the mold itself? Picture your answer before we reveal it."
+    },
+    {
+      "index": 28,
+      "label": "S8 — Scribble: heading visible",
+      "narration_text": "Here's the answer."
+    },
+    {
+      "index": 29,
+      "label": "S8 — Scribble: change-file card appears",
+      "narration_text": "When you change a file inside a running container, that's a scribble on that one box — and nowhere else."
+    },
+    {
+      "index": 30,
+      "label": "S8 — Scribble: writable-layer chip appears",
+      "narration_text": "Docker gives each container a thin writable layer on top of the frozen mold, and every change you make lands there. So those changes live only in that one container."
+    },
+    {
+      "index": 31,
+      "label": "S8 — Scribble: 'box B untouched, mold never knows' chip appears",
+      "narration_text": "Box B is completely untouched. And the mold — the image — never even knows it happened."
+    },
+    {
+      "index": 32,
+      "label": "S9 — Throw away: heading visible",
+      "narration_text": "And what if you throw the box away?"
+    },
+    {
+      "index": 33,
+      "label": "S9 — Throw away: docker rm card appears",
+      "narration_text": "When you run docker rm, you scrap that container — and its scribbles go in the bin right along with it."
+    },
+    {
+      "index": 34,
+      "label": "S9 — Throw away: stamp-fresh card appears",
+      "narration_text": "Stamp a fresh box from the same mold and it comes out identical to the blueprint again, with none of those edits."
+    },
+    {
+      "index": 35,
+      "label": "S9 — Throw away: 'last video's question answered' chip appears",
+      "narration_text": "Which finally answers the question I left you with last video: a container's own files vanish the moment it's removed. By default, your changes are throwaway."
+    },
+    {
+      "index": 36,
+      "label": "S10 — Mold frozen: heading visible",
+      "narration_text": "The flip side of all this is the mold's superpower: it never changes."
+    },
+    {
+      "index": 37,
+      "label": "S10 — Mold frozen: read-only card appears",
+      "narration_text": "No matter what you scribble inside any container, the image stays frozen and untouched — read-only, always."
+    },
+    {
+      "index": 38,
+      "label": "S10 — Mold frozen: reproducibility chip appears",
+      "narration_text": "And that's not a limitation — it's the whole point. Because the mold never drifts, every fresh box starts out identical, every single time. That's reproducibility — it's why a container that works on your laptop works exactly the same on the server."
+    },
+    {
+      "index": 39,
+      "label": "S11 — POE pause 2: cue visible",
+      "narration_text": "Here's the locked stop, number four."
+    },
+    {
+      "index": 40,
+      "label": "S11 — POE pause 2: question appears",
+      "narration_text": "You shelled into a running container and installed a package — a tool you needed. Is that package now part of your image? It feels like it should be; you did change the container. Hold your answer."
+    },
+    {
+      "index": 41,
+      "label": "S12 — Myth-bust: heading visible",
+      "narration_text": "Let's settle it."
+    },
+    {
+      "index": 42,
+      "label": "S12 — Myth-bust: MYTH card appears",
+      "narration_text": "The myth: I installed a package inside my container, so my image has it now."
+    },
+    {
+      "index": 43,
+      "label": "S12 — Myth-bust: REALITY card appears",
+      "narration_text": "The reality: it does not. The mold is frozen. Your change lives in that one box's writable layer, and it vanishes the moment you run docker rm. To keep it, you have two real options: bake a brand-new mold — that's committing, or much better, rebuilding the image — or, for data, mount a volume, which we'll cover soon."
+    },
+    {
+      "index": 44,
+      "label": "S12 — Myth-bust: stop-4 unlocked chip appears",
+      "narration_text": "That unlocks stop four: the mold is frozen, and container changes are throwaway by default."
+    },
+    {
+      "index": 45,
+      "label": "S13 — Cheat sheet: title + sub visible",
+      "narration_text": "Here's your decoder ring — and honestly, this is the single most important distinction in all of Docker."
+    },
+    {
+      "index": 46,
+      "label": "S13 — Cheat sheet: mold->image row appears",
+      "narration_text": "The mold is the image: read-only, sitting on disk."
+    },
+    {
+      "index": 47,
+      "label": "S13 — Cheat sheet: box->container row appears",
+      "narration_text": "A stamped box is a container: a running instance."
+    },
+    {
+      "index": 48,
+      "label": "S13 — Cheat sheet: docker run row appears",
+      "narration_text": "docker run stamps a fresh box from the mold."
+    },
+    {
+      "index": 49,
+      "label": "S13 — Cheat sheet: scribbles->writable layer row appears",
+      "narration_text": "And scribbles on a box are the writable layer — gone the moment you remove the container."
+    },
+    {
+      "index": 50,
+      "label": "S13 — Cheat sheet: screenshot sub appears",
+      "narration_text": "Pause and screenshot this one. Get this distinction, and Docker suddenly clicks."
+    },
+    {
+      "index": 51,
+      "label": "S14 — Bonus: run ubuntu, touch, exit visible",
+      "narration_text": "Let's watch it happen. We run docker run with ubuntu and drop into a bash shell — that's box A. Inside, we create a file: touch hello dot txt. That's our scribble. Then we exit."
+    },
+    {
+      "index": 52,
+      "label": "S14 — Bonus: fresh box run appears",
+      "narration_text": "Now we run a completely fresh box from the same ubuntu image — box B."
+    },
+    {
+      "index": 53,
+      "label": "S14 — Bonus: ls 'No such file' appears",
+      "narration_text": "We list hello dot txt — and it's gone. No such file."
+    },
+    {
+      "index": 54,
+      "label": "S14 — Bonus: 'ubuntu image never changed' comment appears",
+      "narration_text": "The ubuntu image never changed; box B was stamped clean from the frozen mold."
+    },
+    {
+      "index": 55,
+      "label": "S14 — Bonus: checkmark line appears",
+      "narration_text": "The scribble only ever existed in box A."
+    },
+    {
+      "index": 56,
+      "label": "S15 — What it proved: heading visible",
+      "narration_text": "What did that prove?"
+    },
+    {
+      "index": 57,
+      "label": "S15 — What it proved: 3-item list appears",
+      "narration_text": "Three things. The image is a frozen template — it didn't budge an inch. Every run gives you a fresh box, identical to the mold. And a container's own changes are throwaway by default."
+    },
+    {
+      "index": 58,
+      "label": "S15 — What it proved: persist sub appears",
+      "narration_text": "So what if you actually want changes to stick around? Two answers, and we'll cover both: bake them into a new image, or, for data, mount a volume. Hold that thought — volumes are coming up in this series."
+    },
+    {
+      "index": 59,
+      "label": "S16 — Takeaway: flow + display visible",
+      "narration_text": "So here's the whole video in one line. The image is the mold — frozen, read-only, one of them. The container is the box — running, alive, and you can stamp out as many as you like. Confuse the two and Docker feels like chaos. Keep them straight, and everything else in this series falls into place."
+    },
+    {
+      "index": 60,
+      "label": "S17 — Outro: challenge visible",
+      "narration_text": "Challenge before you go: if the mold is frozen and read-only, how does a nine-hundred-megabyte image get built in the first place? What's actually inside it? Drop your theory in the comments."
+    },
+    {
+      "index": 61,
+      "label": "S17 — Outro: next-video tease appears",
+      "narration_text": "Next video we pry the mold open and discover it isn't one solid block at all — it's a stack of layers. That's Image Layers, explained with stacked pallets. See you on the dock."
+    }
+  ]
+}
