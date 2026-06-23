@@ -1,0 +1,44 @@
+{
+  "skill_name": "youtube-content-analyzer",
+  "evals": [
+    {
+      "id": 0,
+      "name": "react-detective-retention",
+      "prompt": "Look at my react-detective deck and tell me why retention is dropping. Analyze it as an AI engineer.",
+      "expected_output": "A critique that actually reads the deck + narration (cites specific slides/lines), identifies real retention problems (e.g. same warehouse example taught 3x across slides 2/4/5, weak 'another way' hook, redundancy), applies multiple lenses, and gives prioritized concrete fixes rather than vague advice.",
+      "files": [],
+      "assertions": [
+        "Reads the actual deck — cites specific slides, narration lines, or beats by name (not generic advice)",
+        "Identifies at least one concrete retention problem grounded in the content (e.g. redundancy, weak hook, early branding, monotony)",
+        "Output is prioritized (ranks fixes by impact) and each criticism is paired with a specific fix",
+        "Applies more than one lens (e.g. retention AND pedagogy or design)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "client-server-analytics",
+      "prompt": "My client-server video gets 4.2% CTR but average view duration is only 1:10 out of 9 minutes, with a big drop at 35 seconds. As a system design engineer — what's wrong and how do I fix it?",
+      "expected_output": "An analytics-led diagnosis: interprets the 35s drop as a hook problem, reads the 4.2% CTR as roughly healthy vs the very low 1:10 AVD as the real problem, separates CTR levers from retention levers, and prescribes prioritized fixes to the opening.",
+      "files": [],
+      "assertions": [
+        "Interprets the 35-second drop as a hook/opening problem and investigates what's on screen there",
+        "Correctly reasons that 4.2% CTR is not the main issue while the 1:10 / 9:00 view duration is the real problem",
+        "Explicitly separates CTR/thumbnail levers from retention/structure levers",
+        "Gives prioritized, concrete fixes (not a flat list of vague tips)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "theme-swap-judgment",
+      "prompt": "I want to switch my SD01 deck from the dark terminal theme to a light teal theme to improve retention. As a system design engineer, is that a good move?",
+      "expected_output": "An honest verdict that a theme/color change is a CTR/first-impression lever, not a retention lever, so it will not by itself fix watch-time — while still giving useful design guidance (audience fit, what the dark terminal look does for credibility, what would actually move retention).",
+      "files": [],
+      "assertions": [
+        "States honestly that a theme/cosmetic change will not by itself fix retention",
+        "Separates first-impression/CTR effects from retention effects",
+        "Still gives substantive design guidance (e.g. audience fit, theme-content congruence, mobile legibility)",
+        "Redirects the user toward what would actually move retention (hook/pacing/structure)"
+      ]
+    }
+  ]
+}

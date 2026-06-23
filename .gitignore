@@ -30,3 +30,7 @@ slides-export.md
 *slides-export.pptx
 .agents
 .claude
+!.claude/
+!.claude/skills/
+!.claude/skills/**
+.claude/skills/*-workspace/

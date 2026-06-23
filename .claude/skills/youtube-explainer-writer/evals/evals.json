@@ -1,0 +1,48 @@
+{
+  "skill_name": "youtube-explainer-writer",
+  "evals": [
+    {
+      "id": 0,
+      "name": "rate-limiting-bouncer",
+      "prompt": "Write me a YouTube script explaining how rate limiting works — as a system design engineer, explained with a nightclub bouncer. Beginner audience, around 7 minutes.",
+      "expected_output": "A full script package in the house style: title + thumbnail concept, a word-for-word ~45s hook that opens on mystery/demo (not a definition or channel intro), a beat sheet, full spoken narration consistently using the nightclub-bouncer analogy, a cheat sheet (analogy↔term mapping), a bonus after the cheat sheet, and an outro with a comment question + next-video trailer. Technically correct rate-limiting content (e.g. token/leaky bucket, 429, burst vs sustained).",
+      "files": [],
+      "assertions": [
+        "Hook is written word-for-word and does NOT open with a definition or a 'welcome to my channel' style intro",
+        "Uses the nightclub-bouncer analogy consistently and maps rate-limiting concepts to bouncer-world objects",
+        "Technically correct: references real rate-limiting mechanics (e.g. token bucket / leaky bucket / 429 / burst vs sustained)",
+        "Includes a title section with multiple options AND a thumbnail concept",
+        "Includes BOTH a beat sheet (structure) and full spoken narration",
+        "Includes a cheat-sheet analogy↔term mapping and an outro with a comment prompt and a next-video trailer"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "vector-db-ai-eng",
+      "prompt": "I need a script for a video on what a vector database is. Write it as an AI engineer, for people who know basic Python but nothing about embeddings. Make it punchy.",
+      "expected_output": "A script package that COMMITS to a single analogy of its own choosing (none was given), opens on a mystery/demo hook, and is accurate at AI-engineer depth (embeddings, similarity, dimensions, approximate nearest-neighbor search). Includes title+thumbnail, beat sheet, narration, cheat sheet, and an outro.",
+      "files": [],
+      "assertions": [
+        "Proposes and commits to ONE concrete everyday analogy (since the user gave none) and holds it throughout",
+        "Hook opens on a mystery/demo/failure, not a definition",
+        "AI-engineer-accurate: correctly explains embeddings, vector similarity, dimensions, and nearest-neighbor / similarity search",
+        "Assumes only basic Python and defines embedding-related terms on first use",
+        "Includes title+thumbnail, a beat sheet, full narration, a cheat sheet, and a comment-driving outro"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "caching-barista-json",
+      "prompt": "Draft the narration for the next episode — What Is Caching, explained with a barista — as a system design engineer. I want it to match my narration JSON format.",
+      "expected_output": "A narration JSON matching this repo's shape: top-level title and note, plus a slides[] array where each entry has a 0-based index, a label, and narration_text. Content uses the barista analogy (cache hit/miss, invalidation, cache layers) and is technically correct. Should state the frame count or note that slides + v-clicks = frames.",
+      "files": [],
+      "assertions": [
+        "Outputs valid narration JSON with top-level 'title', 'note', and a 'slides' array",
+        "Each slides[] entry has a 0-based 'index', a 'label', and 'narration_text' field",
+        "Uses the barista analogy and covers cache hit, cache miss, and invalidation correctly",
+        "Narration is in spoken second-person voice, not essay prose",
+        "States the frame/slide count or references the slides + v-clicks = frames rule"
+      ]
+    }
+  ]
+}
