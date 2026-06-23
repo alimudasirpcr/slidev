@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:1920px; height:1080px; overflow:hidden; font-family:'Archivo',sans-serif;
+    background:
+      radial-gradient(ellipse 900px 540px at 84% -10%, rgba(255,67,56,.12), transparent 60%),
+      radial-gradient(ellipse 760px 520px at 0% 110%, rgba(53,197,232,.06), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.014) 0 2px, transparent 2px 9px),
+      #0b0d10;
+    color:#f2f4f7; padding:64px 90px; }
+  .kicker { font-family:'JetBrains Mono',monospace; font-size:22px; letter-spacing:.22em; text-transform:uppercase; color:#ff4338; font-weight:600; display:flex; align-items:center; gap:10px; }
+  .kicker .dot { width:11px; height:11px; border-radius:50%; background:#ff4338; display:inline-block; }
+  h1 { font-family:'Space Grotesk',sans-serif; font-size:64px; font-weight:700; letter-spacing:-.02em; margin:8px 0 4px; }
+  .cyan{color:#35c5e8} .yellow{color:#f7c948} .red{color:#ff4338} .green{color:#2fd06e} .dim{color:#8b9099}
+  .stack { width:1340px; margin:18px auto 0; display:flex; flex-direction:column; gap:10px; }
+  .engine { align-self:center; background:radial-gradient(ellipse at 50% 40%, rgba(255,67,56,.18), rgba(255,67,56,.04)); border:2px solid #ff4338; border-radius:16px; padding:10px 26px; font-family:'Space Grotesk',sans-serif; font-weight:700; }
+  .layer { background:#15181d; border:1px solid rgba(242,244,247,.12); border-left:5px solid #8b9099; border-radius:12px; padding:14px 22px; display:flex; align-items:center; gap:20px; }
+  .layer.chassis{border-left-color:#35c5e8} .layer.trans{border-left-color:#f7c948} .layer.brakes{border-left-color:#ff4338} .layer.tele{border-left-color:#2fd06e}
+  .ly-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px}
+  .ly-part{font-family:'JetBrains Mono',monospace;font-size:18px;color:#8b9099}
+  .tools{display:flex;flex-wrap:wrap;gap:7px}
+  .tool{font-family:'JetBrains Mono',monospace;font-size:20px;background:#1c2026;border:1px solid rgba(242,244,247,.12);border-radius:8px;padding:5px 11px;color:#cfd4db}
+  .note{font-size:24px;color:#8b9099;margin-top:16px}
+</style></head>
+<body>
+<div class="kicker"><span class="dot"></span>The blueprint</div>
+<h1>The whole car — and the tools in each part</h1>
+<div class="stack">
+<div class="engine"><span style="font-size:22px;color:#ff4338">ENGINE · the LLM</span> <span style="font-size:16px;color:#aeb4bd">raw power</span></div>
+<div class="layer chassis"><div style="flex:none;width:300px"><div class="ly-name cyan">Chassis &amp; Steering</div><div class="ly-part">Global Rules &amp; Conventions</div></div><div class="tools"><span class="tool">CLAUDE.md</span><span class="tool">.cursor/rules</span><span class="tool">AGENTS.md</span><span class="tool">copilot-instructions</span><span class="tool">system prompt</span><span class="tool">JSON Schema / Pydantic</span></div></div>
+<div class="layer trans"><div style="flex:none;width:300px"><div class="ly-name yellow">Transmission &amp; Tires</div><div class="ly-part">Skills / MCP Servers</div></div><div class="tools"><span class="tool">MCP servers</span><span class="tool">function calling</span><span class="tool">Agent Skills</span><span class="tool">LangGraph</span><span class="tool">CrewAI</span><span class="tool">Composio</span></div></div>
+<div class="layer brakes"><div style="flex:none;width:300px"><div class="ly-name red">Brakes &amp; Traction</div><div class="ly-part">Security Hooks</div></div><div class="tools"><span class="tool">PreToolUse hooks</span><span class="tool">sandboxing</span><span class="tool">Guardrails AI</span><span class="tool">NeMo Guardrails</span><span class="tool">OPA</span><span class="tool">CI test gates</span></div></div>
+<div class="layer tele"><div style="flex:none;width:300px"><div class="ly-name green">Telemetry &amp; Dashboard</div><div class="ly-part">Feedback Sensors</div></div><div class="tools"><span class="tool">LangSmith</span><span class="tool">Langfuse</span><span class="tool">promptfoo</span><span class="tool">OpenTelemetry</span><span class="tool">lint / type / test loop</span></div></div>
+</div>
+<div class="note">four systems, bottom to top — we'll take each one, then the exact tools you can reach for</div>
+</body></html>

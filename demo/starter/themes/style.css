@@ -1,0 +1,24 @@
+@import '../style.css';
+
+@import './midnight-lab.css';
+@import './chalkdust-orange.css';
+@import './teal-trust.css';
+@import './boardroom-navy.css';
+@import './sand-forest.css';
+@import './orange-navy.css';
+@import './glass-glow.css';
+@import './editorial-charcoal.css';
+@import './pastel-classroom.css';
+@import './coral-charcoal.css';
+
+/* ---- batch 2 (10 themes) ---- */
+@import './signal-teal.css';
+@import './electric-indigo.css';
+@import './terminal-green.css';
+@import './amber-console.css';
+@import './cloud-blue.css';
+@import './magenta-signal.css';
+@import './graphite-lime.css';
+@import './warm-slate.css';
+@import './violet-glass.css';
+@import './coral-circuit.css';

@@ -1,0 +1,115 @@
+/* ===========================================================
+   WORKBENCH theme (.wb-deck) — looks like the n8n editor canvas.
+   Dark slate + dot-grid background, node cards with icon tiles,
+   pink "main" connectors and dotted purple "AI" connectors, and
+   a parameter-panel style for showing node config. Drives the
+   shared .el-* library via --el-* vars. canvasWidth: 1920 (px scale).
+   Fonts: 'Space Grotesk' (display) · 'Inter'/'Archivo' (body) · 'JetBrains Mono'.
+   =========================================================== */
+.slidev-layout.wb-deck {
+  --wb-pink:   #ea4b71;   /* n8n accent / main connections    */
+  --wb-purple: #a06bff;   /* AI agent + ai_* connectors        */
+  --wb-coral:  #ff6d5a;   /* trigger nodes                     */
+  --wb-blue:   #5a9bff;   /* data / db nodes                   */
+  --wb-green:  #45c178;   /* success / outputs                 */
+  --wb-amber:  #f6b73c;   /* approvals / branches              */
+  --wb-bg:     #16161c;
+  --wb-canvas: #1b1b23;
+  --wb-node:   #26262f;
+  --wb-ink:    #ecedf3;
+  --wb-dim:    #9a9bab;
+  /* element-library mapping */
+  --el-bg: var(--wb-bg); --el-panel: var(--wb-node); --el-raised: #2e2e39;
+  --el-ink: var(--wb-ink); --el-ink-2: #b9bac6; --el-ink-3: #74758a;
+  --el-accent: var(--wb-pink); --el-accent-2: var(--wb-amber);
+  --el-good: var(--wb-green); --el-bad: #f87171; --el-dim: var(--wb-dim);
+  --el-line: rgba(236,237,243,.12); --el-line-2: rgba(236,237,243,.2); --el-radius: 14px;
+  background:
+    radial-gradient(circle, rgba(236,237,243,.05) 1.3px, transparent 1.4px) 0 0 / 26px 26px,
+    radial-gradient(ellipse 800px 480px at 88% -8%, rgba(234,75,113,.10), transparent 60%),
+    var(--wb-bg);
+  color: var(--wb-ink);
+  font-family: 'Inter', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  font-size: 30px; line-height: 1.5; padding: 80px 104px; position: relative; text-align: left;
+}
+.slidev-layout.wb-deck.center { text-align: center; }
+.slidev-layout.wb-deck > * { position: relative; z-index: 2; }
+
+.wb-deck h1 { font-family: 'Space Grotesk', sans-serif; font-size: 68px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; margin: 0 0 14px; color: var(--wb-ink); border: none; }
+.wb-deck h2 { font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 600; margin: 0 0 10px; }
+.wb-deck strong, .wb-deck b { color: var(--wb-ink); font-weight: 700; }
+.wb-deck em { color: var(--wb-amber); font-style: normal; }
+.wb-deck code { font-family: 'JetBrains Mono', monospace; font-size: .86em; color: var(--wb-amber); background: #2e2e39; border: 1px solid var(--el-line); border-radius: 7px; padding: .05em .4em; }
+.wb-deck [class^="ph-"], .wb-deck .pi { display: inline-block; vertical-align: -0.16em; }
+
+/* ---- type accents -------------------------------------------------- */
+.wb-display { font-family: 'Space Grotesk', sans-serif; font-size: 104px; font-weight: 700; letter-spacing: -.03em; line-height: .98; }
+.wb-lead  { font-size: 36px; color: var(--wb-dim); }
+.wb-small { font-size: 23px; }
+.wb-mono  { font-family: 'JetBrains Mono', monospace; }
+.wb-pink{color:var(--wb-pink)} .wb-purple{color:var(--wb-purple)} .wb-coral{color:var(--wb-coral)}
+.wb-blue{color:var(--wb-blue)} .wb-green{color:var(--wb-green)} .wb-amber{color:var(--wb-amber)} .wb-dim{color:var(--wb-dim)}
+
+/* ---- the canvas panel (dot grid framed area to place nodes) -------- */
+.wb-canvas {
+  background:
+    radial-gradient(circle, rgba(236,237,243,.06) 1.3px, transparent 1.4px) 0 0 / 24px 24px,
+    var(--wb-canvas);
+  border: 1px solid var(--el-line); border-radius: 16px; padding: 26px;
+}
+
+/* ---- a node card (icon tile + name + sub) -------------------------- */
+.wb-node {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--wb-node); border: 1.5px solid var(--el-line);
+  border-radius: 13px; padding: 12px 16px; min-width: 150px; text-align: left;
+}
+.wb-node .ico { flex: none; width: 44px; height: 44px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: rgba(234,75,113,.16); color: var(--wb-pink); }
+.wb-node .nm { font-weight: 700; font-size: 23px; line-height: 1.15; color: var(--wb-ink); }
+.wb-node .sub { font-size: 16px; color: var(--wb-dim); font-family: 'JetBrains Mono', monospace; }
+.wb-node.trigger { border-left: 4px solid var(--wb-coral); border-radius: 22px 13px 13px 22px; }
+.wb-node.trigger .ico { background: rgba(255,109,90,.16); color: var(--wb-coral); }
+.wb-node.ai     { border-color: rgba(160,107,255,.6); box-shadow: 0 0 0 1px rgba(160,107,255,.18); }
+.wb-node.ai .ico{ background: rgba(160,107,255,.18); color: var(--wb-purple); }
+.wb-node.data   { border-left: 4px solid var(--wb-blue); }
+.wb-node.data .ico { background: rgba(90,155,255,.16); color: var(--wb-blue); }
+.wb-node.ok     { border-left: 4px solid var(--wb-green); }
+.wb-node.ok .ico{ background: rgba(69,193,120,.16); color: var(--wb-green); }
+.wb-node.warn   { border-left: 4px solid var(--wb-amber); }
+.wb-node.warn .ico { background: rgba(246,183,60,.16); color: var(--wb-amber); }
+.wb-node.sub    { padding: 8px 12px; min-width: 0; border-style: dashed; border-color: rgba(160,107,255,.5); }
+.wb-node.sub .ico { width: 32px; height: 32px; font-size: 18px; }
+.wb-node.sub .nm { font-size: 18px; }
+
+/* ---- connectors --------------------------------------------------- */
+.wb-wire { position: relative; width: 56px; height: 3px; flex: none; background: var(--wb-pink); border-radius: 2px; align-self: center; }
+.wb-wire::after { content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%); border-left: 10px solid var(--wb-pink); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.wb-wire.short { width: 36px; }
+/* dotted purple AI connector (sub-node → agent), usually vertical */
+.wb-aiwire { width: 0; height: 38px; border-left: 3px dotted var(--wb-purple); align-self: center; }
+.wb-flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+/* ---- node parameter panel (mimics n8n's settings pane) ------------ */
+.wb-panel { background: var(--wb-node); border: 1px solid var(--el-line); border-radius: 14px; padding: 18px 22px; text-align: left; }
+.wb-panel .ph { font-family: 'JetBrains Mono', monospace; font-size: 19px; letter-spacing: .08em; text-transform: uppercase; color: var(--wb-dim); margin-bottom: 12px; }
+.wb-field { display: flex; justify-content: space-between; gap: 18px; padding: 9px 0; border-bottom: 1px solid rgba(236,237,243,.07); font-size: 24px; }
+.wb-field:last-child { border-bottom: none; }
+.wb-field .lbl { color: var(--wb-dim); }
+.wb-field .val { font-family: 'JetBrains Mono', monospace; color: var(--wb-ink); text-align: right; }
+.wb-field .val .x { color: var(--wb-amber); }
+
+/* ---- code / json block -------------------------------------------- */
+.wb-code { background: #121217; border: 1px solid var(--el-line); border-radius: 12px; padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 22px; line-height: 1.6; text-align: left; color: #cdd0db; }
+.wb-code .k { color: var(--wb-purple); } .wb-code .s { color: var(--wb-green); } .wb-code .n { color: var(--wb-amber); } .wb-code .c { color: var(--wb-dim); }
+
+/* ---- chips / pills / badges --------------------------------------- */
+.wb-chip { display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 22px; background: #2e2e39; border: 1px solid var(--el-line); border-radius: 999px; padding: 7px 17px; color: var(--wb-dim); }
+.wb-chip.pink { color: var(--wb-pink); border-color: rgba(234,75,113,.5); }
+.wb-chip.purple { color: var(--wb-purple); border-color: rgba(160,107,255,.5); }
+.wb-chip.green { color: var(--wb-green); border-color: rgba(69,193,120,.5); }
+.wb-pill { display: inline-block; background: rgba(234,75,113,.12); border: 1px solid var(--wb-pink); border-radius: 999px; padding: 7px 20px; color: var(--wb-pink); font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 22px; }
+.wb-step { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; flex: none; border-radius: 11px; background: var(--wb-pink); color: #16161c; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 25px; }
+.wb-step.ai { background: var(--wb-purple); }
+/* concept call-out tag — "THEORY" marker tying a node to a concept */
+.wb-theory { display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 20px; letter-spacing: .06em; text-transform: uppercase; color: var(--wb-purple); border: 1px dashed rgba(160,107,255,.6); border-radius: 8px; padding: 5px 12px; background: rgba(160,107,255,.08); }
+.wb-kbd { font-family: 'JetBrains Mono', monospace; font-size: .8em; border: 1px solid #4a4a57; border-bottom-width: 2px; border-radius: 6px; padding: .03em .42em; background: #2a2a33; color: #ecedf3; }

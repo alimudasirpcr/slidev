@@ -1,0 +1,59 @@
+{
+  "title": "ReWOO, Explained Like a Detective Who Plans Every Lead First",
+  "note": "44 frames, 10 slides, slate (chalkboard) theme — same as react-detective. ReWOO (Reasoning WithOut Observation, Xu et al. 2023) via the detective analogy: instead of chasing one clue at a time like ReAct, the detective writes the ENTIRE case plan on the whiteboard up front, dispatches every lead at once (parallel tools), then pieces the returned clues together in one Solver pass. The whiteboard planner->workers->solver diagram lands on slide 2 immediately (lights planner, fans workers out in parallel, combines in solver, vs ReAct serial dotted path), then the ReAct-vs-ReWOO contrast, the three roles, a worked supplier-sourcing case (planner writes 4 leads -> workers run in parallel -> solver picks Vendor B), the payoff (2 LLM calls, linear tokens, ~82% fewer calls), why it wins, a common-pitfall slide (can't replan / conflicting clues / bad plan propagates -> bridge to a ReAct-vs-ReWOO head-to-head), and recap. Einstein professor = guide. One frame per reveal.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title + mascot", "narration_text": "Here's another way to understand ReWOO — Reasoning WithOut Observation — the detective analogy." },
+    { "index": 1, "label": "S1 — one idea card", "narration_text": "The single idea to hold onto: ReWOO plans the whole case on the whiteboard first, dispatches every lead at once, then solves — reasoning without observation. Instead of reasoning after every clue, the detective reasons everything up front." },
+
+    { "index": 2, "label": "S2 — the whiteboard intro", "narration_text": "Here's the whole ReWOO flow on one whiteboard. It starts, like any case, with your goal." },
+    { "index": 3, "label": "S2 — Planner lights", "narration_text": "Step one: the Planner writes the entire plan in a single pass — every lead to chase, reasoning it all out without going to check anything yet. That is literally reasoning without observation." },
+    { "index": 4, "label": "S2 — Workers fan out", "narration_text": "Step two: the workers fan out and chase all the leads at once, in parallel — no LLM re-thinking between them." },
+    { "index": 5, "label": "S2 — Solver combines", "narration_text": "Step three: the Solver takes every returned clue in one pass and pieces them into the answer." },
+    { "index": 6, "label": "S2 — vs ReAct serial", "narration_text": "Contrast that with ReAct, the dotted path on the right — one clue, then replan, then the next clue, serially, re-feeding the whole case file to the model each step." },
+    { "index": 7, "label": "S2 — caption", "narration_text": "So ReWOO is plan-all, execute-all, solve. The rest of this deck just unpacks that whiteboard." },
+
+    { "index": 8, "label": "S3 — two kinds intro", "narration_text": "So how is ReWOO different from the ReAct detective we met last time? There are really two kinds of detective." },
+    { "index": 9, "label": "S3 — ReAct one-clue", "narration_text": "The ReAct detective chases one clue at a time: he finds a clue, comes back, re-plans, chases the next clue, re-plans again — and every loop re-feeds the whole case file back into the model." },
+    { "index": 10, "label": "S3 — ReWOO plan-first", "narration_text": "The ReWOO detective writes the entire plan on the whiteboard up front, then sends every lead at once, then solves once. The model only reasons twice — once to plan, once to solve." },
+    { "index": 11, "label": "S3 — takeaway", "narration_text": "That is the whole shift: from re-planning every loop, to planning once and then batching." },
+
+    { "index": 12, "label": "S4 — three roles intro", "narration_text": "Now let's name the three roles on the board. ReWOO splits the agent into three fixed modules, and the LLM only fills two of them." },
+    { "index": 13, "label": "S4 — Planner", "narration_text": "First, the Planner — a single LLM call that writes the entire plan as ordered steps, each with an #E placeholder for its evidence. It reasons the whole thing out without seeing any tool result yet. For the detective: 'Here is every lead I'll chase, written out now.'" },
+    { "index": 14, "label": "S4 — Workers", "narration_text": "Second, the Workers — this layer does no LLM reasoning at all. It just executes the tools. Independent leads run in parallel; a lead that needs an earlier result simply waits for that #E. The detective says: 'Assistants — go chase them all.'" },
+    { "index": 15, "label": "S4 — Solver", "narration_text": "Third, the Solver — one more LLM call that receives every plan and every piece of evidence at once, and synthesizes the final answer. The detective says: 'Now let me piece it together.'" },
+    { "index": 16, "label": "S4 — two-call recap", "narration_text": "The key insight: only two LLM calls — plan, then solve — no matter how many tools you run." },
+
+    { "index": 17, "label": "S5 — the case", "narration_text": "Let's work a real case: find the cheapest supplier for part X in Europe." },
+    { "index": 18, "label": "S5 — Planner writes", "narration_text": "The Planner sits down at the board and, in one pass, writes out four leads — all before checking a single thing." },
+    { "index": 19, "label": "S5 — Lead #E1", "narration_text": "Lead #E1: query the internal database for our last-known suppliers of part X and their reference prices." },
+    { "index": 20, "label": "S5 — Lead #E2", "narration_text": "Lead #E2: web-scrape the three top European vendor sites for part X list prices." },
+    { "index": 21, "label": "S5 — Lead #E3", "narration_text": "Lead #E3: email a broker requesting a quote for part X, quantity one hundred, delivered to Germany." },
+    { "index": 22, "label": "S5 — Lead #E4 dependency", "narration_text": "And lead #E4: convert any non-EUR prices in #E1, #E2, #E3 to euros using an FX tool. Notice #E4 depends on the first three — the Planner declares that dependency up front, as a placeholder, even though it hasn't seen those results yet. That's reasoning without observation, including the dependencies." },
+
+    { "index": 23, "label": "S6 — dispatch intro", "narration_text": "Now the workers move — the LLM stays silent until the very end." },
+    { "index": 24, "label": "S6 — workers fire", "narration_text": "#E1, #E2, and #E3 fire in parallel — and crucially, no LLM is re-called between them. The model is silent while the tools run. #E4, the FX conversion, waits for those three to come back, then runs." },
+    { "index": 25, "label": "S6 — evidence returns", "narration_text": "The evidence lands: the database says Vendor A at forty-two euros a unit; the scrape says Vendor B at thirty-eight euros and Vendor C at fifty-one; the broker replies forty-four; and the FX tool converts a USD quote that was hiding inside #E2." },
+    { "index": 26, "label": "S6 — Solver", "narration_text": "Now the Solver wakes up — one LLM call — takes the whole board: all four plans plus all the evidence, and concludes: the cheapest is Vendor B, at thirty-eight euros a unit." },
+    { "index": 27, "label": "S6 — ReAct contrast", "narration_text": "Contrast that with ReAct, which would have gone: query the database, read the result, decide what's next, scrape, read, decide, email, read — serially, re-feeding the entire case file into the model at every single step." },
+
+    { "index": 28, "label": "S7 — case solved title", "narration_text": "Case solved." },
+    { "index": 29, "label": "S7 — final answer", "narration_text": "The answer: Vendor B, at thirty-eight euros a unit — the cheapest across four leads that all ran at once, and the Solver concluded it in a single pass." },
+    { "index": 30, "label": "S7 — ReAct vs ReWOO ways", "narration_text": "Now compare the two ways of getting there. The ReAct way: query the database, read, decide, scrape, read, decide, email, read, then solve — that's N plus one LLM calls, and because the whole context is re-fed every step, the tokens grow roughly quadratically. The ReWOO way: plan once, run everything in parallel, solve once — just two LLM calls, tokens grow roughly linearly, and you get the same answer." },
+    { "index": 31, "label": "S7 — the numbers", "narration_text": "At ten tools, that's about an eighty-two percent drop in LLM calls, and roughly half the tokens, averaged over the paper's six benchmarks." },
+
+    { "index": 32, "label": "S8 — why intro", "narration_text": "So why does planning-first win? Four reasons." },
+    { "index": 33, "label": "S8 — fewer tokens", "narration_text": "One: fewer tokens. The context is fed only twice — to the Planner and to the Solver — so the cost grows linearly with steps, not quadratically like ReAct." },
+    { "index": 34, "label": "S8 — lower latency", "narration_text": "Two: lower latency. Independent tools fire in parallel, so the whole case finishes sooner." },
+    { "index": 35, "label": "S8 — true parallelism", "narration_text": "Three: true parallelism. Because every dependency is declared up front as an #E placeholder, the call graph is a DAG — a directed acyclic graph — not a serial chain; only the leads that truly depend on earlier results have to wait." },
+    { "index": 36, "label": "S8 — simpler trace", "narration_text": "And four: a simpler trace. A single plan plus a single solve is easy to read, replay, and debug, compared to a long interleaved Thought-Action-Observation log. That's the payoff for giving up mid-run adaptation." },
+
+    { "index": 37, "label": "S9 — pitfall intro", "narration_text": "ReWOO is powerful — but planning everything up front has one sharp edge: it cannot adapt mid-run. So before we wrap, a common pitfall: what if the plan was wrong? Here are three ways it breaks." },
+    { "index": 38, "label": "S9 — plan was wrong", "narration_text": "First, the plan was wrong: a lead turns out useless, but ReWOO can't replan, so the remaining workers still run on the stale plan and the wasted calls are already in flight." },
+    { "index": 39, "label": "S9 — conflicting clues", "narration_text": "Second, conflicting clues: workers return contradictory results, and the Solver has to reconcile them in a single pass, with no chance to re-query a source." },
+    { "index": 40, "label": "S9 — all-or-nothing", "narration_text": "Third, all-or-nothing: a hallucinated or mis-specified plan — wrong tool, wrong query — is executed by every worker, with zero chance to self-correct along the way." },
+    { "index": 41, "label": "S9 — bridge", "narration_text": "So when each clue could genuinely change the plan — embodied AI, live data, dead leads — that's where ReAct still wins. Comparing them head-to-head is the next video." },
+
+    { "index": 42, "label": "S10 — recap card", "narration_text": "Here's the whole pattern on a single card. ReWOO equals Planner, then Workers in parallel, then Solver. Plan the whole case on the board first, dispatch every lead at once, then solve in one pass — reasoning without observation." },
+    { "index": 43, "label": "S10 — CTA", "narration_text": "Quick question for you: what task would you batch-plan with ReWOO, and where would you keep ReAct instead? Drop it in the comments — and if this made ReWOO click, like and subscribe for more AI ideas explained with a good analogy." }
+  ]
+}

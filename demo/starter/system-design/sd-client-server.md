@@ -28,14 +28,34 @@ fonts:
   </div>
 </div>
 
-<div v-click class="sig-display mt-8">Client-Server Architecture,<br><span class="sig-orange">Explained With a Post Office</span></div>
+<div class="flex justify-center mt-6">
+<div style="position:relative;width:1000px;height:170px">
+<svg viewBox="0 0 1000 170" style="position:absolute;inset:0;width:100%;height:100%">
+<defs><marker id="sd1req" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#ff5c38"/></marker><marker id="sd1res" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#ffc857"/></marker></defs>
+<path class="flow-edge" d="M230 78 C440 40 560 40 770 78" fill="none" stroke="#ff5c38" stroke-width="2.5" opacity="0.5" marker-end="url(#sd1req)"/>
+<path class="flow-edge" d="M770 114 C560 152 440 152 230 114" fill="none" stroke="#ffc857" stroke-width="2.5" opacity="0.5" marker-end="url(#sd1res)"/>
+<text x="500" y="30" text-anchor="middle" fill="#ff5c38" font-size="11" font-weight="700">request →</text>
+<text x="500" y="166" text-anchor="middle" fill="#ffc857" font-size="11" font-weight="700">← response</text>
+<rect x="30" y="54" width="200" height="84" rx="13" fill="rgba(255,92,56,0.12)" stroke="#ff5c38" stroke-width="2.5"/>
+<text x="130" y="92" text-anchor="middle" fill="#f4f1ec" font-size="13" font-weight="700">Client</text>
+<text x="130" y="116" text-anchor="middle" fill="#8a8a93" font-size="8">you, the sender</text>
+<rect x="770" y="54" width="200" height="84" rx="13" fill="rgba(255,200,87,0.12)" stroke="#ffc857" stroke-width="2.5"/>
+<text x="870" y="92" text-anchor="middle" fill="#f4f1ec" font-size="13" font-weight="700">Server</text>
+<text x="870" y="116" text-anchor="middle" fill="#8a8a93" font-size="8">sorting facility</text>
+</svg>
+<div class="letter letter-out" style="offset-path:path('M230 78 C440 40 560 40 770 78');background:#ff5c38;box-shadow:0 0 10px rgba(255,92,56,0.6)"></div>
+<div class="letter letter-back" style="offset-path:path('M770 114 C560 152 440 152 230 114');background:#ffc857;box-shadow:0 0 10px rgba(255,200,87,0.6)"></div>
+</div>
+</div>
 
-<div v-click class="sig-sub mt-6">Video 1 of System Design Explained</div>
+<div v-click class="sig-display mt-6">Client-Server Architecture,<br><span class="sig-orange">Explained With a Post Office</span></div>
 
-<div v-click class="sig-small mt-4" style="color:var(--sig-dim)">You type a URL and a video appears. But your computer never talked to YouTube — it talked to a sorting facility that answered back.</div>
+<div v-click class="sig-small mt-4" style="color:var(--sig-dim)">You type a URL and a page appears. But your computer never talked to the website — it talked to something else that answered back.</div>
+
+<div v-click class="sig-small mt-4" style="color:var(--sig-dim); opacity:.65">System Design Explained · Episode 1</div>
 
 <!--
-You type a URL. You press enter. A web page appears. That feels instant — but what actually happened? Your computer sent a letter to a sorting facility across the world, and that facility sent a letter back. That letter traveled through undersea cables, through routers, through data centers — and your computer never spoke to "the website." It spoke to a sorting facility that answered back. That's client-server architecture, and by the end of this video, you'll understand every piece of it. Welcome to the System Design Explained series — Video 1. Every term gets explained the moment it appears. Stick around, because item four on the agenda is the one that surprises most people.
+You type a URL. You hit enter. A page appears. Feels instant — but what actually happened in those few milliseconds? Your computer fired a message off across the world… and something answered back. Two hundred OK. Twelve hundred and fifty-six bytes. Forty-eight milliseconds. But here's the strange part — your computer never actually talked to that website. It talked to something else entirely — and we're going to explain exactly what, with a post office. By the end, you'll see every piece of that trip. And one thing about how servers really work surprises almost everyone — so stick around for it. This is System Design Explained, episode one. Let's open the post office.
 -->
 
 ---
@@ -57,10 +77,8 @@ class: signal-deck center
 
 <div v-click class="sig-sub mt-8">one analogy, one post office — every concept maps to an object in that world</div>
 
-<div v-click class="sig-small mt-3" style="color:var(--sig-dim)">item 4 is locked — it's the one that surprises most people</div>
-
 <!--
-Here's the journey. Two foundational concepts — the model and the network. Then the myth that most people get wrong. Item four is locked — it's the one that surprises most people. Then the cheat sheet, and a live bonus where we watch a real request travel across the internet. One analogy, one post office — every concept maps to an object in that world.
+Here's the journey — eight terms, one post office. Two are always on screen: the model — client, server, request, response — and the network — IP address, port, and DNS. Item three, the myth: the one thing most people get wrong about how servers actually work. Item four is locked. It's the payoff of this whole video, and it's the one that surprises most people. We'll earn it together. Item five, the cheat sheet — your decoder ring. And item six, the bonus: we watch a real request travel live in the terminal. One analogy, one post office — every single concept maps to an object in that world. Nothing outside it.
 -->
 
 ---
@@ -71,15 +89,30 @@ class: signal-deck center
 
 <h1>Who's in the post office</h1>
 
-<div class="sig-flow mt-10">
-  <div v-click class="sig-actor"><div class="e"><ph-user /></div><div class="l"><b>sender</b>you, writing a letter</div></div>
-  <div v-click><div class="sig-arrow"></div></div>
-  <div v-click class="sig-actor warm"><div class="e"><ph-envelope-simple /></div><div class="l"><b>request</b>the outgoing letter</div></div>
-  <div v-click><div class="sig-arrow"></div></div>
-  <div v-click class="sig-actor"><div class="e"><ph-buildings /></div><div class="l"><b>server</b>sorting facility</div></div>
+<div class="flex justify-center mt-4">
+<div style="position:relative;width:440px;height:360px">
+<div v-click style="position:absolute;left:100px;top:4px;width:240px;text-align:center;padding:8px 10px;border-radius:10px;background:rgba(255,92,56,0.10);border:1.5px solid #ff5c38">
+<div style="font-size:16px;font-weight:700;color:#f4f1ec">sender</div>
+<div style="font-size:10px;color:#8a8a93">you, writing a letter</div>
+</div>
+<div v-click style="position:absolute;left:218px;top:64px;height:84px;border-left:2px dashed #8a8a93;opacity:.6"></div>
+<div v-click style="position:absolute;left:100px;top:152px;width:240px;text-align:center;padding:8px 10px;border-radius:10px;background:rgba(255,200,87,0.10);border:1.5px solid #ffc857">
+<div style="font-size:16px;font-weight:700;color:#f4f1ec">request</div>
+<div style="font-size:10px;color:#8a8a93">the outgoing letter</div>
+</div>
+<div v-click style="position:absolute;left:218px;top:212px;height:84px;border-left:2px dashed #8a8a93;opacity:.6"></div>
+<div v-click style="position:absolute;left:100px;top:300px;width:240px;text-align:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1.5px solid var(--sig-line)">
+<div style="font-size:16px;font-weight:700;color:#f4f1ec">server</div>
+<div style="font-size:10px;color:#8a8a93">sorting facility</div>
+</div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M220 6 L220 354');background:#ffc857;box-shadow:0 0 8px rgba(255,200,87,.7);--flow-dur:1.9s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M220 6 L220 354');background:#ff5c38;box-shadow:0 0 8px rgba(255,92,56,.7);--flow-dur:1.9s;--flow-delay:.48s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M220 6 L220 354');background:#ffc857;box-shadow:0 0 8px rgba(255,200,87,.7);--flow-dur:1.9s;--flow-delay:.95s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M220 6 L220 354');background:#ff5c38;box-shadow:0 0 8px rgba(255,92,56,.7);--flow-dur:1.9s;--flow-delay:1.43s"></div>
+</div>
 </div>
 
-<div v-click class="sig-sub mt-10">the <span class="sig-orange">sender starts every conversation</span> — the sorting facility just answers</div>
+<div v-click class="sig-sub mt-6" style="font-size:24px">the <span class="sig-orange">sender starts every conversation</span> — the sorting facility just answers</div>
 
 <!--
 Think of it like a post office. You — the sender — write a letter and drop it in the mailbox. That letter is the request. It travels to a sorting facility that processes it and sends a return letter back. The sender is the client. The sorting facility is the server. The key pattern: the sender starts every conversation — the sorting facility just answers.
@@ -91,97 +124,28 @@ class: signal-deck
 
 <div class="el-kicker"><span class="dot"></span>The model <span class="el-badge ghost">01</span></div>
 
-<h1>Client sends, server responds</h1>
+<h1>What's inside the letters</h1>
 
 <div class="grid grid-cols-2 gap-8 mt-6">
 
 <div class="sig-card good">
-  <div class="hd"><ph-arrow-up-fill style="color:var(--sig-good)" /> Request — outgoing letter</div>
-  <ul class="sig-list tight">
-    <li><ph-dot-outline-fill class="i-ok" /> Method: GET, POST, PUT, DELETE</li>
-    <li><ph-dot-outline-fill class="i-ok" /> Path: /index.html — which shelf to look at</li>
-    <li><ph-dot-outline-fill class="i-ok" /> Host: example.com — which facility</li>
-  </ul>
-</div>
-
-<div v-click class="sig-card warm">
-  <div class="hd"><ph-arrow-down-fill style="color:var(--sig-amber)" /> Response — return letter</div>
-  <ul class="sig-list tight">
-    <li><ph-dot-outline-fill class="i-be" /> Status: 200 OK, 404 Not Found, 500 Error</li>
-    <li><ph-dot-outline-fill class="i-be" /> Headers: Content-Type, Content-Length</li>
-    <li><ph-dot-outline-fill class="i-be" /> Body: the actual content you asked for</li>
-  </ul>
-</div>
-
-</div>
-
-<div v-click class="mt-6 flex justify-center">
-  <span class="sig-chip"><span class="sig-badge">3</span> every request must have a method, a path, and a host</span>
-</div>
-
-<div v-click class="mt-3 flex justify-center">
-  <span class="sig-chip"><span class="sig-badge">4</span> every response must have a status code and a body</span>
-</div>
-
-<!--
-What actually travels in these letters? The request letter has three things: the method — GET, POST, PUT, DELETE — which tells the sorting facility what to do. The path — which shelf to look at. And the host — which facility to deliver to. The response letter has a status code, headers, and the body — the actual content you asked for. Every request must have a method, a path, and a host. Every response must have a status code and a body.
--->
-
----
-class: signal-deck
----
-
-<div class="el-kicker"><span class="dot"></span>The model <span class="el-badge ghost">01</span> (continued)</div>
-
-<h1>The contract</h1>
-
-<div class="mt-8 flex justify-center">
-  <div class="el-callout" style="max-width:900px">
-    <div class="c-ico">!</div>
-    <div class="c-body"><b>The contract:</b> the request says "I want this." The response says "here it is" or "here's why I can't." That's the entire deal.</div>
-  </div>
-</div>
-
-<div v-click class="mt-6 flex justify-center">
-  <span class="el-chip warm"><ph-info-fill /> No request = no response. The server doesn't talk until spoken to.</span>
-</div>
-
-<div v-click class="mt-4 flex justify-center">
-  <span class="sig-chip good"><span class="sig-badge ghost">5</span> request and response = outgoing letter and return letter</span>
-</div>
-
-<!--
-The contract is simple: the request says "I want this," the response says "here it is" or "here's why I can't." And no request means no response. The server doesn't talk until spoken to. Request and response — outgoing letter and return letter. That's the entire deal.
--->
-
----
-class: signal-deck
----
-
-<div class="el-kicker"><span class="dot"></span>What travels in the letter <span class="el-badge ghost">02</span></div>
-
-<h1>Inside the envelope</h1>
-
-<div class="grid grid-cols-2 gap-8 mt-6">
-
-<div class="sig-card">
-  <div class="hd"><ph-envelope-simple style="color:var(--sig-orange)" /> Request letter</div>
+  <div class="hd"><ph-envelope-simple style="color:var(--sig-orange)" /> Request — outgoing letter</div>
   <div class="sig-mono" style="font-size:26px; line-height:1.7">
     <div><span class="sig-good">GET</span> <span class="sig-amber">/index.html</span> <span class="sig-dim">HTTP/1.1</span></div>
     <div><span class="sig-good">Host:</span> <span class="sig-amber">example.com</span></div>
     <div><span class="sig-good">Accept:</span> <span class="sig-amber">text/html</span></div>
   </div>
-  <div class="sig-small mt-2" style="color:var(--sig-dim)">what you want</div>
+  <div class="sig-small mt-2" style="color:var(--sig-dim)">method · path · host</div>
 </div>
 
-<div v-click class="sig-card">
-  <div class="hd"><ph-envelope-simple style="color:var(--sig-amber)" /> Response letter</div>
+<div v-click class="sig-card warm">
+  <div class="hd"><ph-envelope-simple style="color:var(--sig-amber)" /> Response — return letter</div>
   <div class="sig-mono" style="font-size:26px; line-height:1.7">
     <div><span class="sig-orange">200</span> <span class="sig-good">OK</span></div>
     <div><span class="sig-good">Content-Type:</span> <span class="sig-amber">text/html</span></div>
     <div><span class="sig-good">Content-Length:</span> <span class="sig-amber">1256</span></div>
   </div>
-  <div class="sig-small mt-2" style="color:var(--sig-dim)">what you get back</div>
+  <div class="sig-small mt-2" style="color:var(--sig-dim)">status · headers · body</div>
 </div>
 
 </div>
@@ -192,11 +156,14 @@ class: signal-deck
 </div>
 
 <div v-click class="mt-5 flex justify-center">
-  <span class="el-chip"><span class="el-badge">3</span> that's the entire client-server contract — everything else is logistics</span>
+  <div class="el-callout" style="max-width:920px">
+    <div class="c-ico">!</div>
+    <div class="c-body"><b>The contract:</b> the request says "I want this," the response says "here it is." And <b>no request, no response</b> — the server never speaks until spoken to.</div>
+  </div>
 </div>
 
 <!--
-What's inside these envelopes? The request carries the method, the path, and the host. The response carries the status code, headers, and the body. Method plus path plus host, status plus headers plus body — that's the entire client-server contract. Everything else is logistics.
+So what actually travels in these letters? The request carries three things: the method — GET, POST, PUT, DELETE — what to do; the path, which shelf to look at; and the host, which facility to deliver to. The return letter carries three things too: a status code, the headers, and the body — the actual content you asked for. Method, path, host going out. Status, headers, body coming back. That's the structure of every single exchange. And the contract is dead simple: the request says "I want this," the response says "here it is," or "here's why I can't." One catch most people miss: no request, no response — the sorting facility never speaks until it's spoken to. Hold onto that — it's the key to the twist coming up.
 -->
 
 ---
@@ -241,7 +208,7 @@ class: signal-deck
 
 <div v-click class="sig-card hot mt-4" style="max-width:700px">
   <div class="sig-mono" style="font-size:28px">
-    <div><b>example.com</b> → <span class="sig-orange">93.184.216.34</span></div>
+    <div><b>example.com</b> → <span class="sig-orange">23.215.0.136</span></div>
     <div class="sig-small mt-1" style="color:var(--sig-dim)">the name you type → the address the network needs</div>
   </div>
 </div>
@@ -253,7 +220,7 @@ class: signal-deck
 
 <div v-click class="sig-card warm mt-4" style="max-width:700px">
   <div class="sig-mono" style="font-size:28px">
-    <div><span class="sig-orange">93.184.216.34</span><span class="sig-dim">:</span><span class="sig-amber">443</span></div>
+    <div><span class="sig-orange">23.215.0.136</span><span class="sig-dim">:</span><span class="sig-amber">443</span></div>
     <div class="sig-small mt-1" style="color:var(--sig-dim)">the address tells you which building · the port tells you which department</div>
   </div>
 </div>
@@ -288,7 +255,7 @@ class: signal-deck
 
 <div class="sig-card mt-4" style="max-width:700px">
   <div style="font-size:28px">
-    <div>you don't memorize <span class="sig-mono sig-orange">93.184.216.34</span></div>
+    <div>you don't memorize <span class="sig-mono sig-orange">23.215.0.136</span></div>
     <div>you remember <b>example.com</b> · DNS translates names → addresses</div>
   </div>
 </div>
@@ -312,46 +279,31 @@ Seven: DNS — the address book. You remember names, not numbers. DNS is the pho
 class: signal-deck center
 ---
 
-<div class="el-cue accent"><span class="ico"></span>Pause — predict before the reveal</div>
+<div class="el-cue accent"><span class="ico"></span>The twist</div>
 
-<div v-click class="sig-display mt-6">When you open a website,<br><span class="sig-orange">who initiates</span> the conversation?</div>
+<div class="sig-display mt-4">So who <span class="sig-orange">starts</span> the conversation?</div>
 
-<div v-click class="mt-8 flex justify-center">
-  <div class="el-compare" style="max-width:800px">
+<div class="mt-6 flex justify-center">
+  <div class="el-compare" style="max-width:820px">
     <div class="el-compare-card no">
       <div class="badge"><span class="mk">X</span>MYTH</div>
       <div>The server pushes the page to you</div>
     </div>
-  </div>
-</div>
-
-<!--
-Time for your first prediction. When you open a website, who initiates the conversation? Think about it. The most common answer is: the server pushes the page to you. That's wrong.
--->
-
----
-class: signal-deck center
----
-
-<div class="el-cue accent"><span class="ico"></span>The answer</div>
-
-<div class="sig-display mt-6">The client <span class="sig-orange">initiates</span></div>
-
-<div class="mt-8 flex justify-center">
-  <div class="el-compare" style="max-width:800px">
-    <div class="el-compare-card yes">
+    <div v-click class="el-compare-card yes">
       <div class="badge"><span class="mk">✓</span>REALITY</div>
-      <div>Your computer — the client — sends a request first</div>
+      <div>Your computer — the client — sends the first letter. <b>Always.</b></div>
     </div>
   </div>
 </div>
 
 <div v-click class="sig-sub mt-6">the server sits idle until your letter arrives — <b style="color:var(--sig-ink)">it never starts the conversation</b></div>
 
-<div v-click class="sig-small mt-3" style="color:var(--sig-dim)">this is the single most important thing to understand about client-server</div>
+<div v-click class="mt-5 flex justify-center">
+  <span class="el-chip"><ph-chat-circle-text-fill /> Did you guess right? Tell me in the comments.</span>
+</div>
 
 <!--
-Your computer — the client — sends a request letter first. The server sits idle until that letter arrives. It never starts the conversation. This is the single most important thing to understand about client-server: the client always initiates. The server responds.
+So here's the twist. When you open a website, who actually starts the conversation? Most people assume the server pushes the page to you. It doesn't. Your computer — the client — sends the first letter. Always. The sorting facility sits idle until your letter arrives. It never starts the conversation. That's the single most important idea in client-server: the client initiates, the server answers. Quick one before we move on — did you guess right? Tell me in the comments.
 -->
 
 ---
@@ -360,52 +312,28 @@ class: signal-deck
 
 <div class="el-kicker"><span class="dot"></span>Myth-bust</div>
 
-<h1>"The server pushes data to you"</h1>
+<h1>"But the server pushes data to me…"</h1>
 
 <div class="el-compare mt-6">
-  <div v-click class="el-compare-card no">
-    <div class="badge"><span class="mk">X</span>MYTH</div>
+  <div class="el-compare-card no">
+    <div class="badge"><span class="mk">X</span>SOUNDS LIKE PUSH</div>
     <div class="el-body"><b>"The website sends me the page."</b></div>
-    <div class="el-body"><b>"My phone gets push notifications from the app."</b></div>
-    <div class="el-body"><b>"The server streams video to my computer."</b></div>
+    <div class="el-body"><b>"My phone gets push notifications."</b></div>
+    <div class="el-body"><b>"The server streams video to me."</b></div>
   </div>
   <div v-click class="el-compare-card yes">
     <div class="badge"><span class="mk">✓</span>REALITY</div>
-    <div class="el-body"><b>The server never initiates.</b> Every byte you receive was <span class="sig-orange">requested by your client first</span> <span class="sig-dim">(in the classic request-response model)</span>.</div>
+    <div class="el-body"><b>Your client opened the connection first.</b> The server can then send data over it — but <span class="sig-orange">your client started the conversation</span>.</div>
   </div>
 </div>
 
-<!--
-This is the myth I hear most often. "Servers push data to you." The website sends me the page. My phone gets push notifications. The server streams video. None of these are push. In the classic request-response model, every single byte you receive was requested by your client first.
--->
-
----
-class: signal-deck
----
-
-<div class="el-kicker"><span class="dot"></span>Myth-bust (continued)</div>
-
-<h1>Even "push" notifications work this way</h1>
-
-<div class="sig-card warm" style="max-width:900px; margin-left:auto; margin-right:auto">
-  <div class="hd"><ph-device-mobile-fill style="color:var(--sig-amber)" /> Even "push" notifications work this way</div>
-  <ul class="sig-list tight">
-    <li><ph-arrow-bend-up-right-fill class="i-be" /> <b>Your phone</b> opens a long-lived connection to the server</li>
-    <li><ph-arrow-bend-up-right-fill class="i-be" /> <b>Your phone</b> keeps asking: "anything for me?"</li>
-    <li><ph-arrow-bend-up-right-fill class="i-be" /> The server says "yes, here's a notification" — <b>as a response</b></li>
-  </ul>
-</div>
-
-<div v-click class="mt-6 flex justify-center">
-  <span class="el-chip hot"><ph-lightning-fill /> The client initiates. Always. That's why it's called a "server" — it serves.</span>
-</div>
-
-<div v-click class="mt-4 flex justify-center">
+<div v-click class="mt-6 flex justify-center gap-6">
+  <span class="el-chip hot"><ph-lightning-fill /> That's literally why it's called a "server" — it serves.</span>
   <span class="sig-chip good"><span class="sig-badge ghost">4</span> unlocked: servers sit idle until a letter arrives</span>
 </div>
 
 <!--
-Even push notifications work this way: your phone opens a long-lived connection and keeps asking "anything for me?" The server says "yes, here's a notification" — as a response. The client initiates. Always. That's why it's called a "server" — it serves. And that unlocks item four from the agenda: servers sit idle until a letter arrives.
+But what about all the things that look like push? The website "sends" you the page. Your phone gets push notifications. The server streams video. Here's the truth: in every one of those, your client opened the connection first. The server can then send data over that open connection — but your client is the one that started it. That's literally why it's called a server — it serves. And that unlocks item four from our agenda: servers sit idle until a letter arrives.
 -->
 
 ---
@@ -416,65 +344,45 @@ class: signal-deck
 
 <h1>End to end, one letter at a time</h1>
 
-<div class="el-flow mt-6">
-  <div class="el-node"><div class="n-step">1</div><div class="n-title">Client</div><div class="n-desc">you write a letter</div></div>
-  <div class="el-flow-arrow">→</div>
-  <div v-click class="el-node"><div class="n-step">2</div><div class="n-title">DNS</div><div class="n-desc">address book lookup</div></div>
-  <div class="el-flow-arrow">→</div>
-  <div v-click class="el-node"><div class="n-step">3</div><div class="n-title">Request</div><div class="n-desc">letter with address + port</div></div>
-  <div class="el-flow-arrow">→</div>
-  <div v-click class="el-node"><div class="n-step">4</div><div class="n-title">Server</div><div class="n-desc">sorting facility processes it</div></div>
-  <div class="el-flow-arrow">→</div>
-  <div v-click class="el-node"><div class="n-step">5</div><div class="n-title">Response</div><div class="n-desc">return letter with the page</div></div>
+<div class="flex justify-center mt-4">
+<div style="position:relative;width:460px;height:470px">
+<div style="position:absolute;left:228px;top:62px;height:36px;border-left:2px dashed #8a8a93;opacity:.5"></div>
+<div style="position:absolute;left:228px;top:160px;height:36px;border-left:2px dashed #8a8a93;opacity:.5"></div>
+<div style="position:absolute;left:228px;top:258px;height:36px;border-left:2px dashed #8a8a93;opacity:.5"></div>
+<div style="position:absolute;left:228px;top:356px;height:36px;border-left:2px dashed #8a8a93;opacity:.5"></div>
+<div style="position:absolute;left:80px;top:2px;width:300px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1.5px solid var(--sig-line)">
+<div style="flex:none;width:22px;height:22px;border-radius:50%;background:#ff5c38;color:#0c0c0e;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">1</div>
+<div style="text-align:left"><div style="font-size:15px;font-weight:700;color:#f4f1ec">Client</div><div style="font-size:9px;color:#8a8a93">you write a letter</div></div>
+</div>
+<div v-click style="position:absolute;left:80px;top:100px;width:300px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1.5px solid var(--sig-line)">
+<div style="flex:none;width:22px;height:22px;border-radius:50%;background:#ffc857;color:#0c0c0e;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">2</div>
+<div style="text-align:left"><div style="font-size:15px;font-weight:700;color:#f4f1ec">DNS</div><div style="font-size:9px;color:#8a8a93">address book lookup</div></div>
+</div>
+<div v-click style="position:absolute;left:80px;top:198px;width:300px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1.5px solid var(--sig-line)">
+<div style="flex:none;width:22px;height:22px;border-radius:50%;background:#ff5c38;color:#0c0c0e;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">3</div>
+<div style="text-align:left"><div style="font-size:15px;font-weight:700;color:#f4f1ec">Request</div><div style="font-size:9px;color:#8a8a93">letter with address + port</div></div>
+</div>
+<div v-click style="position:absolute;left:80px;top:296px;width:300px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1.5px solid var(--sig-line)">
+<div style="flex:none;width:22px;height:22px;border-radius:50%;background:#ffc857;color:#0c0c0e;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">4</div>
+<div style="text-align:left"><div style="font-size:15px;font-weight:700;color:#f4f1ec">Server</div><div style="font-size:9px;color:#8a8a93">sorting facility processes it</div></div>
+</div>
+<div v-click style="position:absolute;left:80px;top:394px;width:300px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:10px;background:rgba(52,211,153,0.10);border:1.5px solid #34d399">
+<div style="flex:none;width:22px;height:22px;border-radius:50%;background:#34d399;color:#0c0c0e;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">5</div>
+<div style="text-align:left"><div style="font-size:15px;font-weight:700;color:#f4f1ec">Response</div><div style="font-size:9px;color:#8a8a93">return letter with the page</div></div>
+</div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M230 6 L230 452');background:#ffc857;box-shadow:0 0 8px rgba(255,200,87,.7);--flow-dur:2.4s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M230 6 L230 452');background:#ff5c38;box-shadow:0 0 8px rgba(255,92,56,.7);--flow-dur:2.4s;--flow-delay:.6s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M230 6 L230 452');background:#ffc857;box-shadow:0 0 8px rgba(255,200,87,.7);--flow-dur:2.4s;--flow-delay:1.2s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M230 6 L230 452');background:#ff5c38;box-shadow:0 0 8px rgba(255,92,56,.7);--flow-dur:2.4s;--flow-delay:1.8s"></div>
+</div>
 </div>
 
-<div v-click class="mt-6 flex justify-center">
-  <span class="sig-small" style="color:var(--sig-dim)">every step matches an object in the post office — here's the cheat sheet</span>
+<div v-click class="mt-4 flex justify-center">
+  <span class="sig-small" style="color:var(--sig-dim);font-size:18px">every step matches an object in the post office — here's the cheat sheet</span>
 </div>
 
 <!--
 Here's the full journey, end to end. Step one: you — the client — write a letter. Step two: DNS looks up the address. Step three: the request letter carries the address and the port number. Step four: the server — the sorting facility — processes it. Step five: the response letter comes back with the page. Every step matches an object in the post office.
--->
-
----
-class: signal-deck
----
-
-<div class="el-kicker"><span class="dot"></span>The full journey <span class="el-badge ghost">04</span> (continued)</div>
-
-<h1>The cheat sheet, mapped</h1>
-
-<div class="mt-6 flex justify-center gap-4 flex-wrap">
-  <span class="sig-chip"><span class="sig-badge">1</span> client</span>
-  <span class="sig-arrow"></span>
-  <span class="sig-chip"><span class="sig-badge">5</span> IP address</span>
-  <span class="sig-arrow"></span>
-  <span class="sig-chip"><span class="sig-badge">6</span> port</span>
-</div>
-
-<div v-click class="mt-3 flex justify-center gap-4 flex-wrap">
-  <span class="sig-chip"><span class="sig-badge">7</span> DNS</span>
-  <span class="sig-arrow"></span>
-  <span class="sig-chip"><span class="sig-badge">2</span> server</span>
-  <span class="sig-arrow"></span>
-  <span class="sig-chip"><span class="sig-badge">4</span> response</span>
-  <span class="sig-arrow"></span>
-  <span class="sig-chip"><span class="sig-badge">3</span> request</span>
-</div>
-
-<div v-click class="mt-6 flex justify-center">
-  <div class="el-callout" style="max-width:900px">
-    <div class="c-ico">!</div>
-    <div class="c-body"><b>The complete journey:</b> DNS lookup → connection (IP + port) → request letter → server processes → response letter → client renders the page.</div>
-  </div>
-</div>
-
-<div v-click class="mt-4 flex justify-center">
-  <span class="sig-small" style="color:var(--sig-dim)">every number maps to an object in the post office — that's the cheat sheet</span>
-</div>
-
-<!--
-Every number in your badge list maps to an object in the post office. The complete journey: DNS lookup, connection with IP and port, request letter, server processes it, response letter comes back, client renders the page. That's the cheat sheet. Let's see it.
 -->
 
 ---
@@ -485,40 +393,26 @@ class: signal-deck center
 
 <div class="sig-display mt-4">Post Office <span class="sig-orange">→</span> Protocol</div>
 
-<div class="sig-sub mt-6">your decoder ring for client-server architecture</div>
+<div class="sig-sub mt-3">your decoder ring — all eight terms, one post office</div>
 
-<div class="grid grid-cols-2 gap-4 mt-8" style="max-width:900px; margin-left:auto; margin-right:auto">
+<div class="grid grid-cols-2 gap-4 mt-6" style="max-width:900px; margin-left:auto; margin-right:auto">
   <div class="sig-card"><div class="hd"><ph-user-fill style="color:var(--sig-orange)" /> <b>client</b> → letter sender</div></div>
   <div class="sig-card"><div class="hd"><ph-buildings-fill style="color:var(--sig-amber)" /> <b>server</b> → sorting facility</div></div>
-  <div v-click class="sig-card"><div class="hd"><ph-envelope-simple style="color:var(--sig-orange)" /> <b>request</b> → outgoing letter</div></div>
-  <div v-click class="sig-card"><div class="hd"><ph-envelope-simple style="color:var(--sig-amber)" /> <b>response</b> → return letter</div></div>
+  <div class="sig-card"><div class="hd"><ph-envelope-simple style="color:var(--sig-orange)" /> <b>request</b> → outgoing letter</div></div>
+  <div class="sig-card"><div class="hd"><ph-envelope-simple style="color:var(--sig-amber)" /> <b>response</b> → return letter</div></div>
 </div>
 
-<div v-click class="sig-sub mt-6">first four terms — the model</div>
-
-<!--
-And here it is — your decoder ring. Client: letter sender. Server: sorting facility. Request: outgoing letter. Response: return letter. These four terms make up the model — the core of client-server architecture.
--->
-
----
-class: signal-deck center
----
-
-<div class="el-kicker"><span class="dot"></span>Cheat sheet (continued)</div>
-
-<div class="sig-display mt-4">Post Office <span class="sig-orange">→</span> Protocol</div>
-
-<div class="grid grid-cols-2 gap-4 mt-8" style="max-width:900px; margin-left:auto; margin-right:auto">
+<div v-click class="grid grid-cols-2 gap-4 mt-4" style="max-width:900px; margin-left:auto; margin-right:auto">
   <div class="sig-card"><div class="hd"><ph-map-pin-fill style="color:var(--sig-orange)" /> <b>IP address</b> → mailing address</div></div>
   <div class="sig-card"><div class="hd"><ph-door-fill style="color:var(--sig-amber)" /> <b>port</b> → department number</div></div>
-  <div v-click class="sig-card hot"><div class="hd"><ph-address-book-fill style="color:var(--sig-orange)" /> <b>DNS</b> → address book</div></div>
-  <div v-click class="sig-card"><div class="hd"><ph-path style="color:var(--sig-dim)" /> <b>network</b> → mail routes</div></div>
+  <div class="sig-card hot"><div class="hd"><ph-address-book-fill style="color:var(--sig-orange)" /> <b>DNS</b> → address book</div></div>
+  <div class="sig-card"><div class="hd"><ph-path style="color:var(--sig-dim)" /> <b>network</b> → mail routes</div></div>
 </div>
 
-<div v-click class="sig-sub mt-6">pause and screenshot this — your decoder ring</div>
+<div v-click class="sig-sub mt-6">pause and screenshot this</div>
 
 <!--
-IP address: mailing address. Port: department number. DNS: the address book. Network: mail routes. These four terms make up the network — how letters find their way. Eight terms total, one analogy, every concept accounted for. Pause and screenshot this.
+And here it is — your complete decoder ring. The model side: client is the letter sender, server the sorting facility, request the outgoing letter, response the return letter. And the network side: IP address is the mailing address, port the department number, DNS the address book, and network the mail routes. Eight terms, one post office, every concept accounted for. Pause and screenshot this.
 -->
 
 ---
@@ -533,8 +427,8 @@ class: signal-deck
   <div class="hd"><ph-terminal-fill style="color:var(--sig-orange)" /> terminal</div>
   <div class="sig-mono" style="font-size:26px; line-height:1.7">
     <div><span class="sig-dim">$</span> <span class="sig-orange">curl</span> <span class="sig-good">-v</span> <span class="sig-good">https://example.com</span></div>
-    <div v-click><span class="sig-dim">*</span> <span class="sig-good">DNS</span> resolved <span class="sig-amber">example.com</span> → <span class="sig-orange">93.184.216.34</span>:<span class="sig-amber">443</span></div>
-    <div v-click><span class="sig-dim">*</span> <span class="sig-good">Connected</span> to <span class="sig-orange">93.184.216.34</span> port <span class="sig-amber">443</span></div>
+    <div v-click><span class="sig-dim">*</span> <span class="sig-good">DNS</span> resolved <span class="sig-amber">example.com</span> → <span class="sig-orange">23.215.0.136</span>:<span class="sig-amber">443</span></div>
+    <div v-click><span class="sig-dim">*</span> <span class="sig-good">Connected</span> to <span class="sig-orange">23.215.0.136</span> port <span class="sig-amber">443</span></div>
     <div v-click class="mt-2"><span class="sig-dim">></span> <span class="sig-orange">GET</span> <span class="sig-amber">/</span> <span class="sig-good">HTTP/1.1</span></div>
     <div v-click><span class="sig-dim">></span> <span class="sig-good">Host:</span> <span class="sig-amber">example.com</span></div>
     <div v-click class="mt-2"><span class="sig-dim"><</span> <span class="sig-orange">200</span></div>
@@ -564,12 +458,11 @@ class: signal-deck
     <li><ph-dot-outline-fill class="i-ok" /> Request sent — that's the outgoing letter</li>
     <li><ph-dot-outline-fill class="i-ok" /> Response received — that's the return letter</li>
   </ul>
+  <div class="sig-small mt-4" style="color:var(--sig-dim)">DNS lookup → connection → request letter → response letter · the client always writes first</div>
 </div>
 
-<div v-click class="sig-small mt-6" style="color:var(--sig-dim)">DNS lookup → connection → request letter → response letter · the client always writes first</div>
-
 <!--
-Every step matches the post office: DNS lookup — the address book just told us the mailing address. Connection — the letter is headed to the HTTPS department. Request sent — that's the outgoing letter. Response received — that's the return letter. DNS lookup, connection, request letter, response letter. The client always writes first. That's not an implementation detail — it's the fundamental model.
+Every step matches the post office: DNS lookup told us the mailing address; the connection headed to the HTTPS department; the request went out; the response came back. The client always writes first — that's not an implementation detail, it's the fundamental model of client-server architecture.
 -->
 
 ---

@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:1920px; height:1080px; overflow:hidden; font-family:system-ui,sans-serif; background:#0c0c0e; color:#f4f1ec; }
+  .wrap { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .term { width:640px; background:#101013; border:1px solid rgba(244,241,236,.12); border-radius:14px; padding:18px 24px; font-family:'JetBrains Mono',monospace; font-size:22px; line-height:1.6; text-align:left; margin-bottom:18px; }
+  .dim{color:#8a8a93} .orange{color:#ff5c38} .amber{color:#ffc857} .good{color:#34d399}
+  .h1 { color:#f4f1ec; font-size:50px; font-weight:700; text-align:center; margin-top:20px; }
+  .h1 .o{color:#ff5c38}
+  .letter { position:absolute; left:0; top:0; width:30px; height:20px; border-radius:4px; offset-rotate:0deg; }
+  .letter::before { content:''; position:absolute; top:0; left:0; width:0; height:0; border-left:15px solid transparent; border-right:15px solid transparent; border-top:10px solid rgba(0,0,0,.28); }
+  @keyframes letterOut { 0%{offset-distance:0%;opacity:0} 6%{opacity:1} 44%{offset-distance:100%;opacity:1} 50%,100%{offset-distance:100%;opacity:0} }
+  @keyframes letterBack { 0%,50%{offset-distance:0%;opacity:0} 56%{opacity:1} 94%{offset-distance:100%;opacity:1} 100%{offset-distance:100%;opacity:0} }
+  .letter-out { animation: letterOut 3.6s ease-in-out infinite; }
+  .letter-back { animation: letterBack 3.6s ease-in-out infinite; }
+  @keyframes flowDash { to { stroke-dashoffset:-40; } }
+  .flow-edge { stroke-dasharray:9 11; animation:flowDash 0.9s linear infinite; }
+</style></head>
+<body>
+<div class="wrap">
+<div class="term">
+<div><span class="dim">$</span> <span class="orange">curl</span> <span class="good">https://example.com</span></div>
+<div><span class="dim">→</span> <span class="good">GET</span> <span class="amber">/</span> <span class="good">HTTP/1.1</span></div>
+<div><span class="dim">←</span> <span class="orange">200</span> <span class="good">OK</span> <span class="dim">|</span> <span class="amber">48</span><span class="dim">ms</span></div>
+</div>
+<div style="position:relative;width:1000px;height:170px">
+<svg viewBox="0 0 1000 170" style="position:absolute;inset:0;width:100%;height:100%">
+<defs><marker id="sd1req" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#ff5c38"/></marker><marker id="sd1res" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#ffc857"/></marker></defs>
+<path class="flow-edge" d="M230 78 C440 40 560 40 770 78" fill="none" stroke="#ff5c38" stroke-width="2.5" opacity="0.5" marker-end="url(#sd1req)"/>
+<path class="flow-edge" d="M770 114 C560 152 440 152 230 114" fill="none" stroke="#ffc857" stroke-width="2.5" opacity="0.5" marker-end="url(#sd1res)"/>
+<text x="500" y="30" text-anchor="middle" fill="#ff5c38" font-size="11" font-weight="700">request →</text>
+<text x="500" y="166" text-anchor="middle" fill="#ffc857" font-size="11" font-weight="700">← response</text>
+<rect x="30" y="54" width="200" height="84" rx="13" fill="rgba(255,92,56,0.12)" stroke="#ff5c38" stroke-width="2.5"/>
+<text x="130" y="92" text-anchor="middle" fill="#f4f1ec" font-size="13" font-weight="700">Client</text>
+<text x="130" y="116" text-anchor="middle" fill="#8a8a93" font-size="8">you, the sender</text>
+<rect x="770" y="54" width="200" height="84" rx="13" fill="rgba(255,200,87,0.12)" stroke="#ffc857" stroke-width="2.5"/>
+<text x="870" y="92" text-anchor="middle" fill="#f4f1ec" font-size="13" font-weight="700">Server</text>
+<text x="870" y="116" text-anchor="middle" fill="#8a8a93" font-size="8">sorting facility</text>
+</svg>
+<div class="letter letter-out" style="offset-path:path('M230 78 C440 40 560 40 770 78');background:#ff5c38;box-shadow:0 0 10px rgba(255,92,56,0.6)"></div>
+<div class="letter letter-back" style="offset-path:path('M770 114 C560 152 440 152 230 114');background:#ffc857;box-shadow:0 0 10px rgba(255,200,87,0.6)"></div>
+</div>
+<div class="h1">Client-Server Architecture, <span class="o">Explained With a Post Office</span></div>
+</div>
+</body></html>

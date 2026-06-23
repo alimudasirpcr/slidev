@@ -1,0 +1,71 @@
+{
+  "title": "Agentic AI Interview Questions · Part 9 — RAG & Knowledge",
+  "note": "One entry per slide (NO v-clicks, frames == slides). index 0-based matches slide order. Question slide then answer slide, escalating difficulty, with a checkpoint after Q3. 13 slides total = 13 slides + 0 v-clicks. Part 9 of 10 of the Agentic AI interview series.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title: Part 9, RAG & Knowledge",
+      "narration_text": "Part nine: RAG and knowledge — how an agent grounds itself in real facts. Five questions, very easy to very hard. Pause and answer each out loud before the reveal."
+    },
+    {
+      "index": 1,
+      "label": "S2 — Q1 (veasy): Search first · then answer",
+      "narration_text": "Question one, very easy. What is RAG? Pause and answer."
+    },
+    {
+      "index": 2,
+      "label": "S3 — A1: Search first · then answer",
+      "narration_text": "The answer. RAG is Retrieval-Augmented Generation — retrieve relevant docs from a knowledge store, feed them into the prompt, so the model answers with grounded, up-to-date facts. It beats fine-tuning because you update the store, not the model — facts stay fresh and citable without retraining. Retrieve the evidence, then let the model answer."
+    },
+    {
+      "index": 3,
+      "label": "S4 — Q2 (easy): Retrieve the needle · don't stuff the ha",
+      "narration_text": "Question two, easy. How is RAG different from just giving the model more context? Pause and answer."
+    },
+    {
+      "index": 4,
+      "label": "S5 — A2: Retrieve the needle · don't stuff the haystack",
+      "narration_text": "The answer. RAG selectively retrieves only the relevant chunks — scalable, fresh, works on huge corpora. Stuffing everything in is limited by the context window, costly, and dilates attention — the model loses the answer in the noise. Retrieve the needle; don't stuff the haystack."
+    },
+    {
+      "index": 5,
+      "label": "S6 — Q3 (medium): Chunk smart · retrieve top-k · rerank · ",
+      "narration_text": "Question three, medium. How do you chunk and retrieve documents well? Pause and answer."
+    },
+    {
+      "index": 6,
+      "label": "S7 — A3: Chunk smart · retrieve top-k · rerank · cite",
+      "narration_text": "The answer. The pipeline: chunk by semantic boundaries, not just fixed size, with overlap; embed the chunks; store in a vector database; retrieve top-k by similarity; rerank; and cite sources. The trap: bad chunking splits concepts in half and loses context — the single biggest cause of bad retrieval. Chunk smart, retrieve top-k, rerank, cite."
+    },
+    {
+      "index": 7,
+      "label": "S8 — Checkpoint: pros answer the last two",
+      "narration_text": "Checkpoint. The first three were the easy half. If you call yourself an agentic AI engineer, you should answer the last two — and question five is a full debugging walkthrough. Difficulty's rising now."
+    },
+    {
+      "index": 8,
+      "label": "S9 — Q4 (hard): Plain RAG searches once · agentic RAG se",
+      "narration_text": "Question four, hard. What is agentic RAG, and how's it different from plain RAG? Pause and answer."
+    },
+    {
+      "index": 9,
+      "label": "S10 — A4: Plain RAG searches once · agentic RAG searches until it's sure",
+      "narration_text": "The answer. Plain RAG is one retrieve, then answer — a single fixed retrieval step with no judgement about whether it was enough. Agentic RAG has the agent decide if and when to retrieve, query multiple sources, iterate — retrieve, evaluate, re-retrieve — use tools, and self-correct on gaps. Plain RAG is a step; agentic RAG is a loop the agent controls. Plain RAG searches once; agentic RAG searches until it's sure."
+    },
+    {
+      "index": 10,
+      "label": "S11 — Q5 (vhard): Debug chunk · embed · query · retrieve ·",
+      "narration_text": "Question five, very hard. Diagnose a RAG agent that retrieves the wrong chunks. Pause and give it your best shot."
+    },
+    {
+      "index": 11,
+      "label": "S12 — A5: Debug chunk · embed · query · retrieve · rerank — in order",
+      "narration_text": "The expert answer. The checks, in order: chunking — too big, too small, or splitting concepts; embeddings — model mismatch with the query; the query itself — a raw question is not a good search query; top-k too low; no reranking; wrong metadata filters; and a stale index. The fixes: query rewriting, hybrid keyword plus vector search, a reranker, better chunking, and measuring retrieval recall. The order: fix the query first — a perfect index can't save a bad search query. Then chunk, then retrieve, then rerank. Most bad retrieval is a bad query, not a bad index."
+    },
+    {
+      "index": 12,
+      "label": "S13 — Outro: score + subscribe + Part 10 tease",
+      "narration_text": "How many did you get? One or two is a solid start, three good, four strong, five — hire this person. Drop your Part 9 score, and the RAG fix that surprised you most. Every concept here has a full episode in the Agentic AI Explained series. Subscribe. Next up is Part 10 — Real-World Scenarios, the finale."
+    }
+  ]
+}

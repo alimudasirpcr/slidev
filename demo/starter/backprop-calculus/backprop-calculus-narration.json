@@ -1,0 +1,666 @@
+{
+  "title": "Backpropagation, Built Up Layer by Layer",
+  "note": "132 frames, 37 slides, slate (chalkboard) theme — same as react-detective and the backprop intuition deck. A granular, math-first, layer-by-layer build of backpropagation on a tiny 1→2→1 network (input x, hidden a₁ a₂, output ŷ), taught so a high-school student can follow every step. Order: the cast of symbols → what a neuron is → the sigmoid → what a derivative is → three derivative facts → the chain rule → the sigmoid derivative derived → forward pass layer by layer → the cost → dC/dŷ seed → the backward pass weight by weight (color-coded chain-rule factors: rose=error, yellow=σ prime, white=input) → output error signal δ₃ → hidden error signals δ₁ δ₂ → gradient-descent update → one full step → all examples (SGD) → the general four equations. Einstein professor = guide at the board; the network = subject. Math is handwritten chalk (Caveat + unicode), not KaTeX. One frame per reveal.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title + mascots",
+      "narration_text": "Here's backpropagation, built up layer by layer — the math, worked by hand, with nothing left as \"trust me.\" The single idea: backpropagation is just the chain rule, applied once per weight, walking backward from the cost."
+    },
+    {
+      "index": 1,
+      "label": "S1 — the one idea",
+      "narration_text": "We'll name every symbol, derive every step, and by the end you'll see the whole thing is one repeated pattern. Let's go."
+    },
+    {
+      "index": 2,
+      "label": "S2 — The roadmap · Here's the roadmap, six stages,",
+      "narration_text": "Here's the roadmap, six stages, and we go in order."
+    },
+    {
+      "index": 3,
+      "label": "S2 — The roadmap · First, the pieces: the neuron,",
+      "narration_text": "First, the pieces: the neuron, the sigmoid, the derivative, and the chain rule — every tool we need, built before it is used."
+    },
+    {
+      "index": 4,
+      "label": "S2 — The roadmap · Second, the forward pass: push",
+      "narration_text": "Second, the forward pass: push the input x left to right through the network to get a prediction y-hat."
+    },
+    {
+      "index": 5,
+      "label": "S2 — The roadmap · Third, the cost: measure how",
+      "narration_text": "Third, the cost: measure how wrong y-hat is against the target t with a single number C."
+    },
+    {
+      "index": 6,
+      "label": "S2 — The roadmap · Fourth, the backward pass: walk",
+      "narration_text": "Fourth, the backward pass: walk right to left and compute the derivative of the cost with respect to every weight and every bias, using the chain rule."
+    },
+    {
+      "index": 7,
+      "label": "S2 — The roadmap · Fifth, the update: nudge each",
+      "narration_text": "Fifth, the update: nudge each knob opposite its gradient — w becomes w minus eta times dC/dw."
+    },
+    {
+      "index": 8,
+      "label": "S2 — The roadmap · And sixth, repeat: do it",
+      "narration_text": "And sixth, repeat: do it for every example, average, and loop. That is training. Let's start with the pieces."
+    },
+    {
+      "index": 9,
+      "label": "S3 — The tiny network we'll work on · This is the whole network",
+      "narration_text": "This is the whole network we'll use: one input x, two hidden neurons whose activations are a-one and a-two, and one output y-hat."
+    },
+    {
+      "index": 10,
+      "label": "S3 — The tiny network we'll work on · Every edge has a weight",
+      "narration_text": "Every edge has a weight — w-one, w-two from the input, w-three and w-four into the output — and every neuron has its own bias, b-one, b-two, b-three, which we'll write into the equations even though they aren't drawn on the picture."
+    },
+    {
+      "index": 11,
+      "label": "S3 — The tiny network we'll work on · And for each input x",
+      "narration_text": "And for each input x we also have a target t — what the output should be."
+    },
+    {
+      "index": 12,
+      "label": "S3 — The tiny network we'll work on · The entire job of learning",
+      "narration_text": "The entire job of learning is to make y-hat match t."
+    },
+    {
+      "index": 13,
+      "label": "S3 — The tiny network we'll work on · Four weights, three biases, seven",
+      "narration_text": "Four weights, three biases, seven knobs total. We will find the gradient of the cost with respect to every one of them."
+    },
+    {
+      "index": 14,
+      "label": "S4 — What a neuron actually computes · So what does one neuron",
+      "narration_text": "So what does one neuron actually do?"
+    },
+    {
+      "index": 15,
+      "label": "S4 — What a neuron actually computes · Two steps.",
+      "narration_text": "Two steps."
+    },
+    {
+      "index": 16,
+      "label": "S4 — What a neuron actually computes · Step one is a weighted",
+      "narration_text": "Step one is a weighted score: take the input x, multiply it by the weight w, and add the bias b. We call that score z. Step two is a squish: feed that score through a function called sigma to get the neuron's activation, a. That is it. A neuron is z equals w times x plus b, and then a equals sigma of z. The score z can be any number; the squish turns it into a nice bounded activation. Next we'll define sigma."
+    },
+    {
+      "index": 17,
+      "label": "S5 — The squish: the sigmoid σ · The squish function we'll use",
+      "narration_text": "The squish function we'll use is the sigmoid, written sigma."
+    },
+    {
+      "index": 18,
+      "label": "S5 — The squish: the sigmoid σ · Its formula is one over",
+      "narration_text": "Its formula is one over one plus e to the minus z — but don't stare at the formula."
+    },
+    {
+      "index": 19,
+      "label": "S5 — The squish: the sigmoid σ · Stare at the shape.",
+      "narration_text": "Stare at the shape."
+    },
+    {
+      "index": 20,
+      "label": "S5 — The squish: the sigmoid σ · It's a smooth S-curve.",
+      "narration_text": "It's a smooth S-curve."
+    },
+    {
+      "index": 21,
+      "label": "S5 — The squish: the sigmoid σ · When the score z is",
+      "narration_text": "When the score z is a big positive number, sigma is nearly one — the neuron is \"on.\" When z is a big negative number, sigma is nearly zero — the neuron is \"off.\" And when z is zero, sigma is one half, the midpoint. Why this shape? Two facts that matter more than the formula: it's smooth, so it has a slope everywhere — and we are going to need that slope — and it's bounded, so the output always stays between zero and one. Hold onto \"it has a slope everywhere.\" That's where the calculus comes in."
+    },
+    {
+      "index": 22,
+      "label": "S6 — What a derivative is · Before the chain rule, one",
+      "narration_text": "Before the chain rule, one calm slide on what a derivative actually is."
+    },
+    {
+      "index": 23,
+      "label": "S6 — What a derivative is · A derivative is the slope",
+      "narration_text": "A derivative is the slope of a curve at a single point — how fast the function is changing right here."
+    },
+    {
+      "index": 24,
+      "label": "S6 — What a derivative is · You find it by taking",
+      "narration_text": "You find it by taking a small step, computing rise-over-run, delta-f over delta-x, and then letting that step shrink to zero. Zoom in enough on any smooth curve and it looks like a straight line — that line's steepness is the derivative. Steep up means the derivative is positive, steep down means negative, and flat means zero. That's it. No mystery. We only ever need \"the slope at a point.\""
+    },
+    {
+      "index": 25,
+      "label": "S7 — Three derivative facts we'll need · We will need exactly three",
+      "narration_text": "We will need exactly three derivative facts, and then everything below becomes mechanical."
+    },
+    {
+      "index": 26,
+      "label": "S7 — Three derivative facts we'll need · One, the power rule: d-u-squared",
+      "narration_text": "One, the power rule: d-u-squared is two-u, and more generally d-u-to-the-n is n times u-to-the-n-minus-one — the exponent comes down as a multiplier, then drops by one."
+    },
+    {
+      "index": 27,
+      "label": "S7 — Three derivative facts we'll need · Two, the exponential: d-e-to-the-z is",
+      "narration_text": "Two, the exponential: d-e-to-the-z is e-to-the-z — e-to-the-z is its own derivative — and d-e-to-the-minus-z is minus e-to-the-minus-z, because the chain on the minus z brings out a minus sign."
+    },
+    {
+      "index": 28,
+      "label": "S7 — Three derivative facts we'll need · Three, constants and linearity: the",
+      "narration_text": "Three, constants and linearity: the derivative of a constant is zero, and the derivative of a sum is the sum of the derivatives."
+    },
+    {
+      "index": 29,
+      "label": "S7 — Three derivative facts we'll need · That is the whole kit:",
+      "narration_text": "That is the whole kit: power rule, exponential, linearity. Add the chain rule on the next slide, and we can derive every gradient in the network."
+    },
+    {
+      "index": 30,
+      "label": "S8 — The chain rule, gently · The chain rule is the",
+      "narration_text": "The chain rule is the whole engine of backprop, so let's go gently."
+    },
+    {
+      "index": 31,
+      "label": "S8 — The chain rule, gently · When one function sits inside",
+      "narration_text": "When one function sits inside another — y equals f of g of x — the derivative is the slope of the outside, evaluated at the inside, times the slope of the inside."
+    },
+    {
+      "index": 32,
+      "label": "S8 — The chain rule, gently · In symbols, dy-dx equals f-prime",
+      "narration_text": "In symbols, dy-dx equals f-prime of u times g-prime of x, where u is g of x. That's it: multiply the local slopes. Quick example to make it concrete. Take y equals three-x-plus-one, all squared. Set u to be the inside, three x plus one. The outside is \"something squared,\" whose slope is two times that something, so two-u. The inside is three x plus one, whose slope is three. Multiply: two-u times three, which is six times three x plus one. Outside slope times inside slope. That multiply-the-local-slopes move is literally all backprop does, over and over."
+    },
+    {
+      "index": 33,
+      "label": "S9 — The derivative of the sigmoid · This is the single most",
+      "narration_text": "This is the single most reused fact in the deck, so let's derive it once, slowly."
+    },
+    {
+      "index": 34,
+      "label": "S9 — The derivative of the sigmoid · Start with sigma of z",
+      "narration_text": "Start with sigma of z equals one over one-plus-e-to-the-minus-z, and write it as a quotient u over v, where u is one and v is one plus e-to-the-minus-z."
+    },
+    {
+      "index": 35,
+      "label": "S9 — The derivative of the sigmoid · Now apply the quotient rule:",
+      "narration_text": "Now apply the quotient rule: d-sigma-dz is v times du minus u times dv, all over v squared. du is zero, because u is the constant one. dv is minus e-to-the-minus-z, from fact two."
+    },
+    {
+      "index": 36,
+      "label": "S9 — The derivative of the sigmoid · So we get minus, minus",
+      "narration_text": "So we get minus, minus e-to-the-minus-z, over v squared — the two minuses cancel — which is e-to-the-minus-z over one-plus-e-to-the-minus-z, all squared."
+    },
+    {
+      "index": 37,
+      "label": "S9 — The derivative of the sigmoid · Now split that into two",
+      "narration_text": "Now split that into two fractions: one over one-plus-e-to-the-minus-z, times e-to-the-minus-z over one-plus-e-to-the-minus-z. The first fraction is sigma of z itself. The second is one minus sigma of z. And there's the beautiful result: sigma-prime of z equals sigma of z times one minus sigma of z. The sigmoid's slope is itself times one minus itself. We'll use this exact line for every neuron, output and hidden alike."
+    },
+    {
+      "index": 38,
+      "label": "S10 — Forward — the hidden layer · Now the forward pass, layer",
+      "narration_text": "Now the forward pass, layer by layer."
+    },
+    {
+      "index": 39,
+      "label": "S10 — Forward — the hidden layer · First the hidden layer.",
+      "narration_text": "First the hidden layer."
+    },
+    {
+      "index": 40,
+      "label": "S10 — Forward — the hidden layer · We push x into both",
+      "narration_text": "We push x into both hidden neurons. Neuron one: its score z-one is w-one times x plus b-one, and its activation a-one is sigma of z-one. Neuron two: z-two is w-two times x plus b-two, and a-two is sigma of z-two. Same pattern, different weights and biases — each hidden neuron is just its own score-then-squish. After this step we have two numbers, a-one and a-two, sitting in the hidden layer, ready to feed forward."
+    },
+    {
+      "index": 41,
+      "label": "S11 — Forward — both hidden neurons together · Here are both hidden neurons",
+      "narration_text": "Here are both hidden neurons together, in two lines."
+    },
+    {
+      "index": 42,
+      "label": "S11 — Forward — both hidden neurons together · Z-one is w-one times x",
+      "narration_text": "Z-one is w-one times x plus b-one, a-one is sigma of z-one. Z-two is w-two times x plus b-two, a-two is sigma of z-two. Remember: each z is a plain weighted sum, and each a is that sum squished. Nothing here is new — it's exactly the neuron from slide four, just written twice. The hidden layer is done."
+    },
+    {
+      "index": 43,
+      "label": "S12 — Forward — the output neuron ŷ · Now the output neuron.",
+      "narration_text": "Now the output neuron."
+    },
+    {
+      "index": 44,
+      "label": "S12 — Forward — the output neuron ŷ · Its score z-three is w-three",
+      "narration_text": "Its score z-three is w-three times a-one plus w-four times a-two plus b-three — a weighted sum of the two hidden activations, plus the output bias."
+    },
+    {
+      "index": 45,
+      "label": "S12 — Forward — the output neuron ŷ · Then y-hat, the prediction, is",
+      "narration_text": "Then y-hat, the prediction, is sigma of z-three. That's the forward pass complete: x flows into a-one and a-two, which flow into y-hat. We now have a single number coming out of the network. The next question is whether that number is any good."
+    },
+    {
+      "index": 46,
+      "label": "S13 — The full forward map",
+      "narration_text": "Here's the whole forward pass in one picture and three boxes. Hidden neuron one: z-one is w-one x plus b-one, a-one is sigma of z-one. Hidden neuron two: z-two is w-two x plus b-two, a-two is sigma of z-two. Output: z-three is w-three a-one plus w-four a-two plus b-three, and y-hat is sigma of z-three. Read it left to right: x becomes a-one and a-two, which become y-hat. That's all the forward pass is. Now: how wrong is y-hat?"
+    },
+    {
+      "index": 47,
+      "label": "S14 — The cost: how wrong is ŷ? · We measure how wrong y-hat",
+      "narration_text": "We measure how wrong y-hat is with a single number, the cost C, equal to one-half times y-hat minus t, all squared."
+    },
+    {
+      "index": 48,
+      "label": "S14 — The cost: how wrong is ŷ? · Two reasonable questions.",
+      "narration_text": "Two reasonable questions."
+    },
+    {
+      "index": 49,
+      "label": "S14 — The cost: how wrong is ŷ? · Why the square?",
+      "narration_text": "Why the square?"
+    },
+    {
+      "index": 50,
+      "label": "S14 — The cost: how wrong is ŷ? · Because squaring makes the error",
+      "narration_text": "Because squaring makes the error always positive — being too big, y-hat above t, and too small, y-hat below t, both cost you — and big errors hurt more than small ones, since the square grows faster than the line. Why the one-half? Purely cosmetic. When we differentiate on the next slide, the power rule brings down a 2, and the one-half cancels it, leaving a clean y-hat minus t instead of two times y-hat minus t. No magic, just tidiness. The goal of training is to nudge the seven knobs until C is as small as possible. To do that wisely, we need to know how C changes when each knob moves."
+    },
+    {
+      "index": 51,
+      "label": "S15 — The slope of the cost at the output · We start the backward pass",
+      "narration_text": "We start the backward pass not at a weight, but at the output itself: how much does the cost change when y-hat changes?"
+    },
+    {
+      "index": 52,
+      "label": "S15 — The slope of the cost at the output · That's dC-dy-hat.",
+      "narration_text": "That's dC-dy-hat."
+    },
+    {
+      "index": 53,
+      "label": "S15 — The slope of the cost at the output · Treat y-hat as the variable",
+      "narration_text": "Treat y-hat as the variable and t as a constant."
+    },
+    {
+      "index": 54,
+      "label": "S15 — The slope of the cost at the output · C is one-half times y-hat-minus-t",
+      "narration_text": "C is one-half times y-hat-minus-t squared. Differentiate: the power rule brings down a two, giving one-half times two times y-hat minus t — and the one-half and the two cancel. So dC-dy-hat is simply y-hat minus t. The cost's slope with respect to the prediction is just the error itself — positive if y-hat is too big, negative if it's too small. This is the seed of the entire backward pass: how much does the cost care about the output? Exactly how far off the output is."
+    },
+    {
+      "index": 55,
+      "label": "S16 — The goal of the backward pass · The goal of the backward",
+      "narration_text": "The goal of the backward pass is this: for every one of the seven knobs, find how much the cost moves when that knob moves — dC-d-w-i and dC-d-b-i for each."
+    },
+    {
+      "index": 56,
+      "label": "S16 — The goal of the backward pass · The catch is that C",
+      "narration_text": "The catch is that C does not depend on the weights directly. A weight only affects C through a long chain: the weight changes a score z, which changes an activation, which changes the next thing, and so on, until eventually y-hat changes, which changes C. So we use the chain rule to unwrap that chain one link at a time, walking leftward from the cost. We start nearest the cost, at w-three."
+    },
+    {
+      "index": 57,
+      "label": "S17 — The chain for w₃ · Zoom in on w-three.",
+      "narration_text": "Zoom in on w-three."
+    },
+    {
+      "index": 58,
+      "label": "S17 — The chain for w₃ · It sits deep inside the",
+      "narration_text": "It sits deep inside the cost. Changing w-three changes z-three, because z-three is w-three times a-one plus the rest. Changing z-three changes y-hat, because y-hat is sigma of z-three. Changing y-hat changes C. So, reading right to left, dC-d-w-three equals dC-d-y-hat times d-y-hat-d-z-three times d-z-three-d-w-three — three local slopes, multiplied. That is exactly the chain rule from slide eight. We'll compute each of the three factors in turn over the next three slides, then multiply them."
+    },
+    {
+      "index": 59,
+      "label": "S18 — Factor 1 — dC/dŷ · Factor one is dC-d-y-hat, which",
+      "narration_text": "Factor one is dC-d-y-hat, which we already computed two slides ago."
+    },
+    {
+      "index": 60,
+      "label": "S18 — Factor 1 — dC/dŷ · Differentiate C equals one-half y-hat-minus-t",
+      "narration_text": "Differentiate C equals one-half y-hat-minus-t squared with respect to y-hat: the power rule brings down a two, the one-half cancels it, and we get y-hat minus t — just the error. This is our first chain-rule factor, colored rose."
+    },
+    {
+      "index": 61,
+      "label": "S19 — Factor 2 — dŷ/dz₃ · Factor two is d-y-hat-d-z-three —",
+      "narration_text": "Factor two is d-y-hat-d-z-three — how the prediction reacts to its own pre-activation."
+    },
+    {
+      "index": 62,
+      "label": "S19 — Factor 2 — dŷ/dz₃ · Since y-hat is sigma of",
+      "narration_text": "Since y-hat is sigma of z-three, this derivative is sigma-prime of z-three."
+    },
+    {
+      "index": 63,
+      "label": "S19 — Factor 2 — dŷ/dz₃ · From slide nine, sigma-prime of",
+      "narration_text": "From slide nine, sigma-prime of z-three is sigma of z-three times one minus sigma of z-three. But sigma of z-three is just y-hat. So we can write it directly in terms of y-hat: y-hat times one minus y-hat. This is our second chain-rule factor, colored yellow."
+    },
+    {
+      "index": 64,
+      "label": "S20 — Factor 3 — dz₃/dw₃ · Factor three is d-z-three-d-w-three, and",
+      "narration_text": "Factor three is d-z-three-d-w-three, and it's the easy one."
+    },
+    {
+      "index": 65,
+      "label": "S20 — Factor 3 — dz₃/dw₃ · Z-three is w-three times a-one",
+      "narration_text": "Z-three is w-three times a-one plus w-four times a-two plus b-three."
+    },
+    {
+      "index": 66,
+      "label": "S20 — Factor 3 — dz₃/dw₃ · Differentiate with respect to w-three:",
+      "narration_text": "Differentiate with respect to w-three: w-four, a-two, and b-three are all constants here, so they vanish, and the derivative of w-three times a-one with respect to w-three is just a-one. The slope of z-three with respect to w-three is simply the input that w-three multiplies — the hidden activation a-one. This is our third chain-rule factor, colored white."
+    },
+    {
+      "index": 67,
+      "label": "S21 — Multiply them: dC/dw₃ · Now multiply the three factors.",
+      "narration_text": "Now multiply the three factors."
+    },
+    {
+      "index": 68,
+      "label": "S21 — Multiply them: dC/dw₃ · Dc-d-w-three equals y-hat-minus-t — the",
+      "narration_text": "Dc-d-w-three equals y-hat-minus-t — the error, rose — times y-hat times one-minus-y-hat — the sigmoid slope, yellow — times a-one — the input from the previous layer, white."
+    },
+    {
+      "index": 69,
+      "label": "S21 — Multiply them: dC/dw₃ · Read it as a sentence:",
+      "narration_text": "Read it as a sentence: nudge w-three in proportion to its input a-one, scaled by how wrong the output is and by how squishable the output is."
+    },
+    {
+      "index": 70,
+      "label": "S21 — Multiply them: dC/dw₃ · That is one complete weight",
+      "narration_text": "That is one complete weight gradient — the first of seven. The same recipe works for every weight; only the \"input from the previous layer\" changes. The whole pattern is already here."
+    },
+    {
+      "index": 71,
+      "label": "S22 — The output error signal δ₃ · Look at the first two",
+      "narration_text": "Look at the first two factors — y-hat-minus-t times y-hat times one-minus-y-hat."
+    },
+    {
+      "index": 72,
+      "label": "S22 — The output error signal δ₃ · Notice they do not depend",
+      "narration_text": "Notice they do not depend on which weight we came in through; they only depend on the output."
+    },
+    {
+      "index": 73,
+      "label": "S22 — The output error signal δ₃ · So we give that product",
+      "narration_text": "So we give that product a name: delta-three, the error signal at the output neuron."
+    },
+    {
+      "index": 74,
+      "label": "S22 — The output error signal δ₃ · Delta-three equals y-hat-minus-t times y-hat",
+      "narration_text": "Delta-three equals y-hat-minus-t times y-hat times one-minus-y-hat, and it's exactly dC-d-z-three — how much the cost cares about z-three, the backward message arriving at the output neuron. Now every output-layer weight gradient is just delta-three times that weight's input. Let's knock out the remaining output weights and the bias."
+    },
+    {
+      "index": 75,
+      "label": "S23 — The rest of the output layer · The output score is z-three",
+      "narration_text": "The output score is z-three equals w-three a-one plus w-four a-two plus b-three."
+    },
+    {
+      "index": 76,
+      "label": "S23 — The rest of the output layer · The only thing that changes",
+      "narration_text": "The only thing that changes between the three knobs is which input each one multiplies."
+    },
+    {
+      "index": 77,
+      "label": "S23 — The rest of the output layer · So dC-d-w-four is delta-three times",
+      "narration_text": "So dC-d-w-four is delta-three times a-two, since d-z-three-d-w-four is a-two."
+    },
+    {
+      "index": 78,
+      "label": "S23 — The rest of the output layer · And dC-d-b-three is delta-three times",
+      "narration_text": "And dC-d-b-three is delta-three times one — because the bias's \"input\" is always the constant one — so dC-d-b-three is just delta-three itself. There's the whole output layer in one line: dC-d-w-three is delta-three a-one, dC-d-w-four is delta-three a-two, dC-d-b-three is delta-three. One error signal, three results. Now we go deeper, into the hidden layer."
+    },
+    {
+      "index": 79,
+      "label": "S24 — Into the hidden layer — the chain is longer · Now the hidden weights, which",
+      "narration_text": "Now the hidden weights, which are one link further from C."
+    },
+    {
+      "index": 80,
+      "label": "S24 — Into the hidden layer — the chain is longer · Take w-one. Its chain is",
+      "narration_text": "Take w-one. Its chain is longer: w-one is inside z-one, inside a-one, inside z-three, inside y-hat, inside C. So dC-d-w-one equals dC-d-a-one times d-a-one-d-z-one times d-z-one-d-w-one. But here's the trick that makes backprop cheap: the first two links of that chain — dC-d-y-hat and d-y-hat-d-z-three — we already folded into delta-three, which is dC-d-z-three. So instead of starting all the way back at C, the hidden chain really starts at dC-d-a-one, which is delta-three times d-z-three-d-a-one. We reuse the work we already did. That reuse is the entire reason backprop is fast."
+    },
+    {
+      "index": 81,
+      "label": "S25 — Push the error back through w₃ — dC/da₁ · To find dC-d-a-one — how",
+      "narration_text": "To find dC-d-a-one — how much the cost cares about the hidden activation a-one — ask how a-one enters the output."
+    },
+    {
+      "index": 82,
+      "label": "S25 — Push the error back through w₃ — dC/da₁ · Z-three is w-three a-one plus",
+      "narration_text": "Z-three is w-three a-one plus w-four a-two plus b-three, so a-one enters only through the w-three edge, and d-z-three-d-a-one is just w-three."
+    },
+    {
+      "index": 83,
+      "label": "S25 — Push the error back through w₃ — dC/da₁ · Then dC-d-a-one is dC-d-z-three times",
+      "narration_text": "Then dC-d-a-one is dC-d-z-three times d-z-three-d-a-one, which is delta-three times w-three. Read that carefully: the output's error signal delta-three is pushed back through the weight w-three to become the hidden neuron's share of the blame. That single move — push the error back through the weights — is literally where the word \"backpropagation\" comes from."
+    },
+    {
+      "index": 84,
+      "label": "S26 — The hidden error signal δ₁ · We finish the hidden neuron's",
+      "narration_text": "We finish the hidden neuron's chain."
+    },
+    {
+      "index": 85,
+      "label": "S26 — The hidden error signal δ₁ · D-a-one-d-z-one is sigma-prime of z-one,",
+      "narration_text": "D-a-one-d-z-one is sigma-prime of z-one, which by the slide-nine result is a-one times one-minus-a-one — the sigmoid derivative again, written in terms of a-one."
+    },
+    {
+      "index": 86,
+      "label": "S26 — The hidden error signal δ₁ · Now multiply: delta-one, which is",
+      "narration_text": "Now multiply: delta-one, which is dC-d-z-one, equals dC-d-a-one times d-a-one-d-z-one, which is delta-three times w-three times a-one times one-minus-a-one."
+    },
+    {
+      "index": 87,
+      "label": "S26 — The hidden error signal δ₁ · So delta-one equals delta-three times",
+      "narration_text": "So delta-one equals delta-three times w-three times a-one times one-minus-a-one. The hidden neuron's error signal is the error pushed back from the output, times this neuron's own sigmoid slope. Compare that to delta-three, which was y-hat-minus-t times y-hat times one-minus-y-hat: same shape — blame from ahead, times own sigma-prime. The pattern is already repeating."
+    },
+    {
+      "index": 88,
+      "label": "S27 — The hidden weight gradient — dC/dw₁ · One last link.",
+      "narration_text": "One last link."
+    },
+    {
+      "index": 89,
+      "label": "S27 — The hidden weight gradient — dC/dw₁ · Z-one is w-one times x",
+      "narration_text": "Z-one is w-one times x plus b-one, so d-z-one-d-w-one is x — the input that w-one multiplies, exactly like the output layer."
+    },
+    {
+      "index": 90,
+      "label": "S27 — The hidden weight gradient — dC/dw₁ · Now the full hidden weight",
+      "narration_text": "Now the full hidden weight gradient: dC-d-w-one is delta-one times x, which is delta-three times w-three times a-one times one-minus-a-one, all times x. Same recipe as the output layer — error signal times the weight's input. The only difference is that the error signal here, delta-one, had to be assembled first by pushing delta-three back through w-three. That assembly step is the whole extra cost of going one layer deeper."
+    },
+    {
+      "index": 91,
+      "label": "S28 — The rest of the hidden layer · By symmetry, the second hidden",
+      "narration_text": "By symmetry, the second hidden neuron mirrors the first: swap subscripts one and two, and swap w-three for w-four."
+    },
+    {
+      "index": 92,
+      "label": "S28 — The rest of the hidden layer · So delta-two is delta-three times",
+      "narration_text": "So delta-two is delta-three times w-four times a-two times one-minus-a-two — blame pushed back through w-four, times a-two's own sigmoid slope."
+    },
+    {
+      "index": 93,
+      "label": "S28 — The rest of the hidden layer · Then dC-d-w-two is delta-two times",
+      "narration_text": "Then dC-d-w-two is delta-two times x, and dC-d-b-two is delta-two."
+    },
+    {
+      "index": 94,
+      "label": "S28 — The rest of the hidden layer · And dC-d-b-one is delta-one —",
+      "narration_text": "And dC-d-b-one is delta-one — a bias gradient is always just that neuron's delta."
+    },
+    {
+      "index": 95,
+      "label": "S28 — The rest of the hidden layer · Now all seven knobs have",
+      "narration_text": "Now all seven knobs have a gradient. The output layer: w-three is delta-three a-one, w-four is delta-three a-two, b-three is delta-three. The hidden layer: w-one is delta-one x, w-two is delta-two x, b-one is delta-one, b-two is delta-two. The entire backward pass, done by hand."
+    },
+    {
+      "index": 96,
+      "label": "S29 — The repeating recipe · Step back and look at",
+      "narration_text": "Step back and look at what we just did."
+    },
+    {
+      "index": 97,
+      "label": "S29 — The repeating recipe · It's one pattern, said twice.",
+      "narration_text": "It's one pattern, said twice."
+    },
+    {
+      "index": 98,
+      "label": "S29 — The repeating recipe · One: the error signal at",
+      "narration_text": "One: the error signal at a layer is the blame from the layer ahead, times the sigmoid slope at this layer."
+    },
+    {
+      "index": 99,
+      "label": "S29 — The repeating recipe · At the output, the blame",
+      "narration_text": "At the output, the blame from ahead is y-hat-minus-t."
+    },
+    {
+      "index": 100,
+      "label": "S29 — The repeating recipe · At a hidden layer, it's",
+      "narration_text": "At a hidden layer, it's the next layer's deltas pushed back through the weights. Two: a weight gradient is delta times the input that the weight multiplies — the output weights are delta-three times a-one or a-two, the hidden weights are delta-one or delta-two times x. Three: a bias gradient is just delta, because a bias's \"input\" is always one. And four: push delta back to the previous layer — dC-d-a is delta times w — and that becomes the next layer's \"blame from ahead.\" Repeat. That four-step recipe is the whole algorithm, for any depth."
+    },
+    {
+      "index": 101,
+      "label": "S30 — The update — gradient descent · Now we actually move the",
+      "narration_text": "Now we actually move the knobs."
+    },
+    {
+      "index": 102,
+      "label": "S30 — The update — gradient descent · The update rule: w becomes",
+      "narration_text": "The update rule: w becomes w minus eta times dC-d-w, and b becomes b minus eta times dC-d-b."
+    },
+    {
+      "index": 103,
+      "label": "S30 — The update — gradient descent · Eta is the learning rate",
+      "narration_text": "Eta is the learning rate — a small dial that sets the step size."
+    },
+    {
+      "index": 104,
+      "label": "S30 — The update — gradient descent · Too big and we overshoot",
+      "narration_text": "Too big and we overshoot the minimum; too small and we crawl."
+    },
+    {
+      "index": 105,
+      "label": "S30 — The update — gradient descent · For example, w-three becomes w-three",
+      "narration_text": "For example, w-three becomes w-three minus eta times delta-three a-one. If delta-three a-one is positive, the cost rises as w-three rises, so we subtract to push it down. Why the minus sign? Because the gradient points uphill, and we want to go down, so we step opposite to it. After this nudge, the cost is a little smaller. Do it again. And again. That's learning."
+    },
+    {
+      "index": 106,
+      "label": "S31 — One full training step · Here is one full training",
+      "narration_text": "Here is one full training step as a loop."
+    },
+    {
+      "index": 107,
+      "label": "S31 — One full training step · Forward: compute every z and",
+      "narration_text": "Forward: compute every z and a, and y-hat and C — pure arithmetic, left to right."
+    },
+    {
+      "index": 108,
+      "label": "S31 — One full training step · Backward: reuse those a's and",
+      "narration_text": "Backward: reuse those a's and z's we just computed to build the deltas, then multiply to get the gradients — crucially, we do not recompute the forward pass; the activations are saved and reused."
+    },
+    {
+      "index": 109,
+      "label": "S31 — One full training step · Update: move every knob a",
+      "narration_text": "Update: move every knob a hair opposite its gradient. Then we feed in the next example and go around again. Forward, backward, update — forward, backward, update — that's the heartbeat of training."
+    },
+    {
+      "index": 110,
+      "label": "S32 — All the examples — stochastic gradient descent · Everything so far used one",
+      "narration_text": "Everything so far used one training example."
+    },
+    {
+      "index": 111,
+      "label": "S32 — All the examples — stochastic gradient descent · But the true gradient is",
+      "narration_text": "But the true gradient is the average of dC-d-w over all training examples — and computing that over the whole dataset, every single step, is far too slow."
+    },
+    {
+      "index": 112,
+      "label": "S32 — All the examples — stochastic gradient descent · The shortcut: shuffle the data,",
+      "narration_text": "The shortcut: shuffle the data, grab a mini-batch of, say, a hundred examples, average their gradients, and take one step."
+    },
+    {
+      "index": 113,
+      "label": "S32 — All the examples — stochastic gradient descent · Repeat.",
+      "narration_text": "Repeat."
+    },
+    {
+      "index": 114,
+      "label": "S32 — All the examples — stochastic gradient descent · Each step is an approximation,",
+      "narration_text": "Each step is an approximation, not the exact downhill direction, but it's a hundred times faster, and after many steps every example has had its say. A drunk man stumbling with quick steps, instead of a careful man taking one slow perfect step. That's stochastic gradient descent."
+    },
+    {
+      "index": 115,
+      "label": "S33 — Generalize — the forward pass, in matrix form · Now we generalize, so the",
+      "narration_text": "Now we generalize, so the same idea reads for a network of any size."
+    },
+    {
+      "index": 116,
+      "label": "S33 — Generalize — the forward pass, in matrix form · The forward pass, in matrix",
+      "narration_text": "The forward pass, in matrix form: z at layer l equals the weight matrix W at layer l, times the activations of the previous layer, plus the bias vector b at layer l."
+    },
+    {
+      "index": 117,
+      "label": "S33 — Generalize — the forward pass, in matrix form · Then a at layer l",
+      "narration_text": "Then a at layer l is sigma applied to z at layer l, element by element. On our tiny network, layer one gives z-one equals w-one x plus b-one, and layer two gives z-three equals w-three a-one plus w-four a-two plus b-three — the matrix form is exactly what we wrote by hand, just stacked into vectors and matrices."
+    },
+    {
+      "index": 118,
+      "label": "S34 — Generalize — the output error δ(L) · The output error, for a",
+      "narration_text": "The output error, for a whole output layer at once: delta at the last layer L equals a at L minus t, circle-times sigma-prime of z at L."
+    },
+    {
+      "index": 119,
+      "label": "S34 — Generalize — the output error δ(L) · The circle-times means multiply element-wise",
+      "narration_text": "The circle-times means multiply element-wise — each output neuron gets its own error times its own sigmoid slope."
+    },
+    {
+      "index": 120,
+      "label": "S34 — Generalize — the output error δ(L) · This is exactly our delta-three,",
+      "narration_text": "This is exactly our delta-three, y-hat-minus-t times y-hat times one-minus-y-hat, now written for every output neuron simultaneously."
+    },
+    {
+      "index": 121,
+      "label": "S34 — Generalize — the output error δ(L) · A at L is the",
+      "narration_text": "A at L is the vector of y-hats, t is the vector of targets. This is the first of the four famous backprop equations — the seed of the backward pass."
+    },
+    {
+      "index": 122,
+      "label": "S35 — Generalize — push δ back a layer · The heart of backprop in",
+      "narration_text": "The heart of backprop in one line: delta at layer l equals the transposed weight matrix of the next layer, times delta of the next layer, circle-times sigma-prime of z at this layer."
+    },
+    {
+      "index": 123,
+      "label": "S35 — Generalize — push δ back a layer · Read it: take the next",
+      "narration_text": "Read it: take the next layer's error, push it back through the transposed weights, then multiply by this layer's own sigmoid slope."
+    },
+    {
+      "index": 124,
+      "label": "S35 — Generalize — push δ back a layer · On our network, delta-one is",
+      "narration_text": "On our network, delta-one is w-three times delta-three, circle-times a-one times one-minus-a-one — which is exactly delta-three w-three a-one one-minus-a-one."
+    },
+    {
+      "index": 125,
+      "label": "S35 — Generalize — push δ back a layer · The transpose just routes each",
+      "narration_text": "The transpose just routes each delta to the neurons it connects to. This is the second of the four equations, and the one that makes backprop cheap: each layer's delta is built from the layer ahead's delta, reusing the z's we saved during the forward pass. No recomputation."
+    },
+    {
+      "index": 126,
+      "label": "S36 — Generalize — the gradients · Once you have the deltas,",
+      "narration_text": "Once you have the deltas, the gradients are immediate."
+    },
+    {
+      "index": 127,
+      "label": "S36 — Generalize — the gradients · The weight gradient at layer",
+      "narration_text": "The weight gradient at layer l is delta at l times the transpose of the activations that fed it — an outer product across the whole layer."
+    },
+    {
+      "index": 128,
+      "label": "S36 — Generalize — the gradients · Each weight's gradient is its",
+      "narration_text": "Each weight's gradient is its delta times the activation that fed it."
+    },
+    {
+      "index": 129,
+      "label": "S36 — Generalize — the gradients · The bias gradient at layer",
+      "narration_text": "The bias gradient at layer l is just delta at l — because the bias \"input\" is one. On our network, dC-d-w-three is delta-three a-one, dC-d-w-one is delta-one x, dC-d-b-three is delta-three — every gradient we computed by hand appears here. These are the third and fourth of the four equations. Together with the update, w becomes w minus eta times the gradient, that is all of backpropagation."
+    },
+    {
+      "index": 130,
+      "label": "S37 — Slide 37 · Here is the whole thing",
+      "narration_text": "Here is the whole thing on one card."
+    },
+    {
+      "index": 131,
+      "label": "S37 — Slide 37 · Forward: z is w times",
+      "narration_text": "Forward: z is w times a plus b, a is sigma of z. Cost: C is one-half y-hat-minus-t squared. The seed: delta at the output is a-minus-t, element-wise times sigma-prime. Backprop: delta at layer l is the transposed weights of the next layer times delta of the next layer, element-wise times sigma-prime here. Gradients: the weight gradient is delta times a-transpose, the bias gradient is just delta. Update: w becomes w minus eta times the gradient. That's backpropagation — all of it. Your turn: pick one weight on the tiny network and re-derive dC-d-w from scratch. If you can do w-one, you can do any weight in any network — it's the same four moves. Like and subscribe for more math built up from zero."
+    }
+  ]
+}

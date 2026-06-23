@@ -1,0 +1,68 @@
+@import '../style.css';
+
+/* =====================================================================
+   BACKPROP-BLAME deck — "who's to blame?"
+   SLATE (chalkboard) theme — same as react-detective / backprop / backprop-calculus.
+   Einstein professor = guide at the board; a small 2→3→2 network = subject.
+   ORIGINAL intuitive angle (not 3b1b's "follow one example", not the calculus):
+   backprop = credit assignment. Blame = wiggle = sensitivity. Blame compounds
+   down a chain (chain rule), is computed once at the output then passed backward,
+   splitting & scaling by the weights, gated by σ'. One backward sweep reusing the
+   forward activations = ALL gradients at once (the speedup). Average over examples
+   = the gradient; mini-batch = sampling crimes (SGD).
+   VISUAL LANGUAGE: yellow = data forward, rose = blame backward, on the same wires.
+   ===================================================================== */
+
+/* guide mascot + network glow (soft chalk) */
+.bb-prof { filter: drop-shadow(0 0 10px rgba(245, 210, 122, .14)); }
+.bb-net  { filter: drop-shadow(0 0 10px rgba(232, 169, 143, .12)); }
+
+/* legend dots / chips for the two flows */
+.bb-leg {
+  display: inline-flex; align-items: center; gap: .42rem;
+  font-family: 'Patrick Hand', cursive; font-size: .95rem; color: #F2EFE4;
+}
+.bb-leg .d { width: .8rem; height: .8rem; border-radius: 50%; }
+.bb-leg.fwd .d { background: #F5D27A; }
+.bb-leg.back .d { background: #E8A98F; }
+
+/* inline chalk math token (Caveat) — used for ∂C/∂w, δ, σ' */
+.bb-m { font-family: 'Caveat', cursive; color: #F2EFE4; font-size: 1.15rem; }
+.bb-m.y { color: #F5D27A; }   /* yellow — data / activation */
+.bb-m.r { color: #E8A98F; }   /* rose   — blame / error */
+.bb-m.d { color: #9DABA2; }   /* dim    — aside */
+
+/* a chalk "equation" line for the few symbols we do show */
+.bb-eq {
+  font-family: 'Caveat', cursive; font-size: 1.5rem; color: #F2EFE4;
+  text-align: center; line-height: 1.5;
+}
+.bb-eq.big { font-size: 1.9rem; }
+.bb-eq .r { color: #E8A98F; }
+.bb-eq .y { color: #F5D27A; }
+.bb-eq .w { color: #F2EFE4; }
+
+/* stacked fraction (rare use) */
+.bb-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .2em; line-height: 1.1; }
+.bb-frac > .num { padding: 0 .4em; }
+.bb-frac > .den { padding: 0 .4em; border-top: 2.5px solid currentColor; }
+
+/* a chalk-box "step" card, yellow or rose variant */
+.bb-card {
+  border: 2.5px solid #F5D27A; border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  padding: .7rem 1.2rem; background: rgba(245, 210, 122, .04); text-align: center;
+}
+.bb-card.rose { border-color: #E8A98F; background: rgba(232, 169, 143, .05); }
+
+/* small monospace label chip */
+.bblab {
+  font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 700;
+  letter-spacing: .12em; color: #F5D27A;
+}
+.bblab.rose { color: #E8A98F; }
+
+/* a dim "because" aside under a card */
+.bb-because {
+  font-family: 'Patrick Hand', cursive; font-size: .98rem; color: #9DABA2;
+  text-align: center; margin-top: .35rem;
+}

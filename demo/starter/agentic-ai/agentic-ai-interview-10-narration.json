@@ -1,0 +1,76 @@
+{
+  "title": "Agentic AI Interview Questions · Part 10 — Real-World Scenarios",
+  "note": "One entry per slide (NO v-clicks, frames == slides). index 0-based matches slide order. Question then answer, escalating difficulty, checkpoint after Q3, plus a final unanswered BONUS question for the comments. 14 slides total = 14 slides + 0 v-clicks. Part 10 of 10 (finale) of the Agentic AI interview series.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title: Part 10, Real-World Scenarios",
+      "narration_text": "Part ten: real-world scenarios — the finale. Five questions plus a final bonus challenge I leave for the comments. Pause and answer each out loud before the reveal, and let's finish strong."
+    },
+    {
+      "index": 1,
+      "label": "S2 — Q1 (veasy): Any task that's read · decide · act · re",
+      "narration_text": "Question one, very easy. Name one real-world use case where agents shine. Pause and answer."
+    },
+    {
+      "index": 2,
+      "label": "S3 — A1: Any task that's read · decide · act · repeat",
+      "narration_text": "The answer. Coding agents — edit, run, test. Research agents — search and summarize. Support agents — query a database, draft, reply. Ops agents — monitor and remediate. The pattern: agents shine wherever a task is multi-step over tools and data — read, decide, act, repeat."
+    },
+    {
+      "index": 3,
+      "label": "S4 — Q2 (easy): Plan · search · read · loop · cite",
+      "narration_text": "Question two, easy. Walk through an agent architecture for a research assistant. Pause and answer."
+    },
+    {
+      "index": 4,
+      "label": "S5 — A2: Plan · search · read · loop · cite",
+      "narration_text": "The answer. The parts: a brain, the LLM; tools — web search, fetch, scrape; memory — a scratchpad plus a source store; planning — decompose the question into sub-queries; the loop; and guardrails — cite sources and a time budget. The flow: plan, search, read, decide if it's enough, search more or write the cited report. Plan, search, read, loop, cite."
+    },
+    {
+      "index": 5,
+      "label": "S6 — Q3 (medium): Cap · dedupe · detect progress · stop",
+      "narration_text": "Question three, medium. How would you debug an agent that loops forever? Pause and answer."
+    },
+    {
+      "index": 6,
+      "label": "S7 — A3: Cap · dedupe · detect progress · stop",
+      "narration_text": "The answer. Read the trajectory — is it re-calling the same tool with the same arguments? Check for a missing iteration cap, a tool returning unchanged results, no progress detection, and no stop condition. The fixes: add a max-iteration cap, dedupe repeated calls, detect 'no new info', and add an explicit stop condition on success. Cap the loops, dedupe the calls, detect progress, stop on success."
+    },
+    {
+      "index": 7,
+      "label": "S8 — Checkpoint: pros answer the last two",
+      "narration_text": "Final checkpoint. Those were the warm-ups. If you call yourself an agentic AI engineer, you should answer the last two — and then stay for the final bonus question, which I leave for the comments."
+    },
+    {
+      "index": 8,
+      "label": "S9 — Q4 (hard): Route · retrieve · draft · verify · esca",
+      "narration_text": "Question four, hard. Design an agent system to triage and answer support tickets at scale. Pause and answer."
+    },
+    {
+      "index": 9,
+      "label": "S10 — A4: Route · retrieve · draft · verify · escalate",
+      "narration_text": "The answer. The pipeline: a classifier routes, knowledge-RAG drafts, a tool agent queries the CRM and orders, a critic or QA agent checks, human-in-the-loop for risky cases, then send. Orchestrate with LangGraph using shared state, checkpoints, retries, and per-ticket observability. The evals: resolution rate, escalation accuracy, and cost per ticket — not just 'did it reply'. Route, retrieve, draft, verify, escalate."
+    },
+    {
+      "index": 10,
+      "label": "S11 — Q5 (vhard): The LLM is the bottleneck — pool · cache",
+      "narration_text": "Question five, very hard — the finale. How do you scale an agent system to many concurrent users? Pause and give it your best shot."
+    },
+    {
+      "index": 11,
+      "label": "S12 — A5: The LLM is the bottleneck — pool · cache · queue · shard",
+      "narration_text": "The expert answer. The bottlenecks: LLM throughput and latency — rate limits — per-session state persistence, tool backends like database and API limits, and cost. The scale-out: pool and route across model endpoints, async queues with backpressure, cache tool and LLM results, session-sharded state, rate-limit tools, and autoscale with observability. The principle: make steps stateless where possible. The LLM call is the hot path — everything else must wait on it, not block it. The LLM is the bottleneck — pool, cache, queue, shard."
+    },
+    {
+      "index": 12,
+      "label": "S13 — Bonus: codebase agent guardrails (your turn)",
+      "narration_text": "The final bonus question, unanswered. Design an agent that can read your codebase and open pull requests — what guardrails do you put on it? Comment your guardrails; best answer gets pinned."
+    },
+    {
+      "index": 13,
+      "label": "S14 — Outro: score + subscribe + finale tease",
+      "narration_text": "And that's the finale — all ten parts, fifty questions. How did you do? One or two is a solid start, three good, four strong, five — hire this person. Drop your Part 10 score, and your total across all fifty questions. Subscribe — every concept here has a full episode in the Agentic AI Explained series. That's the complete ten-part pack; go rewatch Part 1 and test yourself again from the top."
+    }
+  ]
+}

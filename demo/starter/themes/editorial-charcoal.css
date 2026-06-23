@@ -1,0 +1,149 @@
+/* ===========================================================
+   EDITORIAL CHARCOAL theme (.editorial-charcoal-deck)
+   paper background, charcoal ink, restrained grayscale —
+   interview/talking-head; the speaker is the focus, not the
+   slide. Serif headings (Lora), Inter body, JetBrains Mono for
+   tokens/labels. Rare warm pop = accent-2 amber.
+   =========================================================== */
+.slidev-layout.editorial-charcoal-deck {
+  /* element library mapping */
+  --el-bg:       #F9FAFB;
+  --el-panel:    #FFFFFF;
+  --el-raised:   #F1F3F5;
+  --el-ink:      #111827;
+  --el-ink-2:    #4B5563;
+  --el-ink-3:    #9CA3AF;
+  --el-accent:   #111827;
+  --el-accent-2: #B45309;
+  --el-good:     #15803D;
+  --el-bad:      #B91C1C;
+  --el-dim:      #9CA3AF;
+  --el-line:     rgba(17,24,39,.10);
+  --el-line-2:   #E5E7EB;
+  --el-radius:   12px;
+  background: #F9FAFB;
+  color: #111827;
+  font-family: 'Inter', ui-sans-serif, sans-serif;
+  padding: 2.6rem 3.2rem;
+}
+
+.editorial-charcoal-deck h1 {
+  font-family: 'Lora', 'Georgia', serif;
+  font-size: 2.7rem;
+  font-weight: 600;
+  color: #111827;
+  border: none;
+  margin-bottom: .25rem;
+  letter-spacing: -.01em;
+  line-height: 1.12;
+}
+.editorial-charcoal-deck b {
+  color: #111827;
+  font-weight: 700;
+}
+
+/* ---- color helpers ---------------------------------------------------- */
+.ec-charcoal { color: #111827; font-weight: 700; }
+.ec-amber    { color: #B45309; font-weight: 700; }
+.ec-dim      { color: #9CA3AF; }
+.ec-mono     { font-family: 'JetBrains Mono', monospace; }
+.ec-serif    { font-family: 'Lora', 'Georgia', serif; }
+
+/* ---- panel / card ----------------------------------------------------- */
+.ec-box {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 1rem 1.3rem;
+}
+.ec-card {
+  background: #F1F3F5;
+  border: 1px solid rgba(17,24,39,.10);
+  border-radius: 12px;
+  padding: 1rem 1.3rem;
+  box-shadow: 0 6px 18px rgba(17,24,39,.06);
+}
+
+/* ---- inline pill / tag ------------------------------------------------ */
+.ec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: #F1F3F5;
+  border: 1px solid #E5E7EB;
+  color: #4B5563;
+  border-radius: 999px;
+  padding: .3rem .8rem;
+}
+.ec-chip.amber {
+  background: rgba(180,83,9,.08);
+  border-color: rgba(180,83,9,.45);
+  color: #B45309;
+}
+.ec-chip.solid {
+  background: #111827;
+  border-color: #111827;
+  color: #F9FAFB;
+}
+
+/* ---- thin arrow with a clean triangle head --------------------------- */
+.ec-arrow {
+  position: relative;
+  width: 36px;
+  height: 1.5px;
+  background: #9CA3AF;
+  flex-shrink: 0;
+}
+.ec-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left: 7px solid #9CA3AF;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.ec-arrow.amber { background: #B45309; }
+.ec-arrow.amber::after { border-left-color: #B45309; }
+
+/* ---- solid numbered badge (charcoal disc) ----------------------------- */
+.ec-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #111827;
+  color: #F9FAFB;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: .92rem;
+}
+.ec-badge.amber { background: #B45309; color: #fff; }
+
+/* ---- hero number / stat ----------------------------------------------- */
+.ec-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 3.8rem;
+  color: #111827;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+}
+.ec-stat .unit { font-size: 1.4rem; color: #9CA3AF; margin-left: .25rem; }
+
+/* ---- highlight span (charcoal underline, amber accent) --------------- */
+.ec-accent {
+  color: #B45309;
+  font-weight: 700;
+  border-bottom: 2px solid #B45309;
+  padding-bottom: .03em;
+}

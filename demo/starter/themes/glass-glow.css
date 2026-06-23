@@ -1,0 +1,165 @@
+/* ===========================================================
+   GLASS UI GLOW theme (.glass-glow-deck) — near-black frosted
+   translucent panels with an ice-blue glow. Premium SaaS /
+   product / system-design vibe. Glassmorphism signature:
+   translucent panel/raised + backdrop-filter blur + soft
+   ice-blue radial glow on the bg.
+   Fonts: 'Space Grotesk' (headings) + 'Inter' (body) +
+   'JetBrains Mono' (tokens) — load via deck frontmatter
+   fonts: serif / sans / mono.
+   =========================================================== */
+.slidev-layout.glass-glow-deck {
+  /* element library mapping (verbatim palette) */
+  --el-bg:       #081624;
+  --el-panel:    rgba(28,36,51,.55);
+  --el-raised:   rgba(40,52,72,.60);
+  --el-ink:      #CFD7E5;
+  --el-ink-2:    #A6B3C9;
+  --el-ink-3:    #6B7B96;
+  --el-accent:   #7EC8FF;
+  --el-accent-2: #CFD7E5;
+  --el-good:     #5BBA86;
+  --el-bad:      #F87171;
+  --el-dim:      #6B7B96;
+  --el-line:     rgba(207,215,229,.12);
+  --el-line-2:   rgba(207,215,229,.20);
+  --el-radius:   20px;
+
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(126,200,255,.18), transparent 55%),
+    radial-gradient(ellipse at 82% 88%, rgba(126,200,255,.10), transparent 50%),
+    #081624;
+  color: #CFD7E5;
+  font-family: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+  padding: 2.6rem 3.2rem;
+}
+
+.glass-glow-deck h1 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 2.7rem;
+  font-weight: 600;
+  color: #CFD7E5;
+  border: none;
+  margin-bottom: .25rem;
+  letter-spacing: -0.01em;
+}
+.glass-glow-deck b { color: #7EC8FF; font-weight: 700; }
+.gg-accent { color: #7EC8FF; font-weight: 700; }
+.gg-dim     { color: #6B7B96; }
+
+/* ---- glassmorphism signature: frosted panels ---- */
+.glass-glow-deck .el-panel,
+.glass-glow-deck .el-card,
+.glass-glow-deck .gg-box,
+.glass-glow-deck .gg-card {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(207,215,229,.12);
+}
+
+/* ---- theme-specific component classes (prefix gg-) ---- */
+
+/* frosted translucent panel with 1px translucent border + inner highlight */
+.gg-box {
+  background: var(--el-panel);
+  border: 1px solid var(--el-line-2);
+  border-radius: var(--el-radius);
+  padding: 1.1rem 1.4rem;
+}
+
+/* raised card variant — thicker inner highlight, slightly brighter frost */
+.gg-card {
+  background: var(--el-raised);
+  border: 1px solid var(--el-line-2);
+  border-radius: var(--el-radius);
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 14px 40px rgba(0,0,0,.4), inset 0 1px 0 rgba(207,215,229,.18);
+}
+.gg-card .hd {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #CFD7E5;
+  letter-spacing: .02em;
+  margin-bottom: .35rem;
+}
+.gg-card .bd { font-size: 1rem; color: #A6B3C9; line-height: 1.45; }
+
+/* inline pill / tag — frosted with ice-blue border */
+.gg-chip {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem; font-weight: 600;
+  background: rgba(126,200,255,.10);
+  border: 1px solid rgba(126,200,255,.45);
+  color: #7EC8FF;
+  border-radius: 999px;
+  padding: .28rem .8rem;
+}
+.gg-chip.solid {
+  background: #7EC8FF; color: #081624; border-color: #7EC8FF;
+}
+
+/* flow arrow with an ice-blue head */
+.gg-arrow {
+  position: relative;
+  width: 40px; height: 2px;
+  background: linear-gradient(90deg, rgba(126,200,255,.2), #7EC8FF);
+  flex-shrink: 0;
+}
+.gg-arrow::after {
+  content: "";
+  position: absolute; right: -1px; top: 50%; transform: translateY(-50%);
+  border-left: 8px solid #7EC8FF;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  filter: drop-shadow(0 0 6px rgba(126,200,255,.5));
+}
+
+/* solid numbered badge — frosted disc with glow ring */
+.gg-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.4rem; height: 2.4rem; flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(126,200,255,.16);
+  border: 1px solid rgba(126,200,255,.5);
+  color: #7EC8FF;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 1.05rem;
+  box-shadow: 0 0 18px rgba(126,200,255,.35), inset 0 1px 0 rgba(207,215,229,.2);
+}
+
+/* hero stat — huge ice-blue mono number with glow */
+.gg-stat {
+  font-family: 'Space Grotesk', 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 4.4rem;
+  color: #7EC8FF;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 24px rgba(126,200,255,.4);
+}
+.gg-stat .unit { font-size: 1.6rem; color: #A6B3C9; font-weight: 500; }
+
+/* highlight color helper span */
+.gg-accent { color: #7EC8FF; font-weight: 700; }
+
+/* frosted architecture layer — used in the arch-stack on slide 2 */
+.gg-layer {
+  background: var(--el-panel);
+  border: 1px solid var(--el-line-2);
+  border-left: 3px solid #7EC8FF;
+  border-radius: var(--el-radius);
+  padding: .85rem 1.2rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 32px rgba(0,0,0,.3), inset 0 1px 0 rgba(207,215,229,.12);
+}
+.gg-layer .l-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600; color: #CFD7E5; font-size: 1.05rem;
+}
+.gg-layer .l-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem; color: #6B7B96; margin-top: .15rem;
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Agentic Architecture, Explained Like a Restaurant Kitchen",
+  "note": "44 frames, 10 slides, slate (chalkboard) theme — same as react-detective. Includes a 'Common Pitfall' slide (slide 9: missing memory / no guardrails / tools not wired -> bridge to a tool-design & guardrails follow-up). Agentic architecture via the restaurant-kitchen analogy: the LLM is the head chef (the deciding brain); tools are the cooking stations (the agent's hands); memory is the pantry + recipe book (pass counter = short-term, store-room = long-term); planning is the order ticket (the chef decomposes the raw order); orchestration is the expeditor (routes tickets, coordinates stations); guardrails are the health code + fire suppression. The floor-plan diagram lands on slide 2 immediately (each part lights up with v-click), then the contrast (recipe vs kitchen), the six parts, a worked margherita-pizza order, the payoff, why it wins, pitfalls, recap. Einstein professor = guide; kitchen = agent. One frame per reveal.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title + mascot", "narration_text": "Here's another way to understand agentic architecture — the restaurant kitchen analogy." },
+    { "index": 1, "label": "S1 — one idea card", "narration_text": "The single idea to hold onto: an agentic architecture is a kitchen — a brain that decides, hands that cook, a pantry that remembers, a ticket that plans, an expeditor that coordinates, and a health code that keeps it safe. Let me walk you through that kitchen." },
+
+    { "index": 2, "label": "S2 — floor plan intro", "narration_text": "Here is the whole kitchen, laid out as a floor plan — and watch each part light up. One goal flows through it: a finished dish." },
+    { "index": 3, "label": "S2 — head chef", "narration_text": "At the center is the head chef — the model, the deciding brain. It reads the order and picks what to do next." },
+    { "index": 4, "label": "S2 — stations (tools)", "narration_text": "Around the edge sit the cooking stations — grill, oven, blender. These are the agent's tools, its hands. The model calls them; the kitchen runs them." },
+    { "index": 5, "label": "S2 — pantry (memory)", "narration_text": "Off to the side is the pantry and recipe book — the agent's memory. Short-term context is the pass counter; long-term knowledge lives in the store-room." },
+    { "index": 6, "label": "S2 — ticket rail (planning)", "narration_text": "Above the chef is the ticket rail — planning. The chef reads the raw order and decomposes the dish into steps." },
+    { "index": 7, "label": "S2 — expeditor (orchestration)", "narration_text": "Beside the pass is the expeditor — orchestration. It routes each step to the right station and coordinates the whole service." },
+    { "index": 8, "label": "S2 — health code (guardrails)", "narration_text": "And over it all is the health code and fire suppression — guardrails, the safety limits on what may be served. That's the whole architecture." },
+
+    { "index": 9, "label": "S3 — contrast intro", "narration_text": "So why do you need all of this? Here's the contrast." },
+    { "index": 10, "label": "S3 — recipe alone", "narration_text": "A recipe alone can't cook — it's just instructions on a page. A model by itself only generates text; it can describe a margherita pizza beautifully and never actually make one." },
+    { "index": 11, "label": "S3 — the kitchen", "narration_text": "A kitchen actually cooks. The recipe plus a chef, stations, a pantry, an expeditor, and a health code — that's what turns instructions into a finished dish." },
+    { "index": 12, "label": "S3 — takeaway", "narration_text": "That's the whole shift: a model alone can't act; the whole architecture is what cooks." },
+
+    { "index": 13, "label": "S4 — six parts intro", "narration_text": "Let's name the six parts, one card each." },
+    { "index": 14, "label": "S4 — head chef", "narration_text": "First, the head chef — the model, the brain. It interprets the goal and picks the next action. In the kitchen, that's the chef who decides what to cook next." },
+    { "index": 15, "label": "S4 — cooking stations", "narration_text": "Second, the cooking stations — tools. Callable functions the model invokes; in the kitchen, the grill, oven, and blender are the chef's hands." },
+    { "index": 16, "label": "S4 — pantry", "narration_text": "Third, the pantry — memory. Short-term context plus long-term knowledge; in the kitchen, the pass counter holds what's happening now, and the store-room holds the past." },
+    { "index": 17, "label": "S4 — ticket rail", "narration_text": "Fourth, the ticket rail — planning. The goal is decomposed into sub-steps; in the kitchen, the chef reads the order and breaks the dish down." },
+    { "index": 18, "label": "S4 — expeditor", "narration_text": "Fifth, the expeditor — orchestration. It routes each step and coordinates the stations; in the kitchen, it calls out the orders and tracks the pass." },
+    { "index": 19, "label": "S4 — health code", "narration_text": "And sixth, the health code — guardrails. Limits on what may be served or done; in the kitchen, never serve raw dough, and the fire suppression kicks in when needed." },
+
+    { "index": 20, "label": "S5 — the order", "narration_text": "Let's cook something. The order: make a margherita pizza." },
+    { "index": 21, "label": "S5 — ticket / plan", "narration_text": "Step one, the ticket. The head chef reads the order and decomposes it: fetch dough, sauce, basil and mozzarella, stretch, top, bake, check doneness, plate." },
+    { "index": 22, "label": "S5 — chef decides", "narration_text": "Step two, the chef decides. It reasons over the plan and picks the first action: I need ingredients, so I'll fetch them from the pantry." },
+    { "index": 23, "label": "S5 — pantry fetch", "narration_text": "Step three, the pantry fetch. The chef calls the pantry tool — a memory lookup — for basil, mozzarella, and dough, and the pantry returns the ingredients. That's the observation back to the chef." },
+
+    { "index": 24, "label": "S6 — completion intro", "narration_text": "Now the cooking happens." },
+    { "index": 25, "label": "S6 — grill station", "narration_text": "Step four, the grill station. The chef calls the grill — a tool, the bake function — and passes the assembled pizza. The grill returns a cooked-pizza observation." },
+    { "index": 26, "label": "S6 — expeditor routes", "narration_text": "Step five, the expeditor. It routes each step — ingredients to the pantry, baking to the grill — and tracks that every sub-task completed. If a step fails, it routes a re-bake." },
+    { "index": 27, "label": "S6 — health check", "narration_text": "Step six, the health check. Before the dish goes out, the health-code check verifies doneness. Never serve raw dough. If the pizza is underbaked, the guardrail blocks the pass and sends it back for another cycle." },
+    { "index": 28, "label": "S6 — dish out", "narration_text": "Step seven, dish out. All sub-tasks done, guardrail passed, the orchestrator sends the finished margherita out the pass. And every step was logged to the kitchen ledger — that's the audit trail." },
+
+    { "index": 29, "label": "S7 — payoff", "narration_text": "So what's the payoff? A model plus an architecture equals an agent that actually delivers." },
+    { "index": 30, "label": "S7 — model + prompt", "narration_text": "Compare the two. A model plus a prompt can describe a margherita pizza beautifully and never make one — it has no hands, no pantry, no plan." },
+    { "index": 31, "label": "S7 — model + architecture", "narration_text": "A model plus an architecture is the same brain, now with hands that cook, a pantry that remembers, a ticket that plans, an expeditor that coordinates, and a health code that keeps it safe — and it delivers the dish. That difference is the whole point of the architecture." },
+
+    { "index": 32, "label": "S8 — why intro", "narration_text": "Why does the architecture win? Four reasons." },
+    { "index": 33, "label": "S8 — composable", "narration_text": "One: it's composable — each part does one job, and you assemble them into a working kitchen." },
+    { "index": 34, "label": "S8 — swappable", "narration_text": "Two: it's swappable — swap the chef, the model, without rebuilding the kitchen, or swap one tool without touching the brain." },
+    { "index": 35, "label": "S8 — safe by design", "narration_text": "Three: it's safe by design — guardrails stop unsafe autonomy; the health code never lets raw chicken out the pass." },
+    { "index": 36, "label": "S8 — observable", "narration_text": "And four: it's observable — every step is traced to the kitchen ledger, so you can re-read exactly how the dish was made." },
+
+    { "index": 37, "label": "S9 — pitfall intro", "narration_text": "But the architecture is only as good as its parts. So before we wrap, a common pitfall: what's missing from the kitchen? Here are three ways it breaks." },
+    { "index": 38, "label": "S9 — missing memory", "narration_text": "First, missing memory. The cook forgets the order mid-service. As the task grows, context rots — the agent loses the goal halfway through and forgets earlier steps." },
+    { "index": 39, "label": "S9 — no guardrails", "narration_text": "Second, no guardrails — it serves raw chicken. That's unsafe autonomy with no limits: the agent deletes files, sends emails, spends money, or runs unbounded loops with no cap." },
+    { "index": 40, "label": "S9 — tools not wired", "narration_text": "Third, tools not wired — the chef has no grill. The agent can only talk, never act; or worse, the tools exist but are poorly described, so it calls the wrong one and fails silently." },
+    { "index": 41, "label": "S9 — bridge", "narration_text": "Wiring the kitchen right — tool design, memory, and guardrails — is a whole topic of its own. That's the next video." },
+
+    { "index": 42, "label": "S10 — recap card", "narration_text": "Here's the whole architecture on a single card. Agentic architecture equals a brain that decides, hands that cook, a pantry that remembers, a ticket that plans, an expeditor that coordinates, and a health code that keeps it safe. The model alone is just a recipe; the architecture is the kitchen." },
+    { "index": 43, "label": "S10 — CTA", "narration_text": "Quick question for you: which part of the kitchen is your project missing? Drop it in the comments — and if this made agentic architecture click, like and subscribe for more AI ideas explained with a good analogy." }
+  ]
+}

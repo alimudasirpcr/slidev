@@ -1,0 +1,71 @@
+{
+  "title": "Agentic AI Interview Questions · Part 3 — Memory & Context",
+  "note": "One entry per slide (NO v-clicks, frames == slides). index 0-based matches slide order. Question slide then answer slide, escalating difficulty, with a checkpoint after Q3. 13 slides total = 13 slides + 0 v-clicks. Part 3 of 10 of the Agentic AI interview series.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title: Part 3, Memory & Context",
+      "narration_text": "Part three: memory and context — what stops an agent from being an amnesiac. Five questions, very easy to very hard. Pause and answer each out loud before the reveal."
+    },
+    {
+      "index": 1,
+      "label": "S2 — Q1 (veasy): The model is stateless — memory carries ",
+      "narration_text": "Question one, very easy. Why does an agent need memory at all? Pause and answer."
+    },
+    {
+      "index": 2,
+      "label": "S3 — A1: The model is stateless — memory carries the thread",
+      "narration_text": "The answer. The model itself is stateless — it forgets everything after the call. Memory carries context across steps: the goal, what's been done, the observations. Without it, every step starts from zero, and the agent loses the goal halfway through. No memory means amnesia every single step."
+    },
+    {
+      "index": 3,
+      "label": "S4 — Q2 (easy): Scratchpad = now · store = forever",
+      "narration_text": "Question two, easy. What's the difference between short-term and long-term memory? Pause and answer."
+    },
+    {
+      "index": 4,
+      "label": "S5 — A2: Scratchpad = now · store = forever",
+      "narration_text": "The answer. Short-term memory is the working context window — a scratchpad holding the goal, the running plan, and the recent steps and observations. Long-term memory is a persisted store — a vector database, key-value store, or database — for facts and history that survive across sessions. The scratchpad holds the moment; the store holds the past."
+    },
+    {
+      "index": 5,
+      "label": "S6 — Q3 (medium): Long context ≠ used context",
+      "narration_text": "Question three, medium. What is context rot, the lost-in-the-middle problem? Pause and answer."
+    },
+    {
+      "index": 6,
+      "label": "S7 — A3: Long context ≠ used context",
+      "narration_text": "The answer. As context grows, models drop or forget information in the middle of long prompts — earlier instructions get diluted and the agent loses the goal mid-task. The fix: summarize completed steps, compress old context, reorder critical information to the ends, and externalize cold facts to memory you retrieve on demand. A big context window is not a free pass — it rots."
+    },
+    {
+      "index": 7,
+      "label": "S8 — Checkpoint: pros answer the last two",
+      "narration_text": "Checkpoint. The first three were the easy half. If you call yourself an agentic AI engineer, you should answer the last two — and question five is a full architecture design. Difficulty's rising now."
+    },
+    {
+      "index": 8,
+      "label": "S9 — Q4 (hard): Don't dump — summarize, structure, retri",
+      "narration_text": "Question four, hard. How do you manage memory for a long-horizon task? Pause and answer."
+    },
+    {
+      "index": 9,
+      "label": "S10 — A4: Don't dump — summarize, structure, retrieve",
+      "narration_text": "The answer. Summarize finished steps, keep a rolling scratchpad, offload facts to a long-term store and retrieve on demand, and keep structured state — a plan checklist — instead of a raw transcript. Use episodic memory for what happened and semantic memory for facts learned, and retrieve the relevant slice, not the whole history. The principle: raw transcripts don't scale. The agent should remember meaning, not lines."
+    },
+    {
+      "index": 10,
+      "label": "S11 — Q5 (vhard): Scratchpad + profile + vector store + st",
+      "narration_text": "Question five, very hard — the design question. Design a memory architecture for a customer-support agent. Pause and give it your best shot."
+    },
+    {
+      "index": 11,
+      "label": "S12 — A5: Scratchpad + profile + vector store + structured logs",
+      "narration_text": "The expert answer. Layers: short-term — the current conversation plus running plan; long-term — a user profile in key-value storage, interaction history in a database, and a knowledge base as vector RAG; working memory — a scratchpad of tool-call results. Use episodic retrieval: past tickets fetched by embedding similarity so the agent can cite how similar issues were resolved. The update policy: summarize and persist after each resolution, and retrieve the relevant slice on each turn — never reload everything. Scratchpad for the turn, profile for the user, vector store for the knowledge."
+    },
+    {
+      "index": 12,
+      "label": "S13 — Outro: score + subscribe + Part 4 tease",
+      "narration_text": "How many did you get? One or two is a solid start, three good, four strong, five — hire this person. Drop your Part 3 score, and tell me how your project handles long context. Every concept here has a full episode in the Agentic AI Explained series. Subscribe. Next up is Part 4 — Planning and Reasoning."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+/* ===========================================================
+   ELECTRIC INDIGO theme (.electric-indigo-deck) — DARK sandwich:
+   deep indigo-navy (#151A33) slide bg, violet #7B61FF primary
+   accent (section labels, key terms, step numbers) + cyan #00D4FF
+   secondary (connections, process) + coral #FF6B6B highlight used
+   SPARINGLY (deltas / the thing that should change). Text white on
+   dark. Signature sandwich rule: the slide bg stays dark, but DENSE
+   CONTENT sits on WHITE light panels (the .ei-light-panel class sets
+   its own dark text #1B1F3B — do NOT rely on --el-ink, which stays
+   white for dark chrome). Network/node motif (small circles + thin
+   connecting lines) is the running visual signature; oversized
+   low-opacity background numerals (.ei-numeral) sit behind step cards.
+   violet+cyan reads as math/ML; the dark-bg sandwich gives a premium,
+   focused feel for dense conceptual content.
+   Fonts: 'Space Grotesk' (headings) + 'Inter' (body) +
+   'JetBrains Mono' (mono) — load via deck frontmatter.
+   =========================================================== */
+.slidev-layout.electric-indigo-deck {
+  /* element library mapping */
+  --el-bg:       #151A33;
+  --el-panel:    #1F2750;
+  --el-raised:   #2A3460;
+  --el-ink:      #FFFFFF;
+  --el-ink-2:    #C7CEE8;
+  --el-ink-3:    #8B93B8;
+  --el-accent:   #7B61FF;            /* violet — DOMINANT */
+  --el-accent-2: #00D4FF;             /* cyan — secondary (connections, process) */
+  --el-good:     #00B4D8;
+  --el-bad:      #FF6B6B;             /* coral — used sparingly (deltas) */
+  --el-dim:      #8B93B8;
+  --el-line:     rgba(255,255,255,.12);
+  --el-line-2:   #2A3460;
+  --el-radius:   16px;
+  /* theme-only tokens */
+  --ei-violet:   #7B61FF;
+  --ei-cyan:     #00D4FF;
+  --ei-coral:    #FF6B6B;
+  --ei-navy:     #151A33;
+  --ei-ink-dark: #1B1F3B;
+  background:    #151A33;
+  color:         #FFFFFF;
+  font-family:   'Inter', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+  padding:       2.4rem 3rem;
+  position:      relative;
+}
+.electric-indigo-deck h1 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size:   2.6rem;
+  font-weight: 700;
+  color:       #FFFFFF;
+  border:      none;
+  margin-bottom: .25rem;
+  letter-spacing: -.01em;
+}
+.electric-indigo-deck b {
+  color:       #7B61FF;
+  font-weight: 700;
+}
+
+/* ---- color helpers ----------------------------------------- */
+.ei-violet { color: #7B61FF; font-weight: 700; }
+.ei-cyan   { color: #00D4FF; font-weight: 700; }
+.ei-coral  { color: #FF6B6B; font-weight: 700; }
+.ei-dim    { color: #8B93B8; }
+.ei-ink    { color: #FFFFFF; font-weight: 600; }
+
+/* ---- two-tone headline (the thumbnail subject) ------------ */
+/* .ei-h-violet = bold violet subject line; .ei-h-cyan = cyan clarifier */
+.ei-headline { display: flex; flex-direction: column; gap: .12rem; text-align: left; }
+.ei-headline .ei-h-violet {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 3.6rem; line-height: .98; letter-spacing: -.02em; color: #7B61FF;
+}
+.ei-headline .ei-h-cyan {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 500;
+  font-size: 1.7rem; line-height: 1.15; letter-spacing: -.01em; color: #00D4FF;
+}
+
+/* ---- network/node motif (the running signature) ---------- */
+/* ei-node: small circle, violet border + cyan dot — a labelled node */
+.ei-node {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid #7B61FF; background: #151A33;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+.ei-node::after {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; background: #00D4FF;
+}
+.ei-node.solid { background: #7B61FF; border-color: #7B61FF; }
+.ei-node.solid::after { background: #FFFFFF; }
+/* ei-edge: thin connector line between nodes — cyan */
+.ei-edge {
+  position: relative; height: 2px; background: #00D4FF; flex-shrink: 0; opacity: .9;
+}
+.ei-edge.dim { background: rgba(0,212,255,.35); }
+.ei-edge::after {
+  content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 7px solid #00D4FF; border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+}
+
+/* ---- numbered step node (violet circle + number) --------- */
+.ei-step {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.4rem; height: 2.4rem; flex-shrink: 0; border-radius: 50%;
+  background: #7B61FF; color: #FFFFFF;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem;
+  border: 2px solid rgba(123,97,255,.55);
+  box-shadow: 0 0 0 6px rgba(123,97,255,.14);
+}
+.ei-step.ghost {
+  background: transparent; color: #7B61FF; border: 2px solid #7B61FF;
+  box-shadow: 0 0 0 4px rgba(123,97,255,.08);
+}
+
+/* ---- oversized faded background numeral (the signature) --- */
+.ei-numeral {
+  position: absolute; font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 12rem; line-height: 1; letter-spacing: -.04em;
+  color: rgba(123,97,255,.10); pointer-events: none; user-select: none; z-index: 0;
+}
+
+/* ---- the SANDWICH content panel (WHITE, dark text) -------- */
+/* Sets its own dark text — does NOT inherit the dark chrome ink. */
+.ei-light-panel {
+  background: #FFFFFF; color: #1B1F3B;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 16px; padding: 1.4rem 1.6rem;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45);
+}
+.ei-light-panel .hd {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 1.25rem; color: #1B1F3B; margin-bottom: .5rem; letter-spacing: -.01em;
+}
+.ei-light-panel .sub { color: #4A5275; font-size: .78rem; line-height: 1.4; }
+.ei-light-panel b { color: #7B61FF; font-weight: 700; }
+.ei-light-panel .ei-cyan { color: #00B4D8; font-weight: 700; }
+.ei-light-panel .ei-coral { color: #FF6B6B; font-weight: 700; }
+
+/* ---- inline pill / chip (dark-chrome variant) ------------ */
+.ei-chip {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: 'JetBrains Mono', monospace; font-weight: 600;
+  font-size: .82rem; background: #1F2750;
+  border: 1px solid rgba(123,97,255,.45); color: #7B61FF;
+  border-radius: 999px; padding: .28rem .8rem;
+}
+.ei-chip.solid { background: #7B61FF; border-color: #7B61FF; color: #FFFFFF; }
+.ei-chip.cyan  { background: rgba(0,212,255,.10); border-color: rgba(0,212,255,.5); color: #00D4FF; }
+
+/* ---- glassmorphism accent card (dark chrome) ------------- */
+.ei-card-glass {
+  background: rgba(31,39,80,.55); backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.12); border-radius: 16px;
+  padding: 1.1rem 1.4rem; box-shadow: 0 14px 40px rgba(0,0,0,.4);
+  color: #FFFFFF;
+}
+.ei-card-glass .hd {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 1.1rem; color: #7B61FF; margin-bottom: .35rem;
+}
+
+/* ---- flow arrow (cyan, the active path) ------------------ */
+.ei-arrow {
+  position: relative; width: 38px; height: 2px; background: rgba(139,147,184,.45); flex-shrink: 0;
+}
+.ei-arrow::after {
+  content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 8px solid rgba(139,147,184,.6); border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+}
+.ei-arrow.hot { background: #00D4FF; }
+.ei-arrow.hot::after { border-left-color: #00D4FF; }
+
+/* ---- solid numbered / cyan badge ------------------------ */
+.ei-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.1rem; height: 2.1rem; flex-shrink: 0; border-radius: 50%;
+  background: #7B61FF; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: .95rem;
+}
+.ei-badge.cyan { background: #00D4FF; color: #151A33; }
+
+/* ---- hero stat — huge violet display number -------------- */
+.ei-stat {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 4.2rem; color: #7B61FF; line-height: 1.05; letter-spacing: -.02em;
+}
+
+/* ---- logo mark + wordmark (bottom-left furniture) ------- */
+.ei-logo { display: inline-flex; align-items: center; gap: .5rem; }
+.ei-logo .mark { width: 30px; height: 30px; display: block; }
+.ei-wordmark {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 1rem; letter-spacing: .2em; text-transform: uppercase;
+}
+.ei-wordmark .violet { color: #7B61FF; }
+.ei-wordmark .white   { color: #FFFFFF; }
+
+/* ---- inline icon helper — aligns Iconify svgs with text -- */
+.electric-indigo-deck .pi { display: inline-block; vertical-align: -0.18em; }

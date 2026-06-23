@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:1920px; height:1080px; overflow:hidden; font-family:'Inter',system-ui,sans-serif; color:#ecedf3;
+    background: radial-gradient(circle, rgba(236,237,243,.05) 1.3px, transparent 1.4px) 0 0 / 26px 26px,
+                radial-gradient(ellipse 800px 480px at 88% -8%, rgba(234,75,113,.10), transparent 60%), #16161c;
+    padding:80px 104px; }
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:24px;letter-spacing:.22em;text-transform:uppercase;color:#ea4b71;font-weight:600;display:flex;align-items:center;gap:10px}
+  .kicker .dot{width:11px;height:11px;border-radius:50%;background:#ea4b71}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:64px;font-weight:700;letter-spacing:-.02em;margin:10px 0 0}
+  .canvas{margin-top:26px;background:radial-gradient(circle, rgba(236,237,243,.06) 1.3px, transparent 1.4px) 0 0 / 24px 24px,#1b1b23;border:1px solid rgba(236,237,243,.12);border-radius:16px;padding:30px}
+  .flow{display:flex;align-items:center;gap:8px}
+  .flow+.flow{margin-top:22px}
+  .node{display:inline-flex;align-items:center;gap:12px;background:#26262f;border:1.5px solid rgba(236,237,243,.12);border-radius:13px;padding:12px 16px;min-width:150px}
+  .node .ico{flex:none;width:44px;height:44px;border-radius:9px;background:rgba(234,75,113,.16);color:#ea4b71;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+  .node .nm{font-weight:700;font-size:23px}
+  .node .sub{font-size:16px;color:#9a9bab;font-family:'JetBrains Mono',monospace}
+  .trigger{border-left:4px solid #ff6d5a;border-radius:22px 13px 13px 22px}.trigger .ico{background:rgba(255,109,90,.16);color:#ff6d5a}
+  .ai{border-color:rgba(160,107,255,.6);box-shadow:0 0 0 1px rgba(160,107,255,.18)}.ai .ico{background:rgba(160,107,255,.18);color:#a06bff}
+  .data{border-left:4px solid #5a9bff}.data .ico{background:rgba(90,155,255,.16);color:#5a9bff}
+  .ok{border-left:4px solid #45c178}.ok .ico{background:rgba(69,193,120,.16);color:#45c178}
+  .warn{border-left:4px solid #f6b73c}.warn .ico{background:rgba(246,183,60,.16);color:#f6b73c}
+  .wire{position:relative;width:42px;height:3px;background:#ea4b71;border-radius:2px}
+  .wire::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);border-left:10px solid #ea4b71;border-top:7px solid transparent;border-bottom:7px solid transparent}
+  .small{font-size:23px;color:#9a9bab;margin-top:18px}
+</style></head>
+<body>
+<div class="kicker"><span class="dot"></span>The blueprint</div>
+<h1>The workflow we'll build</h1>
+<div class="canvas">
+<div class="flow">
+<div class="node trigger"><div class="ico">✉</div><div><div class="nm">Gmail</div><div class="sub">trigger</div></div></div>
+<div class="wire"></div>
+<div class="node warn"><div class="ico">⑂</div><div><div class="nm">IF</div><div class="sub">has PDF?</div></div></div>
+<div class="wire"></div>
+<div class="node"><div class="ico">▤</div><div><div class="nm">Extract</div><div class="sub">from file</div></div></div>
+<div class="wire"></div>
+<div class="node ai"><div class="ico">✦</div><div><div class="nm">OpenAI</div><div class="sub">→ JSON</div></div></div>
+<div class="wire"></div>
+<div class="node data"><div class="ico">▣</div><div><div class="nm">Postgres</div><div class="sub">find PO</div></div></div>
+</div>
+<div class="flow">
+<div class="node ai"><div class="ico">◉</div><div><div class="nm">AI Agent</div><div class="sub">check &amp; decide</div></div></div>
+<div class="wire"></div>
+<div class="node warn"><div class="ico">✓</div><div><div class="nm">Approval</div><div class="sub">Slack</div></div></div>
+<div class="wire"></div>
+<div class="node"><div class="ico">▦</div><div><div class="nm">QuickBooks</div><div class="sub">post bill</div></div></div>
+<div class="wire"></div>
+<div class="node ok"><div class="ico">▭</div><div><div class="nm">Pay</div><div class="sub">HTTP</div></div></div>
+<div class="wire"></div>
+<div class="node ok"><div class="ico">◔</div><div><div class="nm">Notify</div><div class="sub">+ log</div></div></div>
+</div>
+</div>
+<div class="small">16 nodes total. We'll add them one at a time — and learn the concept behind each.</div>
+</body></html>

@@ -1,0 +1,121 @@
+{
+  "title": "Multi-Agent Systems Explained — How AI Agents & LLMs Work Together",
+  "note": "Beginner-to-practitioner walkthrough of multi-agent LLM systems in the Teal Trust theme. Covers: what a multi-agent system is, why split one agent into many, agent anatomy (LLM + tools + memory + loop), common roles, communication (messages + shared state/blackboard), five topologies (orchestrator-worker, sequential pipeline/DAG, parallel fan-out/fan-in, debate/voting, peer-to-peer/swarm), handoffs, shared vs private memory, planning + critic loop, agent-as-tool delegation, framework landscape (AutoGen/CrewAI/LangGraph/OpenAI Agents SDK/MS Agent Framework/Google ADK/CAMEL/MetaGPT), a concrete coding-team worked example, use cases, failure modes, guardrails, and when NOT to go multi-agent. One narration frame per v-click reveal, contiguous global indices.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title + cast",
+      "narration_text": "Multi-agent systems are how you get a group of AI agents — each powered by an LLM — to collaborate on a job that's too big or too varied for one agent to handle alone. This deck is the full picture: what a multi-agent system is, why you'd split one agent into many, how the agents are built, the topologies they organize into, how they talk to each other, how they remember, how they plan and critique their own work, the frameworks you'd reach for, a concrete worked example, where the approach shines, where it breaks, and when you should just use a single agent instead."
+    },
+    {
+      "index": 1,
+      "label": "S2 — frame 1/1",
+      "narration_text": "Here's the one idea the whole deck hangs on. A single LLM agent is genuinely smart — it can reason, call tools, loop on a problem. But the moment you ask one agent to be a researcher, a coder, a reviewer, and a project manager all at once, it gets scattered: one giant context, mixed instructions, a bloated prompt, and attention that can't focus on anything. The fix is not a bigger model, it's division of labor. Give each agent a narrow role, a small context, and one clear job, and let them hand work to each other. One generalist becomes a team of specialists."
+    },
+    {
+      "index": 2,
+      "label": "S3 — frame 1/1",
+      "narration_text": "Before we multiply agents, remember what one agent is. An agent is an LLM brain that reasons and decides, plus tools that let it act beyond generating text — searching, running code, calling APIs — plus memory of what's happened so far, plus a loop that keeps observing, acting, and repeating until the goal is met. That loop is the part that turns a chatbot into an agent. Every agent in a multi-agent system has this same anatomy; the difference is that now there are several of them, each with its own brain, tools, memory, and loop, talking to each other."
+    },
+    {
+      "index": 3,
+      "label": "S4 — frame 1/1",
+      "narration_text": "So why split one agent into a team? Four reasons. First, specialization: a coding-only agent gets a tight system prompt and the right tools with no distractions, and a narrow role makes behavior sharper — the same way a person improves by focusing on one thing. Second, parallelism and scale: independent sub-tasks run at the same time, so three research agents reading three different sources do three times the work in the same wall-clock, not three times the latency. Third, robustness and control: if one agent fails the others can retry or route around it, and each step is a small, inspectable, testable unit instead of one giant opaque blob. Fourth, separation of concerns: planning, doing, and critiquing are different skills, and splitting them gives you a critic the worker can't ignore and a planner freed from execution details."
+    },
+    {
+      "index": 4,
+      "label": "S5 — frame 1/1",
+      "narration_text": "These are the roles you'll hand out. The orchestrator breaks the goal into pieces, routes work, and decides when you're done. The researcher gathers sources and summarizes them. The coder writes and edits code and runs tests. The critic checks the output, finds the gaps, and sends work back. The planner turns a goal into an ordered task list. And the guard or validator enforces rules and blocks unsafe actions — that's the one coral-marked card, because it's the one you don't skip. None of these roles are fixed: an agent can wear several hats, or a single hat can be a whole sub-team."
+    },
+    {
+      "index": 5,
+      "label": "S6 — frame 1/1",
+      "narration_text": "Agents communicate two ways, and you usually combine them. The first is direct messages: agent A sends a structured message to agent B — a task, a question, a result — like function calls with an LLM in between. It's explicit sender to receiver, easy to trace, but easy to over-couple. The second is shared state, or a blackboard: all agents read and write a common scratchpad, so anyone can pick up where another left off with no point-to-point wiring. It's loosely coupled, but you have to watch for race conditions and schema drift. In practice agents both talk to each other and leave notes in a common space."
+    },
+    {
+      "index": 6,
+      "label": "S7 — frame 1/1",
+      "narration_text": "Topology one of five: the orchestrator-worker pattern, also called hierarchical. One manager agent plans and delegates, and each worker does one job and returns its result. The manager sends tasks down, the workers send results back up. It's the default for most tasks because the control flow is clear, it's easy to add another worker, and it's easy to reason about who did what. If you're not sure which topology to pick, start here."
+    },
+    {
+      "index": 7,
+      "label": "S8 — frame 1/1",
+      "narration_text": "Topology two: the sequential pipeline, a directed acyclic graph. Each agent's output feeds the next, in order — plan, research, code, test, done. There's no looping back, just a straight chain of dependencies. This is the most engineering-y topology: deterministic, cacheable, and easy to test stage by stage. It suits predictable, repeatable workflows like content pipelines, report generation, or transform-style jobs where you know the steps in advance."
+    },
+    {
+      "index": 8,
+      "label": "S9 — frame 1/1",
+      "narration_text": "Topology three: parallel fan-out and fan-in, the map-reduce pattern. You split the task, run the parts concurrently across several worker agents, then merge their results back together. Fan-out, parallel workers, fan-in. It's made for embarrassingly parallel work: research across many sources at once, batch summarization, or running a whole test suite where each worker handles a chunk. The win is latency — three workers run in the time of one, not three times the time."
+    },
+    {
+      "index": 9,
+      "label": "S10 — frame 1/1",
+      "narration_text": "Topology four: debate or voting, the adversarial pattern. Agents take opposing views — one proposes, another critiques — they argue back and forth, and then a judge agent or a vote picks the answer. The point isn't the argument, it's that the disagreement surfaces errors you'd never catch if one agent just answered. This is the pattern you reach for when the answer matters: hard math, factual question-answering, code review. A confident wrong answer is the failure mode this topology fights."
+    },
+    {
+      "index": 10,
+      "label": "S11 — frame 1/1",
+      "narration_text": "Topology five: peer-to-peer or swarm, the emergent pattern. There's no central boss. Agents talk to whoever is relevant at the moment, and the group's behavior emerges from local rules rather than a plan handed down from above. This is the right shape for open-ended, exploratory tasks — game worlds, simulations, large role-play scenarios like CAMEL's two-agent role-play. It's also the hardest to control: with no orchestrator, you give up a lot of predictability, so you reach for it only when the exploration itself is the point."
+    },
+    {
+      "index": 11,
+      "label": "S12 — frame 1/1",
+      "narration_text": "The handoff is the unit of cooperation. When agent A finishes and hands off to agent B, it doesn't dump its entire history. It passes a structured payload: the results so far, a clear task, and the name of the agent that should pick it up next. The receiver starts with a fresh, scoped context — the researcher's findings and instructions for the coder, not the researcher's whole chain of thought. The thing to watch is the trap you just escaped: pass too much context in the handoff and you recreate the bloat you split into agents to avoid."
+    },
+    {
+      "index": 12,
+      "label": "S13 — frame 1/1",
+      "narration_text": "Memory comes in two kinds and you use both. Private, per-agent memory is each agent's own scratchpad — its reasoning, tool calls, intermediate notes — scoped so one agent's mess doesn't leak into another's context, which keeps contexts small and behavior sharp. Shared memory, the blackboard, is a common store agents read and write: the running draft, the spec, the task board — the coordination surface the team gathers around. The rule of thumb is that reasoning stays private, but the artifacts the team needs — the spec, the draft, the plan — go in shared, so the spec lives once and no agent carries a stale copy."
+    },
+    {
+      "index": 13,
+      "label": "S14 — frame 1/1",
+      "narration_text": "Planning is what makes a team feel organized rather than chaotic. The manager agent decomposes the goal into ordered, delegable sub-tasks before anyone touches a tool — build a web scraper becomes pick libraries, write code, write tests — and assigns each to a specialist. Then each worker owns its sub-task end to end while the manager tracks progress and re-plans when something fails. Separating planning from execution is the whole point of having a manager: it thinks about the shape of the work so the workers can think only about their piece."
+    },
+    {
+      "index": 14,
+      "label": "S15 — frame 1/1",
+      "narration_text": "The critic loop is the single biggest quality lever in multi-agent systems. A worker produces a draft — code, an answer, a document. A separate critic agent reviews it against an explicit checklist and returns specific fixes, not a vague \"try again.\" The worker revises, and they loop, with bounded retries, until the criteria pass or the budget runs out. The reason this works is separation: a worker can't easily spot its own mistakes, and an LLM that both writes and grades itself tends to rubber-stamp. A separate critic with a checklist breaks that. Notice the critic is the one coral node — it's where you set the bar."
+    },
+    {
+      "index": 15,
+      "label": "S16 — frame 1/1",
+      "narration_text": "A tool isn't always a function. There are two kinds. Flat tools are functions the agent calls directly — search, run code, an HTTP get — deterministic, fast, cheap, and the agent is the only LLM in the call. The second kind is agent-as-tool, or delegation: the orchestrator treats a sub-agent like a tool, calling delegate-researcher with a question and getting back a synthesized answer instead of raw data. That's a mini multi-agent system nested inside a tool call. And delegation is recursive — a worker can itself be a small team, so the whole structure can nest. This is how you scale without one agent's context growing forever."
+    },
+    {
+      "index": 16,
+      "label": "S17 — frame 1/1",
+      "narration_text": "Here's the framework landscape. AutoGen, from Microsoft, is conversational: agents talk in group-chat rounds and you pick a speaker-selection strategy. CrewAI is role-first and ergonomic — you define a crew of agents, each with a role, goal, and backstory, give them tasks, and pick a process like sequential or hierarchical. LangGraph is graph-as-code: a state machine where nodes are agents or tools and edges are routing, giving you the most control over flow and state. The OpenAI Agents SDK, the successor to Swarm, makes agents, handoffs, and guardrails first-class. Microsoft Agent Framework targets .NET and Python with threads, tools, workflows, and hosted endpoints. Google's ADK adds multi-agent plus sessions plus a built-in agent-to-agent protocol. CAMEL is role-play-first — two agents in user and assistant roles converse to solve tasks. And MetaGPT encodes software-engineering standard operating procedures as a multi-agent team. The shorthand: ergonomic leans CrewAI, fine control leans LangGraph, conversational leans AutoGen."
+    },
+    {
+      "index": 17,
+      "label": "S18 — frame 1/1",
+      "narration_text": "A concrete worked example: a small software team that ships a CLI timer app. A project-manager agent writes a brief from the goal. An architect agent designs the modules and writes a spec. An engineer agent implements the code from the spec. A QA critic agent writes and runs tests and reviews the result — and if a test fails, it routes the work back to the engineer with specific fixes, looping until the tests pass. This is essentially the MetaGPT and ChatDev shape: standard software-engineering roles encoded as agents, with a critic that closes the loop. The coral QA node is the one that decides the work is actually done."
+    },
+    {
+      "index": 18,
+      "label": "S19 — frame 1/1",
+      "narration_text": "Where does a team actually win? Software development is the poster child — Devin, Cursor's agents, ChatDev, MetaGPT all split plan, code, test, and review into distinct roles, and the critic loop is the whole game. Research and analysis: fan researchers out across sources, a synthesizer merges, a critic fact-checks the citations — faster and more thorough than one agent. Customer-support triage: a router classifies the ticket, specialists handle billing, technical, and account recovery, and an escalation agent catches the edge cases. Content and data pipelines: outline, draft, fact-check, edit, format, each stage a specialist, and the DAG makes it cacheable and resumable. The common thread: a job with separable steps and a real critic."
+    },
+    {
+      "index": 19,
+      "label": "S20 — frame 1/1",
+      "narration_text": "Every powerful pattern has a shadow side, and multi-agent systems have four classic failure modes. Cascading errors: one agent's bad output becomes the next agent's input, so errors compound down the chain unless a critic catches them early. Cost and latency explosion: N agents times M turns times tokens — unbounded loops and chatty group chat can cost ten to a hundred times a single agent for the same job. Groupthink and deadlocks: agents converge on the same plausible-but-wrong answer, or ping-pong forever without resolving; adversarial roles break the echo. And hallucination amplification: a confident fabrication gets cited as fact by the next agent. Every one of these has a matching guardrail, which is the next slide."
+    },
+    {
+      "index": 20,
+      "label": "S21 — frame 1/1",
+      "narration_text": "The guardrails are not optional — they're what turn a cool demo into something you can ship. Budgets: hard caps on tokens, dollars, turns, and wall-clock per run, so the system stops rather than your wallet. Bounded loops: a max retry on every critic loop, and accept-on-budget instead of looping forever chasing perfection. Validation: every handoff passes a schema check, and structured JSON outputs beat free-text parsing every time. Deterministic routing: where the path is knowable, route with code, not an LLM, and reserve LLM routing for genuine ambiguity. Human-in-the-loop: gate irreversible or high-stakes actions — deploys, payments, sends — behind a human approval step. And observability: trace every message and tool call, because when it goes wrong you need to see which agent and which turn. The cheap-and-safe arrow points one way: guardrails are not optional."
+    },
+    {
+      "index": 21,
+      "label": "S22 — frame 1/1",
+      "narration_text": "The most important slide for beginners: multi-agent is not always the answer. Reach for it if the task has separable sub-problems, if a critic genuinely improves the output, if sub-tasks are parallelizable or need very different tools, or if the cost of a wrong answer is high. Stay single-agent if one prompt and a few tools solves it, if the steps can't really be split, if latency or cost matter more than the quality edge, or if you'd spend more glue code than the task is worth. The strongest smell test is this: can you name each agent's distinct role and why a critic helps? If every agent would just do the same thing, you've built an expensive single agent. Start simple, and only add an agent when you can articulate what it's for."
+    },
+    {
+      "index": 22,
+      "label": "S23 — frame 1/1",
+      "narration_text": "The whole idea on one card. One agent is an LLM plus tools plus memory plus a loop. You go multi-agent for specialization, parallelism, control, and a real critic. Pick a topology: orchestrator-worker as the default, pipeline when the work is predictable, fan-out and fan-in when it's parallel, debate when the stakes are high, swarm when it's exploratory. Agents communicate by messages and shared state, pass scoped context on every handoff, keep reasoning private but artifacts shared. The critic loop is the quality lever, and you can delegate sub-agents as tools. Watch for cascading errors, cost, groupthink, and hallucination, and fight them with budgets, bounded loops, schema validation, deterministic routing, human-in-the-loop, and observability. And use a single agent unless you can name each role and why a critic helps. If that clicked, subscribe for more agentic AI — next up, building your first crew in CrewAI."
+    }
+  ]
+}

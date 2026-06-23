@@ -1,0 +1,69 @@
+{
+  "title": "Top 10 Concepts in Agentic AI · Part 2",
+  "note": "One entry per v-click frame. index is 0-based, frame 0 = slide base, each v-click = next frame. Direct format: title, then one concept per slide with 3 points + an analogy reveal, then a wrap. 52 frames total = 12 slides + 40 v-clicks. Part 2 of 2 (concepts 11-20).",
+  "slides": [
+    { "index": 0, "label": "S1 — Title", "narration_text": "Ten more concepts — the practical layer that turns a clever agent into one you can actually run, debug, and trust. And an analogy for each, so they stick. No intro, no fluff. This is Part two. Let's go." },
+
+    { "index": 1, "label": "S2 — 11 System Prompt (base)", "narration_text": "Concept eleven: the system prompt — the agent's standing instructions." },
+    { "index": 2, "label": "S2 — what it is", "narration_text": "It's the fixed set of instructions you put in before the conversation even starts: the agent's role, its rules, its tone, and which tools to use and when." },
+    { "index": 3, "label": "S2 — why it matters", "narration_text": "This matters more than people expect, because it shapes every single response — most agent behavior is engineered right here, in the prompt, not in the model itself." },
+    { "index": 4, "label": "S2 — watch out", "narration_text": "But watch out: the system prompt competes with everything else for limited context space, and clever user input can try to override it." },
+    { "index": 5, "label": "S2 — analogy", "narration_text": "The analogy: it's the employee handbook plus job description you hand a new hire on day one — it quietly frames everything they do." },
+
+    { "index": 6, "label": "S3 — 12 Context Window (base)", "narration_text": "Concept twelve: the context window and context engineering — the agent's working-memory budget." },
+    { "index": 7, "label": "S3 — what it is", "narration_text": "The context window is the fixed amount of text, measured in tokens, that the model can consider at once — and into it goes everything: the system prompt, the conversation history, retrieved documents, and tool results." },
+    { "index": 8, "label": "S3 — context engineering", "narration_text": "Context engineering is the craft of deciding what to put in that limited space, and what to summarize or drop." },
+    { "index": 9, "label": "S3 — why it matters", "narration_text": "It matters because the balance is delicate: too little context and the agent forgets; too much and it gets slow, costly, and loses the thread — the so-called 'lost in the middle' problem." },
+    { "index": 10, "label": "S3 — analogy", "narration_text": "The analogy: it's a desk with limited surface — only so many papers fit, so you choose which to lay out and which to file away." },
+
+    { "index": 11, "label": "S4 — 13 Structured Output (base)", "narration_text": "Concept thirteen: structured output — machine-readable answers, not prose." },
+    { "index": 12, "label": "S4 — what it is", "narration_text": "The idea is to force the model to return data in a fixed shape — JSON matching a schema — instead of freeform text." },
+    { "index": 13, "label": "S4 — why it matters", "narration_text": "Why it matters: agents don't just talk to humans, they feed their outputs straight into code and tools, and structure is what makes that reliable and parseable." },
+    { "index": 14, "label": "S4 — how", "narration_text": "As for how: you use JSON mode, function-call schemas, or constrained decoding to guarantee a valid shape every time." },
+    { "index": 15, "label": "S4 — analogy", "narration_text": "The analogy: it's like filling out a form with labeled boxes instead of writing a freeform letter — the next system in line can actually read it." },
+
+    { "index": 16, "label": "S5 — 14 Embeddings (base)", "narration_text": "Concept fourteen: embeddings and vector search — finding meaning, not keywords." },
+    { "index": 17, "label": "S5 — what it is", "narration_text": "An embedding turns a piece of text into a vector — a long list of numbers — arranged so that similar meanings sit close together in space." },
+    { "index": 18, "label": "S5 — vector search", "narration_text": "Vector search then works by finding the nearest vectors, which means it matches on meaning even when the actual words are different." },
+    { "index": 19, "label": "S5 — why it matters", "narration_text": "This is why it matters: it's the engine underneath RAG and long-term memory, where the question 'what's relevant?' quietly becomes 'what's nearby?'" },
+    { "index": 20, "label": "S5 — analogy", "narration_text": "The analogy: picture a giant map where every idea has a location and related ideas cluster together — 'car' lands right next to 'automobile,' and far from words that merely look similar." },
+
+    { "index": 21, "label": "S6 — 15 Workflows vs Agents (base)", "narration_text": "Concept fifteen: workflows versus agents — fixed rails versus free roaming." },
+    { "index": 22, "label": "S6 — workflow", "narration_text": "A workflow is a predefined pipeline: step A, then B, then C, every single time — predictable and cheap." },
+    { "index": 23, "label": "S6 — agent", "narration_text": "An agent, by contrast, decides its own steps dynamically — flexible, able to handle the unknown, but less predictable." },
+    { "index": 24, "label": "S6 — the rule", "narration_text": "So here's the rule worth remembering: use a workflow when the steps are known, and reach for a full agent only when they genuinely aren't. Most things people call 'agents' should really be workflows." },
+    { "index": 25, "label": "S6 — analogy", "narration_text": "The analogy: a workflow is a train on fixed rails; an agent is a car that picks its own route. Rails are reliable; cars handle the messy unknown." },
+
+    { "index": 26, "label": "S7 — 16 Cost & Latency (base)", "narration_text": "Concept sixteen: cost, latency, and token budgets — the economics of running agents." },
+    { "index": 27, "label": "S7 — what it is", "narration_text": "Every step an agent takes costs tokens, which is money, and time — and because agents run in loops, both multiply with each turn and each tool call." },
+    { "index": 28, "label": "S7 — why it matters", "narration_text": "Why this matters: a chatty, multi-step agent can easily cost ten to a hundred times a single model call, and feel far slower to the user." },
+    { "index": 29, "label": "S7 — levers", "narration_text": "The good news is you have levers: use smaller models for the easy steps, cache results, make fewer and cheaper tool calls, and cap how long the loop can run." },
+    { "index": 30, "label": "S7 — analogy", "narration_text": "The analogy: it's a taxi meter running on every word — long trips and detours add up fast, so you plan the route before you set off." },
+
+    { "index": 31, "label": "S8 — 17 Observability (base)", "narration_text": "Concept seventeen: observability and tracing — seeing what the agent actually did." },
+    { "index": 32, "label": "S8 — what it is", "narration_text": "The practice is to log every step of the loop — the prompts, the tool calls, the results, the decisions — as a trace you can replay later." },
+    { "index": 33, "label": "S8 — why it matters", "narration_text": "Why it matters: agents are non-deterministic, so the same input can take a different path each time, and without traces you simply can't debug why it did something weird." },
+    { "index": 34, "label": "S8 — in practice", "narration_text": "In practice you reach for tools like LangSmith, Langfuse, or OpenTelemetry to capture the full run." },
+    { "index": 35, "label": "S8 — analogy", "narration_text": "The analogy: it's a flight recorder — a black box — so when something goes wrong, you can replay exactly what the agent saw and exactly what it chose." },
+
+    { "index": 36, "label": "S9 — 18 Robustness (base)", "narration_text": "Concept eighteen: robustness — errors, timeouts, and retries — surviving the messy real world." },
+    { "index": 37, "label": "S9 — what it is", "narration_text": "Out in production, things break: tools fail, APIs time out, models return junk, and a real agent has to expect all of that and handle it gracefully." },
+    { "index": 38, "label": "S9 — how", "narration_text": "How? With timeouts, retries with backoff, validating tool results before trusting them, and fallbacks for when a step just won't work." },
+    { "index": 39, "label": "S9 — why it matters", "narration_text": "Why it matters: without this, a single flaky tool call is enough to derail the entire task." },
+    { "index": 40, "label": "S9 — analogy", "narration_text": "The analogy: think of a good waiter when the kitchen is running slow — they don't freeze up, they apologize, retry, or offer you an alternative." },
+
+    { "index": 41, "label": "S10 — 19 Prompt Injection (base)", "narration_text": "Concept nineteen: prompt injection and security — the new number-one attack surface." },
+    { "index": 42, "label": "S10 — what it is", "narration_text": "Prompt injection is malicious instructions hidden inside content the agent reads — a web page, a document, an email — designed to hijack its behavior." },
+    { "index": 43, "label": "S10 — why it's dangerous", "narration_text": "Why it's so dangerous: an agent with real tools can be tricked into leaking data or taking harmful actions on your behalf." },
+    { "index": 44, "label": "S10 — defenses", "narration_text": "The defenses are layered: least privilege, treating all retrieved content as untrusted, sandboxing tools, and requiring human approval for anything risky." },
+    { "index": 45, "label": "S10 — analogy", "narration_text": "The analogy: it's a con artist slipping fake instructions into the mail your assistant reads — and the assistant dutifully obeying them." },
+
+    { "index": 46, "label": "S11 — 20 Computer Use (base)", "narration_text": "Concept twenty: computer use and GUI agents — agents that operate apps like a person." },
+    { "index": 47, "label": "S11 — what it is", "narration_text": "Instead of calling clean APIs, these agents see a screen and control a mouse and keyboard directly — clicking, typing, browsing, just like a human." },
+    { "index": 48, "label": "S11 — why it matters", "narration_text": "Why it matters: it unlocks the enormous world of software that has no API at all; the agent simply uses the apps the way you do." },
+    { "index": 49, "label": "S11 — the catch", "narration_text": "But there's a catch — it's slower, more brittle because UIs change, and higher-stakes, so guardrails matter most of all right here." },
+    { "index": 50, "label": "S11 — analogy", "narration_text": "The analogy: it's a virtual employee using the very same mouse, keyboard, and screen you do — no special back door, just the app." },
+
+    { "index": 51, "label": "S12 — Wrap (Part 2)", "narration_text": "And that's all twenty — system prompt, context, structured output, embeddings, workflows versus agents, cost, observability, robustness, security, and computer use, each with an analogy to make it stick. Twenty concepts, twenty analogies — the full mental model of agentic AI." }
+  ]
+}

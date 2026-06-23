@@ -1,0 +1,71 @@
+{
+  "title": "Agentic AI Interview Questions · Part 4 — Planning & Reasoning",
+  "note": "One entry per slide (NO v-clicks, frames == slides). index 0-based matches slide order. Question slide then answer slide, escalating difficulty, with a checkpoint after Q3. 13 slides total = 13 slides + 0 v-clicks. Part 4 of 10 of the Agentic AI interview series.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title: Part 4, Planning & Reasoning",
+      "narration_text": "Part four: planning and reasoning — how an agent thinks before it acts. Five questions, very easy to very hard. Pause and answer each out loud before the reveal."
+    },
+    {
+      "index": 1,
+      "label": "S2 — Q1 (veasy): Decompose the goal before you act",
+      "narration_text": "Question one, very easy. What is planning in an agent? Pause and answer."
+    },
+    {
+      "index": 2,
+      "label": "S3 — A1: Decompose the goal before you act",
+      "narration_text": "The answer. Planning is turning 'do X' into an ordered plan of sub-steps, then executing them one at a time — think before you act. A flat prompt can't handle a multi-step goal; planning lets the agent track progress and recover step by step. A goal becomes a plan before it becomes actions."
+    },
+    {
+      "index": 3,
+      "label": "S4 — Q2 (easy): CoT thinks · ReAct thinks, acts, sees, r",
+      "narration_text": "Question two, easy. What's the difference between ReAct and Chain-of-Thought? Pause and answer."
+    },
+    {
+      "index": 4,
+      "label": "S5 — A2: CoT thinks · ReAct thinks, acts, sees, repeats",
+      "narration_text": "The answer. Chain-of-Thought is reasoning only, in one inference — no tools, no observations; it just produces a longer internal train of thought. ReAct interleaves reasoning, acting through tool calls, and observing in a loop — it can use tools and react to real results. CoT reasons in one shot; ReAct reasons, acts, and reacts."
+    },
+    {
+      "index": 5,
+      "label": "S6 — Q3 (medium): Plan-then-execute · branch-and-search · ",
+      "narration_text": "Question three, medium. Name the common planning patterns. Pause and answer."
+    },
+    {
+      "index": 6,
+      "label": "S7 — A3: Plan-then-execute · branch-and-search · self-critique",
+      "narration_text": "The answer. Plan-then-execute — a full plan up front, then run it. ReWOO — plan dependencies with fewer intermediate LLM calls. Tree of Thoughts — explore branches, evaluate, pick. And reflection — critique your own output and revise. The trade-off: more planning means fewer mid-loop calls but a brittler plan; less planning means more reactive but costlier."
+    },
+    {
+      "index": 7,
+      "label": "S8 — Checkpoint: pros answer the last two",
+      "narration_text": "Checkpoint. Those were the warm-ups. If you call yourself an agentic AI engineer, you should answer the last two. Question five is the architecture trade-off — difficulty's jumping now."
+    },
+    {
+      "index": 8,
+      "label": "S9 — Q4 (hard): A plan is a draft, not a contract",
+      "narration_text": "Question four, hard. When does planning fail, and how do you fix it? Pause and answer."
+    },
+    {
+      "index": 9,
+      "label": "S10 — A4: A plan is a draft, not a contract",
+      "narration_text": "The answer. Planning fails through over-planning on bad assumptions, rigid plans that ignore new observations, plan and code drift, and hallucinated steps. The fix: replan after each observation, validate sub-steps as you go, keep the plan as state you revise, and mix planning with a reactive loop. The mindset: replan on new evidence. A plan is a draft, not a contract."
+    },
+    {
+      "index": 10,
+      "label": "S11 — Q5 (vhard): Plan for efficiency · react for uncertai",
+      "narration_text": "Question five, very hard. Compare plan-and-execute versus ReAct — when do you pick which? Pause and give it your best shot."
+    },
+    {
+      "index": 11,
+      "label": "S12 — A5: Plan for efficiency · react for uncertainty",
+      "narration_text": "The expert answer. Plan-and-execute uses fewer LLM calls — it's cheaper and faster, but brittle when the environment changes mid-run; best for predictable, well-understood tasks. ReAct is flexible and reactive — it adapts to each observation — but costs more; best for exploratory or uncertain tasks. The hybrid: plan first, then ReAct per sub-step, and re-plan on failure. You get efficiency up top and reactivity where it matters. Plan for efficiency, react for uncertainty."
+    },
+    {
+      "index": 12,
+      "label": "S13 — Outro: score + subscribe + Part 5 tease",
+      "narration_text": "How many did you get? One or two is a solid start, three good, four strong, five — hire this person. Drop your Part 4 score, and which planning pattern you reach for first. Every concept here has a full episode in the Agentic AI Explained series. Subscribe. Next up is Part 5 — Multi-Agent Systems."
+    }
+  ]
+}

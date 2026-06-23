@@ -1,0 +1,144 @@
+/* ===========================================================
+   ORANGE/NAVY ENERGY theme (.orange-navy-deck) — navy-black
+   with electric orange. High-contrast punchy broad-audience
+   hooks. Orange pops hard for callouts. Dark navy panels on a
+   near-black base, bright orange accent + warm amber secondary.
+   Fonts: 'Space Grotesk' (headings) + 'Inter' (body) +
+   'JetBrains Mono' (tokens/numbers) — load via deck frontmatter
+   fonts: serif/sans/mono.
+   =========================================================== */
+.slidev-layout.orange-navy-deck {
+  /* element library mapping */
+  --el-bg:       #222831;
+  --el-panel:    #2C333D;
+  --el-raised:   #1B2028;
+  --el-ink:      #F2F2F2;
+  --el-ink-2:    #B9C0CB;
+  --el-ink-3:    #7A828F;
+  --el-accent:   #F96D00;
+  --el-accent-2: #FFB454;
+  --el-good:     #5BBA86;
+  --el-bad:      #F87171;
+  --el-dim:      #7A828F;
+  --el-line:     rgba(242,242,242,.10);
+  --el-line-2:   rgba(242,242,242,.18);
+  --el-radius:   16px;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(249, 109, 0, .07), transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(255, 180, 84, .04), transparent 50%),
+    #222831;
+  color: #F2F2F2;
+  font-family: 'Inter', ui-sans-serif, sans-serif;
+  padding: 2.6rem 3.2rem;
+}
+.orange-navy-deck h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #F2F2F2;
+  border: none;
+  margin-bottom: .25rem;
+  letter-spacing: -.02em;
+}
+.orange-navy-deck b { color: #F96D00; font-weight: 700; }
+
+/* orange highlight helper span */
+.on-accent { color: #F96D00; font-weight: 700; }
+.on-amber  { color: #FFB454; font-weight: 600; }
+.on-dim    { color: #7A828F; }
+
+/* ---- theme-specific component classes (prefix: on-) ---- */
+
+/* panel / card — navy panel with subtle hairline */
+.on-box {
+  background: #2C333D;
+  border: 1px solid rgba(242,242,242,.10);
+  border-radius: 16px;
+  padding: 1rem 1.3rem;
+}
+.on-box.active {
+  border-color: rgba(249,109,0,.55);
+  background: rgba(249,109,0,.08);
+  box-shadow: 0 0 0 1px rgba(249,109,0,.14), 0 18px 48px rgba(0,0,0,.4);
+}
+
+/* raised card — darker raised variant for emphasis */
+.on-card {
+  background: #1B2028;
+  border: 1px solid rgba(242,242,242,.18);
+  border-radius: 16px;
+  padding: 1.1rem 1.4rem;
+  box-shadow: 0 12px 32px rgba(0,0,0,.45);
+}
+.on-card.hot {
+  border-color: rgba(249,109,0,.6);
+  box-shadow: 0 0 0 1px rgba(249,109,0,.18), 0 18px 48px rgba(0,0,0,.5);
+}
+
+/* inline pill / tag — orange-edged chip */
+.on-chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 600;
+  background: rgba(249,109,0,.12);
+  border: 1px solid rgba(249,109,0,.5);
+  color: #F96D00;
+  border-radius: 999px;
+  padding: .3rem .85rem;
+}
+.on-chip.amber { color: #FFB454; border-color: rgba(255,180,84,.5); background: rgba(255,180,84,.1); }
+.on-chip.muted { color: #B9C0CB; border-color: rgba(242,242,242,.18); background: #2C333D; }
+
+/* flow arrow with orange head */
+.on-arrow {
+  position: relative;
+  width: 46px; height: 2px;
+  background: rgba(242,242,242,.30);
+  flex-shrink: 0;
+}
+.on-arrow::after {
+  content: "";
+  position: absolute; right: -1px; top: 50%;
+  transform: translateY(-50%);
+  border-left: 8px solid rgba(242,242,242,.30);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.on-arrow.hot { background: #F96D00; }
+.on-arrow.hot::after { border-left-color: #F96D00; }
+
+/* solid orange numbered badge */
+.on-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.1rem; height: 2.1rem; flex-shrink: 0;
+  border-radius: 12px;
+  background: #F96D00; color: #1B2028;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 1.05rem;
+  box-shadow: 0 0 18px rgba(249,109,0,.35);
+}
+.on-badge.ghost {
+  background: transparent; color: #F96D00;
+  border: 1.5px solid rgba(249,109,0,.6);
+  box-shadow: none;
+}
+
+/* hero stat — huge orange number */
+.on-stat {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 3.6rem;
+  color: #F96D00;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+
+/* kicker label — mono uppercase orange */
+.on-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: #F96D00;
+}
+
+/* inline icon helper — aligns Iconify svgs with surrounding text */
+.orange-navy-deck .pi { display: inline-block; vertical-align: -0.18em; }

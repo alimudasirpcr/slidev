@@ -1,0 +1,199 @@
+/* ===========================================================
+   VIOLET GLASS theme (.violet-glass-deck) — near-black #0B1020 bg,
+   violet #8B5CF6 dominant + sky-blue #38BDF8 secondary, over a deep
+   dark canvas. The signature surface is GLASS: panels and cards use
+   white at 6-10% opacity (glassmorphism) with a thin 1px
+   light-violet border (rgba(139,92,246,.30)), a soft shadow, and
+   backdrop-filter: blur(18px). At least one large soft radial
+   violet/sky-blue glow sits behind the panels so the blur reads.
+   Large generously-spaced typography; the glass does the visual work
+   rather than icons. Flagship / long-form feel — premium 2024-2026
+   glassmorphism, best saved for highest-effort uploads.
+   Fonts: 'Space Grotesk' (headings) + 'Inter' (body) +
+   'JetBrains Mono' (mono) — load via deck frontmatter.
+   =========================================================== */
+.slidev-layout.violet-glass-deck {
+  /* element library mapping (exact spec hexes) */
+  --el-bg:       #0B1020;
+  --el-panel:    rgba(255,255,255,.07);
+  --el-raised:   rgba(255,255,255,.10);
+  --el-ink:      #F4F4FB;
+  --el-ink-2:    #C7CBF0;
+  --el-ink-3:    #8B91B8;
+  --el-accent:   #8B5CF6;
+  --el-accent-2: #38BDF8;
+  --el-good:     #8B5CF6;
+  --el-bad:      #FB7185;
+  --el-dim:      #8B91B8;
+  --el-line:     rgba(255,255,255,.10);
+  --el-line-2:   rgba(139,92,246,.30);
+  --el-radius:   18px;
+  /* theme-only tokens */
+  --vg-violet:   #8B5CF6;
+  --vg-sky:      #38BDF8;
+  --vg-rose:     #FB7185;
+  --vg-glass:    rgba(255,255,255,.08);
+  --vg-glass-2:  rgba(255,255,255,.05);
+  --vg-border:  rgba(139,92,246,.30);
+  background:
+    radial-gradient(1100px 760px at 22% 18%, rgba(139,92,246,.26), transparent 64%),
+    radial-gradient(960px 720px at 82% 86%, rgba(56,189,248,.20), transparent 66%),
+    #0B1020;
+  color:         #F4F4FB;
+  font-family:   'Inter', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+  padding:       2.4rem 3rem;
+  position:      relative;
+}
+.violet-glass-deck h1 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size:   2.6rem;
+  font-weight: 700;
+  color:       #F4F4FB;
+  border:      none;
+  margin-bottom: .25rem;
+  letter-spacing: -.01em;
+}
+.violet-glass-deck b {
+  color:       #8B5CF6;
+  font-weight: 700;
+}
+
+/* ---- color helpers ----------------------------------------- */
+.vg-accent { color: #8B5CF6; font-weight: 700; }
+.vg-sky    { color: #38BDF8; font-weight: 700; }
+.vg-ink    { color: #F4F4FB; font-weight: 600; }
+.vg-dim    { color: #8B91B8; }
+
+/* ---- large soft radial glow (positioned behind content) ----- */
+/* Drop a .vg-glow element (absolutely positioned) so the glass
+   blur has something to read against. One fixed violet radial on
+   the scoped layout already provides a base glow. */
+.vg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+.vg-glow.violet {
+  width: 620px; height: 620px;
+  background: radial-gradient(circle, rgba(139,92,246,.55), transparent 70%);
+}
+.vg-glow.sky {
+  width: 540px; height: 540px;
+  background: radial-gradient(circle, rgba(56,189,248,.42), transparent 70%);
+}
+
+/* ---- frosted-glass panel (the signature surface) ------------ */
+/* blur + semi-transparent rgba fill + 1px violet border + soft shadow */
+.vg-box {
+  position: relative;
+  background: var(--vg-glass);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--vg-border);
+  border-radius: var(--el-radius);
+  padding: 1rem 1.3rem;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.vg-box.active {
+  border: 1.5px solid rgba(139,92,246,.65);
+  box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(139,92,246,.18), inset 0 1px 0 rgba(255,255,255,.08);
+}
+/* raised card variant — slightly lighter glass */
+.vg-card {
+  position: relative;
+  background: var(--vg-glass);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--vg-border);
+  border-radius: var(--el-radius);
+  padding: 1.3rem 1.6rem;
+  box-shadow: 0 22px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+  display: flex; flex-direction: column; gap: .7rem;
+}
+.vg-card.tint {
+  background: var(--vg-glass-2);
+  border-color: rgba(56,189,248,.30);
+}
+.vg-card .vg-hd {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 1.6rem; color: #F4F4FB; letter-spacing: -.01em;
+}
+.vg-card .vg-sub { font-size: 1.05rem; color: #C7CBF0; line-height: 1.4; }
+
+/* ---- frosted-glass surfaces applied to shared .el-* --------- */
+/* the GLASS RULE: .el-panel / .el-card get the blur treatment */
+.violet-glass-deck .el-panel,
+.violet-glass-deck .el-card {
+  background: var(--vg-glass);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--vg-border);
+  box-shadow: 0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* ---- inline pill / chip (glass + violet edge) --------------- */
+.vg-chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: 'JetBrains Mono', monospace; font-weight: 600;
+  font-size: .88rem; letter-spacing: .02em;
+  background: var(--vg-glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--vg-border);
+  color: #C7CBF0; border-radius: 999px;
+  padding: .35rem .9rem;
+}
+.vg-chip.solid {
+  background: #8B5CF6; border-color: #8B5CF6; color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(139,92,246,.34);
+}
+.vg-chip.sky { border-color: rgba(56,189,248,.45); color: #38BDF8; }
+
+/* ---- flow arrow with a triangular head (sky/violet) -------- */
+.vg-arrow {
+  position: relative; width: 38px; height: 2px; background: #8B91B8; flex-shrink: 0;
+}
+.vg-arrow::after {
+  content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 8px solid #8B91B8; border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+}
+.vg-arrow.hot { background: #8B5CF6; }
+.vg-arrow.hot::after { border-left-color: #8B5CF6; }
+.vg-arrow.sky { background: #38BDF8; }
+.vg-arrow.sky::after { border-left-color: #38BDF8; }
+
+/* ---- solid violet / sky badge (numbered step) -------------- */
+.vg-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.1rem; height: 2.1rem; flex-shrink: 0; border-radius: 12px;
+  background: #8B5CF6; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 1rem;
+  box-shadow: 0 8px 22px rgba(139,92,246,.34);
+}
+.vg-badge.sky { background: #38BDF8; color: #0B1020; box-shadow: 0 8px 22px rgba(56,189,248,.34); }
+.vg-badge.ghost {
+  background: var(--vg-glass); color: #8B5CF6;
+  border: 1px solid var(--vg-border); box-shadow: none;
+}
+
+/* ---- hero stat — huge violet display number ------------------ */
+.vg-stat {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 4.2rem; color: #8B5CF6; line-height: 1.05; letter-spacing: -.02em;
+}
+.vg-stat.sky { color: #38BDF8; }
+
+/* ---- kicker (theme-aware monospace label) ------------------- */
+.vg-kicker {
+  font-family: 'JetBrains Mono', monospace; font-size: 1.05rem;
+  font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
+  color: #8B5CF6; display: flex; align-items: center; gap: .7rem;
+}
+.vg-kicker .dot { width: 11px; height: 11px; border-radius: 50%; background: #8B5CF6; }
+.vg-kicker.sky { color: #38BDF8; }
+.vg-kicker.sky .dot { background: #38BDF8; }
+
+/* ---- inline icon helper — aligns Iconify svgs with text ----- */
+.violet-glass-deck .pi { display: inline-block; vertical-align: -0.18em; }

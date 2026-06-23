@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  @import url('https://fonts.bunny.net/css?family=archivo:600,700');
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:1920px; height:1080px; overflow:hidden; font-family:'Archivo',system-ui,sans-serif; }
+  .bg { position:absolute; inset:0; background:radial-gradient(ellipse 85% 75% at 50% 42%, #353b42, #2b3036 74%); }
+  .wrap { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .title { color:#fff; font-size:46px; font-weight:700; }
+  .sub { color:#9aa3ac; font-size:26px; margin:6px 0 16px; }
+  .stage { position:relative; width:1600px; height:680px; }
+  .stage svg { position:absolute; inset:0; width:100%; height:100%; }
+  @keyframes flowMove { from { offset-distance:0%; } to { offset-distance:100%; } }
+  .flow-packet { position:absolute; left:0; top:0; width:18px; height:18px; border-radius:50%;
+    offset-rotate:0deg; animation:flowMove var(--flow-dur,1.9s) linear infinite; animation-delay:var(--flow-delay,0s); }
+  @keyframes flowDash { to { stroke-dashoffset:-40; } }
+  .flow-edge { stroke-dasharray:9 11; animation:flowDash 0.9s linear infinite; }
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <div class="title">How Load Balancing Works</div>
+  <div class="sub">one entry point spreads requests across many servers</div>
+  <div class="stage">
+    <svg viewBox="0 0 1600 680">
+      <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#34d399"/></marker></defs>
+      <path class="flow-edge" d="M300 170 C480 170 560 340 690 340" fill="none" stroke="#34d399" stroke-width="3" opacity="0.55" marker-end="url(#ah)"/>
+      <path class="flow-edge" d="M300 340 L690 340" fill="none" stroke="#34d399" stroke-width="3" opacity="0.55" marker-end="url(#ah)"/>
+      <path class="flow-edge" d="M300 510 C480 510 560 340 690 340" fill="none" stroke="#34d399" stroke-width="3" opacity="0.55" marker-end="url(#ah)"/>
+      <path class="flow-edge" d="M970 340 C1130 340 1180 170 1300 170" fill="none" stroke="#34d399" stroke-width="3" opacity="0.55" marker-end="url(#ah)"/>
+      <path class="flow-edge" d="M970 340 L1300 340" fill="none" stroke="#34d399" stroke-width="3" opacity="0.55" marker-end="url(#ah)"/>
+      <path class="flow-edge" d="M970 340 C1130 340 1180 510 1300 510" fill="none" stroke="#34d399" stroke-width="3" opacity="0.55" marker-end="url(#ah)"/>
+      <rect x="80" y="120" width="220" height="100" rx="14" fill="#1c2024" stroke="#fff" stroke-width="2"/><text x="190" y="178" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">Client</text>
+      <rect x="80" y="290" width="220" height="100" rx="14" fill="#1c2024" stroke="#fff" stroke-width="2"/><text x="190" y="348" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">Client</text>
+      <rect x="80" y="460" width="220" height="100" rx="14" fill="#1c2024" stroke="#fff" stroke-width="2"/><text x="190" y="518" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">Client</text>
+      <rect x="690" y="270" width="280" height="140" rx="20" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="3"/><text x="830" y="338" text-anchor="middle" fill="#34d399" font-size="28" font-weight="700">LOAD BALANCER</text><text x="830" y="372" text-anchor="middle" fill="#c7cdd4" font-size="19">distributes requests</text>
+      <rect x="1300" y="120" width="220" height="100" rx="14" fill="#1c2024" stroke="#fff" stroke-width="2"/><circle cx="1495" cy="145" r="7" fill="#34d399"/><text x="1410" y="178" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">Server 1</text>
+      <rect x="1300" y="290" width="220" height="100" rx="14" fill="#1c2024" stroke="#fff" stroke-width="2"/><circle cx="1495" cy="315" r="7" fill="#34d399"/><text x="1410" y="348" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">Server 2</text>
+      <rect x="1300" y="460" width="220" height="100" rx="14" fill="#1c2024" stroke="#fff" stroke-width="2"/><circle cx="1495" cy="485" r="7" fill="#34d399"/><text x="1410" y="518" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">Server 3</text>
+    </svg>
+    <div class="flow-packet" style="offset-path:path('M300 170 C480 170 560 340 690 340');background:#fff;box-shadow:0 0 10px rgba(255,255,255,0.6)"></div>
+    <div class="flow-packet" style="offset-path:path('M300 170 C480 170 560 340 690 340');background:#fff;box-shadow:0 0 10px rgba(255,255,255,0.6);--flow-delay:1s"></div>
+    <div class="flow-packet" style="offset-path:path('M300 340 L690 340');background:#fff;box-shadow:0 0 10px rgba(255,255,255,0.6);--flow-delay:0.5s"></div>
+    <div class="flow-packet" style="offset-path:path('M300 510 C480 510 560 340 690 340');background:#fff;box-shadow:0 0 10px rgba(255,255,255,0.6);--flow-delay:0.2s"></div>
+    <div class="flow-packet" style="offset-path:path('M970 340 C1130 340 1180 170 1300 170');background:#34d399;box-shadow:0 0 12px rgba(52,211,153,0.7);--flow-delay:0.3s"></div>
+    <div class="flow-packet" style="offset-path:path('M970 340 L1300 340');background:#34d399;box-shadow:0 0 12px rgba(52,211,153,0.7);--flow-delay:0.95s"></div>
+    <div class="flow-packet" style="offset-path:path('M970 340 C1130 340 1180 510 1300 510');background:#34d399;box-shadow:0 0 12px rgba(52,211,153,0.7);--flow-delay:1.6s"></div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "title": "ReAct, Explained Like a Detective",
+  "note": "42 frames, 10 slides, slate (chalkboard) theme — same as vector-operations. Includes a 'Common Pitfall' slide (slide 9: wrong tool / infinite loop / reasoning slip → bridge to a guardrails follow-up). ReAct (Reason + Act) via the detective analogy: a plain LLM is a detective locked in a windowless room guessing from old files; a ReAct agent is a detective in the field who loops Thought → Action → Observation until the case is solved. The loop graph lands on slide 2 immediately (the detective walks each step), then the contrast, the three moves, two worked cycles (warehouse / red van), the solve, and why it wins. Einstein professor = guide, fedora detective = agent. One frame per reveal.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title + mascots", "narration_text": "Here's another way to understand the ReAct framework — Reason plus Act — the detective analogy." },
+    { "index": 1, "label": "S1 — one idea card", "narration_text": "The single idea to hold onto: a ReAct agent doesn't guess the answer. Like a detective working a case out in the field, it loops — think, act, observe — gathering real evidence until the case is solved." },
+
+    { "index": 2, "label": "S2 — graph: the case", "narration_text": "Here is that whole loop, mapped to our detective — and watch him walk it. It all starts with the case: your goal." },
+    { "index": 3, "label": "S2 — at THOUGHT", "narration_text": "First, the detective stops to think — reasoning out the next logical step." },
+    { "index": 4, "label": "S2 — at ACTION", "narration_text": "Then he takes an action — using a tool to go and investigate." },
+    { "index": 5, "label": "S2 — at OBSERVATION", "narration_text": "Then he makes an observation — reading whatever new clue comes back." },
+    { "index": 6, "label": "S2 — loop back", "narration_text": "Now the fork. If the case isn't solved yet, he loops straight back to Thought with the new clue in hand, and goes around again." },
+    { "index": 7, "label": "S2 — solved exit", "narration_text": "And only once there's enough evidence does he leave the loop and deliver the answer. Think, act, observe — around and around — until solved. The rest of this deck just unpacks that picture." },
+
+    { "index": 8, "label": "S3 — two kinds intro", "narration_text": "So why does that loop matter? Because there are really two kinds of detective." },
+    { "index": 9, "label": "S3 — locked room", "narration_text": "Think of a standard AI as a detective locked in a windowless room. Ask it to solve a case and it has to guess, based only on the old training manuals it read years ago — it can't go and check anything new." },
+    { "index": 10, "label": "S3 — in the field", "narration_text": "A ReAct agent, by contrast, is a detective actively working out in the field. Instead of guessing, it investigates — running that cycle of thinking and acting until the case is solved." },
+    { "index": 11, "label": "S3 — takeaway", "narration_text": "That's the whole shift: from guessing out of memory, to investigating in the real world." },
+
+    { "index": 12, "label": "S4 — three moves intro", "narration_text": "Let's name the three moves the detective repeats." },
+    { "index": 13, "label": "S4 — Thought", "narration_text": "First, Thought. The agent analyses the situation to figure out the next logical step. For the detective, this sounds like: 'I need to know who was in the warehouse at nine PM.'" },
+    { "index": 14, "label": "S4 — Action", "narration_text": "Second, Action. The agent interacts with an external tool or the environment. The detective's action is: 'Check the security camera logs.'" },
+    { "index": 15, "label": "S4 — Observation", "narration_text": "Third, Observation. The agent receives the result and adds it to its context. The detective observes: 'A red van pulled in at eight fifty-five PM.'" },
+    { "index": 16, "label": "S4 — repeat", "narration_text": "And the key: each observation feeds straight into the next thought. The detective keeps looping until the case is solved." },
+
+    { "index": 17, "label": "S5 — the case", "narration_text": "Let's run a real cycle. The case: who robbed the warehouse?" },
+    { "index": 18, "label": "S5 — Thought 1", "narration_text": "Thought one. The detective reasons: 'I need to know who was in the warehouse at nine PM.'" },
+    { "index": 19, "label": "S5 — Action 1", "narration_text": "Action one. He checks the security camera logs." },
+    { "index": 20, "label": "S5 — Observation 1", "narration_text": "Observation one. The log shows a red van pulling in at eight fifty-five PM." },
+    { "index": 21, "label": "S5 — loop back", "narration_text": "That's a new clue, but it doesn't name a culprit yet. The case isn't solved — so the detective loops back, carrying the red van into his next thought." },
+
+    { "index": 22, "label": "S6 — clue carried over", "narration_text": "The observation from cycle one becomes the thought for cycle two." },
+    { "index": 23, "label": "S6 — Thought 2", "narration_text": "Thought two: 'Now I need to find out who owns the red van.'" },
+    { "index": 24, "label": "S6 — Action 2", "narration_text": "Action two: run the license plate in the database." },
+    { "index": 25, "label": "S6 — Observation 2", "narration_text": "Observation two: the vehicle is registered to John Doe." },
+    { "index": 26, "label": "S6 — enough evidence", "narration_text": "Now the detective has a name, backed by a chain of real evidence — and that's enough to leave the loop." },
+
+    { "index": 27, "label": "S7 — title", "narration_text": "Case solved." },
+    { "index": 28, "label": "S7 — final answer", "narration_text": "The answer: John Doe — and notice how we got there. We tracked a red van at eight fifty-five PM to its registered owner, one clue at a time." },
+    { "index": 29, "label": "S7 — contrast", "narration_text": "Compare the two detectives. The locked-room AI just names a plausible-sounding suspect from memory, and it might be completely wrong. The ReAct detective names a suspect backed by a trail of real evidence — one you can re-check, step by step." },
+
+    { "index": 30, "label": "S8 — why intro", "narration_text": "So why does the field detective win? Four reasons." },
+    { "index": 31, "label": "S8 — grounded", "narration_text": "One: it's grounded in real evidence — it acts on what it finds right now, not on stale training memory." },
+    { "index": 32, "label": "S8 — self-correcting", "narration_text": "Two: it's self-correcting — a surprising observation simply reshapes the next thought, with no restart needed." },
+    { "index": 33, "label": "S8 — auditable", "narration_text": "Three: it's auditable — every Thought, Action, and Observation is a step you can inspect to see exactly how it reached the answer." },
+    { "index": 34, "label": "S8 — new cases", "narration_text": "And four: it handles brand-new cases — give it new tools and it can investigate things it was never trained on. That's the power of letting the model reason and act in a loop." },
+
+    { "index": 35, "label": "S9 — pitfall intro", "narration_text": "ReAct is powerful — but it's only as good as the detective's choices. So before we wrap, a common pitfall: what if the detective checks the wrong camera? Here are three ways the loop breaks." },
+    { "index": 36, "label": "S9 — wrong tool", "narration_text": "First, the wrong tool. If he checks a camera that doesn't even cover the warehouse, the action runs but the real clue never arrives — a tool-selection error. The agent acted, but on the wrong thing." },
+    { "index": 37, "label": "S9 — infinite loop", "narration_text": "Second, the infinite loop. He keeps re-checking the same logs, going round and round, never deciding he's done — the agent loops forever without solving the case." },
+    { "index": 38, "label": "S9 — reasoning slip", "narration_text": "Third, a reasoning slip. He misreads the clue — 'blue van' becomes 'red van' — then confidently chases the wrong lead. The loop runs perfectly on a wrong conclusion." },
+    { "index": 39, "label": "S9 — bridge to guardrails", "narration_text": "Keeping the detective on track — guardrails, and the failure modes of ReAct — is a whole investigation of its own. That's the next video." },
+
+    { "index": 40, "label": "S10 — recap card", "narration_text": "Here's the whole framework on a single card. ReAct equals Thought, Action, Observation, looped until the case is solved. The agent reasons about the next step, takes it with a tool, reads the result — and repeats." },
+    { "index": 41, "label": "S10 — CTA", "narration_text": "Quick question for you: which case would you point a detective-agent at? Drop it in the comments — and if this made ReAct click, like and subscribe for more AI ideas explained with a good analogy." }
+  ]
+}

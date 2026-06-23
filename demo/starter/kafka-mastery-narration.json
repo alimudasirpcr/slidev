@@ -1,0 +1,312 @@
+{
+  "title": "Apache Kafka Mastery — From Basics to Production",
+  "note": "One entry per frame (frame 0 = slide base, each v-click = next frame). 247 frames total = 60 slides + 187 v-clicks.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title", "narration_text": "Kafka sounds complicated, but here's the mental model we'll keep coming back to: a massive post office. Thousands of senders mail letters every second; thousands of receivers want them. The post office doesn't wire each sender to each receiver — that's chaos. Everyone just uses the post office. That's Kafka. In the next couple of hours we'll go from that idea all the way to production patterns. No prior Kafka experience needed. Let's start at the beginning." },
+
+    { "index": 1, "label": "S2 — \"Introduction\" divider", "narration_text": "First, the introduction: what Kafka actually is, the core problem it was built to solve, how it differs from a traditional message queue, and where real companies use it." },
+
+    { "index": 2, "label": "S3 — base", "narration_text": "So what is Kafka? In one line: it's a distributed event streaming platform." },
+    { "index": 3, "label": "S3 — in one line", "narration_text": "In one line, it's a durable, replayable log that lets many systems publish and read streams of events at massive scale." },
+    { "index": 4, "label": "S3 — origin", "narration_text": "It was built at LinkedIn around 2011, because they needed to move huge volumes of activity data between systems and nothing off the shelf could keep up. They open-sourced it, and today it's an Apache project." },
+    { "index": 5, "label": "S3 — adoption", "narration_text": "It's used by over eighty percent of the Fortune 100 — LinkedIn, Netflix, Uber, Airbnb — moving literally trillions of messages a day. Keep the word \"log\" in mind: that simple idea is the whole secret." },
+
+    { "index": 6, "label": "S4 — base", "narration_text": "Here's the problem Kafka solves. Imagine you have a bunch of systems producing data — web apps, services, sensors — and a bunch of systems that want that data — databases, analytics, search, machine learning." },
+    { "index": 7, "label": "S4 — the pain", "narration_text": "The pain: if you wire each producer directly to each consumer, you get M times N integrations — brittle, point-to-point spaghetti that breaks every time you add a system." },
+    { "index": 8, "label": "S4 — the fix", "narration_text": "The fix: Kafka flips that so everyone talks to one hub. Producers write to Kafka, consumers read from Kafka. Now it's M plus N connections, not M times N." },
+    { "index": 9, "label": "S4 — analogy", "narration_text": "The analogy: it's the difference between an uncontrolled intersection where everyone negotiates with everyone, and one coordinated hub that everyone simply routes through." },
+
+    { "index": 10, "label": "S5 — base", "narration_text": "People ask, \"isn't this just a message queue?\" Not quite — and the table shows why." },
+    { "index": 11, "label": "S5 — comparison table", "narration_text": "In a traditional queue, a message is deleted once it's read; in Kafka, messages are kept for a retention period, so they're still there afterward. That unlocks replay: a Kafka consumer can re-read from any past position. Kafka scales horizontally to enormous volumes, guarantees ordering within a partition, and crucially supports many independent consumers reading the same data, instead of consumers competing for messages." },
+    { "index": 12, "label": "S5 — overkill chip", "narration_text": "So when is Kafka overkill? For a simple background task queue, low volume, or request-reply, it's too much." },
+    { "index": 13, "label": "S5 — essential chip", "narration_text": "When is it essential? High throughput, the need to replay, many consumers, or true event streaming — that's Kafka's home turf." },
+
+    { "index": 14, "label": "S6 — base", "narration_text": "Where does this show up in the real world?" },
+    { "index": 15, "label": "S6 — LinkedIn", "narration_text": "LinkedIn, the birthplace, uses it for activity tracking and metrics across services at massive scale — the original use case." },
+    { "index": 16, "label": "S6 — Netflix", "narration_text": "Netflix streams viewing and click events in real time to power recommendations and monitoring." },
+    { "index": 17, "label": "S6 — Uber", "narration_text": "Uber runs trip events, pricing, and driver-rider matching through it in real time across the platform." },
+    { "index": 18, "label": "S6 — Banks", "narration_text": "Banks build payment and fraud pipelines where every transaction is an event you can replay for audit." },
+    { "index": 19, "label": "S6 — Retail / IoT", "narration_text": "Retailers and IoT platforms stream inventory, orders, and sensor telemetry to many downstream systems at once." },
+    { "index": 20, "label": "S6 — common thread", "narration_text": "The common thread across all of them: many systems need the same events, quickly, without losing any. That's the signature Kafka problem." },
+
+    { "index": 21, "label": "S7 — \"Core Concepts & Architecture\" divider", "narration_text": "Now the heart of it: Kafka's architecture. This section is the foundation for everything else — topics and partitions, brokers and replication, and the concept that makes Kafka click: consumer groups." },
+
+    { "index": 22, "label": "S8 — base", "narration_text": "Three building blocks make up Kafka." },
+    { "index": 23, "label": "S8 — producers", "narration_text": "Producers are the senders — they write events into Kafka." },
+    { "index": 24, "label": "S8 — arrow", "narration_text": "Those events flow into the middle." },
+    { "index": 25, "label": "S8 — the cluster", "narration_text": "The cluster is the post office itself — a set of servers, the brokers, that store those events durably." },
+    { "index": 26, "label": "S8 — arrow", "narration_text": "And from there, the events flow out." },
+    { "index": 27, "label": "S8 — consumers", "narration_text": "Consumers are the receivers — they read events out. Producers don't know about consumers and consumers don't know about producers; both only know the cluster in the middle." },
+    { "index": 28, "label": "S8 — post office line", "narration_text": "Senders, the post office, receivers. Hold that picture; now let's open up how the cluster stores things, because that's where the magic is." },
+
+    { "index": 29, "label": "S9 — base", "narration_text": "This is the most important slide in the course, so slow down here." },
+    { "index": 30, "label": "S9 — topic", "narration_text": "A topic is a named category of events — think of it as a folder — like user-interactions, orders, or payments." },
+    { "index": 31, "label": "S9 — partition", "narration_text": "Each topic is split into partitions: ordered, append-only logs, the files inside that folder. Partitions are the key to everything, because they're both the unit of storage and the unit of parallelism — Kafka scales by spreading partitions across machines and consumers." },
+    { "index": 32, "label": "S9 — ordering", "narration_text": "Ordering is guaranteed within a single partition, but never across partitions — remember that, it drives a lot of design decisions." },
+    { "index": 33, "label": "S9 — trade-off", "narration_text": "And the trade-off: more partitions give you more parallelism, but also more files to manage, more overhead, and slower rebalancing. More is not always better." },
+
+    { "index": 34, "label": "S10 — base", "narration_text": "Let's make it concrete with a user-interactions topic split into five partitions." },
+    { "index": 35, "label": "S10 — partitions diagram", "narration_text": "Each of the five partitions holds its own ordered stream of messages." },
+    { "index": 36, "label": "S10 — key chip", "narration_text": "How does a message land in a particular partition? By its key: Kafka hashes the key and mods by the partition count, so the same key always goes to the same partition." },
+    { "index": 37, "label": "S10 — parallelism chip", "narration_text": "That gives you parallelism: with five partitions, five consumers can each take one and process in parallel — five times the throughput." },
+    { "index": 38, "label": "S10 — ordering chip", "narration_text": "It also gives you ordering where it matters: because user-123 always hashes to the same partition, all of that one user's events stay in order, even though the topic as a whole is spread across five partitions. Key-based partitioning is how you get scale and per-entity ordering at the same time." },
+
+    { "index": 39, "label": "S11 — base", "narration_text": "Now durability." },
+    { "index": 40, "label": "S11 — broker", "narration_text": "A broker is a single Kafka server, and a cluster is just many brokers, with partitions spread across them." },
+    { "index": 41, "label": "S11 — replication factor", "narration_text": "Replication is how Kafka survives machine failure: the replication factor is how many copies of each partition exist. For each partition, one broker holds the leader copy and the others hold follower copies." },
+    { "index": 42, "label": "S11 — reads & writes", "narration_text": "All reads and writes go to the leader, and the followers continuously copy from it — the ones that are caught up are called the in-sync replicas, the ISR." },
+    { "index": 43, "label": "S11 — leader dies", "narration_text": "So what happens when a leader's broker dies? Kafka automatically promotes an in-sync follower to be the new leader, and clients reconnect, usually within seconds. With a replication factor of three, you can lose two brokers and still not lose a single message. That's the guarantee that lets you trust Kafka with critical data." },
+
+    { "index": 44, "label": "S12 — base", "narration_text": "How do messages move?" },
+    { "index": 45, "label": "S12 — producers push", "narration_text": "Producers push events to a topic and Kafka appends them to a partition." },
+    { "index": 46, "label": "S12 — consumers pull", "narration_text": "Consumers, on the other hand, pull — they ask Kafka for messages at their own pace. That pull model matters: a slow consumer can never be overwhelmed by a fast producer; it simply reads more slowly and catches up later." },
+    { "index": 47, "label": "S12 — offset", "narration_text": "The key bookkeeping concept is the offset — every message has a position in its partition, like a line number in a file. Each consumer keeps track of its offset, which is just a bookmark of how far it has read." },
+    { "index": 48, "label": "S12 — rewind", "narration_text": "And because the offset is only a bookmark and the data is still on disk, a consumer can rewind and re-read history whenever it wants — for reprocessing, debugging, or a new use case." },
+
+    { "index": 49, "label": "S13 — base", "narration_text": "This is the concept that makes Kafka finally click: consumer groups." },
+    { "index": 50, "label": "S13 — a group", "narration_text": "A consumer group is a set of consumers that share a group ID and cooperate to read a topic together." },
+    { "index": 51, "label": "S13 — rule", "narration_text": "The rule that governs everything: each partition is handled by at most one consumer within a group. Want more throughput? Add consumers and Kafka splits the work." },
+    { "index": 52, "label": "S13 — assignment table", "narration_text": "So if your orders topic has three partitions and your group order-processors has three consumers, Kafka assigns partition zero to consumer one, partition one to consumer two, and partition two to consumer three. Each works fully in parallel. Fewer consumers than partitions? Some consumers just handle more than one partition." },
+
+    { "index": 53, "label": "S14 — base", "narration_text": "And here's the superpower that point-to-point queues can't match: multiple consumer groups can read the very same topic completely independently." },
+    { "index": 54, "label": "S14 — analytics group", "narration_text": "Take that one orders topic: an analytics group reads it to build reports." },
+    { "index": 55, "label": "S14 — fulfillment group", "narration_text": "A fulfillment group reads the same events to trigger shipping." },
+    { "index": 56, "label": "S14 — recommendations group", "narration_text": "And a recommendations group reads them to feed machine learning." },
+    { "index": 57, "label": "S14 — own offsets chip", "narration_text": "They don't compete or interfere, because each group maintains its own offsets — its own bookmark into the stream. Zero interference." },
+    { "index": 58, "label": "S14 — within vs across chip", "narration_text": "So consumers within a group share the work, but consumers across different groups each get their own complete copy of the stream. That combination — sharing inside a group, independence across groups — is exactly the M-plus-N decoupling we promised at the start." },
+
+    { "index": 59, "label": "S15 — base", "narration_text": "One last architectural piece you'll hear about: coordination." },
+    { "index": 60, "label": "S15 — ZooKeeper", "narration_text": "For years, Kafka used a separate service called ZooKeeper to coordinate brokers and store metadata — which partition's leader is where, who's in the cluster. ZooKeeper worked, but it was an extra system to run, an extra thing to fail, and metadata operations got slow at large scale." },
+    { "index": 61, "label": "S15 — KRaft", "narration_text": "The modern answer is KRaft, where Kafka manages its own coordination internally using a built-in consensus protocol. It's simpler, faster, and one fewer moving part." },
+    { "index": 62, "label": "S15 — guidance chip", "narration_text": "The guidance is straightforward: for new deployments, use KRaft; older clusters still run ZooKeeper and are being migrated over." },
+
+    { "index": 63, "label": "S16 — \"Getting Started\" divider", "narration_text": "Enough theory for a moment — let's get hands-on. How to run Kafka, create a topic, and push your first messages through it from the command line." },
+
+    { "index": 64, "label": "S17 — base", "narration_text": "You've got three ways to run Kafka." },
+    { "index": 65, "label": "S17 — Docker", "narration_text": "Docker is the recommended path for learning — it's quick, isolated, and you can throw it away cleanly when you're done." },
+    { "index": 66, "label": "S17 — local binaries", "narration_text": "Local binaries get you closer to the feel of a real deployment, but there's more setup." },
+    { "index": 67, "label": "S17 — cloud", "narration_text": "And managed cloud — Confluent Cloud or AWS MSK — is production-ready but costs money and is overkill just to learn. For this course, Docker." },
+    { "index": 68, "label": "S17 — compose snippet", "narration_text": "The modern Apache Kafka image runs in KRaft mode out of the box, so a single-broker dev cluster is just a few lines of docker-compose, exposing port 9092. One command — docker compose up — and you have Kafka running." },
+
+    { "index": 69, "label": "S18 — base", "narration_text": "Now create your first topic." },
+    { "index": 70, "label": "S18 — create command", "narration_text": "The command is kafka-topics dot sh, create, topic orders," },
+    { "index": 71, "label": "S18 — create flags", "narration_text": "partitions three, replication-factor one, pointing at your broker." },
+    { "index": 72, "label": "S18 — created confirmation", "narration_text": "Kafka confirms \"Created topic orders.\"" },
+    { "index": 73, "label": "S18 — describe command", "narration_text": "You can then describe it to see exactly what you made, and list to see all your topics." },
+    { "index": 74, "label": "S18 — describe output", "narration_text": "The describe output shows three partitions and replication factor one — exactly what you asked for." },
+    { "index": 75, "label": "S18 — parameters chip", "narration_text": "The parameters matter: for learning, one to ten partitions and replication factor one is fine. But never ship replication factor one to production — you'd lose data the moment a broker dies. In production, replication factor three. A classic beginner mistake is picking the wrong partition count or shipping replication factor one, so be deliberate here." },
+
+    { "index": 76, "label": "S19 — base", "narration_text": "Before writing any code, prove the pipeline with the built-in console tools." },
+    { "index": 77, "label": "S19 — producer command", "narration_text": "In terminal one, start kafka-console-producer," },
+    { "index": 78, "label": "S19 — producer topic", "narration_text": "pointed at the orders topic." },
+    { "index": 79, "label": "S19 — producer types message", "narration_text": "Then just type messages — \"hello kafka\", enter." },
+    { "index": 80, "label": "S19 — consumer command", "narration_text": "In terminal two, start kafka-console-consumer," },
+    { "index": 81, "label": "S19 — consumer flags", "narration_text": "on the same topic, with from-beginning so it reads from the start. That from-beginning flag is your friend — it shows the replay we talked about." },
+    { "index": 82, "label": "S19 — consumer output", "narration_text": "Watch your messages appear in terminal two as you type them." },
+    { "index": 83, "label": "S19 — pipeline chip", "narration_text": "Type in terminal one and it appears in terminal two — that's the whole pipeline. This little two-terminal exercise is the entire Kafka concept in miniature: produce on one side, consume on the other, fully decoupled. Once you've seen messages flow, the rest is just doing it from real code." },
+
+    { "index": 84, "label": "S20 — base", "narration_text": "A handful of topic settings come up constantly." },
+    { "index": 85, "label": "S20 — retention.ms", "narration_text": "Retention dot ms is how long Kafka keeps messages — default seven days — and it's effectively your replay window; set it longer if you need to reprocess history." },
+    { "index": 86, "label": "S20 — compression.type", "narration_text": "Compression dot type lets the broker store batches compressed — snappy or lz4 are good defaults that save network and disk." },
+    { "index": 87, "label": "S20 — cleanup.policy", "narration_text": "Cleanup dot policy is either delete, the default time-based cleanup, or compact, which keeps only the latest value per key — we'll come back to compaction later." },
+    { "index": 88, "label": "S20 — min.insync.replicas", "narration_text": "And min dot insync dot replicas sets the durability floor: the minimum number of replicas that must acknowledge a write when a producer uses acks=all. Those four are the ones you'll actually reach for." },
+
+    { "index": 89, "label": "S21 — \"Producing Messages\" divider", "narration_text": "Now let's write data in properly. Producing looks simple, but the choices you make here — keys, acknowledgments, batching, idempotence — decide your throughput and your data-safety guarantees." },
+
+    { "index": 90, "label": "S22 — base", "narration_text": "A producer is configured once — you give it the bootstrap servers and how to serialize keys and values — and then you reuse it for every message. When you send, you pick one of three modes." },
+    { "index": 91, "label": "S22 — synchronous", "narration_text": "Synchronous: you wait for the broker's acknowledgment, which confirms delivery but is slow because every message is a round trip." },
+    { "index": 92, "label": "S22 — async fire-and-forget", "narration_text": "Asynchronous fire-and-forget: fastest, but you never find out if a message failed." },
+    { "index": 93, "label": "S22 — async + callback", "narration_text": "And the sweet spot — asynchronous with a callback: you send without blocking, and Kafka calls you back with the result, so you get throughput and you still handle failures." },
+    { "index": 94, "label": "S22 — code example", "narration_text": "In the Java example, we send a record and pass a callback that logs any exception. That callback is where reliable producers live." },
+
+    { "index": 95, "label": "S23 — base", "narration_text": "Every message Kafka stores is a record." },
+    { "index": 96, "label": "S23 — a record", "narration_text": "A record has a few fields: an optional key, the value which is your actual data, optional headers for metadata, a timestamp, and the partition it lands in." },
+    { "index": 97, "label": "S23 — same key", "narration_text": "Of these, the key is the field you most need to get right, because the key determines the partition. Set the key to something logical, like user-123, and every event for that user goes to the same partition, which means that user's events stay perfectly ordered." },
+    { "index": 98, "label": "S23 — null key", "narration_text": "Leave the key null and Kafka round-robins messages across partitions — that spreads load evenly, but you give up per-key ordering. So: use a key when ordering-per-entity matters, leave it null when it doesn't and you just want even distribution." },
+
+    { "index": 99, "label": "S24 — base", "narration_text": "Kafka stores bytes, so you need to turn your objects into bytes — that's serialization." },
+    { "index": 100, "label": "S24 — String / JSON", "narration_text": "The simplest is String, or JSON for objects: easy to start with, human-readable, but verbose and with no schema enforcement, so a typo in a field name slips right through." },
+    { "index": 101, "label": "S24 — Avro / Protobuf", "narration_text": "The production-grade choice is Avro or Protobuf paired with a Schema Registry — compact on the wire, strongly typed, and schema-checked so producers and consumers stay compatible." },
+    { "index": 102, "label": "S24 — bytes / custom", "narration_text": "There's also raw bytes or custom serializers for special cases — pre-serialized or special formats." },
+    { "index": 103, "label": "S24 — pitfall", "narration_text": "And the classic pitfall: the producer's serializer and the consumer's deserializer have to match. Serialize as JSON and try to read as Avro and your consumer just gets garbage." },
+
+    { "index": 104, "label": "S25 — base", "narration_text": "This is the single most important producer setting: acks, the durability dial." },
+    { "index": 105, "label": "S25 — acks table", "narration_text": "With acks equals zero, the producer doesn't wait for anything — fastest possible, but a message can simply vanish; use it only where loss is acceptable, like page-view metrics or logs. With acks equals one, the producer waits for the leader to confirm — medium speed, reasonably safe, but if the leader crashes before its followers copy the message, it's lost; that's fine for most business data. With acks equals all, the producer waits until all in-sync replicas have the message — the slowest, but nothing is acknowledged until it's safely replicated; that's what you use for payments and anything you absolutely cannot lose." },
+    { "index": 106, "label": "S25 — knob chip", "narration_text": "Pick the acks level from your use case, and know you're trading latency against safety — it's the single biggest latency-versus-safety knob you'll set." },
+
+    { "index": 107, "label": "S26 — base", "narration_text": "Sending one message at a time, each its own network call, is slow." },
+    { "index": 108, "label": "S26 — batching", "narration_text": "So Kafka producers batch: they collect messages and send them together. Batch dot size, around sixteen kilobytes, is how much to accumulate, and linger dot ms, around ten milliseconds, is how long to wait for a batch to fill before sending anyway. You're trading a tiny bit of latency for a lot of throughput." },
+    { "index": 109, "label": "S26 — compression", "narration_text": "On top of that, compression — snappy is a great default — shrinks each batch, trading a little CPU for big savings on network and storage." },
+    { "index": 110, "label": "S26 — good defaults", "narration_text": "Sensible defaults are sixteen-kilobyte batches, ten-millisecond linger, snappy compression. Don't tune these blindly; reach for them when you actually measure a throughput problem." },
+
+    { "index": 111, "label": "S27 — base", "narration_text": "Three things make a producer production-ready." },
+    { "index": 112, "label": "S27 — retries", "narration_text": "First, retries: networks and brokers fail, so producers retry automatically. But a naive retry can create a duplicate — the broker got the first one, the ack was lost, you send again." },
+    { "index": 113, "label": "S27 — idempotence", "narration_text": "The fix is the second thing: enable dot idempotence equals true. Kafka tags messages so it can drop duplicates from retries automatically. It's nearly free and safe to turn on everywhere — make it your default." },
+    { "index": 114, "label": "S27 — reuse the producer", "narration_text": "Third, reuse the producer: create one instance and share it across threads; it's thread-safe and connection-pooled. Never create one per message." },
+    { "index": 115, "label": "S27 — anti-pattern", "narration_text": "The anti-patterns that bite people in production are creating a brand-new producer per request — expensive and leaky — and sending with no error callback, so failures vanish silently. Reuse, idempotence, and always handle errors." },
+
+    { "index": 116, "label": "S28 — \"Consuming Messages\" divider", "narration_text": "Reading data back out is where most of the subtle bugs live — offset handling, duplicates, rebalancing. Let's get it right." },
+
+    { "index": 117, "label": "S29 — base", "narration_text": "A consumer needs three things in its config: the bootstrap servers, a group dot id, and deserializers for keys and values." },
+    { "index": 118, "label": "S29 — consumer loop", "narration_text": "Then the pattern is always the same: subscribe to one or more topics, and run a poll loop. You call poll, which returns a batch of records; you process each one; and then you commit your offset to record your progress. Repeat forever. That's the entire shape of every Kafka consumer." },
+    { "index": 119, "label": "S29 — config chip", "narration_text": "Notice the order in the example — we process the records first, then commit. The required config is bootstrap servers, group id, and key and value deserializers. That ordering is deliberate, and in a few slides you'll see exactly why getting it backwards loses data." },
+
+    { "index": 120, "label": "S30 — base", "narration_text": "Let's watch a group in motion." },
+    { "index": 121, "label": "S30 — assignment table", "narration_text": "A four-partition topic with two consumers: consumer A takes partitions zero and one, consumer B takes two and three. Now a third consumer joins — Kafka rebalances, reassigning partitions so the work is shared more evenly across all three." },
+    { "index": 122, "label": "S30 — rebalance chip", "narration_text": "The same thing happens in reverse when a consumer crashes or leaves: its partitions get reassigned to the survivors, automatically, so processing continues. That automatic reassignment is the rebalance." },
+    { "index": 123, "label": "S30 — pause chip", "narration_text": "The catch: a rebalance briefly pauses consumption while partitions move, so frequent rebalances hurt. Static membership and tuned timeouts reduce that churn — we'll see the timeouts shortly." },
+
+    { "index": 124, "label": "S31 — base", "narration_text": "Offset management is where consumer bugs hide, so listen closely." },
+    { "index": 125, "label": "S31 — auto-commit", "narration_text": "With auto-commit, Kafka commits your offset on a timer — simple, set and forget — but if you crash after processing some messages and before the timer fires, you'll reprocess them." },
+    { "index": 126, "label": "S31 — manual commit", "narration_text": "With manual commit, you call commitSync yourself, only after processing succeeds — more control and more reliable." },
+    { "index": 127, "label": "S31 — classic bug", "narration_text": "Now the classic, painful bug: committing before you process. You commit the offset, then start processing, then crash — and that message is gone forever, because the offset already moved past it and nothing will ever re-deliver it. The rule is simple: process, then commit. Crash in between, and the message is just reprocessed — annoying, not fatal." },
+    { "index": 128, "label": "S31 — offset reset", "narration_text": "And the offset reset policy decides where a brand-new consumer starts: earliest from the beginning, latest from now, or none to fail if there's no saved offset." },
+
+    { "index": 129, "label": "S32 — base", "narration_text": "On the read side, the question is what happens when one message can't be parsed — a malformed record, a schema mismatch, a bug upstream." },
+    { "index": 130, "label": "S32 — deserialize", "narration_text": "You deserialize with the matching type the producer used — String, JSON, or Avro." },
+    { "index": 131, "label": "S32 — anti-pattern", "narration_text": "The anti-pattern is letting that single poison record throw an exception that kills your whole consumer, which then stops everyone else's progress too." },
+    { "index": 132, "label": "S32 — best (DLQ)", "narration_text": "Better is to catch the failure, set that bad record aside into a dead-letter queue topic, log the details, and keep consuming the good messages. One bad apple shouldn't halt the entire pipeline. We'll detail dead-letter queues in the advanced section." },
+
+    { "index": 133, "label": "S33 — base", "narration_text": "Four consumer settings are worth knowing." },
+    { "index": 134, "label": "S33 — fetch.min.bytes", "narration_text": "Fetch dot min dot bytes tells the broker to wait until it has at least that much data before answering — higher values mean fewer network calls but a bit more latency." },
+    { "index": 135, "label": "S33 — max.poll.records", "narration_text": "Max dot poll dot records caps how many messages one poll returns, default five hundred; tune it to how long each message takes to process." },
+    { "index": 136, "label": "S33 — session.timeout.ms", "narration_text": "Session dot timeout dot ms is the heartbeat deadline — if a consumer goes quiet longer than this, around three seconds, it's considered dead and a rebalance kicks off; set it too low and slow processing triggers needless rebalances." },
+    { "index": 137, "label": "S33 — max.poll.interval.ms", "narration_text": "And max dot poll dot interval dot ms is the maximum time allowed between poll calls, default five minutes — if your processing per batch takes longer than this, Kafka assumes you're stuck and removes you from the group, so raise it for heavy processing." },
+
+    { "index": 138, "label": "S34 — base", "narration_text": "Two realities to internalize, starting with delivery: Kafka's default is at-least-once." },
+    { "index": 139, "label": "S34 — duplicates happen", "narration_text": "Because you process then commit, a crash in between means you'll see some messages again. Duplicates will happen." },
+    { "index": 140, "label": "S34 — idempotent processing", "narration_text": "The fix isn't to chase perfection — it's idempotent processing: design your handler so that processing the same message twice is harmless. Instead of inserting a row, upsert it; or record a dedupe ID and skip anything you've already seen." },
+    { "index": 141, "label": "S34 — ordering", "narration_text": "Second, ordering: Kafka guarantees order only within a single partition, never across the whole topic. So when a set of events must stay in order — all of one user's actions, all of one order's updates — give them the same key, which lands them on the same partition, in order. Same key for ordering; idempotent handlers for duplicates." },
+
+    { "index": 142, "label": "S35 — \"Advanced Patterns\" divider", "narration_text": "With the basics solid, let's tackle the patterns that separate a toy setup from a production one: delivery guarantees, transactions, dead-letter queues, exactly-once, and schema evolution." },
+
+    { "index": 143, "label": "S36 — base", "narration_text": "There are three delivery guarantees, and the right one depends on your use case." },
+    { "index": 144, "label": "S36 — guarantees table", "narration_text": "At-most-once may lose data but is cheap and fast — fine for metrics and logs. At-least-once may duplicate data, costs a bit more, and is the default sweet spot for most business data when you pair it with idempotent consumers. Exactly-once loses nothing and duplicates nothing — perfect — but it's the most expensive, needing idempotent producers and transactions." },
+    { "index": 145, "label": "S36 — reality chip", "narration_text": "The honest reality: most production systems run at-least-once with idempotent consumers, which is simpler and gets you the same correctness, and they reserve true exactly-once for the places that genuinely demand it, like payments. Don't pay for exactly-once everywhere out of habit." },
+
+    { "index": 146, "label": "S37 — base", "narration_text": "There are two building blocks for stronger guarantees." },
+    { "index": 147, "label": "S37 — idempotent producer", "narration_text": "The idempotent producer — enable dot idempotence true, which requires acks=all — makes Kafka drop duplicates caused by retries within a producer session. It's essentially free, so just turn it on." },
+    { "index": 148, "label": "S37 — transactions", "narration_text": "Transactions go further: they make multiple writes atomic. You set a transactional dot id, call beginTransaction, send several messages — say an order plus its line items — and commitTransaction. Either all of them become visible or none do; no partial orders." },
+    { "index": 149, "label": "S37 — reader side", "narration_text": "On the reader side, set isolation dot level to read_committed so consumers never see messages from a transaction that hasn't committed." },
+    { "index": 150, "label": "S37 — code example", "narration_text": "The code is exactly as simple as it looks: begin, send, send, send, commit — all three become visible together, or none do." },
+
+    { "index": 151, "label": "S38 — base", "narration_text": "What do you do with a message that simply cannot be processed — wrong format, corrupt data, a bug?" },
+    { "index": 152, "label": "S38 — bad options", "narration_text": "The bad options are crashing, which blocks every other message behind it, or retrying forever, which is an infinite loop on one record." },
+    { "index": 153, "label": "S38 — DLQ pattern", "narration_text": "The good option is a dead-letter queue. On failure, you publish the problematic record to a separate topic — orders dot dlq, say — along with the error details and a timestamp, and then you continue processing everything else." },
+    { "index": 154, "label": "S38 — then", "narration_text": "Later, you alert when the DLQ has messages, inspect them, fix the root cause, and reprocess them when you're ready. The pipeline stays healthy, and nothing is silently lost." },
+
+    { "index": 155, "label": "S39 — base", "narration_text": "As you grow past a handful of topics, naming and versioning save you." },
+    { "index": 156, "label": "S39 — naming", "narration_text": "A clean, widely-used convention is entity dot event — user dot created, order dot placed, order dot paid. It's clear, organized, and easy to extend with new event types." },
+    { "index": 157, "label": "S39 — non-breaking", "narration_text": "For change management: a non-breaking change, like adding an optional field, is safe — old consumers simply ignore the new field." },
+    { "index": 158, "label": "S39 — breaking", "narration_text": "A breaking change — removing a field or changing its type — needs care: either spin up a new versioned topic like order dot placed dot v2, or use schema-registry evolution to manage compatibility. Pick a convention, document what each topic carries, and be disciplined about breaking changes." },
+
+    { "index": 159, "label": "S40 — base", "narration_text": "Compaction is a different way to clean a topic." },
+    { "index": 160, "label": "S40 — cleanup.policy=compact", "narration_text": "Normally cleanup is time-based — delete messages older than retention. But set cleanup dot policy to compact and Kafka instead keeps the latest message per key, forever, discarding only superseded older values." },
+    { "index": 161, "label": "S40 — use for", "narration_text": "That turns the topic into a current-state table — perfect for reference data that changes over time: user profiles, configuration, the latest price per product." },
+    { "index": 162, "label": "S40 — payoff", "narration_text": "The payoff is that a brand-new consumer can read from the beginning and rebuild the complete current state, key by key. This is exactly how Kafka Streams backs its state stores under the hood, and it's the foundation of the CQRS pattern we'll see shortly." },
+
+    { "index": 163, "label": "S41 — base", "narration_text": "How do you get exactly-once all the way through, not just on the producer?" },
+    { "index": 164, "label": "S41 — read-process-commit", "narration_text": "The naive read-process-commit fails if you crash after processing but before committing — you reprocess and duplicate work." },
+    { "index": 165, "label": "S41 — atomic", "narration_text": "The robust answer is to make the result and the offset atomic: write your processing result and your new offset in a single transaction, so either both commit together or both roll back together." },
+    { "index": 166, "label": "S41 — in practice", "narration_text": "In practice that's either a database transaction that holds the processed row and the consumed offset side by side, or Kafka's own transactions spanning the read, the processing, and the write. Kafka Streams gives you this end-to-end exactly-once with a single config flag — one more reason to reach for Streams when correctness matters." },
+
+    { "index": 167, "label": "S42 — base", "narration_text": "The last advanced piece: schema evolution." },
+    { "index": 168, "label": "S42 — problem", "narration_text": "The problem is inevitable — a producer evolves its data schema, and now an older consumer can't read the new messages, or a new consumer can't read old ones." },
+    { "index": 169, "label": "S42 — schema registry", "narration_text": "The Schema Registry solves it: a central store of versioned schemas that checks compatibility before a producer is even allowed to publish an incompatible change." },
+    { "index": 170, "label": "S42 — compatibility", "narration_text": "You choose a compatibility mode: backward, where a new schema can read old data, which lets you add optional fields; forward, where old schemas can read new data; or full, both directions, the strictest." },
+    { "index": 171, "label": "S42 — example", "narration_text": "A concrete example: you add an optional email field to your user schema — old consumers simply ignore it, new producers fill it in, and nothing breaks. That's safe, governed evolution instead of coordinated big-bang migrations." },
+
+    { "index": 172, "label": "S43 — \"Kafka Streams\" divider", "narration_text": "So far we've moved events around. Kafka Streams lets you process them in real time — transform, aggregate, join — right inside your own application, with no separate cluster to run." },
+
+    { "index": 173, "label": "S44 — base", "narration_text": "First, the mindset of stream processing." },
+    { "index": 174, "label": "S44 — batch vs stream", "narration_text": "Batch processing grabs a big chunk of data and processes it on a schedule. Stream processing handles each event the moment it arrives, continuously, with low latency." },
+    { "index": 175, "label": "S44 — Kafka Streams", "narration_text": "Kafka Streams is how you do the streaming kind, and its best feature is that it's just a Java library that runs inside your own application — there's no separate processing cluster like Spark or Flink to stand up and operate." },
+    { "index": 176, "label": "S44 — topology", "narration_text": "You express your logic as a topology: a graph of processing nodes that starts at a source topic, flows through transformations and aggregations, and ends at a sink topic. Source, process, sink. Let's build up the pieces." },
+
+    { "index": 177, "label": "S45 — base", "narration_text": "The simplest operations are stateless — each event is handled on its own, with no memory of the others." },
+    { "index": 178, "label": "S45 — map", "narration_text": "Map transforms each event, like pulling the user ID out of a bigger record." },
+    { "index": 179, "label": "S45 — filter", "narration_text": "Filter keeps only the events that match a condition, like orders over a hundred dollars." },
+    { "index": 180, "label": "S45 — flatMap", "narration_text": "FlatMap turns one event into zero, one, or many — handy for exploding a comma-separated list into individual items." },
+    { "index": 181, "label": "S45 — branch", "narration_text": "And branch routes events into different streams based on a condition." },
+    { "index": 182, "label": "S45 — code example", "narration_text": "The code reads like a fluent pipeline: take the stream, filter to high-value orders, map each to its user ID, and write the result to a new topic. Clean and declarative." },
+
+    { "index": 183, "label": "S46 — base", "narration_text": "Stateful operations combine many events together." },
+    { "index": 184, "label": "S46 — count/reduce/aggregate", "narration_text": "Count tallies occurrences per key — clicks per user. Reduce collapses many values into one — a running total per account. Aggregate is the general form with custom logic — count and sum at once." },
+    { "index": 185, "label": "S46 — state store", "narration_text": "To do this, Kafka Streams keeps a state store: a local, on-disk store it manages for you, holding the running state for each key." },
+    { "index": 186, "label": "S46 — fault tolerance", "narration_text": "And here's the elegant part for fault tolerance — that state store is continuously backed up to a compacted changelog topic in Kafka. So if your app crashes or moves to another machine, it rebuilds its entire state by replaying that changelog. You get local-speed state with Kafka-level durability, for free." },
+
+    { "index": 187, "label": "S47 — base", "narration_text": "Often you don't want to aggregate over all of history — you want \"per hour\" or \"per five minutes.\" That's windowing." },
+    { "index": 188, "label": "S47 — tumbling", "narration_text": "A tumbling window is fixed and non-overlapping: zero to five, five to ten, and so on — perfect for hourly sales totals, where each event belongs to exactly one window." },
+    { "index": 189, "label": "S47 — hopping", "narration_text": "A hopping window is fixed-size but overlapping — a five-minute total recomputed every thirty seconds — so events can fall into several windows." },
+    { "index": 190, "label": "S47 — session", "narration_text": "A session window is dynamic: it groups bursts of activity separated by gaps of inactivity, which is exactly how you model a user session." },
+    { "index": 191, "label": "S47 — event time chip", "narration_text": "One more crucial choice: time semantics. Prefer event time — when the event actually happened — over processing time, when Kafka happened to see it, because event time gives correct results even when data arrives late or out of order." },
+
+    { "index": 192, "label": "S48 — base", "narration_text": "Joins let you enrich one stream with data from another, and the most common form is the stream-table join." },
+    { "index": 193, "label": "S48 — the setup", "narration_text": "Picture an orders stream coming in fast, and a products table — a compacted topic holding reference data, the latest record per product." },
+    { "index": 194, "label": "S48 — the join", "narration_text": "As each order arrives — say \"product-456, quantity 5\" — Kafka Streams joins it against the products table to pull in the product's name and price, producing a full, enriched order record downstream. There's also stream-stream joins, which match two live streams within a time window, and table-table joins for two reference datasets." },
+    { "index": 195, "label": "S48 — co-partitioning", "narration_text": "One requirement to remember: the two sides must be co-partitioned — partitioned the same way on the join key — otherwise Kafka has to repartition first, which costs you." },
+
+    { "index": 196, "label": "S49 — base", "narration_text": "Let's assemble everything into one real topology: real-time user-engagement tracking." },
+    { "index": 197, "label": "S49 — source", "narration_text": "The source is the user-events topic." },
+    { "index": 198, "label": "S49 — arrow", "narration_text": "From the source, the events flow into the first processing step." },
+    { "index": 199, "label": "S49 — filter", "narration_text": "Step one, filter to keep only clicks, dropping page views." },
+    { "index": 200, "label": "S49 — arrow", "narration_text": "Those filtered clicks flow on to the next step." },
+    { "index": 201, "label": "S49 — aggregate", "narration_text": "Step two, aggregate — count clicks per user per minute, using a windowed state store." },
+    { "index": 202, "label": "S49 — arrow", "narration_text": "The aggregated counts then move forward to be enriched." },
+    { "index": 203, "label": "S49 — join", "narration_text": "Step three, join each result with that user's profile from a users table to enrich it." },
+    { "index": 204, "label": "S49 — arrow", "narration_text": "Finally the enriched records flow to the output." },
+    { "index": 205, "label": "S49 — sink", "narration_text": "Step four, write the enriched output to an enriched-clicks topic." },
+    { "index": 206, "label": "S49 — continuous line", "narration_text": "That whole chain — source, filter, aggregate, join, sink — runs continuously and fault-tolerantly inside your application, reprocessing nothing and recovering its state automatically if it restarts. That's Kafka Streams: serious real-time processing with no extra cluster to babysit." },
+
+    { "index": 207, "label": "S50 — \"Monitoring & Operations\" divider", "narration_text": "A Kafka system you can't see is a system you can't trust. Let's cover what to monitor — above all, consumer lag — plus performance tuning, capacity planning, and the issues you'll actually hit." },
+
+    { "index": 208, "label": "S51 — base", "narration_text": "If you watch one metric, watch consumer lag." },
+    { "index": 209, "label": "S51 — lag", "narration_text": "Lag is the latest offset in a partition minus the consumer's committed offset — in plain terms, how many messages behind the consumer is." },
+    { "index": 210, "label": "S51 — healthy/warning", "narration_text": "Healthy lag is low and stable. The danger sign is lag that climbs steadily, which means your consumer can't keep up with the producer — it's falling behind and will keep falling." },
+    { "index": 211, "label": "S51 — also watch", "narration_text": "Beyond lag, keep an eye on throughput in messages per second, end-to-end latency, the error rate, broker disk and CPU, and how often consumer groups rebalance." },
+    { "index": 212, "label": "S51 — command", "narration_text": "And you can see lag right now with one command: kafka-consumer-groups describe for your group shows the offset and lag per partition." },
+
+    { "index": 213, "label": "S52 — base", "narration_text": "How do you watch lag in practice?" },
+    { "index": 214, "label": "S52 — CLI", "narration_text": "The CLI — kafka-consumer-groups describe — is quick and scriptable for ad-hoc checks." },
+    { "index": 215, "label": "S52 — Kafdrop", "narration_text": "Kafdrop is a lightweight, free web UI that's great for a visual view." },
+    { "index": 216, "label": "S52 — Control Center", "narration_text": "And Confluent Control Center is a full managed dashboard if you're in that ecosystem." },
+    { "index": 217, "label": "S52 — thresholds table", "narration_text": "Whatever you use, set alert thresholds. As a rough guide: lag under ten thousand is good, ten thousand to a hundred thousand is worth monitoring, and over a hundred thousand — or lag that's been growing for several minutes — should page someone to investigate and probably scale up consumers. The key signal isn't the absolute number so much as the trend: flat is fine, climbing is trouble." },
+
+    { "index": 218, "label": "S53 — base", "narration_text": "Performance tuning has three levers." },
+    { "index": 219, "label": "S53 — producer", "narration_text": "On the producer, bigger batches, a bit more linger time, and compression all raise throughput at the cost of a little latency." },
+    { "index": 220, "label": "S53 — consumer", "narration_text": "On the consumer, raising fetch dot min dot bytes and max dot poll dot records means fewer, fatter fetches, and adding more consumer instances spreads the load — both lift throughput." },
+    { "index": 221, "label": "S53 — partitions", "narration_text": "And partitions set your ceiling on parallelism: more partitions let more consumers work in parallel, but only up to the number of consumers you actually run; partitions far beyond that are pure overhead." },
+    { "index": 222, "label": "S53 — methodology chip", "narration_text": "The one rule that matters more than any setting: measure, change exactly one thing, then measure again. Blind tuning without a baseline just moves your problems around." },
+
+    { "index": 223, "label": "S54 — base", "narration_text": "Capacity planning starts with a simple storage formula: messages per second, times message size, times retention, times replication factor." },
+    { "index": 224, "label": "S54 — example calc", "narration_text": "Work an example: a thousand messages a second, one kilobyte each, kept for seven days, replicated three times. Multiply it out — that's roughly one point eight terabytes of disk." },
+    { "index": 225, "label": "S54 — bandwidth chip", "narration_text": "Bandwidth follows the same logic: your write bandwidth is throughput times replication factor, because every message is copied to replicas; and your read bandwidth is throughput times the number of consumer groups, because each group reads the whole stream independently — so three consumer groups means three times the read traffic. CPU depends on the work: a simple pass-through is light, heavy compression is moderate, and Streams processing is the heaviest. Plug in your numbers before you provision." },
+
+    { "index": 226, "label": "S55 — base", "narration_text": "Here's a troubleshooting cheat sheet for the issues you'll actually hit." },
+    { "index": 227, "label": "S55 — issues table", "narration_text": "Lag growing means the consumer is too slow — scale out consumers or optimize the processing. High latency usually means an overloaded broker — add brokers or partitions, or tune batching. Message loss points at acks=0 or a low replication factor — switch to acks=all and replication factor three. Duplicates come from retries without idempotence — enable the idempotent producer or dedupe in the consumer. And rebalance storms — constant rebalancing — come from timeouts set too low or processing that's too slow, so raise the timeouts and speed up your handler." },
+    { "index": 228, "label": "S55 — scale chip", "narration_text": "For scaling: upgrade brokers with a rolling restart, one at a time, with no downtime because replicas cover; and add consumers freely — Kafka auto-rebalances — up to the limit of one consumer per partition." },
+
+    { "index": 229, "label": "S56 — \"Real-World Architectures\" divider", "narration_text": "Let's zoom out to the architectures Kafka enables — patterns you'll see again and again in real systems." },
+
+    { "index": 230, "label": "S57 — base", "narration_text": "First, event sourcing." },
+    { "index": 231, "label": "S57 — idea", "narration_text": "The idea flips normal data storage on its head: instead of storing the current state and overwriting it, you store every change as an immutable event, and the current state is whatever you get by replaying all those events." },
+    { "index": 232, "label": "S57 — bank account", "narration_text": "Take a bank account: opened at zero, deposit a hundred, withdraw thirty, deposit fifty — replay those and you get a balance of one hundred twenty. The events themselves are the source of truth." },
+    { "index": 233, "label": "S57 — wins", "narration_text": "The wins are huge: a complete audit trail of who did what when, the ability to time-travel and replay history for debugging, and the freedom for many downstream systems to each derive their own view from the same event log." },
+    { "index": 234, "label": "S57 — Kafka's role", "narration_text": "And Kafka is the ideal event log for this — immutable, append-only, replayable, and readable by many consumers at once." },
+
+    { "index": 235, "label": "S58 — base", "narration_text": "Closely related is CQRS — Command Query Responsibility Segregation — which simply means separating your write model from your read model, with Kafka in between." },
+    { "index": 236, "label": "S58 — write side", "narration_text": "The write side receives commands, validates them, applies them, and emits events to Kafka — it stays normalized and consistent." },
+    { "index": 237, "label": "S58 — Kafka in between", "narration_text": "Kafka sits in the middle, carrying those events from the write side to the read side." },
+    { "index": 238, "label": "S58 — read side", "narration_text": "The read side consumes those events and builds read-optimized views — denormalized, indexed, fast — purpose-built for queries with no joins needed. You optimize each side independently." },
+    { "index": 239, "label": "S58 — e-commerce example", "narration_text": "A concrete e-commerce example: the order service handles placing an order and emits an order dot placed event; a separate search service consumes that event and updates an Elasticsearch index, so customer searches are lightning fast and never touch the transactional database. Write for correctness, read for speed, Kafka bridging the two." },
+
+    { "index": 240, "label": "S59 — base", "narration_text": "Here are two case studies you could genuinely build." },
+    { "index": 241, "label": "S59 — recommendations", "narration_text": "First, real-time recommendations, the Netflix-style problem of serving suggestions in under a hundred milliseconds. The user click stream and the item catalog flow into Kafka; Kafka Streams joins them; machine-learning models consume the joined stream and compute scores; those land in a Redis cache; and a recommendation service serves them instantly. Because it's all near-real-time, recommendations reflect what the user did seconds ago, not yesterday." },
+    { "index": 242, "label": "S59 — log aggregation", "narration_text": "Second, log aggregation. A thousand servers each run an agent that ships logs into Kafka, and then multiple consumers fan out from that single stream: one indexes into Elasticsearch for search, one archives to S3, one runs pattern-detection for alerts. One source of truth, many destinations, and because Kafka persists, no logs are lost even if a downstream system is briefly down." },
+
+    { "index": 243, "label": "S60 — base (wrap)", "narration_text": "Let's land it." },
+    { "index": 244, "label": "S60 — key takeaways", "narration_text": "The takeaways to carry out of here: partitions are what give you both scale and per-key ordering; consumer groups give you parallel processing within a group and fully independent readers across groups; you choose your delivery guarantee based on the use case rather than defaulting to the most expensive; Kafka Streams handles real-time processing right inside your app; and above everything else, watch consumer lag — it's your earliest warning that something's wrong." },
+    { "index": 245, "label": "S60 — mistakes to avoid", "narration_text": "The mistakes that bite people: not monitoring lag, the wrong acks setting causing loss or needless slowness, no error handling or dead-letter queue so messages vanish silently, creating a producer or consumer per message, and ignoring rebalancing." },
+    { "index": 246, "label": "S60 — next steps", "narration_text": "From here, the natural next steps are Kafka Connect for plugging in databases and data lakes, the Schema Registry for governance, multi-cluster replication, and security with SASL, SSL, and ACLs. Start with Kafka Connect. You now have the full mental model to build production Kafka systems — go build something." }
+  ]
+}

@@ -1,0 +1,114 @@
+/* ===========================================================
+   SAND & FOREST theme (.sand-forest-deck) — warm cream paper
+   with deep forest-green ink and moss accent. Built for
+   long-form, slow-paced deep dives; lowest eye fatigue.
+   Fonts: 'Merriweather' (headings, serif) + 'Inter' (body)
+   + 'JetBrains Mono' (tokens). Load via deck frontmatter
+   fonts: serif / sans / mono.
+   =========================================================== */
+.slidev-layout.sand-forest-deck {
+  /* element library mapping */
+  --el-bg:       #F5F1E6;
+  --el-panel:    #EDE6D2;
+  --el-raised:   #F8F4EA;
+  --el-ink:      #2C5F2D;
+  --el-ink-2:    #5A7A4F;
+  --el-ink-3:    #97A77E;
+  --el-accent:   #97BC62;
+  --el-accent-2: #2C5F2D;
+  --el-good:     #6FA85A;
+  --el-bad:      #B8643E;
+  --el-dim:      #97A77E;
+  --el-line:     rgba(44,95,45,.12);
+  --el-line-2:   #D9CFB6;
+  --el-radius:   16px;
+
+  background: #F5F1E6;
+  color: #2C5F2D;
+  font-family: 'Inter', ui-sans-serif, sans-serif;
+  padding: 2.6rem 3.2rem;
+}
+
+.sand-forest-deck h1 {
+  font-family: 'Merriweather', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #2C5F2D;
+  border: none;
+  margin-bottom: .25rem;
+  letter-spacing: -.01em;
+}
+.sand-forest-deck b { color: #2C5F2D; font-weight: 700; }
+
+/* ---- theme-specific components (prefix: sf-) ---- */
+
+/* a soft cream panel — the workhorse card */
+.sf-box {
+  background: #EDE6D2;
+  border: 1.5px solid #D9CFB6;
+  border-radius: 16px;
+  padding: 1rem 1.4rem;
+}
+.sf-box.active {
+  background: #F8F4EA;
+  border: 2px solid #97BC62;
+  box-shadow: 0 0 22px rgba(151, 188, 98, .22);
+}
+
+/* raised card — slightly lifted, paper-white */
+.sf-card {
+  background: #F8F4EA;
+  border: 1.5px solid #D9CFB6;
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(44, 95, 45, .08);
+}
+
+/* inline pill / tag — moss outline on cream */
+.sf-chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  border: 1.5px solid #97A77E;
+  border-radius: 999px;
+  padding: .28rem .85rem;
+  font-size: .9rem;
+  color: #5A7A4F;
+  background: #EDE6D2;
+}
+.sf-chip.hot { border-color: #97BC62; color: #2C5F2D; background: #F8F4EA; }
+
+/* thin straight arrow with a moss-green head */
+.sf-arrow { position: relative; width: 36px; height: 2px; background: #97A77E; flex-shrink: 0; }
+.sf-arrow::after {
+  content: "";
+  position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 7px solid #97A77E;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.sf-arrow.hot { background: #97BC62; }
+.sf-arrow.hot::after { border-left-color: #97BC62; }
+
+/* solid forest numbered badge */
+.sf-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.2rem; height: 2.2rem; flex-shrink: 0;
+  border-radius: 50%;
+  background: #2C5F2D; color: #F8F4EA;
+  font-family: 'Merriweather', serif;
+  font-weight: 700; font-size: 1rem;
+}
+
+/* hero stat — huge moss-green serif number */
+.sf-stat {
+  font-family: 'Merriweather', serif;
+  font-weight: 700;
+  font-size: 4.4rem;
+  color: #2C5F2D;
+  line-height: 1.05;
+}
+
+/* highlight color helper span */
+.sf-accent { color: #97BC62; font-weight: 700; }
+
+/* inline icon helper — aligns inline svgs with surrounding text */
+.sand-forest-deck .pi { display: inline-block; vertical-align: -0.18em; }

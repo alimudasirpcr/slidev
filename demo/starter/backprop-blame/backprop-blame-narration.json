@@ -1,0 +1,271 @@
+{
+  "title": "Backpropagation — Who's to Blame?",
+  "note": "Original intuitive walkthrough of backpropagation framed as the credit-assignment problem. Not 3b1b's \"follow one example\" and not the calculus derivation. Slate (chalkboard) theme, Einstein-professor guide, 2→3→2 network subject. Visual language: yellow = data forward, rose = blame backward. One narration frame per v-click reveal, contiguous global indices.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title + mascots",
+      "narration_text": "Backpropagation is how a neural network actually learns from its mistakes — and there's a single question hiding underneath all the calculus. When the network gives a wrong answer, that's a crime. It has roughly thirteen thousand knobs — weights and biases — and the question is: which of them are to blame, and by how much?"
+    },
+    {
+      "index": 1,
+      "label": "S1 — frame 2/2",
+      "narration_text": "Backpropagation is the algorithm that answers that. This deck builds the intuition with no notation-chasing: blame flows backward along the same wires the data came in on."
+    },
+    {
+      "index": 2,
+      "label": "S2 — frame 1/4",
+      "narration_text": "A wrong answer is the crime. The network produces an output, y-hat, and it missed the target, t."
+    },
+    {
+      "index": 3,
+      "label": "S2 — frame 2/4",
+      "narration_text": "The cost — a single number — measures how far off it was, and that's easy to compute."
+    },
+    {
+      "index": 4,
+      "label": "S2 — frame 3/4",
+      "narration_text": "The hard part is the suspects. There are roughly thirteen thousand weights and biases, one on every line and every circle in the network, and every one of them played some role in producing that wrong answer."
+    },
+    {
+      "index": 5,
+      "label": "S2 — frame 4/4",
+      "narration_text": "The question backpropagation answers is the credit-assignment problem: which of these knobs turned the answer wrong, and how much is each one's fault?"
+    },
+    {
+      "index": 6,
+      "label": "S3 — frame 1/3",
+      "narration_text": "Here's the idea that everything else hangs on, and it has three names because different people reach for it differently. Take one weight, w. Wiggle it by a hair — just a tiny change. That wiggle travels forward through the network and makes the cost wiggle by some amount. The size of that cost-wiggle, per unit of knob-wiggle, is written ∂C over ∂w."
+    },
+    {
+      "index": 7,
+      "label": "S3 — frame 2/3",
+      "narration_text": "That number is the blame. It's also the sensitivity — how sensitive the cost is to this knob. Three names, one number. A knob with a large ∂C-∂w is very much to blame; one with ∂C-∂w near zero is basically innocent."
+    },
+    {
+      "index": 8,
+      "label": "S3 — frame 3/3",
+      "narration_text": "And gradient descent is simply this: nudge each knob opposite to its blame. Big blame, big nudge. No blame, leave it alone. So the whole game is computing ∂C-∂w for all thirteen thousand knobs."
+    },
+    {
+      "index": 9,
+      "label": "S4 — frame 1/3",
+      "narration_text": "So how would you naively find every knob's blame? Wiggle one weight by a hair, re-run the entire network, see how much the cost moved — that's one blame. Then wiggle the next weight, re-run, read the cost."
+    },
+    {
+      "index": 10,
+      "label": "S4 — frame 2/3",
+      "narration_text": "Thirteen thousand knobs means roughly thirteen thousand full forward passes, just to get the blames for a single training step. With tens of thousands of steps, that's hopeless — far too slow."
+    },
+    {
+      "index": 11,
+      "label": "S4 — frame 3/3",
+      "narration_text": "We need every knob's blame without wiggling them one at a time. The shortcut, which the rest of this deck builds, is to compute the blame once, at the output, and then pass it backward along the wires."
+    },
+    {
+      "index": 12,
+      "label": "S5 — frame 1/4",
+      "narration_text": "Here's the chain rule, but without the symbols. A weight sits inside a chain of causes: w pushes the score z, z pushes the activation a, a pushes the next thing, and so on, all the way to the cost. The weight's blame is the product of how loud its voice was at each step down that chain."
+    },
+    {
+      "index": 13,
+      "label": "S5 — frame 2/4",
+      "narration_text": "How hard w pushed z — that's just the input w was given. How hard z pushed a — that's how responsive z was, its slope."
+    },
+    {
+      "index": 14,
+      "label": "S5 — frame 3/4",
+      "narration_text": "And so on, all the way to the cost. Multiply those local factors together and you get w's blame. That product is the chain rule."
+    },
+    {
+      "index": 15,
+      "label": "S5 — frame 4/4",
+      "narration_text": "And notice every factor is local: a neuron only needs its own input and its own responsiveness, not the whole network. Local factors, multiplied down a chain — that's exactly what lets us build the shortcut."
+    },
+    {
+      "index": 16,
+      "label": "S6 — frame 1/4",
+      "narration_text": "You don't compute the blame everywhere from scratch. You start at the one place it's obvious: the output."
+    },
+    {
+      "index": 17,
+      "label": "S6 — frame 2/4",
+      "narration_text": "The output's blame is simply how far off the prediction was — y-hat minus the target — scaled by how squishable the output neuron is. You didn't have to wiggle anything to get this; the cost itself is the error."
+    },
+    {
+      "index": 18,
+      "label": "S6 — frame 3/4",
+      "narration_text": "It's one number, computed once, at the one place it's obvious. From here, every other neuron's blame is built out of the blame of the neuron ahead of it."
+    },
+    {
+      "index": 19,
+      "label": "S6 — frame 4/4",
+      "narration_text": "The output's blame is the seed, and everything else is just passing it backward."
+    },
+    {
+      "index": 20,
+      "label": "S7 — frame 1/5",
+      "narration_text": "Now the move that makes the whole thing cheap. A neuron, N, receives its blame from the neuron ahead — call that arriving blame delta."
+    },
+    {
+      "index": 21,
+      "label": "S7 — frame 2/5",
+      "narration_text": "N then hands a share of that blame to each neuron behind it, upstream — but not equally. The share it gives to upstream neuron k is delta times the weight w-k, the amount N listened to k in the first place."
+    },
+    {
+      "index": 22,
+      "label": "S7 — frame 3/5",
+      "narration_text": "N listened harder to a-one — big weight — so a-one gets a bigger share of the blame. N barely listened to a-two — small weight — so a-two gets a small share."
+    },
+    {
+      "index": 23,
+      "label": "S7 — frame 4/5",
+      "narration_text": "And if a neuron feeds several downstream neurons, its total blame is just the sum of the shares each one sends back. Blame over all the paths through the network adds up."
+    },
+    {
+      "index": 24,
+      "label": "S7 — frame 5/5",
+      "narration_text": "So blame splits and scales at every neuron, moving one layer back at a time."
+    },
+    {
+      "index": 25,
+      "label": "S8 — frame 1/4",
+      "narration_text": "There's one more factor at every neuron. The blame coming in, delta, gets multiplied by the neuron's own responsiveness — its slope, written sigma-prime — before being passed back."
+    },
+    {
+      "index": 26,
+      "label": "S8 — frame 2/4",
+      "narration_text": "When the neuron is alert, sitting in the steep part of its curve, sigma-prime is big and it passes the blame through almost fully. But when the neuron is saturated — pinned near zero or one — it's stopped responding, sigma-prime is near zero, and it swallows the blame and passes almost nothing back."
+    },
+    {
+      "index": 27,
+      "label": "S8 — frame 3/4",
+      "narration_text": "The neurons behind it stop getting any signal, so they stop learning. A dead neuron is a blame dead-end."
+    },
+    {
+      "index": 28,
+      "label": "S8 — frame 4/4",
+      "narration_text": "That's the squish gating the blame at every step."
+    },
+    {
+      "index": 29,
+      "label": "S9 — frame 1/5",
+      "narration_text": "Let's give the arriving blame a name — delta. At the output, delta is the error, y-hat minus the target, times how squishable the output is."
+    },
+    {
+      "index": 30,
+      "label": "S9 — frame 2/5",
+      "narration_text": "Then, moving back one layer at a time, delta is the previous layer's delta times the weights times sigma-prime. Delta is the backward message: how much is the cost this neuron's fault."
+    },
+    {
+      "index": 31,
+      "label": "S9 — frame 3/5",
+      "narration_text": "And once you have delta at a neuron, every gradient there is trivial. The blame of a weight is delta times the input that weight was multiplying — how loud the upstream voice was."
+    },
+    {
+      "index": 32,
+      "label": "S9 — frame 4/5",
+      "narration_text": "The blame of a bias is just delta itself, because a bias's input is always one. So the entire backward pass is: compute delta at the output, push it back layer by layer — times the weights, times sigma-prime — and at each neuron read off its weight-blames as delta times input and its bias-blame as delta."
+    },
+    {
+      "index": 33,
+      "label": "S9 — frame 5/5",
+      "narration_text": "That's it. Every one of the thirteen thousand blames, from a single backward sweep."
+    },
+    {
+      "index": 34,
+      "label": "S10 — frame 1/4",
+      "narration_text": "Now you can see why backprop is genius. It's not different mathematics — it's a different order of doing the same math."
+    },
+    {
+      "index": 35,
+      "label": "S10 — frame 2/4",
+      "narration_text": "The naive approach wiggles each of the thirteen thousand knobs and re-runs the network each time, so the cost scales with the number of knobs. Backprop runs the network forward once, saving every activation along the way, then runs one backward sweep, handing the blame back layer by layer and reusing those saved activations."
+    },
+    {
+      "index": 36,
+      "label": "S10 — frame 3/4",
+      "narration_text": "One forward pass plus one backward pass gives you all thirteen thousand blames. Each layer's blame is built from the layer ahead's, so the shared work is computed once, not re-done for every knob."
+    },
+    {
+      "index": 37,
+      "label": "S10 — frame 4/4",
+      "narration_text": "Because the cost doesn't scale with the number of knobs, backprop can handle networks with millions of parameters — and that's why deep learning is feasible at all."
+    },
+    {
+      "index": 38,
+      "label": "S11 — frame 1/4",
+      "narration_text": "Everything so far is the blame from a single training example — one crime, one opinion. But one example's blame list is selfish; it only cares about that one image."
+    },
+    {
+      "index": 39,
+      "label": "S11 — frame 2/4",
+      "narration_text": "If you only listened to an image of a 2, the network would learn to call everything a 2. So you run the backward pass for every example, collect each one's blame list, and average them."
+    },
+    {
+      "index": 40,
+      "label": "S11 — frame 3/4",
+      "narration_text": "The averaged blame for each knob is its true gradient component — how much that knob is to blame across everything you've seen. That averaged list is the negative gradient."
+    },
+    {
+      "index": 41,
+      "label": "S11 — frame 4/4",
+      "narration_text": "One crime is one opinion; the network needs all of them."
+    },
+    {
+      "index": 42,
+      "label": "S12 — frame 1/4",
+      "narration_text": "Two ways a neuron can become a blame dead-end, and both matter. First, saturation: a neuron pinned near zero or one has sigma-prime near zero, so it swallows the blame and passes almost nothing back."
+    },
+    {
+      "index": 43,
+      "label": "S12 — frame 2/4",
+      "narration_text": "Every neuron behind it stops learning — the signal died here. Second, a dead input: the weight's gradient is delta times the upstream activation, so if the upstream neuron was barely active — a near zero — that weight gets almost no nudge, no matter how loud the blame."
+    },
+    {
+      "index": 44,
+      "label": "S12 — frame 3/4",
+      "narration_text": "This is why ReLU was such a breakthrough. ReLU is shaped so a neuron is either fully on — slope one, blame passes cleanly — or fully off — slope zero."
+    },
+    {
+      "index": 45,
+      "label": "S12 — frame 4/4",
+      "narration_text": "There's no gentle saturation where the blame trickles away in the shallows. The blame keeps flowing, and that's a big part of why deep networks became trainable."
+    },
+    {
+      "index": 46,
+      "label": "S13 — frame 1/5",
+      "narration_text": "A true gradient-descent step needs the blame averaged over all your examples — tens of thousands of backward passes for a single nudge. That's too slow."
+    },
+    {
+      "index": 47,
+      "label": "S13 — frame 2/5",
+      "narration_text": "So instead you shuffle the data, grab a mini-batch of, say, a hundred examples, average their blame, and take one step. Repeat."
+    },
+    {
+      "index": 48,
+      "label": "S13 — frame 3/5",
+      "narration_text": "The trade: each step uses a sample, not the whole set, so it's not the exact downhill direction — just a good guess."
+    },
+    {
+      "index": 49,
+      "label": "S13 — frame 4/5",
+      "narration_text": "The win: each step is roughly a hundred times faster, and over many steps every example still gets its say, so you converge to a minimum anyway. It's a stumbling drunk man taking quick steps downhill, instead of a careful man computing the perfect step each time."
+    },
+    {
+      "index": 50,
+      "label": "S13 — frame 5/5",
+      "narration_text": "That's stochastic gradient descent."
+    },
+    {
+      "index": 51,
+      "label": "S14 — frame 1/2",
+      "narration_text": "Here's the whole idea on one card. A wrong answer is a crime. Each knob's blame is how much the cost wiggles if you wiggle that knob — blame, wiggle, and sensitivity are three names for the same number. Blame compounds down the chain, which is the chain rule, so you compute it once at the output and pass it backward: at each neuron you split and scale by the weights, gate it by sigma-prime, and read off the gradients as delta times the input. One forward pass — saving the activations — plus one backward sweep gives you every blame at once, and that reuse is the whole reason it scales to millions of parameters."
+    },
+    {
+      "index": 52,
+      "label": "S14 — frame 2/2",
+      "narration_text": "Average the blame over all examples to get the true gradient, or sample a mini-batch for stochastic gradient descent. And when sigma-prime is near zero or the input is dead, the blame gets stuck — which is why ReLU unlocked deep learning. Next time someone tells you backprop is just the chain rule, you can add the part that actually matters: the clever bit is computing the blame once and passing it backward, so a single sweep gives you every gradient. If that clicked, like and subscribe for more ideas built from the ground up."
+    }
+  ]
+}

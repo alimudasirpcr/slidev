@@ -1,0 +1,58 @@
+{
+  "title": "LangGraph, Explained Like a Subway Map You Can Run",
+  "note": "43 frames, 10 slides, slate (chalkboard) theme — subway-map analogy. LangGraph (LangChain Inc., first public release Jan 2024; 1.0 GA Oct 2025) taught as a subway map you can run as a program: stations are nodes, tracks are edges, switches are conditional edges, the passenger is shared state (a typed schema merged per-field via reducers — NOT mutated in place), loop lines are cycles (bounded by a recursion limit), checkpoint stations are persistence (pause/resume/time-travel at superstep boundaries), and conductor gates are human-in-the-loop interrupt() + Command(resume). The subway map lands on slide 2 with a passenger token riding station-to-station through a switch and a loop line, then the contrast with LangChain's straight chains, the six map pieces (nodes/edges/conditional edges/state/checkpoint/human gate), a draft-review-publish worked example (loop back to draft + checkpoint resume + publish gate), the payoff, why it wins, pitfalls (spaghetti map / state bloat / forgot checkpoint), and recap. Einstein professor = guide. One frame per reveal.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title + mascot", "narration_text": "Here's a way to understand LangGraph — the subway-map analogy." },
+    { "index": 1, "label": "S1 — one idea card", "narration_text": "The single idea to hold onto: LangGraph is a subway map you can run as a program. Stations are steps, switches are decisions, the passenger is the shared state, loop lines are cycles, and checkpoints let you pause and resume. Let me draw that map straight away." },
+
+    { "index": 2, "label": "S2 — the map", "narration_text": "Here is that map — a subway line you can actually run. Five things to spot: the stations, the tracks, the switch, the loop line back, and the checkpoint markers. Now watch the passenger ride it." },
+    { "index": 3, "label": "S2 — passenger at DRAFT", "narration_text": "The passenger — that's the shared state — boards at the first station, DRAFT. Each station is a node: a function that takes the state, does some work, and hands back a partial update." },
+    { "index": 4, "label": "S2 — at REVIEW, switch", "narration_text": "It rides the track to REVIEW. Here's the switch — a conditional edge. It inspects the state and picks the next station." },
+    { "index": 5, "label": "S2 — needs work, loop back", "narration_text": "REVIEW says 'needs work' — so the switch routes backward along the loop line, straight back to DRAFT. That backward edge is the agent loop, the cycle a linear chain can't express." },
+    { "index": 6, "label": "S2 — ready, to the gate", "narration_text": "Next pass, the draft is better. REVIEW says 'ready' — so the switch routes forward, but not to publish yet. It stops at the conductor gate, a human-in-the-loop check." },
+    { "index": 7, "label": "S2 — approve, publish + checkpoint", "narration_text": "A human approves, the gate opens, and the passenger reaches PUBLISH. And notice the checkpoint markers — at every stop the state is saved, so a crash here just means resuming from the last station. That's the whole map, running." },
+
+    { "index": 8, "label": "S3 — two ways intro", "narration_text": "So why does this map matter? Because there are really two ways to wire your agent." },
+    { "index": 9, "label": "S3 — straight track (LangChain)", "narration_text": "First, a straight track — that's LangChain's linear chain. It runs start to finish, one step into the next. It cannot loop, cannot branch, cannot pause. Great for a pipeline, hopeless for an agent that needs to retry." },
+    { "index": 10, "label": "S3 — switchable map (LangGraph)", "narration_text": "Second, a switchable map — that's LangGraph. It adds the three things an agent actually needs: cycles to retry, shared state carried between stations, and control over where execution goes next." },
+    { "index": 11, "label": "S3 — takeaway", "narration_text": "The LangChain team's own rule: if your agent draws a straight arrow, use LangChain; if it draws a diamond — a decision — use LangGraph." },
+
+    { "index": 12, "label": "S4 — six parts intro", "narration_text": "Now let's name the parts of the map — six pieces, three of them about routing, three about the passenger and control." },
+    { "index": 13, "label": "S4 — nodes + edges", "narration_text": "Stations and tracks. A node is a function — it receives the state and returns a partial update. An edge is a fixed track to the next station. You add them with add_node and add_edge." },
+    { "index": 14, "label": "S4 — conditional edges", "narration_text": "The switch — a conditional edge. add_conditional_edges inspects the state and routes to the next node. This is what gives you branching, loops, and fan-out." },
+    { "index": 15, "label": "S4 — state", "narration_text": "The passenger — the shared state, a typed schema. Here's the refinement: the passenger doesn't get mutated in place. At each station it hands in a slip of changes, and a freshly-merged passenger boards the next train — merged via per-field reducers." },
+    { "index": 16, "label": "S4 — checkpoint + human gate", "narration_text": "Finally, two control pieces. A checkpoint saves the state at every stop — pause, resume, even time-travel to any earlier station. And a conductor gate is interrupt — it pauses for a human to approve before a risky station." },
+
+    { "index": 17, "label": "S5 — the agent", "narration_text": "Let's run a real agent: draft, review, publish. The passenger is a state holding the draft, a status, and an attempt counter." },
+    { "index": 18, "label": "S5 — state boards", "narration_text": "The passenger boards — state with draft, status, and attempts. That typed schema is what every station reads and updates." },
+    { "index": 19, "label": "S5 — DRAFT", "narration_text": "Station one, DRAFT: the node calls the LLM, writes a draft, and bumps the attempt counter. It returns just the keys it touched." },
+    { "index": 20, "label": "S5 — REVIEW", "narration_text": "Station two, REVIEW: the node evaluates the draft and sets status to 'needs_work' or 'ready'." },
+    { "index": 21, "label": "S5 — switch routes back", "narration_text": "Now the switch reads status. 'needs_work' — so the conditional edge routes backward to DRAFT. That's the loop, bounded by an attempt counter so a stuck LLM can't ride forever." },
+
+    { "index": 22, "label": "S6 — round two", "narration_text": "Round two. The improved draft rides back through REVIEW." },
+    { "index": 23, "label": "S6 — DRAFT 2", "narration_text": "The loop returns to DRAFT with the feedback in state; a better draft comes out, and the passenger rides to REVIEW." },
+    { "index": 24, "label": "S6 — REVIEW 2 ready", "narration_text": "This time the draft passes: status is 'ready'. The switch routes forward — but to the conductor gate, not straight to publish." },
+    { "index": 25, "label": "S6 — conductor gate", "narration_text": "The gate calls interrupt and pauses; state is saved. A human reviews the draft and resumes with a Command. The gate opens." },
+    { "index": 26, "label": "S6 — publish + resume", "narration_text": "Through to PUBLISH — the agent finalizes and the run ends. Because a checkpointer saved every stop, a crash mid-run just means restarting with the same thread_id and resuming from the last checkpoint. Result: a draft that iterated until good, a human who approved it, and a run that survived a crash. That's the map, end to end." },
+
+    { "index": 27, "label": "S7 — payoff", "narration_text": "So here's the payoff: the agent loop, made explicit and runnable." },
+    { "index": 28, "label": "S7 — old way", "narration_text": "The old way — a linear chain — runs straight through. It can't loop when the draft is bad, can't pause for a human, can't recover from a crash. You bolt all that on by hand, badly." },
+    { "index": 29, "label": "S7 — new way", "narration_text": "The LangGraph way — the loop is the graph. Cycles retry, shared state carries the work, checkpoints persist, and the conductor gate gives you a real approval step. The control flow is the diagram." },
+    { "index": 30, "label": "S7 — summary", "narration_text": "One shift: from a chain you debug in your head, to a map you can read, run, and resume." },
+
+    { "index": 31, "label": "S8 — why intro", "narration_text": "Why does the map win? Four reasons." },
+    { "index": 32, "label": "S8 — cycles", "narration_text": "One: cycles. A conditional edge that points backward gives you the agent loop — observe, decide, retry — bounded by a recursion limit so it can't spin forever." },
+    { "index": 33, "label": "S8 — shared state", "narration_text": "Two: shared state. A typed schema with reducer merge semantics means even parallel branches merge cleanly — merge-before-route, so the switch always sees consistent state." },
+    { "index": 34, "label": "S8 — persistence", "narration_text": "Three: persistence. A checkpoint at every superstep means a long run survives a crash, resumes from the last stop, and can time-travel to any earlier state for debugging." },
+    { "index": 35, "label": "S8 — human control", "narration_text": "And four: human control. interrupt pauses reliably, saves state, and waits — so approval gates and mid-run edits are a first-class part of the graph, not an afterthought." },
+
+    { "index": 36, "label": "S9 — pitfalls intro", "narration_text": "LangGraph is powerful — but it's easy to misuse. Three pitfalls I see again and again." },
+    { "index": 37, "label": "S9 — spaghetti map", "narration_text": "First, the spaghetti map. You reach for a graph when a straight chain would do. The LangChain team's own guidance: if it draws a linear arrow, use LangChain. A tangled graph with edges that barely branch is harder to read and debug than the chain it replaced." },
+    { "index": 38, "label": "S9 — state bloat", "narration_text": "Second, state bloat. A reducer like 'append' adds forever — a loop that keeps stuffing in messages grows the state every iteration, inflating tokens and burying bugs. Trim messages, use private channels, give nodes only what they need." },
+    { "index": 39, "label": "S9 — forgot checkpoint", "narration_text": "Third, forgot the checkpoint. No checkpointer, and a crash mid-run loses everything. Even with one, non-idempotent nodes break resume — the interrupted station re-runs from its top, so side effects fire twice. Compile with a checkpointer and a thread_id, and keep nodes idempotent." },
+    { "index": 40, "label": "S9 — bridge", "narration_text": "Designing the map well — when to branch, how to shape state, where to put the gate — is a whole topic of its own. That's the next video." },
+
+    { "index": 41, "label": "S10 — recap card", "narration_text": "Here's the whole framework on a single card. LangGraph is a subway map you can run: stations are nodes, tracks are edges, switches are conditional edges, the passenger is shared state, loop lines are cycles, checkpoints let you resume, and conductor gates are human approval. Draw the map, then run it." },
+    { "index": 42, "label": "S10 — CTA", "narration_text": "Quick question for you: what agent loop would you turn into a map? Drop it in the comments — and if this made LangGraph click, like and subscribe for more AI ideas explained with a good analogy." }
+  ]
+}

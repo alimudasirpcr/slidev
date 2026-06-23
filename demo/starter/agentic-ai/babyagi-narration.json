@@ -1,0 +1,56 @@
+{
+  "title": "BabyAGI, Explained Like a Gardener",
+  "note": "41 frames, 10 slides, slate (chalkboard) theme — same as react-detective & vectors. Includes a 'Common Pitfall' slide (slide 9: weed takeover / no stopping / drift → bridge to a pruning & guardrails follow-up). BabyAGI (Yohei Nakajima, 2023) via the gardener-with-a-self-seeding-plot analogy: the agent decides the next seed (task creation), reorders the bed (prioritization), tends the top plant (execution), and watches the result drop new follow-up seeds that refill the bed — the minimalist create → prioritize → execute loop that writes its own to-do list. The garden loop graph lands on slide 2 immediately (each station lights up), then the contrast, the three functions, a worked newsletter example across two cycles, the payoff, why it wins, pitfalls, and the recap. Einstein professor = shared guide. One frame per reveal.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title + mascots", "narration_text": "Here's another way to understand BabyAGI — Yohei Nakajima's minimalist autonomous agent — through the gardener analogy." },
+    { "index": 1, "label": "S1 — one idea card", "narration_text": "The single idea to hold onto: BabyAGI is a gardener. It decides the next seed, prioritizes the bed, tends that one plant — and watches it drop new seeds that refill the bed. A self-writing to-do list, looped. Let me show you that garden loop straight away." },
+
+    { "index": 2, "label": "S2 — graph: the objective", "narration_text": "Here is the whole BabyAGI loop, mapped to our gardener — and watch each station light up. It all starts with the objective: the kind of garden you want." },
+    { "index": 3, "label": "S2 — at CREATE", "narration_text": "First, the gardener looks at what's already grown and decides the next seed to plant — that's CREATE, the task-creation agent." },
+    { "index": 4, "label": "S2 — at PRIORITIZE", "narration_text": "Then they reorder the bed by what matters most right now — that's PRIORITIZE, the prioritization agent." },
+    { "index": 5, "label": "S2 — at EXECUTE", "narration_text": "Then they tend that one top plant — that's EXECUTE, the execution agent." },
+    { "index": 6, "label": "S2 — new seeds loop", "narration_text": "And the magic: tending that plant drops new seeds — the result suggests follow-up tasks that fall back into the bed, and the gardener loops. Create, prioritize, execute — around and around, the garden growing toward the objective one plant at a time." },
+
+    { "index": 7, "label": "S3 — two kinds intro", "narration_text": "So why does that loop matter? Because there are really two kinds of to-do list." },
+    { "index": 8, "label": "S3 — fixed checklist", "narration_text": "Think of a normal checklist — every task written once, at the start, and it never changes. You finish it and you're done, whether or not you actually reached the goal." },
+    { "index": 9, "label": "S3 — self-seeding garden", "narration_text": "BabyAGI, by contrast, is a self-seeding garden. Each completed task drops new seeds — follow-up tasks the agent invents from the result — so the list rewrites itself, growing toward the goal." },
+    { "index": 10, "label": "S3 — takeaway", "narration_text": "That's the whole shift: from a list you finish, to a list that keeps writing itself." },
+
+    { "index": 11, "label": "S4 — three functions intro", "narration_text": "Let's name the three functions the gardener repeats." },
+    { "index": 12, "label": "S4 — CREATE", "narration_text": "First, CREATE. Given the objective and the last result, the task-creation agent proposes the next follow-up tasks — for the gardener, 'the finished draft suggests three new jobs.'" },
+    { "index": 13, "label": "S4 — PRIORITIZE", "narration_text": "Second, PRIORITIZE. The prioritization agent re-ranks the pending tasks so the most relevant one is next — 'water the seedling before pruning the hedge.'" },
+    { "index": 14, "label": "S4 — EXECUTE", "narration_text": "Third, EXECUTE. The execution agent completes the top task with the LLM, producing a result — 'now actually write issue one.'" },
+    { "index": 15, "label": "S4 — repeat", "narration_text": "And the key: each result drops new seeds, so the gardener keeps looping toward the objective. That's the entire engine — three functions, on repeat." },
+
+    { "index": 16, "label": "S5 — the objective", "narration_text": "Let's run a real cycle. The objective: grow a newsletter on AI tools." },
+    { "index": 17, "label": "S5 — CREATE 1", "narration_text": "CREATE one. From the objective, the agent plants three first seeds: pick a platform, draft issue one, find ten subscribers." },
+    { "index": 18, "label": "S5 — PRIORITIZE 1", "narration_text": "PRIORITIZE one. It reorders the bed, putting draft issue one first, because content is the prerequisite for everything else." },
+    { "index": 19, "label": "S5 — EXECUTE 1", "narration_text": "EXECUTE one. The execution agent writes issue one, and that result is stored so the next cycle can read it." },
+    { "index": 20, "label": "S5 — loop back", "narration_text": "Issue one is done — and that result is about to drop new seeds." },
+
+    { "index": 21, "label": "S6 — result carried over", "narration_text": "The result from cycle one feeds straight into cycle two." },
+    { "index": 22, "label": "S6 — CREATE 2", "narration_text": "CREATE two. The finished draft drops new seeds: edit issue one, schedule the send, plan issue two, set up a landing page." },
+    { "index": 23, "label": "S6 — PRIORITIZE 2", "narration_text": "PRIORITIZE two. Edit issue one goes on top, since you polish before you send." },
+    { "index": 24, "label": "S6 — EXECUTE 2", "narration_text": "EXECUTE two. The agent edits issue one, which itself drops more seeds: proofread, add a subscribe link, draft social posts." },
+    { "index": 25, "label": "S6 — list writes itself", "narration_text": "Each cycle, the completed task's result generates the next batch of tasks — so the to-do list writes itself, and the newsletter grows one plant at a time. It keeps going until you stop it, since there is no built-in exit." },
+
+    { "index": 26, "label": "S7 — payoff title", "narration_text": "Here's the payoff." },
+    { "index": 27, "label": "S7 — one-line", "narration_text": "BabyAGI in one line: a tiny loop — create, prioritize, execute — that runs itself toward a goal." },
+    { "index": 28, "label": "S7 — contrast", "narration_text": "Compare the two ways. A fixed plan means you write every task up front, then grind through it — even if the goal moves. BabyAGI means you give a goal and one seed, and the loop grows the rest from each result. That difference — a plan you author versus a plan that grows itself — is the whole point of BabyAGI." },
+
+    { "index": 29, "label": "S8 — why intro", "narration_text": "So why does this tiny loop win? Four reasons." },
+    { "index": 30, "label": "S8 — minimal", "narration_text": "One: it's radically minimal — three functions, roughly a hundred lines of Python, readable end to end." },
+    { "index": 31, "label": "S8 — self-directing", "narration_text": "Two: it's self-directing — no human re-planning, the agent writes its own next to-do from each result." },
+    { "index": 32, "label": "S8 — emergent", "narration_text": "Three: emergent planning — the plan isn't designed up front, it appears step by step out of the results." },
+    { "index": 33, "label": "S8 — easy to grasp", "narration_text": "And four: it's easy to grasp — three named functions and one loop, read it once and you understand the whole agent. That's the power of doing less, in a loop." },
+
+    { "index": 34, "label": "S9 — pitfall intro", "narration_text": "BabyAGI is elegant — but it's only as good as the seeds it drops. So before we wrap, a common pitfall: what if the garden grows the wrong way? Here are three ways the loop breaks." },
+    { "index": 35, "label": "S9 — weed takeover", "narration_text": "First, weed takeover. Each cycle spawns low-value tangential subtasks, so the bed fills with weeds that crowd out the real goal." },
+    { "index": 36, "label": "S9 — no stopping", "narration_text": "Second, no stopping. There's no built-in 'done' or 'good enough,' so it keeps planting forever, burning cost unless you cap or stop it." },
+    { "index": 37, "label": "S9 — drift", "narration_text": "Third, drift. Each new seed comes from the last result rather than the original objective, so small off-goal steps compound and the plot wanders from what you asked for." },
+    { "index": 38, "label": "S9 — bridge to pruning", "narration_text": "Pruning the bed — task pruning, stopping conditions, and re-grounding on the objective — is a whole garden of its own. That's the next video." },
+
+    { "index": 39, "label": "S10 — recap card", "narration_text": "Here's the whole agent on a single card. BabyAGI equals create, prioritize, execute, looped. Decide the next seed, reorder the bed, tend the top plant — and let its result drop the next seeds. A self-writing to-do list. That's it." },
+    { "index": 40, "label": "S10 — CTA", "narration_text": "Quick question for you: what goal would you hand a gardener-agent, and what's the first seed you'd plant? Drop it in the comments — and if this made BabyAGI click, like and subscribe for more AI ideas explained with a good analogy." }
+  ]
+}

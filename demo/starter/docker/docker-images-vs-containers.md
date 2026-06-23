@@ -22,15 +22,15 @@ fonts:
 
 <div class="el-card deep mx-auto" style="max-width:820px; text-align:left">
   <div class="hd"><ph-terminal-fill style="color:var(--port-yellow)" /> same image, run three times</div>
-  <div class="port-mono" style="font-size:25px; line-height:1.7">
-    <div><span class="port-dim">$</span> docker run <span class="port-good">myapp</span> <span class="port-dim">→</span> box A</div>
-    <div><span class="port-dim">$</span> docker run <span class="port-good">myapp</span> <span class="port-dim">→</span> box B</div>
-    <div><span class="port-dim">$</span> docker run <span class="port-good">myapp</span> <span class="port-dim">→</span> box C</div>
-    <div><span class="port-teal">edit a file in box A — B and C don't change.</span></div>
+  <div class="port-mono" style="font-size:25px; line-height:1.9">
+    <div><span class="type-line" style="--n:26;--d:0.2s"><span class="port-dim">$</span> docker run <span class="port-good">myapp</span> <span class="port-dim">→</span> box A</span></div>
+    <div><span class="type-line" style="--n:26;--d:1.4s"><span class="port-dim">$</span> docker run <span class="port-good">myapp</span> <span class="port-dim">→</span> box B</span></div>
+    <div><span class="type-line" style="--n:26;--d:2.6s"><span class="port-dim">$</span> docker run <span class="port-good">myapp</span> <span class="port-dim">→</span> box C</span></div>
+    <div><span class="type-line caret port-teal" style="--n:44;--d:3.8s">edit a file in box A — B and C don't change.</span></div>
   </div>
 </div>
 
-<div v-click class="port-display port-kinetic mt-8">One <span class="port-yellow">mold</span>.<br>Three stamped <span class="port-yellow">boxes</span>.</div>
+<div v-click class="port-display port-kinetic mt-6">One <span class="port-yellow">mold</span>.<br>Three stamped <span class="port-yellow">boxes</span>.</div>
 
 <div v-click class="port-sub mt-6">Images vs Containers — Explained With a Mold and the Boxes It Stamps</div>
 
@@ -124,9 +124,10 @@ class: port-deck
 
 <div class="grid grid-cols-2 gap-10 mt-8 items-center">
 
-<div v-click class="flex flex-col items-center gap-3">
+<div v-click class="flex flex-col items-center gap-2">
+  <div class="stamp-press" style="width:128px;height:66px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(242,184,7,0.12);border:2px solid var(--port-yellow);color:var(--port-yellow);font-size:34px"><ph-stamp-fill /></div>
   <span class="el-chip hot"><ph-arrow-fat-down-fill /> docker run</span>
-  <div class="port-container teal"><div class="id">stamped · alive</div><div class="ttl">a box</div></div>
+  <div class="stamp-eject port-container teal"><div class="id">stamped · alive</div><div class="ttl">a box</div></div>
 </div>
 
 <div class="flex flex-col gap-4">
@@ -154,14 +155,33 @@ class: port-deck
 
 <h1>One mold, many boxes</h1>
 
-<div v-click class="port-flow mt-10 gap-8">
-  <div class="port-actor"><div class="e" style="color:var(--port-yellow)"><ph-stamp-fill /></div><div class="l"><b>one image</b></div></div>
-  <div class="port-arrow"></div>
-  <div class="flex gap-4">
-    <div class="port-container blue" style="min-width:120px;padding:18px"><div class="ttl" style="font-size:22px">box A</div></div>
-    <div class="port-container rust" style="min-width:120px;padding:18px"><div class="ttl" style="font-size:22px">box B</div></div>
-    <div class="port-container" style="min-width:120px;padding:18px"><div class="ttl" style="font-size:22px">box C</div></div>
-  </div>
+<div v-click class="flex justify-center mt-8">
+<div style="position:relative;width:1280px;height:420px">
+<svg viewBox="0 0 1280 420" style="position:absolute;inset:0;width:100%;height:100%">
+<defs><marker id="dk4ah" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#f2b807"/></marker></defs>
+<path class="flow-edge" d="M280 210 C600 210 680 88 960 88" fill="none" stroke="#f2b807" stroke-width="3" opacity="0.5" marker-end="url(#dk4ah)"/>
+<path class="flow-edge" d="M280 210 L960 210" fill="none" stroke="#f2b807" stroke-width="3" opacity="0.5" marker-end="url(#dk4ah)"/>
+<path class="flow-edge" d="M280 210 C600 210 680 332 960 332" fill="none" stroke="#f2b807" stroke-width="3" opacity="0.5" marker-end="url(#dk4ah)"/>
+<rect x="70" y="150" width="210" height="120" rx="16" fill="rgba(242,184,7,0.12)" stroke="#f2b807" stroke-width="3"/>
+<text x="175" y="205" text-anchor="middle" fill="#f2b807" font-size="8" font-weight="700">THE MOLD</text>
+<text x="175" y="224" text-anchor="middle" fill="#c7cdd4" font-size="6.5">one image · frozen</text>
+<rect x="960" y="36" width="240" height="104" rx="14" fill="rgba(74,134,216,0.14)" stroke="#4a86d8" stroke-width="2.5"/>
+<text x="1080" y="82" text-anchor="middle" fill="#eef3f7" font-size="9" font-weight="700">box A</text>
+<text x="1080" y="112" text-anchor="middle" fill="#8a97a6" font-size="6.5">container · alive</text>
+<rect x="960" y="158" width="240" height="104" rx="14" fill="rgba(215,89,63,0.14)" stroke="#d7593f" stroke-width="2.5"/>
+<text x="1080" y="204" text-anchor="middle" fill="#eef3f7" font-size="9" font-weight="700">box B</text>
+<text x="1080" y="234" text-anchor="middle" fill="#8a97a6" font-size="6.5">container · alive</text>
+<rect x="960" y="280" width="240" height="104" rx="14" fill="rgba(47,179,163,0.14)" stroke="#2fb3a3" stroke-width="2.5"/>
+<text x="1080" y="326" text-anchor="middle" fill="#eef3f7" font-size="9" font-weight="700">box C</text>
+<text x="1080" y="356" text-anchor="middle" fill="#8a97a6" font-size="6.5">container · alive</text>
+</svg>
+<div class="flow-packet" style="offset-path:path('M280 210 C600 210 680 88 960 88');background:#f2b807;box-shadow:0 0 12px rgba(242,184,7,0.7);--flow-dur:2.2s"></div>
+<div class="flow-packet" style="offset-path:path('M280 210 C600 210 680 88 960 88');background:#f2b807;box-shadow:0 0 12px rgba(242,184,7,0.7);--flow-dur:2.2s;--flow-delay:1.1s"></div>
+<div class="flow-packet" style="offset-path:path('M280 210 L960 210');background:#f2b807;box-shadow:0 0 12px rgba(242,184,7,0.7);--flow-dur:2.2s;--flow-delay:0.4s"></div>
+<div class="flow-packet" style="offset-path:path('M280 210 L960 210');background:#f2b807;box-shadow:0 0 12px rgba(242,184,7,0.7);--flow-dur:2.2s;--flow-delay:1.5s"></div>
+<div class="flow-packet" style="offset-path:path('M280 210 C600 210 680 332 960 332');background:#f2b807;box-shadow:0 0 12px rgba(242,184,7,0.7);--flow-dur:2.2s;--flow-delay:0.8s"></div>
+<div class="flow-packet" style="offset-path:path('M280 210 C600 210 680 332 960 332');background:#f2b807;box-shadow:0 0 12px rgba(242,184,7,0.7);--flow-dur:2.2s;--flow-delay:1.9s"></div>
+</div>
 </div>
 
 <div v-click class="mt-10 flex justify-center">
@@ -195,6 +215,22 @@ class: port-deck
 <div class="el-kicker"><span class="dot"></span>Stop 2 · the stamped box</div>
 
 <h1>Scribble on a box…</h1>
+
+<div class="flex justify-center mt-6">
+<div style="position:relative;width:760px;height:140px">
+<svg viewBox="0 0 760 140" style="position:absolute;inset:0;width:100%;height:100%">
+<rect x="30" y="22" width="210" height="96" rx="12" fill="rgba(215,89,63,0.12)" stroke="#d7593f" stroke-width="2.5"/>
+<text x="135" y="48" text-anchor="middle" fill="#eef3f7" font-size="8" font-weight="700">box A</text>
+<path class="draw-on" style="--len:260;--d:0.4s" d="M58 86 q18 -22 36 0 t36 0 t36 0 t34 0" fill="none" stroke="#d7593f" stroke-width="3" stroke-linecap="round"/>
+<rect x="275" y="22" width="210" height="96" rx="12" fill="rgba(47,179,163,0.10)" stroke="#2fb3a3" stroke-width="2.5"/>
+<text x="380" y="48" text-anchor="middle" fill="#eef3f7" font-size="8" font-weight="700">box B</text>
+<text x="380" y="92" text-anchor="middle" fill="#8a97a6" font-size="6">untouched</text>
+<rect x="520" y="22" width="210" height="96" rx="12" fill="rgba(74,134,216,0.10)" stroke="#4a86d8" stroke-width="2.5"/>
+<text x="625" y="48" text-anchor="middle" fill="#eef3f7" font-size="8" font-weight="700">box C</text>
+<text x="625" y="92" text-anchor="middle" fill="#8a97a6" font-size="6">untouched</text>
+</svg>
+</div>
+</div>
 
 <div v-click class="mt-6 flex justify-center">
   <div class="port-card" style="max-width:840px">
@@ -381,7 +417,14 @@ class: port-deck center
 
 <div class="port-flow mt-10">
   <div class="port-actor"><div class="e" style="color:var(--port-yellow)"><ph-stamp-fill /></div><div class="l"><b>the mold</b>image</div></div>
-  <div class="port-arrow"></div>
+<div style="position:relative;width:240px;height:60px">
+<svg viewBox="0 0 240 60" style="position:absolute;inset:0;width:100%;height:100%">
+<defs><marker id="dk4end" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#f2b807"/></marker></defs>
+<path class="flow-edge" d="M14 30 L214 30" fill="none" stroke="#f2b807" stroke-width="3" opacity="0.55" marker-end="url(#dk4end)"/>
+</svg>
+<div class="flow-packet" style="offset-path:path('M14 30 L214 30');background:#f2b807;box-shadow:0 0 10px rgba(242,184,7,0.7);--flow-dur:1.6s"></div>
+<div class="flow-packet" style="offset-path:path('M14 30 L214 30');background:#f2b807;box-shadow:0 0 10px rgba(242,184,7,0.7);--flow-dur:1.6s;--flow-delay:0.8s"></div>
+</div>
   <div class="port-actor teal"><div class="e"><ph-cube-fill /></div><div class="l"><b>the box</b>container</div></div>
 </div>
 

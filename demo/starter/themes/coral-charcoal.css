@@ -1,0 +1,116 @@
+/* ===========================================================
+   CORAL & CHARCOAL POP theme (.coral-charcoal-deck) — charcoal
+   background with hot coral. Highlight-driven comparisons,
+   vs-videos, myth-busting. Coral pops hard for callouts/verdicts.
+   Fonts: 'Space Grotesk' (headings) + 'Inter' (body) + 'JetBrains Mono' (mono)
+   — load via deck frontmatter fonts: serif/sans/mono.
+   =========================================================== */
+.slidev-layout.coral-charcoal-deck {
+  /* element library mapping */
+  --el-bg:       #36454F;
+  --el-panel:    #44535E;
+  --el-raised:   #2E3942;
+  --el-ink:      #FFFFFF;
+  --el-ink-2:    #C9D2D8;
+  --el-ink-3:    #8A969F;
+  --el-accent:   #FF6B6B;
+  --el-accent-2: #FF9F9F;
+  --el-good:     #5BBA86;
+  --el-bad:      #FF6B6B;
+  --el-dim:      #8A969F;
+  --el-line:     rgba(255,255,255,.10);
+  --el-line-2:   rgba(255,255,255,.18);
+  --el-radius:   16px;
+  background: #36454F;
+  color: #FFFFFF;
+  font-family: 'Inter', ui-sans-serif, sans-serif;
+  padding: 2.4rem 3rem;
+}
+.coral-charcoal-deck h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  border: none;
+  margin-bottom: .25rem;
+  letter-spacing: -.01em;
+}
+.coral-charcoal-deck b { color: #FF6B6B; font-weight: 700; }
+
+/* ---- color helpers --------------------------------------- */
+.co-coral { color: #FF6B6B; font-weight: 700; }
+.co-soft  { color: #FF9F9F; }
+.co-dim   { color: #8A969F; }
+.co-mono  { font-family: 'JetBrains Mono', monospace; }
+
+/* ---- panel / card ---------------------------------------- */
+.co-box {
+  background: #44535E;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 16px;
+  padding: .9rem 1.25rem;
+  text-align: left;
+}
+.co-box.hot {
+  border-color: #FF6B6B;
+  background: rgba(255,107,107,.08);
+  box-shadow: 0 0 24px rgba(255,107,107,.20);
+}
+.co-card {
+  background: #2E3942;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 16px;
+  padding: 1.1rem 1.4rem;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  text-align: left;
+}
+.co-card.coral {
+  border-color: #FF6B6B;
+  background: linear-gradient(160deg, rgba(255,107,107,.10), rgba(46,57,66,.95));
+  box-shadow: 0 0 26px rgba(255,107,107,.22);
+}
+
+/* ---- inline pill / chip ---------------------------------- */
+.co-chip {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem; font-weight: 600;
+  letter-spacing: .04em;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 999px;
+  padding: .3rem .85rem;
+  color: #C9D2D8;
+}
+.co-chip.coral { color: #FF6B6B; border-color: rgba(255,107,107,.55); background: rgba(255,107,107,.10); }
+.co-chip.good  { color: #5BBA86; border-color: rgba(91,186,134,.55); background: rgba(91,186,134,.10); }
+
+/* ---- flow arrow with head (coral on the active path) ---- */
+.co-arrow { position: relative; width: 54px; height: 2px; background: #8A969F; flex-shrink: 0; }
+.co-arrow::after {
+  content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 9px solid #8A969F;
+  border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+}
+.co-arrow.coral { background: #FF6B6B; }
+.co-arrow.coral::after { border-left-color: #FF6B6B; }
+
+/* ---- solid numbered badge -------------------------------- */
+.co-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.2rem; height: 2.2rem; flex-shrink: 0;
+  border-radius: 13px;
+  background: #FF6B6B; color: #36454F;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 1rem;
+}
+
+/* ---- hero stat ------------------------------------------- */
+.co-stat {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 3.6rem; line-height: 1;
+  color: #FF6B6B; letter-spacing: -.02em;
+}
+
+/* ---- highlight span -------------------------------------- */
+.co-accent { color: #FF6B6B; font-weight: 700; }

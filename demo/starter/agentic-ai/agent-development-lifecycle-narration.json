@@ -1,0 +1,58 @@
+{
+  "title": "The Agent Development Lifecycle, Explained Like Building a House",
+  "note": "43 frames, 10 slides, slate (chalkboard) theme — same as react-detective. ADLC (the Agent Development Lifecycle) via the building-a-house analogy: brief with the architect, blueprint, build, inspect, move in, live in it, renovate — and what monitoring learns loops back into the next design. The phase timeline lands on slide 2 immediately (each phase lights in turn, then the iterate arc draws back to the blueprint), then the contrast (a sketch vs a house), the seven phases as cards, a worked invoice-triage agent (discover/design/build, then eval/deploy/monitor/iterate), the payoff, why it wins, and a common-pitfall slide (skip evals / build before design / deploy-and-forget → bridge to a guardrails follow-up). Einstein professor = guide; house = the agent. One frame per reveal.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title + mascots", "narration_text": "Here's another way to understand the Agent Development Lifecycle — the ADLC — the building-a-house analogy." },
+    { "index": 1, "label": "S1 — one idea card", "narration_text": "The single idea to hold onto: ADLC is building a house. You take the brief, draw the blueprint, build, inspect, move in, live in it, renovate — and what you learn living in it loops back into the next design." },
+
+    { "index": 2, "label": "S2 — timeline intro", "narration_text": "Here is the whole lifecycle, mapped to building a house — and watch each phase light up. It begins with the brief." },
+    { "index": 3, "label": "S2 — Brief", "narration_text": "First, the brief with the architect: do we even need a house, and what's it for? That's Discover — confirm an agent is even the right tool." },
+    { "index": 4, "label": "S2 — Blueprint", "narration_text": "Then the blueprint — the architectural drawings. That's Design: choose the agent's model, tools, memory, and guardrails." },
+    { "index": 5, "label": "S2 — Build", "narration_text": "Then construction. That's Build: wire the model, tools, memory, and prompts together." },
+    { "index": 6, "label": "S2 — Inspect", "narration_text": "Then the building inspector. That's Evaluate: does the agent meet code — accuracy and safety gates?" },
+    { "index": 7, "label": "S2 — Move-in", "narration_text": "Then move-in day — Deploy: hand it over, progressively, a canary rollout." },
+    { "index": 8, "label": "S2 — Maintain + iterate loop", "narration_text": "Then you live in it — Monitor: telemetry and traces. And here's the key — what you learn living in it loops straight back to the blueprint. That's Iterate. The whole thing is a cycle, not a line. The rest of this deck just unpacks that picture." },
+
+    { "index": 9, "label": "S3 — two kinds intro", "narration_text": "So why does this lifecycle matter? Because there are really two kinds of AI output." },
+    { "index": 10, "label": "S3 — a sketch", "narration_text": "A sketch is a demo — a prototype that works in a controlled run, on the prompts you showed it. It's a beautiful drawing, but you can't live in a drawing." },
+    { "index": 11, "label": "S3 — a house", "narration_text": "A house, by contrast, is a production agent — one that's been designed, inspected, monitored, and maintained. It's a system you can actually trust and hand to people." },
+    { "index": 12, "label": "S3 — takeaway", "narration_text": "That's the whole shift: a flashy demo becomes a system you can trust and improve. The lifecycle is what turns a sketch into a house." },
+
+    { "index": 13, "label": "S4 — phases intro", "narration_text": "Let's name the phases — seven moves, and every house-build phase maps to one." },
+    { "index": 14, "label": "S4 — Discover", "narration_text": "First, Discover: do we even need an agent? Set the use case, success metrics, scope, and risk level — the brief with the architect." },
+    { "index": 15, "label": "S4 — Design + Build", "narration_text": "Then Design: draw the blueprint — pick the model, tools, memory, guardrails, human-in-the-loop, and control flow. Then Build: construction — wire the prompts, tools, memory, and retrieval together in a harness." },
+    { "index": 16, "label": "S4 — Eval + Deploy", "narration_text": "Then Evaluate: the building inspector — behavioral evals on labeled data, red-teaming, LLM-as-judge plus human review. Then Deploy: move-in day — a progressive canary rollout with rollback." },
+    { "index": 17, "label": "S4 — Monitor + Iterate", "narration_text": "Then Monitor: live in it — capture full traces, watch for drift in accuracy, cost, and latency. And finally Iterate: renovations — production traces become new eval cases, recurring failures become new metrics, and you fix, re-eval, and redeploy. The loop closes." },
+
+    { "index": 18, "label": "S5 — the build intro", "narration_text": "Let's build something real — an invoice-triage agent for the AP team. The team gets about two hundred invoices a day in a dozen vendor formats." },
+    { "index": 19, "label": "S5 — Discover", "narration_text": "Discover first: do we even need an agent? Yes — free-form vendor layouts defeat fixed rules. Set the goal: auto-extract and categorize ninety-five percent, with zero auto-pay." },
+    { "index": 20, "label": "S5 — Design", "narration_text": "Then Design: an LLM core, an OCR tool for scanned PDFs, a business-rules layer, a vendor master-list for memory, and a human-approve gate for anything over ten thousand dollars. The guardrail: never auto-pay, and always cite the source field." },
+    { "index": 21, "label": "S5 — Build", "narration_text": "Then Build: wire the model, the OCR tool, the rules, the prompts, and the ten-thousand-dollar escalation gate together in an agent harness. That's the first half of the lifecycle. Now we ship it — and live in it." },
+
+    { "index": 22, "label": "S6 — ship it intro", "narration_text": "Now ship it — and live in it." },
+    { "index": 23, "label": "S6 — Evaluate", "narration_text": "Evaluate: run the agent on fifty human-labeled invoices. The gates: field-extraction accuracy above ninety-five percent, and a vendor-hallucination rate of zero. Adversarial test: feed it a nine-nine-nine-nine-dollar invoice to confirm the gate fires at the right boundary, plus a malformed invoice to test the exception path. Rebuild until the gates pass." },
+    { "index": 24, "label": "S6 — Deploy", "narration_text": "Then Deploy: a canary rollout — route ten percent of real invoices through the agent first, watch the traces, then expand." },
+    { "index": 25, "label": "S6 — Monitor", "narration_text": "Then Monitor: the traces reveal the agent occasionally returns a vendor name that isn't in the master list — a hallucinated vendor — on one specific invoice layout. Caught only because monitoring captured the full trajectory." },
+    { "index": 26, "label": "S6 — Iterate", "narration_text": "Then Iterate: add a vendor-verify tool that checks every vendor against the master DB and escalates on no-match. The hallucinated-vendor trace becomes a new eval case. Re-run evals, redeploy — and the loop closes." },
+    { "index": 27, "label": "S6 — the next edge case", "narration_text": "And the next monitoring cycle will surface the next edge case." },
+
+    { "index": 28, "label": "S7 — payoff intro", "narration_text": "So what did the lifecycle buy us?" },
+    { "index": 29, "label": "S7 — the payoff", "narration_text": "The payoff: a demo becomes a system you can trust and improve. The invoice agent didn't just get built — it got inspected, watched, and renovated." },
+    { "index": 30, "label": "S7 — contrast", "narration_text": "Compare the two approaches. The old way: ship a flashy prototype and pray — it works in the demo, then silently degrades in the wild. The agentic way: design, inspect, monitor, and iterate — a system that compounds in quality with every cycle. That difference is the whole point of the ADLC." },
+
+    { "index": 31, "label": "S8 — why intro", "narration_text": "So why does the lifecycle win? Four reasons." },
+    { "index": 32, "label": "S8 — evals catch bugs", "narration_text": "One: evals catch bugs. Behavioral testing surfaces failures before a non-deterministic system ever reaches users." },
+    { "index": 33, "label": "S8 — monitoring catches drift", "narration_text": "Two: monitoring catches drift. The world changes under a deployed agent — models, data, tools, and prompts all drift — and traces make that degradation visible." },
+    { "index": 34, "label": "S8 — iteration compounds", "narration_text": "Three: iteration compounds. Each production trace becomes a new eval case, so quality improves with every cycle." },
+    { "index": 35, "label": "S8 — guardrails ship safe", "narration_text": "And four: guardrails ship safe. Designing human-in-the-loop and escalation up front means you can ship early without shipping blindly. That's the power of treating an agent like a house you live in, not a sketch you frame." },
+
+    { "index": 36, "label": "S9 — pitfall intro", "narration_text": "The lifecycle is powerful — but skip a phase and the house falls down. So before we wrap, a common pitfall: what if you skip a phase? Here are three ways teams go wrong." },
+    { "index": 37, "label": "S9 — skip evals", "narration_text": "First, skip evals — move in before inspection. Shipping without behavioral evals means no validation that the agent meets accuracy and safety bars. For a non-deterministic system, traditional unit tests are not enough — you need labeled datasets, multi-turn simulations, and red-teaming." },
+    { "index": 38, "label": "S9 — build before design", "narration_text": "Second, build before design — start framing with no blueprint. Skipping architecture gives you an ad-hoc agent with no defined tool boundaries, memory model, or guardrails. It demos fine but can't scale or be governed." },
+    { "index": 39, "label": "S9 — deploy and forget", "narration_text": "Third, deploy and forget — no monitoring, silent drift. A deployed agent drifts as the model updates, data shifts, and tools change. Without traces, degradation is invisible until it causes harm." },
+    { "index": 40, "label": "S9 — bridge to guardrails", "narration_text": "Each pitfall maps to a phase you skipped — and each is a whole topic of its own. Eval design, observability, and guardrails are where the real engineering lives. That's the next video." },
+
+    { "index": 41, "label": "S10 — recap card", "narration_text": "Here's the whole lifecycle on a single card. ADLC equals brief, blueprint, build, inspect, move in, live in it, renovate — and what you learn loops back. Discover, Design, Build, Evaluate, Deploy, Monitor, Iterate — a cycle, not a line. That's it." },
+    { "index": 42, "label": "S10 — CTA", "narration_text": "Quick question for you: what's one agent you'd build with this lifecycle? Drop it in the comments — and if this made ADLC click, like and subscribe for more AI ideas explained with a good analogy." }
+  ]
+}

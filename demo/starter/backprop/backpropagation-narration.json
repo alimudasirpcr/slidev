@@ -1,0 +1,276 @@
+{
+  "title": "Backpropagation — How a Neural Network Learns",
+  "note": "54 frames, 14 slides, slate (chalkboard) theme — same as react-detective. An intuitive, notation-free walkthrough of backpropagation, following the 3blue1brown source video's flow and beats (narration rewritten in our own words, not copied verbatim): up-front framing (intuition this video, calculus next) → recap the digit network (784/16/16/10), the cost (sum of squared differences averaged over examples) and gradient descent → the negative gradient reframed as a list of sensitivities (the 3.2 vs 0.1 = 32× example) → why the notation, not the idea, is the hard part, so we disregard it and follow the effects → follow one image of a 2 and the nudges it wants (nudge the 2 up, the rest down, each ∝ its gap from target) → the three avenues to raise one neuron (bias / weights / previous activations) → avenue ② weights have differing influence (∝ the activation they multiply, most bang for buck) → the Hebbian \"fire together, wire together\" aside with its caveats → avenue ③ change the previous activations (∝ each weight; can't set directly, note the desired change) → propagate the competing desires backward and recurse → do it for every example and average (loosely the negative gradient) → stochastic gradient descent (shuffle, mini-batches of ~100, the drunk-man vs careful-man analogy) → a summary card → bridge to the calculus video + the closing note that all of this needs labeled training data (MNIST). Einstein professor = guide; the network = the subject. One frame per reveal.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title + mascots · Backpropagation is the core algorithm",
+      "narration_text": "Backpropagation is the core algorithm behind how a neural network actually learns — and the reassuring news is that the idea is far more intuitive than the notation makes it look."
+    },
+    {
+      "index": 1,
+      "label": "S1 — Title + mascots · So here's the plan for",
+      "narration_text": "So here's the plan for this video. First a quick recap of where we are. Then an intuitive walkthrough of what the algorithm is really doing, with no reference to the formulas. And for those of you who do want to dive into the math, the next video goes into the calculus underlying all of this."
+    },
+    {
+      "index": 2,
+      "label": "S2 — Where we are: the network & the cost · A quick recap of where",
+      "narration_text": "A quick recap of where we are."
+    },
+    {
+      "index": 3,
+      "label": "S2 — Where we are: the network & the cost · The classic example: recognizing handwritten",
+      "narration_text": "The classic example: recognizing handwritten digits."
+    },
+    {
+      "index": 4,
+      "label": "S2 — Where we are: the network & the cost · The pixel values feed into",
+      "narration_text": "The pixel values feed into the first layer of 784 neurons, one per pixel, then two hidden layers of 16 neurons each, then an output layer of 10 neurons, one per digit, indicating which digit the network is choosing as its answer."
+    },
+    {
+      "index": 5,
+      "label": "S2 — Where we are: the network & the cost · You already understand gradient descent:",
+      "narration_text": "You already understand gradient descent: learning means finding the weights and biases that minimize a certain cost function."
+    },
+    {
+      "index": 6,
+      "label": "S2 — Where we are: the network & the cost · The cost of a single",
+      "narration_text": "The cost of a single example is the sum of the squares of the differences between the output the network gives and the output you wanted, averaged over all your tens of thousands of training examples."
+    },
+    {
+      "index": 7,
+      "label": "S2 — Where we are: the network & the cost · And the thing we're hunting",
+      "narration_text": "And the thing we're hunting for is the negative gradient of that cost, which tells you how to nudge every weight and bias so as to most efficiently decrease the cost. Backpropagation, the topic here, is the algorithm for computing that crazy complicated gradient."
+    },
+    {
+      "index": 8,
+      "label": "S3 — Backprop computes the negative gradient · So what does backpropagation actually",
+      "narration_text": "So what does backpropagation actually compute?"
+    },
+    {
+      "index": 9,
+      "label": "S3 — Backprop computes the negative gradient · That negative gradient — a",
+      "narration_text": "That negative gradient — a thirteen-thousand-and-two-component vector, one entry for every weight and bias in the network."
+    },
+    {
+      "index": 10,
+      "label": "S3 — Backprop computes the negative gradient · Now, thinking of the gradient",
+      "narration_text": "Now, thinking of the gradient as a direction in thirteen thousand dimensions is, to put it lightly, beyond the scope of our imaginations."
+    },
+    {
+      "index": 11,
+      "label": "S3 — Backprop computes the negative gradient · So here's a better way",
+      "narration_text": "So here's a better way to think about it. The magnitude of each component tells you how sensitive the cost is to the corresponding weight or bias. For instance, suppose you run the process I'm about to describe and the component for the weight on this edge comes out to be three-point-two, while the one on that edge comes out as zero-point-one. The way to read that is: the cost is thirty-two times more sensitive to the first weight. Wiggle that first weight just a little and the cost changes thirty-two times more than the same wiggle to the second weight would give. Bigger sensitivity, bigger nudge — that's all the gradient is telling you. Backprop is the algorithm that computes that list of sensitivities, and the rest of this video is the intuition for how."
+    },
+    {
+      "index": 12,
+      "label": "S4 — The hard part is the notation, not the idea · Honestly, when I first learned",
+      "narration_text": "Honestly, when I first learned backpropagation, the most confusing part was just the notation and the index chasing of it all."
+    },
+    {
+      "index": 13,
+      "label": "S4 — The hard part is the notation, not the idea · But once you unwrap what",
+      "narration_text": "But once you unwrap what each piece is actually doing, every individual effect is pretty intuitive — it's just that there are a lot of little adjustments getting layered on top of each other."
+    },
+    {
+      "index": 14,
+      "label": "S4 — The hard part is the notation, not the idea · So I'm going to start",
+      "narration_text": "So I'm going to start with a complete disregard for the notation and just step through the effects each training example has on the weights and biases."
+    },
+    {
+      "index": 15,
+      "label": "S4 — The hard part is the notation, not the idea · Because the cost averages over",
+      "narration_text": "Because the cost averages over all your tens of thousands of examples, the way we adjust weights and biases for a single gradient-descent step depends, in principle, on every single example. We'll pull a computational trick for that later. For now, we focus on just one example, and ask what effect this one training example should have on how the weights and biases get adjusted."
+    },
+    {
+      "index": 16,
+      "label": "S5 — Follow one example — an image of a 2 · Focus on one example: this",
+      "narration_text": "Focus on one example: this image of a 2."
+    },
+    {
+      "index": 17,
+      "label": "S5 — Follow one example — an image of a 2 · The network isn't well trained",
+      "narration_text": "The network isn't well trained yet, so the output activations look pretty random — maybe point-five, point-eight, point-two, and so on."
+    },
+    {
+      "index": 18,
+      "label": "S5 — Follow one example — an image of a 2 · We can't directly change those",
+      "narration_text": "We can't directly change those activations; we only have influence on the weights and biases."
+    },
+    {
+      "index": 19,
+      "label": "S5 — Follow one example — an image of a 2 · But it's helpful to keep",
+      "narration_text": "But it's helpful to keep track of which adjustments we wish would happen to that output layer. Since we want it to classify the image as a 2, we want that third value nudged up while all the others get nudged down. And the sizes of those nudges should be proportional to how far each current value is from its target. The increase to the 2-neuron is, in a sense, more important than the decrease to the 8-neuron, which is already pretty close to where it should be. Bigger gap from the target, bigger nudge. So how do we actually push one neuron's activation up?"
+    },
+    {
+      "index": 20,
+      "label": "S6 — Three avenues to raise one neuron · Zoom in on the one",
+      "narration_text": "Zoom in on the one neuron whose activation we wish to increase."
+    },
+    {
+      "index": 21,
+      "label": "S6 — Three avenues to raise one neuron · Remember what that activation is:",
+      "narration_text": "Remember what that activation is: a weighted sum of all the activations in the previous layer, plus a bias, all plugged into a squishification function like the sigmoid or a ReLU."
+    },
+    {
+      "index": 22,
+      "label": "S6 — Three avenues to raise one neuron · So there are three avenues",
+      "narration_text": "So there are three avenues that can team up to raise that activation."
+    },
+    {
+      "index": 23,
+      "label": "S6 — Three avenues to raise one neuron · First, you can increase the",
+      "narration_text": "First, you can increase the bias — it adds directly to the weighted sum, constant and predictable. Second, you can increase the weights — but they have differing levels of influence, which we'll look at closely next. And third, you can change the activations coming from the previous layer. You can't set those directly, only the weights and biases, but it's still helpful to keep track of the desired change."
+    },
+    {
+      "index": 24,
+      "label": "S7 — Avenue ② — the weights have differing influence · Focusing on how the weights",
+      "narration_text": "Focusing on how the weights should be adjusted, notice the weights actually have differing levels of influence."
+    },
+    {
+      "index": 25,
+      "label": "S7 — Avenue ② — the weights have differing influence · The connections with the brightest",
+      "narration_text": "The connections with the brightest neurons from the preceding layer have the biggest effect, because those weights are multiplied by larger activation values."
+    },
+    {
+      "index": 26,
+      "label": "S7 — Avenue ② — the weights have differing influence · So if you increase a",
+      "narration_text": "So if you increase a weight on a bright neuron, it has a stronger influence on the cost than increasing a weight on a dim neuron — at least as far as this one example is concerned. So you put the biggest weight increases on the brightest preceding neurons, to get the most bang for your buck. And remember, gradient descent doesn't just care whether each component should go up or down — it cares which ones give you the most bang for the buck."
+    },
+    {
+      "index": 27,
+      "label": "S8 — A loose neuroscience aside — Hebbian theory · This second avenue is, by",
+      "narration_text": "This second avenue is, by the way, at least somewhat reminiscent of a real theory in neuroscience for how biological networks learn — Hebbian theory, often summed up as \"neurons that fire together, wire together.\" Here, the biggest increases to weights — the biggest strengthening of connections — happen between the neurons that are most active and the ones we wish to become more active."
+    },
+    {
+      "index": 28,
+      "label": "S8 — A loose neuroscience aside — Hebbian theory · The neurons firing while seeing",
+      "narration_text": "The neurons firing while seeing a 2 get more strongly linked to those firing when thinking about a 2."
+    },
+    {
+      "index": 29,
+      "label": "S8 — A loose neuroscience aside — Hebbian theory · To be clear, I'm not",
+      "narration_text": "To be clear, I'm not in a position to claim artificial networks behave anything like biological brains, and this \"fire together, wire together\" idea comes with a couple of meaningful asterisks."
+    },
+    {
+      "index": 30,
+      "label": "S8 — A loose neuroscience aside — Hebbian theory · But taken as a very",
+      "narration_text": "But taken as a very loose analogy, I find it interesting to note. The untrained network isn't really thinking about a 2 — but buried under all the calculus, the actual weight changes are pure Hebbian."
+    },
+    {
+      "index": 31,
+      "label": "S9 — Avenue ③ — change the previous activations · The third way we can",
+      "narration_text": "The third way we can help increase this neuron's activation is by changing the activations in the previous layer."
+    },
+    {
+      "index": 32,
+      "label": "S9 — Avenue ③ — change the previous activations · If everything connected to the",
+      "narration_text": "If everything connected to the 2-neuron with a positive weight got brighter, and everything connected with a negative weight got dimmer, then the 2-neuron would become more active."
+    },
+    {
+      "index": 33,
+      "label": "S9 — Avenue ③ — change the previous activations · And just like with the",
+      "narration_text": "And just like with the weight changes, you get the most bang for your buck by seeking changes proportional to the size of the corresponding weights. Now of course we can't directly influence those activations — we only have control over the weights and biases. But just as with the last layer, it's helpful to keep a note of what those desired changes are. That note is exactly what we propagate backward."
+    },
+    {
+      "index": 34,
+      "label": "S10 — Propagate the desires backward · But keep in mind —",
+      "narration_text": "But keep in mind — this is only what the 2-neuron wants."
+    },
+    {
+      "index": 35,
+      "label": "S10 — Propagate the desires backward · We also want all the",
+      "narration_text": "We also want all the other neurons in the last layer to become less active, and each of those has its own thoughts about what should happen to the second-to-last layer."
+    },
+    {
+      "index": 36,
+      "label": "S10 — Propagate the desires backward · So the desire of the",
+      "narration_text": "So the desire of the 2-neuron is added together with the desires of all the other output neurons, in proportion to the corresponding weights and in proportion to how much each of those neurons needs to change."
+    },
+    {
+      "index": 37,
+      "label": "S10 — Propagate the desires backward · This right here is where",
+      "narration_text": "This right here is where the idea of propagating backwards comes in."
+    },
+    {
+      "index": 38,
+      "label": "S10 — Propagate the desires backward · By adding together all those",
+      "narration_text": "By adding together all those desired effects you get a list of nudges you want to happen to the second-to-last layer. And once you have those, you recursively apply the same process to the weights and biases that determine those values, repeating the same logic and moving backward through the network."
+    },
+    {
+      "index": 39,
+      "label": "S11 — Do this for every example, then average · Zoom out a bit further.",
+      "narration_text": "Zoom out a bit further."
+    },
+    {
+      "index": 40,
+      "label": "S11 — Do this for every example, then average · Everything so far is just",
+      "narration_text": "Everything so far is just how a single example wishes to nudge the weights and biases."
+    },
+    {
+      "index": 41,
+      "label": "S11 — Do this for every example, then average · If we only listened to",
+      "narration_text": "If we only listened to what the 2 wanted, the network would ultimately be incentivized to classify every image as a 2."
+    },
+    {
+      "index": 42,
+      "label": "S11 — Do this for every example, then average · So you run this same",
+      "narration_text": "So you run this same backprop routine for every other training example, recording how each would like to change the weights and biases, and average those desired changes together. This collection of averaged nudges to each weight and bias is — loosely speaking — the negative gradient of the cost function, or at least something proportional to it. Loosely speaking, because I've yet to get quantitatively precise about those nudges. But if you understood every change I just referenced — why some are proportionally bigger than others, and how they all need to be added together — you understand the mechanics of what backpropagation is actually doing."
+    },
+    {
+      "index": 43,
+      "label": "S12 — Stochastic gradient descent · In practice, it takes computers",
+      "narration_text": "In practice, it takes computers an extremely long time to add up the influence of every training example at every gradient-descent step."
+    },
+    {
+      "index": 44,
+      "label": "S12 — Stochastic gradient descent · So here's what's commonly done",
+      "narration_text": "So here's what's commonly done instead."
+    },
+    {
+      "index": 45,
+      "label": "S12 — Stochastic gradient descent · You randomly shuffle your training",
+      "narration_text": "You randomly shuffle your training data and divide it into a whole bunch of mini-batches — say, a hundred examples each."
+    },
+    {
+      "index": 46,
+      "label": "S12 — Stochastic gradient descent · Then you compute a step",
+      "narration_text": "Then you compute a step according to one mini-batch. It's not the actual gradient of the cost function, which depends on all the data, not this tiny subset, so it's not the most efficient step downhill — but each mini-batch gives you a pretty good approximation, and more importantly a significant computational speedup. If you plotted the trajectory under the cost surface, it'd look more like a drunk man stumbling aimlessly down a hill but taking quick steps, rather than a carefully calculating man determining the exact downhill direction before each slow, deliberate step. That technique is stochastic gradient descent."
+    },
+    {
+      "index": 47,
+      "label": "S13 — Sum it up · There's a lot going on",
+      "narration_text": "There's a lot going on here, so let's sum it up."
+    },
+    {
+      "index": 48,
+      "label": "S13 — Sum it up · Backpropagation is the algorithm for",
+      "narration_text": "Backpropagation is the algorithm for determining how a single training example would like to nudge the weights and biases — not just in terms of whether they should go up or down, but in terms of what relative proportions to those changes cause the most rapid decrease to the cost."
+    },
+    {
+      "index": 49,
+      "label": "S13 — Sum it up · A true gradient-descent step would",
+      "narration_text": "A true gradient-descent step would involve doing this for all your tens of thousands of examples and averaging the desired changes."
+    },
+    {
+      "index": 50,
+      "label": "S13 — Sum it up · But that's computationally slow, so",
+      "narration_text": "But that's computationally slow, so instead you randomly subdivide the data into mini-batches and compute each step with respect to one."
+    },
+    {
+      "index": 51,
+      "label": "S13 — Sum it up · Repeatedly going through all the",
+      "narration_text": "Repeatedly going through all the mini-batches and making these adjustments, you converge toward a local minimum of the cost function — your network ends up doing a really good job on the training examples. So with all of that said, every line of code that goes into implementing backprop actually corresponds to something you've now seen, at least in informal terms."
+    },
+    {
+      "index": 52,
+      "label": "S14 — Close · Before that, one thing worth",
+      "narration_text": "Before that, one thing worth emphasizing: for this algorithm to work — and this goes for all kinds of machine learning, not just neural networks — you need a lot of training data."
+    },
+    {
+      "index": 53,
+      "label": "S14 — Close · Handwritten digits are a nice",
+      "narration_text": "Handwritten digits are a nice example precisely because the MNIST database exists, with so many examples labeled by humans. So a common challenge you'll meet in machine learning is simply getting the labeled training data you actually need, whether that's having people label tens of thousands of images or whatever other data type you're dealing with. And with that said: sometimes knowing what the math does is only half the battle, and just representing the damn thing is where it gets muddled and confusing. So for those of you who want to go deeper, the next video walks through these same ideas in terms of the underlying calculus, which should make it feel familiar as you see the topic in other resources. If this made backprop click, like and subscribe for more ideas explained with a good analogy."
+    }
+  ]
+}

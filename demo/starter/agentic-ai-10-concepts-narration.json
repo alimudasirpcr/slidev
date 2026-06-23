@@ -1,0 +1,69 @@
+{
+  "title": "Top 10 Concepts in Agentic AI · Part 1",
+  "note": "One entry per v-click frame. index is 0-based, frame 0 = slide base, each v-click = next frame. Direct format: title, then one concept per slide with 3 points + an analogy reveal, then a wrap. 52 frames total = 12 slides + 40 v-clicks. Part 1 of 2.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title", "narration_text": "Ten concepts that take you from a language model that answers questions to an agent that gets things done — and an analogy for each, so they actually stick. No intro, no fluff. This is Part one. Let's go." },
+
+    { "index": 1, "label": "S2 — 01 Agents (base)", "narration_text": "Concept one: agents. An agent is a language model that acts, not just answers." },
+    { "index": 2, "label": "S2 — what it is", "narration_text": "It's a model given a goal, a set of tools, and a loop to pursue that goal on its own." },
+    { "index": 3, "label": "S2 — vs a chatbot", "narration_text": "The difference from a chatbot is action: a chatbot replies once and stops; an agent decides the next step, takes it, and repeats until the goal is met." },
+    { "index": 4, "label": "S2 — autonomy", "narration_text": "And the key variable is autonomy — how much it does without checking in with you. More autonomy means more power, and more risk." },
+    { "index": 5, "label": "S2 — analogy", "narration_text": "The analogy: an agent is like hiring an intern — you hand them a goal and some tools and they figure out the steps — whereas a plain chatbot is a vending machine that dispenses one answer per button press." },
+
+    { "index": 6, "label": "S3 — 02 Tools (base)", "narration_text": "Concept two: tools, also called function calling. This is how you give the model hands." },
+    { "index": 7, "label": "S3 — what it is", "narration_text": "Tools are functions the model can call — web search, running code, querying a database, hitting an API, sending an email." },
+    { "index": 8, "label": "S3 — how it works", "narration_text": "The model doesn't run anything itself; it outputs a structured call — a name and arguments — your code executes it, and the result is fed back in." },
+    { "index": 9, "label": "S3 — why it matters", "narration_text": "The takeaway: an agent is only as capable as the tools you give it. With no tools, it can only talk." },
+    { "index": 10, "label": "S3 — analogy", "narration_text": "The analogy: it's like a brilliant mind locked in a bare room — useless until you hand it a phone, a keyboard, and a credit card. Then it can actually act in the world." },
+
+    { "index": 11, "label": "S4 — 03 The Agent Loop (base)", "narration_text": "Concept three: the agent loop, often called ReAct — reason, act, observe, repeat." },
+    { "index": 12, "label": "S4 — the engine", "narration_text": "It's the engine inside every agent: the model thinks about what to do, takes an action like a tool call, observes the result, then loops." },
+    { "index": 13, "label": "S4 — ReAct", "narration_text": "ReAct means interleaving reasoning — 'I should search for X' — with acting, so each step is informed by the last instead of planned blind." },
+    { "index": 14, "label": "S4 — stopping", "narration_text": "And it needs a stopping condition: the loop ends when the goal is reached or a step or budget limit is hit, so the agent can't run forever." },
+    { "index": 15, "label": "S4 — analogy", "narration_text": "The analogy: it's like cooking by taste — take a bite, adjust the seasoning, taste again — not blindly following ten steps written before you ever touched the pan." },
+
+    { "index": 16, "label": "S5 — 04 Planning (base)", "narration_text": "Concept four: planning and decomposition — breaking a big goal into steps." },
+    { "index": 17, "label": "S5 — what it is", "narration_text": "It's turning a vague goal into an ordered list of smaller, doable subtasks." },
+    { "index": 18, "label": "S5 — two styles", "narration_text": "Two styles: plan-then-execute, deciding all the steps up front, or replanning as new information arrives." },
+    { "index": 19, "label": "S5 — why it matters", "narration_text": "And it matters enormously: good decomposition is the difference between an agent that steadily succeeds and one that flails." },
+    { "index": 20, "label": "S5 — analogy", "narration_text": "The analogy: it's like a GPS turning 'drive to the coast' into turn-by-turn directions — and rerouting the moment you miss a turn." },
+
+    { "index": 21, "label": "S6 — 05 Memory (base)", "narration_text": "Concept five: memory — short-term context versus long-term recall." },
+    { "index": 22, "label": "S6 — short-term", "narration_text": "Short-term memory is what fits in the context window right now: this conversation, the recent steps, the scratchpad. Fast but limited, and it resets." },
+    { "index": 23, "label": "S6 — long-term", "narration_text": "Long-term memory is saved facts and past experiences stored outside the model — often in a vector store — and fetched back when relevant." },
+    { "index": 24, "label": "S6 — why it matters", "narration_text": "Memory is what keeps an agent coherent across a long chain of steps, and lets it remember you across sessions instead of starting fresh." },
+    { "index": 25, "label": "S6 — analogy", "narration_text": "The analogy: think of your desk versus your filing cabinet — short-term is the papers spread in front of you, long-term is the cabinet you walk to for an old file." },
+
+    { "index": 26, "label": "S7 — 06 Retrieval/RAG (base)", "narration_text": "Concept six: retrieval-augmented generation, RAG — grounding the agent in real knowledge." },
+    { "index": 27, "label": "S7 — what it is", "narration_text": "Before answering, the agent fetches the most relevant documents — from your docs, a database, the web — and drops them into the prompt." },
+    { "index": 28, "label": "S7 — why", "narration_text": "This keeps answers current and specific to your data, with no expensive retraining of the model." },
+    { "index": 29, "label": "S7 — payoff", "narration_text": "And the payoff is far less hallucination: the agent answers from what it actually retrieved, and it can cite its sources." },
+    { "index": 30, "label": "S7 — analogy", "narration_text": "The analogy: it's an open-book exam — instead of memorizing the entire textbook, you look up the relevant page right before you answer." },
+
+    { "index": 31, "label": "S8 — 07 Reflection (base)", "narration_text": "Concept seven: reflection, or self-critique — the agent checks its own work." },
+    { "index": 32, "label": "S8 — what it is", "narration_text": "Instead of trusting its first attempt, the agent looks back at what it produced and critiques it before moving on." },
+    { "index": 33, "label": "S8 — what it enables", "narration_text": "That lets it catch its own errors, retry, and improve the plan based on its own feedback." },
+    { "index": 34, "label": "S8 — why it matters", "narration_text": "It's a simple idea with outsized impact: a generate-then-verify loop dramatically raises reliability over a single blind pass." },
+    { "index": 35, "label": "S8 — analogy", "narration_text": "The analogy: it's like a writer editing their own draft before hitting publish — or a chess player pausing to ask, 'wait, is this actually a good move?'" },
+
+    { "index": 36, "label": "S9 — 08 Multi-Agent (base)", "narration_text": "Concept eight: multi-agent systems — a team of specialized agents." },
+    { "index": 37, "label": "S9 — what it is", "narration_text": "You split the work across agents with distinct roles: a planner, a coder, a reviewer, a researcher, each focused on one job." },
+    { "index": 38, "label": "S9 — orchestration", "narration_text": "An orchestrator, or manager agent, coordinates them — routing subtasks to the right agent and merging their results." },
+    { "index": 39, "label": "S9 — the trade-off", "narration_text": "But be honest about the trade-off: it's more capable, but adds coordination cost and more failure points. A single well-built agent often beats a sprawling team." },
+    { "index": 40, "label": "S9 — analogy", "narration_text": "The analogy: it's like a film crew — a director, a camera operator, an editor — each an expert, all coordinated toward one finished movie." },
+
+    { "index": 41, "label": "S10 — 09 MCP (base)", "narration_text": "Concept nine: the Model Context Protocol, MCP — a universal plug for tools and data." },
+    { "index": 42, "label": "S10 — what it is", "narration_text": "It's an open standard for connecting agents to tools, data sources, and applications in a consistent way." },
+    { "index": 43, "label": "S10 — why", "narration_text": "The win is reuse: build a tool once as an MCP server, and any MCP-compatible agent can use it — no custom glue code per app." },
+    { "index": 44, "label": "S10 — the shift", "narration_text": "It shifts the world from one-off integrations to a shared, growing library of ready-made connectors." },
+    { "index": 45, "label": "S10 — analogy", "narration_text": "The analogy: it's USB-C for AI — one universal port, so any tool plugs into any agent, instead of a drawer full of proprietary cables." },
+
+    { "index": 46, "label": "S11 — 10 Guardrails/Evals/Humans (base)", "narration_text": "Concept ten: guardrails, evals, and human-in-the-loop — the discipline that makes agents safe to actually ship." },
+    { "index": 47, "label": "S11 — guardrails", "narration_text": "Guardrails are the limits on what an agent may do: which tools it can use, validating its inputs and outputs, and blocking dangerous actions." },
+    { "index": 48, "label": "S11 — evals", "narration_text": "Evals are how you measure whether the agent actually works — they're the unit tests of agentic AI, and without them you're flying blind." },
+    { "index": 49, "label": "S11 — human-in-the-loop", "narration_text": "And human-in-the-loop means approval gates: for any risky or irreversible action, a person signs off first. Autonomy is a dial, not a switch." },
+    { "index": 50, "label": "S11 — analogy", "narration_text": "The analogy: it's like a learner driver — guardrails are the instructor's brake pedal, evals are the driving test you have to pass, and human-in-the-loop is the supervisor beside you who can grab the wheel." },
+
+    { "index": 51, "label": "S12 — Wrap (Part 1)", "narration_text": "And that's Part one — agents, tools, the loop, planning, memory, retrieval, reflection, multi-agent systems, MCP, and guardrails, each with an analogy to make it stick. In Part two we go ten deeper: the system prompt, the context window, structured output, embeddings, and beyond." }
+  ]
+}

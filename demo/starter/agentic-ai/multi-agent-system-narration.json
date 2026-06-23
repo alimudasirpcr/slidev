@@ -1,0 +1,57 @@
+{
+  "title": "Multi-Agent Systems, Explained Like a Hospital Team",
+  "note": "42 frames, 10 slides, slate (chalkboard) theme — same as react-detective & vectors. Includes a 'Common Pitfall' slide (slide 9: too many specialists / chart drift / no attending -> bridge to a patterns follow-up). A multi-agent system via the hospital-team analogy: a complex case needs specialists; the attending physician is the orchestrator agent; cardiologist, radiologist, lab, pharmacist are specialist agents; referrals are handoffs; the shared chart is shared state/memory with reducers + a checkpointer; the attending merges everything into one diagnosis. The hospital diagram lands on slide 2 immediately (the attending lights up, specialists fan out in parallel, the shared chart fills, the attending merges), then the one-GP-vs-team contrast, the four parts, a worked chest-pain case (triage -> parallel cardio+radio -> lab -> pharmacy -> merge -> treatment), the payoff, why it wins, and pitfalls. Einstein professor = guide; hospital team = the multi-agent system. One frame per reveal.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title + mascot", "narration_text": "Here's another way to understand a multi-agent system — the hospital-team analogy." },
+    { "index": 1, "label": "S1 — one idea card", "narration_text": "The single idea to hold onto: a multi-agent system is a hospital team — specialists coordinated by an attending, sharing one chart, and merging their findings into one diagnosis." },
+
+    { "index": 2, "label": "S2 — graph: the case enters", "narration_text": "Here's that whole team, mapped to a real hospital — and watch it work. It starts with the patient and a complex case landing on the attending — the orchestrator — who takes it." },
+    { "index": 3, "label": "S2 — attending lights up", "narration_text": "First the attending triages: it reads the chart, sees this needs more than one view, and plans the subtasks." },
+    { "index": 4, "label": "S2 — consult cardio + radio (parallel)", "narration_text": "Then it fans out, in parallel, consulting the cardiologist and the radiologist — each referral carrying the shared chart along." },
+    { "index": 5, "label": "S2 — consult lab + pharmacy", "narration_text": "Next, the lab technician and the pharmacist — more specialists, each with its own role and tools." },
+    { "index": 6, "label": "S2 — shared chart", "narration_text": "Every specialist writes findings back to the same shared chart — that's the shared state, the memory they all read and update." },
+    { "index": 7, "label": "S2 — attending merges -> diagnosis", "narration_text": "Finally the attending pulls it all together, merging the findings into a single diagnosis and treatment plan. Decompose, fan out, share, merge. The rest of this deck unpacks that picture." },
+
+    { "index": 8, "label": "S3 — two ways intro", "narration_text": "So why build a team? Because there are really two ways to handle a complex case." },
+    { "index": 9, "label": "S3 — one generalist", "narration_text": "One is a single GP — a generalist agent doing everything itself. It's simple, but its depth is limited; it can only reason so far on one big prompt." },
+    { "index": 10, "label": "S3 — a coordinated team", "narration_text": "The other is a coordinated team — specialists each working their own angle, sharing one chart, and merging at the end. Far more capable, but it costs coordination." },
+    { "index": 11, "label": "S3 — takeaway", "narration_text": "That's the trade-off: a single generalist is simple but shallow; a team is deep, but you pay for it in coordination cost and more failure points." },
+
+    { "index": 12, "label": "S4 — the parts intro", "narration_text": "Let's name the pieces every multi-agent system is built from." },
+    { "index": 13, "label": "S4 — specialist agents", "narration_text": "First, specialist agents — workers with focused roles, prompts, and tools. The cardiologist, the radiologist — each has incomplete capability on its own." },
+    { "index": 14, "label": "S4 — orchestrator", "narration_text": "Second, the orchestrator — the attending. It decomposes the task, routes subtasks to the right specialist, and merges the results." },
+    { "index": 15, "label": "S4 — shared state", "narration_text": "Third, shared state — the chart. A common structured object every agent reads and writes, kept consistent with reducers and a checkpointer." },
+    { "index": 16, "label": "S4 — handoff", "narration_text": "And fourth, the handoff — the referral. The agent-to-agent transfer of control and a filtered slice of context. Untyped handoffs are the number-one failure mode, so they're treated like typed, versioned API contracts." },
+
+    { "index": 17, "label": "S5 — the case", "narration_text": "Let's run a real case. A patient arrives with chest pain — diagnose and treat." },
+    { "index": 18, "label": "S5 — triage", "narration_text": "Step one: the attending triages. It reads the chart, recognizes that chest pain needs multiple specialist views, and plans the subtasks dynamically." },
+    { "index": 19, "label": "S5 — cardiologist", "narration_text": "Step two: it fans out to the cardiologist, who takes the history and risk factors, and writes findings back to the chart." },
+    { "index": 20, "label": "S5 — radiologist (parallel)", "narration_text": "At the same time, in parallel, the radiologist runs the ECG and imaging — both specialists working concurrently, both writing to the shared chart." },
+    { "index": 21, "label": "S5 — parallel badge", "narration_text": "Parallel writes to the chart need a merge reducer so they don't clobber each other — but the two views come back together fast." },
+
+    { "index": 22, "label": "S6 — chart carried forward", "narration_text": "The case continues, with the shared chart carried forward into every handoff." },
+    { "index": 23, "label": "S6 — lab", "narration_text": "Step three: the attending calls the lab technician for cardiac enzymes and troponin bloods. This depends on the earlier work, so it runs after, not in parallel." },
+    { "index": 24, "label": "S6 — pharmacist", "narration_text": "Step four: the lab results land on the chart, and the attending routes to the pharmacist for a drug-interaction check on the proposed meds." },
+    { "index": 25, "label": "S6 — attending merges", "narration_text": "Step five: the attending — the merge step — pulls every specialist's output off the chart and reconciles any conflict." },
+    { "index": 26, "label": "S6 — treatment plan", "narration_text": "The result: a single diagnosis and treatment plan. The final chart is the audit trail — and if the lab had timed out, a checkpointer would let the run resume from the last good state rather than restarting from triage." },
+
+    { "index": 27, "label": "S7 — title", "narration_text": "Case solved." },
+    { "index": 28, "label": "S7 — the payoff", "narration_text": "The payoff: a depth a single agent simply can't reach — the cardiologist's history, the radiologist's imaging, the lab's bloods, and the pharmacist's check, all reconciled into one plan." },
+    { "index": 29, "label": "S7 — contrast", "narration_text": "Compare the two. The single generalist gives you one plausible answer from one big prompt, and it may be wrong, with no way to see why. The team gives you a diagnosis backed by four specialist views, merged and cross-checked — and an audit trail you can re-read." },
+
+    { "index": 30, "label": "S8 — why intro", "narration_text": "So why does the team win? Four reasons." },
+    { "index": 31, "label": "S8 — specialization", "narration_text": "One: specialization — each agent has a focused role and its own tools, so each facet of the problem gets real depth." },
+    { "index": 32, "label": "S8 — parallelism", "narration_text": "Two: parallelism — independent facets are explored at the same time. Anthropic's research agent cut research time about ninety percent with three to five parallel subagents." },
+    { "index": 33, "label": "S8 — separation of concerns", "narration_text": "Three: separation of concerns — each agent works in its own isolated context, so one big prompt doesn't get polluted by everything at once." },
+    { "index": 34, "label": "S8 — handles complexity", "narration_text": "And four: it handles complexity a single agent can't — Anthropic reports multi-agent systems outperform single agents by about ninety percent on tasks that need independent directions." },
+
+    { "index": 35, "label": "S9 — pitfall intro", "narration_text": "A team is powerful — but coordination isn't free. So before we wrap, a common pitfall: what happens when the hospital mismanages the team? Here are three ways it breaks." },
+    { "index": 36, "label": "S9 — too many specialists", "narration_text": "First, too many specialists. Coordination overhead exceeds value — a committee that never decides. Links in a mesh grow quadratically: N times N-minus-one over two — five agents is ten links, ten is forty-five. Premature multi-agent decomposition is the new premature microservices." },
+    { "index": 37, "label": "S9 — chart drift", "narration_text": "Second, chart drift. A specialist reads stale shared state and reaches a conclusion that contradicts the others. The fix isn't just 'keep the chart updated' — it's reducers, a checkpointer, and version pinning." },
+    { "index": 38, "label": "S9 — no attending", "narration_text": "Third, no attending. Remove the orchestrator and the specialists all shout at once — unmerged, contradictory output, with no one to reconcile it. A swarm with no merge step is just noise; cap max turns or it loops forever." },
+    { "index": 39, "label": "S9 — bridge to patterns", "narration_text": "Choosing the right pattern — supervisor, swarm, pipeline, or orchestrator-worker — and taming these failure modes is a whole investigation of its own. That's the next video." },
+
+    { "index": 40, "label": "S10 — recap card", "narration_text": "Here's the whole system on a single card. A multi-agent system equals specialists plus an attending, sharing one chart, merging into one diagnosis. Decompose, fan out in parallel, share state, merge — repeat for each case." },
+    { "index": 41, "label": "S10 — CTA", "narration_text": "Quick question for you: what problem would you hand to a team of agents instead of one? Drop it in the comments — and if this made it click, like and subscribe for more AI ideas explained with a good analogy." }
+  ]
+}

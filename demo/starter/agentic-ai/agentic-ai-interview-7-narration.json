@@ -1,0 +1,71 @@
+{
+  "title": "Agentic AI Interview Questions · Part 7 — Guardrails, Safety & Evaluation",
+  "note": "One entry per slide (NO v-clicks, frames == slides). index 0-based matches slide order. Question slide then answer slide, escalating difficulty, with a checkpoint after Q3. 13 slides total = 13 slides + 0 v-clicks. Part 7 of 10 of the Agentic AI interview series.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title: Part 7, Guardrails, Safety & Evaluation",
+      "narration_text": "Part seven: guardrails, safety, and evaluation — what stops an agent from doing damage. Five questions, very easy to very hard. Pause and answer each out loud before the reveal."
+    },
+    {
+      "index": 1,
+      "label": "S2 — Q1 (veasy): The health code that stops raw chicken",
+      "narration_text": "Question one, very easy. What are guardrails in an agent? Pause and answer."
+    },
+    {
+      "index": 2,
+      "label": "S3 — A1: The health code that stops raw chicken",
+      "narration_text": "The answer. Guardrails are safety limits on what an agent may do — caps on actions, confirmations, input and output validation, and scope or permission boundaries. An agent acts in the real world; without guardrails it can delete files, send emails, spend money, or loop forever. Autonomy without limits is a liability."
+    },
+    {
+      "index": 3,
+      "label": "S4 — Q2 (easy): On a chatbot = bad text · on an agent = ",
+      "narration_text": "Question two, easy. What is prompt injection, and why is it worse for agents? Pause and answer."
+    },
+    {
+      "index": 4,
+      "label": "S5 — A2: On a chatbot = bad text · on an agent = bad actions",
+      "narration_text": "The answer. Prompt injection is malicious instructions hidden in data the agent reads — a retrieved document, an email, a webpage — that hijack its behavior. It's worse for agents because a chatbot just outputs bad text, while an agent acts: injection can trigger real tool calls — exfiltrate data, send email, delete files. Injection on a chatbot is bad text; on an agent it's bad actions."
+    },
+    {
+      "index": 5,
+      "label": "S6 — Q3 (medium): Eval the outcome and the path, not the t",
+      "narration_text": "Question three, medium. How do you evaluate an agent versus a model? Pause and answer."
+    },
+    {
+      "index": 6,
+      "label": "S7 — A3: Eval the outcome and the path, not the tokens",
+      "narration_text": "The answer. Model evals — token accuracy, BLEU, perplexity — measure text quality, not whether the task got done. Agent evals measure end-to-end task success, tool-call correctness, trajectory efficiency, safety violations, and cost and latency. Use task suites, trajectory comparison, LLM-as-judge, and golden traces. The shift: a model is graded on its output; an agent is graded on its outcome and its path."
+    },
+    {
+      "index": 7,
+      "label": "S8 — Checkpoint: pros answer the last two",
+      "narration_text": "Checkpoint. The first three were the easy half. If you call yourself an agentic AI engineer, you should answer the last two — and question five is a full safety-and-eval design. Difficulty's rising now."
+    },
+    {
+      "index": 8,
+      "label": "S9 — Q4 (hard): Cap the loops · fence the tools · confir",
+      "narration_text": "Question four, hard. How do you stop an agent from running forever or doing harm? Pause and answer."
+    },
+    {
+      "index": 9,
+      "label": "S10 — A4: Cap the loops · fence the tools · confirm the damage",
+      "narration_text": "The answer. The limits: a max-iteration cap, max tool calls, time and budget limits, per-action confirmation for destructive tools, and least-privilege tool scopes. The defenses: output validation, sandboxed execution, prompt-injection screening on retrieved content, and an explicit kill switch. The principle: assume the agent will try something dumb. Make harm structurally impossible, not just discouraged. Cap the loops, fence the tools, confirm the damage."
+    },
+    {
+      "index": 10,
+      "label": "S11 — Q5 (vhard): Least privilege · confirm before act · e",
+      "narration_text": "Question five, very hard — the design question. Design a safety and evaluation plan for an agent that sends email and queries a database. Pause and give it your best shot."
+    },
+    {
+      "index": 11,
+      "label": "S12 — A5: Least privilege · confirm before act · evaluate the dangers",
+      "narration_text": "The expert answer. Least privilege: a read-only database view, an email allow-list with draft approval before send, PII redaction, and prompt-injection screening on retrieved content. Guardrails: confirm before every send, a max-emails-per-run cap, and a kill switch; destructive SQL needs a human yes. Evals: task success rate, the percentage of unauthorized sends blocked, an injection-resistance suite, cost and latency, and trajectory deviation from golden — plus a full audit log. Least privilege, confirm before act, evaluate the dangers specifically."
+    },
+    {
+      "index": 12,
+      "label": "S13 — Outro: score + subscribe + Part 8 tease",
+      "narration_text": "How many did you get? One or two is a solid start, three good, four strong, five — hire this person. Drop your Part 7 score, and the scariest agent behavior you've shipped a guardrail for. Every concept here has a full episode in the Agentic AI Explained series. Subscribe. Next up is Part 8 — Production and Reliability."
+    }
+  ]
+}

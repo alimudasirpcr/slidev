@@ -1,0 +1,71 @@
+{
+  "title": "Agentic AI Interview Questions · Part 5 — Multi-Agent Systems",
+  "note": "One entry per slide (NO v-clicks, frames == slides). index 0-based matches slide order. Question slide then answer slide, escalating difficulty, with a checkpoint after Q3. 13 slides total = 13 slides + 0 v-clicks. Part 5 of 10 of the Agentic AI interview series.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title: Part 5, Multi-Agent Systems",
+      "narration_text": "Part five: multi-agent systems — when one agent isn't enough. Five questions, very easy to very hard. Pause and answer each out loud before the reveal."
+    },
+    {
+      "index": 1,
+      "label": "S2 — Q1 (veasy): A team of specialists, not one generalis",
+      "narration_text": "Question one, very easy. What is a multi-agent system? Pause and answer."
+    },
+    {
+      "index": 2,
+      "label": "S3 — A1: A team of specialists, not one generalist",
+      "narration_text": "The answer. A multi-agent system is multiple agents, each with a role, working together on a goal — collaborating, dividing labor, or debating. Instead of one giant agent that does everything, you split the work across focused specialists. One generalist becomes many specialists."
+    },
+    {
+      "index": 3,
+      "label": "S4 — Q2 (easy): Split the work, not the brain",
+      "narration_text": "Question two, easy. Why use multiple agents instead of one big one? Pause and answer."
+    },
+    {
+      "index": 4,
+      "label": "S5 — A2: Split the work, not the brain",
+      "narration_text": "The answer. The benefits: separation of concerns, specialization, smaller focused contexts, parallelism, better tool isolation, and modularity. The cost: more moving parts, harder orchestration, and new failure modes — coordination overhead. Specialize the agents, shrink their contexts, parallelize the work."
+    },
+    {
+      "index": 5,
+      "label": "S6 — Q3 (medium): Supervisor · pipeline · debate",
+      "narration_text": "Question three, medium. Name the common multi-agent patterns. Pause and answer."
+    },
+    {
+      "index": 6,
+      "label": "S7 — A3: Supervisor · pipeline · debate",
+      "narration_text": "The answer. Supervisor or orchestrator routes sub-tasks to workers. Hierarchical — a manager over workers. Sequential pipeline — A to B to C. Debate or critic — agents critique each other. And network or handoff. Pick by shape: supervisor for centralized control, pipeline for fixed stages, debate for quality through adversarial review."
+    },
+    {
+      "index": 7,
+      "label": "S8 — Checkpoint: pros answer the last two",
+      "narration_text": "Checkpoint. The first three were the easy half. If you call yourself an agentic AI engineer, you should answer the last two — and question five is the hardest debugging question in the pack. Difficulty's rising now."
+    },
+    {
+      "index": 8,
+      "label": "S9 — Q4 (hard): Shared state or explicit handoff — never",
+      "narration_text": "Question four, hard. How do agents communicate and hand off state? Pause and answer."
+    },
+    {
+      "index": 9,
+      "label": "S10 — A4: Shared state or explicit handoff — never implicit",
+      "narration_text": "The answer. The mechanisms: shared state or a blackboard all agents read and write, message passing, and explicit handoffs — one agent passes the task plus its context to the next. Pass a typed state object, like LangGraph state, along edges — not free-form chat transcripts. The rule: define clear contracts between agents. Implicit coupling is how multi-agent systems silently break."
+    },
+    {
+      "index": 10,
+      "label": "S11 — Q5 (vhard): Isolate · trace · cap · evaluate the sys",
+      "narration_text": "Question five, very hard. How do you debug a failing multi-agent system? Pause and give it your best shot."
+    },
+    {
+      "index": 11,
+      "label": "S12 — A5: Isolate · trace · cap · evaluate the system",
+      "narration_text": "The expert answer. Failure modes: cascading errors — one bad output poisons downstream — infinite loops between agents, talking past each other, duplicated work, context explosion from full transcripts, and non-determinism across runs. The debug method: trace each agent's input and output, unit-test agents in isolation, cap rounds, add an explicit stop agent, and evaluate the whole system, not just the parts. The shift: agent-level tests pass but the system still fails. You must eval the composition, not the components. Unit-test the agents; system-test the team."
+    },
+    {
+      "index": 12,
+      "label": "S13 — Outro: score + subscribe + Part 6 tease",
+      "narration_text": "How many did you get? One or two is a solid start, three good, four strong, five — hire this person. Drop your Part 5 score, and the multi-agent bug that took you longest to find. Every concept here has a full episode in the Agentic AI Explained series. Subscribe. Next up is Part 6 — Frameworks and Orchestration."
+    }
+  ]
+}

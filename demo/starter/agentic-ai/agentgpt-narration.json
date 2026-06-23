@@ -1,0 +1,58 @@
+{
+  "title": "AgentGPT, Explained Like an Automated Car Wash",
+  "note": "43 frames, 10 slides, slate (chalkboard) theme — same as react-detective & vectors. AgentGPT via the automated-car-wash analogy: you drive in, pick a package (give a name + goal), and the bay runs itself — think, act, observe — stage by stage, while you watch behind the glass. The car-wash tunnel lands on slide 2 immediately (four task-bays light in sequence, then the clean result rolls out), then the contrast with a single LLM call, the four parts, a worked EV-research example across two slides (decompose/search/observe then draft/review/exit), the payoff, why it wins, a common-pitfall slide (infinite wandering / goal too vague / runaway cost & context → bridge to a guardrails follow-up), and a recap. Einstein professor = shared guide; the car wash = the agent loop. One frame per reveal. Technical accuracy follows the research sheet: AgentGPT is a single agent that decomposes a goal into sequential task-cycles, not a true multi-agent orchestrator — so each bay is narrated as one task-cycle, not a separate sub-agent; the third pitfall is runaway cost/context and hallucination loops (text-sandboxed), not unsafe real-world actions.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title + professor", "narration_text": "Here's AgentGPT, explained like an automated car wash." },
+    { "index": 1, "label": "S1 — one idea card", "narration_text": "The one idea to hold onto: AgentGPT is a car wash for goals. You type a goal, and one agent runs itself through task after task — think, act, observe — until the result rolls out. No code." },
+
+    { "index": 2, "label": "S2 — graph: the goal car", "narration_text": "Here's the whole picture. Your goal is the car at the entrance — and the tunnel is a row of wash bays." },
+    { "index": 3, "label": "S2 — bay 1 lights", "narration_text": "Each bay is one task-cycle: the agent thinks, acts, and observes. Bay one lights up — task one runs." },
+    { "index": 4, "label": "S2 — bay 2 lights", "narration_text": "Bay two — task two runs, carrying what bay one learned." },
+    { "index": 5, "label": "S2 — bay 3 lights", "narration_text": "Bay three — and so on, stage by stage, the conveyor moving the car through." },
+    { "index": 6, "label": "S2 — bay 4 lights", "narration_text": "Bay four — and note: each lit bay is one think-act-observe cycle inside one agent, not a separate sub-agent." },
+    { "index": 7, "label": "S2 — result exits", "narration_text": "And at the far end, the clean car rolls out — your finished result. You just watched the bays run themselves." },
+
+    { "index": 8, "label": "S3 — two ways intro", "narration_text": "So why is this different from how you normally use ChatGPT? There are really two ways to use an LLM." },
+    { "index": 9, "label": "S3 — single call", "narration_text": "A single LLM call is one answer, one shot — you ask, it replies from memory, and then you do all the next steps yourself." },
+    { "index": 10, "label": "S3 — AgentGPT", "narration_text": "AgentGPT, by contrast, is an autonomous run. You give a goal, and the agent drives itself through many steps — searching, drafting, checking — until the goal is done." },
+    { "index": 11, "label": "S3 — takeaway", "narration_text": "That's the shift: from one answer, to a self-running chase toward a finished result." },
+
+    { "index": 12, "label": "S4 — four parts intro", "narration_text": "Here are the four parts that make the wash run." },
+    { "index": 13, "label": "S4 — name + goal", "narration_text": "One: name plus goal — your only input. You type an agent name and a natural-language goal, no code. In the car wash, that's picking a package and driving in." },
+    { "index": 14, "label": "S4 — decomposition", "narration_text": "Two: task decomposition — the planner. The LLM turns your goal into an ordered task list; that's the bay sequence being laid out." },
+    { "index": 15, "label": "S4 — loop", "narration_text": "Three: the think-act-observe loop — the engine. For each task it reasons, calls a tool, and reads the result — one bay running, the conveyor moving the car along." },
+    { "index": 16, "label": "S4 — termination", "narration_text": "Four: termination — the exit. The loop ends when the model returns a final answer with no further task, or a hard cap fires — loop limit, timeout, or cost. The clean car rolls out." },
+
+    { "index": 17, "label": "S5 — the goal", "narration_text": "Let's run a real goal. The agent is called EV-Analyst, and the goal is: research the EV market and write a one-page summary." },
+    { "index": 18, "label": "S5 — Think 1", "narration_text": "Think one. The agent decomposes the goal into tasks — top EV makers, sales figures, battery and charging trends, draft, review." },
+    { "index": 19, "label": "S5 — Act 1", "narration_text": "Act one. It runs a web search for the top EV makers." },
+    { "index": 20, "label": "S5 — Observe 1", "narration_text": "Observe one. Results come back — Tesla, BYD, VW, Hyundai-Kia — and they're appended to the agent's context." },
+    { "index": 21, "label": "S5 — loop back", "narration_text": "Context just grew, but the goal isn't done yet — so the agent loops back to Think, and the next bay lights up." },
+
+    { "index": 22, "label": "S6 — context carried over", "narration_text": "The makers list carries into the next cycle, along with the sales figures the agent gathered in between." },
+    { "index": 23, "label": "S6 — Think 2", "narration_text": "Think two: time to draft — assemble makers, figures, and trends into one page." },
+    { "index": 24, "label": "S6 — Act 2", "narration_text": "Act two: the agent writes the one-page draft, pulling everything in its context together." },
+    { "index": 25, "label": "S6 — Observe 2", "narration_text": "Observe two: a review task checks the draft for unsupported claims and trims them — the agent reads its own output back." },
+    { "index": 26, "label": "S6 — loop exits", "narration_text": "Now the model returns the summary as a final answer, with no further task call. The loop exits — the clean car rolls out. You typed one goal; you watched the bays run themselves." },
+
+    { "index": 27, "label": "S7 — payoff intro", "narration_text": "So what's the payoff?" },
+    { "index": 28, "label": "S7 — old way", "narration_text": "The old way: one prompt, one answer — then you do the searching, drafting, and checking yourself, by hand, step after step." },
+    { "index": 29, "label": "S7 — AgentGPT way", "narration_text": "The AgentGPT way: one goal in, a finished deliverable out. The agent drove itself across every step in between — you just watched the bays." },
+    { "index": 30, "label": "S7 — payoff line", "narration_text": "From a prompt to a finished deliverable, hands-off. That's the whole point of an autonomous agent." },
+
+    { "index": 31, "label": "S8 — why intro", "narration_text": "So why does the car wash win? Four reasons." },
+    { "index": 32, "label": "S8 — no-code", "narration_text": "One: no-code accessibility — you type a goal in a browser, no terminal, no Python, no setup. It opened autonomous agents to a huge non-technical audience." },
+    { "index": 33, "label": "S8 — autonomy", "narration_text": "Two: autonomy — once the goal is set, the agent runs itself, deciding the next task and calling tools without you nudging each step." },
+    { "index": 34, "label": "S8 — decomposes", "narration_text": "Three: it decomposes for you — hand it a goal and it writes its own task list, planning you didn't have to write." },
+    { "index": 35, "label": "S8 — browser", "narration_text": "And four: browser-based and live — every task streams in the page, so you watch each bay think, act, and observe, like watching the wash through the glass." },
+
+    { "index": 36, "label": "S9 — pitfall intro", "narration_text": "AgentGPT is powerful — but it's only as good as the agent's choices. So a common pitfall: what if the wash never finishes? Here are three ways it breaks." },
+    { "index": 37, "label": "S9 — infinite wandering", "narration_text": "First, infinite wandering. With no — or too high — an iteration cap, the agent repeats the same call with the same arguments and never converges on done. The car circles back into the wash forever, and the meter keeps running." },
+    { "index": 38, "label": "S9 — goal too vague", "narration_text": "Second, goal too vague. 'Do something cool' gives the planner nothing to decompose, so tasks drift and the output is confident but wrong — the wash literally can't pick a package." },
+    { "index": 39, "label": "S9 — runaway cost", "narration_text": "Third, runaway cost and context. Every Think step appends tokens; over many steps the context fills, earlier steps get lost, and the agent drifts into repetitive hallucination loops that look like progress. The wash never stops — and the bill climbs." },
+    { "index": 40, "label": "S9 — bridge to guardrails", "narration_text": "Keeping the agent on track — caps, sharp goals, and guardrails — is a whole topic of its own. That's the next video." },
+
+    { "index": 41, "label": "S10 — recap card", "narration_text": "Here's the whole app on a single card. AgentGPT equals: type a goal, and one agent loops — think, act, observe — through a task list until the result rolls out. You don't code; you watch the bays." },
+    { "index": 42, "label": "S10 — CTA", "narration_text": "Quick question for you: what goal would you send through the wash? Drop it in the comments — and if this made AgentGPT click, like and subscribe for more AI ideas explained with a good analogy." }
+  ]
+}

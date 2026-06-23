@@ -1,0 +1,62 @@
+@import '../style.css';
+
+/* =====================================================================
+   Vectors deck — interlude extras: a chalk-drawn Einstein professor who
+   poses a "predict the answer" challenge between operations, plus a
+   running progress ladder that fills one rung per operation completed.
+   Scoped to this deck (loaded via its own style.css shim).
+   ===================================================================== */
+
+/* professor mascot — chalk lines, soft glow off the board */
+.vec-prof { filter: drop-shadow(0 0 10px rgba(245, 210, 122, .14)); }
+
+/* the running progress ladder of all 10 operations */
+.vec-ladder {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: .5rem;
+}
+.vec-ladder .rung {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .12rem;
+  min-width: 66px;
+  padding: .35rem .35rem .3rem;
+  border: 2px dashed rgba(157, 171, 162, .45);
+  border-radius: 11px;
+  color: #9DABA2;
+  font-size: .78rem;
+  line-height: 1.05;
+  text-align: center;
+}
+.vec-ladder .rung .sym { font-size: 1rem; color: #9DABA2; }
+
+/* completed operations — solid chalk-yellow tile */
+.vec-ladder .rung.done {
+  border-style: solid;
+  border-color: #F5D27A;
+  color: #F2EFE4;
+  background: rgba(245, 210, 122, .06);
+}
+.vec-ladder .rung.done .sym { color: #F5D27A; }
+
+/* the operation coming up next — rose, gently pulsing */
+.vec-ladder .rung.next {
+  border-style: solid;
+  border-color: #E8A98F;
+  color: #fff;
+  background: rgba(232, 169, 143, .12);
+  animation: vec-pulse 1.5s ease-in-out infinite;
+}
+.vec-ladder .rung.next .sym { color: #E8A98F; }
+@keyframes vec-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 169, 143, 0); }
+  50%      { box-shadow: 0 0 14px 2px rgba(232, 169, 143, .35); }
+}
+
+/* the question prompt inside the professor's note card */
+.vec-q { font-weight: 700; color: #2B3A55; display: block; margin-top: .15rem; }

@@ -1,0 +1,71 @@
+{
+  "title": "Agentic AI Interview Questions · Part 1 — The Essentials",
+  "note": "One entry per slide (NO v-clicks, frames == slides). index 0-based matches slide order. Question slide then answer slide, escalating difficulty, with a checkpoint after Q3. 13 slides total = 13 slides + 0 v-clicks. Part 1 of 10 of the Agentic AI interview series.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title: Part 1, The Essentials",
+      "narration_text": "Welcome to part one of the Agentic AI interview pack: the essentials. Five of the most-asked agentic AI questions, climbing from very easy to genuinely hard. One slide is the question, the next is the answer — so when you see a question, pause and answer out loud before I reveal it. The first three are warm-ups; the last two are where juniors and pros split. Let's see how far you get."
+    },
+    {
+      "index": 1,
+      "label": "S2 — Q1 (veasy): Agent acts · chatbot only talks",
+      "narration_text": "Question one, very easy — the single most common agentic AI question. What's the difference between an agent and a chatbot? Pause and answer out loud before I reveal it."
+    },
+    {
+      "index": 2,
+      "label": "S3 — A1: Agent acts · chatbot only talks",
+      "narration_text": "The answer. A chatbot is a model plus a prompt — it only generates text; it can describe a margherita pizza beautifully and never make one. An agent is that same model plus tools, memory, a loop, and guardrails — it can act, observe results, and keep going until the goal is met. The one-liner: a chatbot talks, an agent acts."
+    },
+    {
+      "index": 3,
+      "label": "S4 — Q2 (easy): Observe → decide → act → repeat",
+      "narration_text": "Question two, easy. What is the agentic loop? Pause and answer."
+    },
+    {
+      "index": 4,
+      "label": "S5 — A2: Observe → decide → act → repeat",
+      "narration_text": "The answer. Each step is the same shape: observe the current state, the model reasons and decides what to do, it acts by calling a tool, and the tool's result becomes the next observation — then it repeats. That loop is what makes it an agent, not a single reply: it persists across steps and reacts to what actually happened."
+    },
+    {
+      "index": 5,
+      "label": "S6 — Q3 (medium): Brain · hands · pantry · ticket · expedi",
+      "narration_text": "Question three, medium. Name the core components of an agentic architecture. Pause and answer."
+    },
+    {
+      "index": 6,
+      "label": "S7 — A3: Brain · hands · pantry · ticket · expeditor · health code",
+      "narration_text": "The answer. Six parts: the brain, the model; tools, callable functions, the agent's hands; memory, short and long term; planning, decomposing the goal; orchestration, coordinating the parts; and guardrails, the safety limits. The pattern that shows you really get it: a model alone is a recipe — it can't act. The whole architecture is what cooks."
+    },
+    {
+      "index": 7,
+      "label": "S8 — Checkpoint: pros answer the last two",
+      "narration_text": "Quick checkpoint. If you answered the first three, nice — but those were the easy half. If you call yourself an agentic AI engineer, you should answer the last two. This is exactly where juniors and pros split. Difficulty's about to jump — question four is hard, question five is genuinely tough."
+    },
+    {
+      "index": 8,
+      "label": "S9 — Q4 (hard): A call generates · a step acts and remem",
+      "narration_text": "Question four, hard. What's the difference between an LLM call and an agent step? This is where interviews filter. Pause and answer."
+    },
+    {
+      "index": 9,
+      "label": "S10 — A4: A call generates · a step acts and remembers",
+      "narration_text": "The answer. An LLM call is one inference — prompt in, text out, stateless. Nothing is remembered, nothing is done. An agent step is that call plus tool execution, the observation fed back into context, a memory or state update, and loop control — it acts and remembers. The takeaway: a call is a function; a step is a function inside a running program that carries state, calls tools, and decides what's next."
+    },
+    {
+      "index": 10,
+      "label": "S11 — Q5 (vhard): Reach for an agent when one prompt can't",
+      "narration_text": "Question five, very hard — the expert question. When does adding agentic actually help, and when is it overkill? Pause and give it your best shot."
+    },
+    {
+      "index": 11,
+      "label": "S12 — A5: Reach for an agent when one prompt can't do it",
+      "narration_text": "The expert answer. An agent earns its keep when the task is multi-step, needs tools or external state, branches dynamically, or spans a long horizon a single prompt can't cover. It's overkill when a single-shot answer suffices — because agents add latency, cost, failure modes, non-determinism, and far harder evaluation. The judgement: don't wrap a model in a loop just to call it agentic. Pay the cost only when one prompt genuinely isn't enough."
+    },
+    {
+      "index": 12,
+      "label": "S13 — Outro: score + subscribe + Part 2 tease",
+      "narration_text": "So — how many did you get? One or two is a solid start, three is good, four is strong, and if you nailed all five — hire this person. Drop your Part 1 score in the comments, and tell me which question you'd like explained in full. Every one of these has a full episode in the Agentic AI Explained series. Subscribe to the channel. Next up is Part 2 — Tools and Function Calling."
+    }
+  ]
+}

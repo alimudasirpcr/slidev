@@ -1,0 +1,80 @@
+@import '../style.css';
+
+/* =====================================================================
+   Backpropagation CALCULUS deck — "built up layer by layer".
+   SLATE (chalkboard) theme — same as react-detective & backprop. The
+   Einstein professor (chalk line art) is the guide at the board; a
+   small neural-network vignette is the subject. Math is rendered as
+   on-theme chalk handwriting (Caveat) with unicode symbols — no KaTeX
+   — so it reads like the professor writing the working on the board.
+   Shared slate classes (.sl-box / .note-card / .sl-yellow / .sl-rose /
+   .sl-dim / .el-kicker) come from ../styles/slate.css + elements.css.
+   ===================================================================== */
+
+/* shared guide mascot — soft chalk glow off the slate board */
+.bc-prof { filter: drop-shadow(0 0 10px rgba(245, 210, 122, .14)); }
+
+/* the neural-network vignette beside the professor on the title slide */
+.bc-net  { filter: drop-shadow(0 0 10px rgba(232, 169, 143, .12)); }
+
+/* ---- chalk math typography ---------------------------------------- */
+
+/* a displayed chalk equation (Caveat handwriting) */
+.eq {
+  font-family: 'Caveat', 'Patrick Hand', cursive;
+  font-size: 1.6rem;
+  color: #F2EFE4;
+  line-height: 1.55;
+  text-align: center;
+}
+.eq.big   { font-size: 2.05rem; }
+.eq.small { font-size: 1.25rem; }
+.eq.tight { line-height: 1.35; }
+
+/* color-coded chain-rule factors (the legend threads through backward) */
+.eq .r { color: #E8A98F; }   /* rose  — the error term           */
+.eq .y { color: #F5D27A; }   /* yellow — activation derivative σ' */
+.eq .w { color: #F2EFE4; }   /* white — input / previous activation */
+.eq .d { color: #9DABA2; }   /* dim   — a constant or aside       */
+.eq b   { color: #F2EFE4; font-weight: 400; }
+
+/* inline math token (Caveat) */
+.m { font-family: 'Caveat', cursive; color: #F2EFE4; }
+.m.y { color: #F5D27A; }
+.m.r { color: #E8A98F; }
+
+/* stacked fraction: <span class="frac"><span class="num">dC</span><span class="den">dw</span></span> */
+.frac {
+  display: inline-flex; flex-direction: column;
+  vertical-align: middle; text-align: center;
+  margin: 0 .2em; line-height: 1.1;
+}
+.frac > .num { padding: 0 .4em; }
+.frac > .den { padding: 0 .4em; border-top: 2.5px solid currentColor; }
+
+/* an equation "step" card — one line of working inside a chalk box */
+.eqcard {
+  border: 2.5px solid #F5D27A;
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  padding: .65rem 1.15rem;
+  background: rgba(245, 210, 122, .04);
+  text-align: center;
+}
+.eqcard.rose { border-color: #E8A98F; background: rgba(232, 169, 143, .05); }
+
+/* small monospace layer label chip */
+.bclab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  color: #F5D27A;
+}
+.bclab.rose { color: #E8A98F; }
+
+/* color legend dot */
+.ldot { display:inline-block; width:.72rem; height:.72rem; border-radius:50%; vertical-align:middle; margin-right:.32rem; }
+
+/* a "because" aside — small dim Caveat line under an equation */
+.because {
+  font-family: 'Patrick Hand', cursive;
+  font-size: .98rem; color: #9DABA2; text-align: center; margin-top: .35rem;
+}

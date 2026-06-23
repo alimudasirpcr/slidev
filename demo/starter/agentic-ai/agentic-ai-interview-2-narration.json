@@ -1,0 +1,71 @@
+{
+  "title": "Agentic AI Interview Questions · Part 2 — Tools & Function Calling",
+  "note": "One entry per slide (NO v-clicks, frames == slides). index 0-based matches slide order. Question slide then answer slide, escalating difficulty, with a checkpoint after Q3. 13 slides total = 13 slides + 0 v-clicks. Part 2 of 10 of the Agentic AI interview series.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title: Part 2, Tools & Function Calling",
+      "narration_text": "Part two: tools and function calling — the agent's hands. Five questions, very easy to very hard. Pause and answer each out loud before the reveal. The first three are warm-ups; the last two separate juniors from real agent engineers."
+    },
+    {
+      "index": 1,
+      "label": "S2 — Q1 (veasy): A callable function — the agent's hands",
+      "narration_text": "Question one, very easy. What is a tool, a function, in an agent? Pause and answer."
+    },
+    {
+      "index": 2,
+      "label": "S3 — A1: A callable function — the agent's hands",
+      "narration_text": "The answer. A tool is a callable function the model can invoke by name with arguments — it extends the model beyond text: search the web, run code, query a database, send an email. The model alone can only talk; tools let it act on the world and read real data. The model is the brain; the tools are the hands."
+    },
+    {
+      "index": 3,
+      "label": "S4 — Q2 (easy): Schema → model emits a call → runtime ru",
+      "narration_text": "Question two, easy. How does function calling actually work? Pause and answer."
+    },
+    {
+      "index": 4,
+      "label": "S5 — A2: Schema → model emits a call → runtime runs it → result back",
+      "narration_text": "The answer. You expose tool schemas — name, description, JSON params — to the model. The model returns a structured tool call, name and arguments. Your runtime executes it, and the result is fed back as an observation. Key point: the model doesn't run the function, your code does. The model only decides which tool and which arguments."
+    },
+    {
+      "index": 5,
+      "label": "S6 — Q3 (medium): A tool is only as good as its descriptio",
+      "narration_text": "Question three, medium. What makes a good tool, and a bad one? Pause and answer."
+    },
+    {
+      "index": 6,
+      "label": "S7 — A3: A tool is only as good as its description",
+      "narration_text": "The answer. A good tool has a clear name and a precise description — when to use it and when not — narrow scope, typed params, structured return data, idempotence where possible, and graceful errors. A bad tool has a vague description, overlapping names, bloated scope, and free-text returns — and the model picks the wrong tool or passes bad arguments and fails silently. Write the description like the model has never seen your codebase."
+    },
+    {
+      "index": 7,
+      "label": "S8 — Checkpoint: pros answer the last two",
+      "narration_text": "Checkpoint. Those were the warm-ups. If you call yourself an agentic AI engineer, you should answer the last two. Difficulty's jumping one more time — question four is hard, question five is the expert one."
+    },
+    {
+      "index": 8,
+      "label": "S9 — Q4 (hard): Independent → parallel · dependent → cha",
+      "narration_text": "Question four, hard. When do you call tools in parallel versus sequentially? Pause and answer."
+    },
+    {
+      "index": 9,
+      "label": "S10 — A4: Independent → parallel · dependent → chain",
+      "narration_text": "The answer. Parallel when the calls are independent — no data dependency between them — so you fire them together to cut latency. Sequential when one call's output feeds the next, so you wait, then call again with the new data. The rule: declare independence explicitly, fire a batch, then merge the observations. Independent for speed; dependent for correctness."
+    },
+    {
+      "index": 10,
+      "label": "S11 — Q5 (vhard): Validate · cap · confirm · evaluate",
+      "narration_text": "Question five, very hard. How do tools fail in practice, and how do you prevent it? Pause and give it your best shot."
+    },
+    {
+      "index": 11,
+      "label": "S12 — A5: Validate · cap · confirm · evaluate",
+      "narration_text": "The expert answer. Tools fail through hallucinated or invalid arguments, the wrong tool being chosen, infinite loops, results being ignored, schema drift, missing error handling, and side-effect risk — a tool that sends email or deletes data. Prevention: schema validation with retries that feed the error back to the model, a max-iteration cap, sharp tool descriptions, permission and confirmation guardrails on destructive tools, and an eval suite. The non-negotiable: every destructive tool needs an explicit human confirm and least-privilege scope. Validate, cap, confirm, evaluate."
+    },
+    {
+      "index": 12,
+      "label": "S13 — Outro: score + subscribe + Part 3 tease",
+      "narration_text": "How many did you get? One or two is a solid start, three good, four strong, five — hire this person. Drop your Part 2 score, and the worst tool-use bug you've shipped. Every concept here has a full episode in the Agentic AI Explained series. Subscribe. Next up is Part 3 — Memory and Context."
+    }
+  ]
+}

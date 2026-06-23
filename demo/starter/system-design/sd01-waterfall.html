@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:1920px; height:1080px; overflow:hidden; font-family:system-ui,sans-serif; background:#0c0c0e; color:#f4f1ec; }
+  .wrap { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:200px; }
+  .col { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .cap { color:#ff5c38; font-size:20px; letter-spacing:.06em; text-transform:uppercase; }
+  @keyframes flowMove { from { offset-distance:0%; } to { offset-distance:100%; } }
+  .flow-packet { position:absolute; left:0; top:0; border-radius:50%; offset-rotate:0deg; animation:flowMove var(--flow-dur,1.9s) linear infinite; animation-delay:var(--flow-delay,0s); }
+</style></head>
+<body>
+<div class="wrap">
+
+<div class="col">
+<div class="cap">slide 3 · the cast</div>
+<div style="position:relative;width:440px;height:360px">
+<div style="position:absolute;left:100px;top:4px;width:240px;text-align:center;padding:8px 10px;border-radius:10px;background:rgba(255,92,56,0.10);border:1.5px solid #ff5c38"><div style="font-size:16px;font-weight:700">sender</div><div style="font-size:10px;color:#8a8a93">you, writing a letter</div></div>
+<div style="position:absolute;left:218px;top:64px;height:84px;border-left:2px dashed #8a8a93;opacity:.6"></div>
+<div style="position:absolute;left:100px;top:152px;width:240px;text-align:center;padding:8px 10px;border-radius:10px;background:rgba(255,200,87,0.10);border:1.5px solid #ffc857"><div style="font-size:16px;font-weight:700">request</div><div style="font-size:10px;color:#8a8a93">the outgoing letter</div></div>
+<div style="position:absolute;left:218px;top:212px;height:84px;border-left:2px dashed #8a8a93;opacity:.6"></div>
+<div style="position:absolute;left:100px;top:300px;width:240px;text-align:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(244,241,236,.12)"><div style="font-size:16px;font-weight:700">server</div><div style="font-size:10px;color:#8a8a93">sorting facility</div></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M220 6 L220 354');background:#ffc857;box-shadow:0 0 8px rgba(255,200,87,.7);--flow-dur:1.9s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M220 6 L220 354');background:#ff5c38;box-shadow:0 0 8px rgba(255,92,56,.7);--flow-dur:1.9s;--flow-delay:.48s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M220 6 L220 354');background:#ffc857;box-shadow:0 0 8px rgba(255,200,87,.7);--flow-dur:1.9s;--flow-delay:.95s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M220 6 L220 354');background:#ff5c38;box-shadow:0 0 8px rgba(255,92,56,.7);--flow-dur:1.9s;--flow-delay:1.43s"></div>
+</div>
+</div>
+
+<div class="col">
+<div class="cap">slide 14 · the full journey</div>
+<div style="position:relative;width:460px;height:470px">
+<div style="position:absolute;left:228px;top:62px;height:36px;border-left:2px dashed #8a8a93;opacity:.5"></div>
+<div style="position:absolute;left:228px;top:160px;height:36px;border-left:2px dashed #8a8a93;opacity:.5"></div>
+<div style="position:absolute;left:228px;top:258px;height:36px;border-left:2px dashed #8a8a93;opacity:.5"></div>
+<div style="position:absolute;left:228px;top:356px;height:36px;border-left:2px dashed #8a8a93;opacity:.5"></div>
+<div style="position:absolute;left:80px;top:2px;width:300px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(244,241,236,.12)"><div style="flex:none;width:22px;height:22px;border-radius:50%;background:#ff5c38;color:#0c0c0e;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">1</div><div style="text-align:left"><div style="font-size:15px;font-weight:700">Client</div><div style="font-size:9px;color:#8a8a93">you write a letter</div></div></div>
+<div style="position:absolute;left:80px;top:100px;width:300px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(244,241,236,.12)"><div style="flex:none;width:22px;height:22px;border-radius:50%;background:#ffc857;color:#0c0c0e;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">2</div><div style="text-align:left"><div style="font-size:15px;font-weight:700">DNS</div><div style="font-size:9px;color:#8a8a93">address book lookup</div></div></div>
+<div style="position:absolute;left:80px;top:198px;width:300px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(244,241,236,.12)"><div style="flex:none;width:22px;height:22px;border-radius:50%;background:#ff5c38;color:#0c0c0e;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">3</div><div style="text-align:left"><div style="font-size:15px;font-weight:700">Request</div><div style="font-size:9px;color:#8a8a93">letter with address + port</div></div></div>
+<div style="position:absolute;left:80px;top:296px;width:300px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(244,241,236,.12)"><div style="flex:none;width:22px;height:22px;border-radius:50%;background:#ffc857;color:#0c0c0e;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">4</div><div style="text-align:left"><div style="font-size:15px;font-weight:700">Server</div><div style="font-size:9px;color:#8a8a93">sorting facility processes it</div></div></div>
+<div style="position:absolute;left:80px;top:394px;width:300px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:10px;background:rgba(52,211,153,0.10);border:1.5px solid #34d399"><div style="flex:none;width:22px;height:22px;border-radius:50%;background:#34d399;color:#0c0c0e;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">5</div><div style="text-align:left"><div style="font-size:15px;font-weight:700">Response</div><div style="font-size:9px;color:#8a8a93">return letter with the page</div></div></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M230 6 L230 452');background:#ffc857;box-shadow:0 0 8px rgba(255,200,87,.7);--flow-dur:2.4s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M230 6 L230 452');background:#ff5c38;box-shadow:0 0 8px rgba(255,92,56,.7);--flow-dur:2.4s;--flow-delay:.6s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M230 6 L230 452');background:#ffc857;box-shadow:0 0 8px rgba(255,200,87,.7);--flow-dur:2.4s;--flow-delay:1.2s"></div>
+<div class="flow-packet" style="width:9px;height:9px;offset-path:path('M230 6 L230 452');background:#ff5c38;box-shadow:0 0 8px rgba(255,92,56,.7);--flow-dur:2.4s;--flow-delay:1.8s"></div>
+</div>
+</div>
+
+</div>
+</body></html>

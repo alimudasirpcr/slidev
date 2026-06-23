@@ -24,6 +24,34 @@ const DECKS_DIR   = resolve(process.env.DECKS_DIR || './demo/starter')
 // Episode numbers shown as a badge in the UI (keyed by deck slug / leaf name).
 // Decks with a code also sort by it inside their folder, so they read in order.
 const EPISODE = {
+  // Harness Engineering
+  'harness-engineering': 'HARNESS',
+  // Agentic AI (beginner course)
+  'agentic-ai-for-beginners': 'AGENTIC',
+  // n8n build course
+  'n8n-invoice-to-pay-agent': 'N8N',
+  // Microsoft Agent Framework
+  'ms-agent-framework-getting-started': 'MSAF',
+  // CS concepts
+  'concurrency-parallelism-async': 'CONC',
+  // AI news / explainers
+  'subq-breakthrough-or-hype': 'SUBQ',
+  // Vectors by hand (math)
+  'vector-operations': 'VEC',
+  // ReAct explained with the detective analogy
+  'react-detective': 'REACT',
+  // Backpropagation (3blue1brown, slate theme)
+  'backpropagation': 'BP',
+  // Backpropagation — granular math build (slate theme, layer by layer)
+  'backprop-calculus': 'BPC',
+  // Backpropagation — "who's to blame?" original intuition (slate theme, credit-assignment angle)
+  'backprop-blame': 'BPB',
+  // Multi-Agent Systems Explained (teal-trust theme, white/teal/coral)
+  'multi-agent-systems': 'MAS',
+  // "What is X? — explained with an analogy" agentic-AI slate series
+  'agentic-architecture': 'AG01', 'agent-orchestration': 'AG02', 'rew00': 'AG03',
+  'agent-development-lifecycle': 'AG04', 'multi-agent-system': 'AG05', 'agentgpt': 'AG06',
+  'babyagi': 'AG07', 'langchain': 'AG08', 'langgraph': 'AG09', 'agentic-automation': 'AG10',
   // Docker Explained
   'docker-why-containers': 'DK01', 'docker-vms-vs-containers': 'DK02', 'docker-what-is-a-container': 'DK03',
   'docker-images-vs-containers': 'DK04', 'docker-image-layers': 'DK05', 'docker-the-dockerfile': 'DK06',

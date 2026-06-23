@@ -1,0 +1,176 @@
+/* ===========================================================
+   TEAL TRUST theme (.teal-trust-deck) — white / off-white bg,
+   seafoam-teal dominant (#14B8A6–#02C39A) + dark charcoal-navy
+   text (#1B1F3B), with a SINGLE warm coral accent (#FF7A59) used
+   sparingly (hexagon data dots, logo dot, one concept icon) — the
+   classic "one dominant + one accent" rule.
+   Edtech / data-science tutorial-thumbnail aesthetic: two-tone
+   two-line headline, a teal-outlined hexagon concept diagram, a
+   strip of 3 white concept-icon cards with thin teal line-art, a
+   presenter photo bleeding off the right edge, logo+wordmark
+   bottom-left, duration badge bottom-right.
+   Fonts: 'Space Grotesk' (headings) + 'Inter' (body) +
+   'JetBrains Mono' (mono) — load via deck frontmatter.
+   =========================================================== */
+.slidev-layout.teal-trust-deck {
+  /* element library mapping */
+  --el-bg:       #FFFFFF;
+  --el-panel:    #F4F8F7;
+  --el-raised:   #EAF4F2;
+  --el-ink:      #1B1F3B;            /* dark charcoal-navy — primary text */
+  --el-ink-2:    #4A5275;            /* muted navy body */
+  --el-ink-3:    #8A91AD;            /* light navy-gray captions */
+  --el-accent:   #14B8A6;            /* seafoam-teal — DOMINANT */
+  --el-accent-2: #02C39A;            /* brighter seafoam — secondary teal */
+  --el-good:     #14B8A6;
+  --el-bad:      #FF7A59;            /* coral — the single warm accent */
+  --el-dim:      #8A91AD;
+  --el-line:     rgba(27,31,59,.10);
+  --el-line-2:   #DDE6E4;
+  --el-radius:   16px;
+  /* theme-only tokens */
+  --tt-coral:    #FF7A59;
+  --tt-navy:     #1B1F3B;
+  --tt-teal:     #14B8A6;
+  --tt-seafoam:  #02C39A;
+  background:    #FFFFFF;
+  color:         #1B1F3B;
+  font-family:   'Inter', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+  padding:       2.4rem 3rem;
+  position:      relative;
+}
+.teal-trust-deck h1 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size:   2.6rem;
+  font-weight: 700;
+  color:       #1B1F3B;
+  border:      none;
+  margin-bottom: .25rem;
+  letter-spacing: -.01em;
+}
+.teal-trust-deck b {
+  color:       #14B8A6;
+  font-weight: 700;
+}
+
+/* ---- color helpers ----------------------------------------- */
+.tt-accent  { color: #14B8A6; font-weight: 700; }
+.tt-seafoam { color: #02C39A; font-weight: 700; }
+.tt-navy    { color: #1B1F3B; font-weight: 600; }
+.tt-coral   { color: #FF7A59; font-weight: 700; }
+.tt-dim     { color: #8A91AD; }
+
+/* ---- two-tone two-line headline (the thumbnail subject) ---- */
+/* .tt-h-teal = bold teal subject line; .tt-h-navy = navy clarifier */
+.tt-headline { display: flex; flex-direction: column; gap: .12rem; text-align: left; }
+.tt-headline .tt-h-teal {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 3.6rem; line-height: .98; letter-spacing: -.02em; color: #14B8A6;
+}
+.tt-headline .tt-h-navy {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 500;
+  font-size: 1.7rem; line-height: 1.15; letter-spacing: -.01em; color: #1B1F3B;
+}
+
+/* ---- hexagon concept diagram frame -------------------------- */
+.tt-hex { display: flex; align-items: center; justify-content: center; }
+
+/* ---- concept icon cards (white, thin teal line-art) --------- */
+.tt-concepts { display: flex; gap: 1rem; }
+.tt-concept-card {
+  background: #FFFFFF; border: 1px solid #DDE6E4; border-radius: 16px;
+  padding: .9rem .8rem .8rem; box-shadow: 0 6px 18px rgba(27,31,59,.06);
+  display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  width: 152px;
+}
+.tt-concept-card .ico { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+.tt-concept-card .lab {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 1rem; color: #1B1F3B; letter-spacing: -.01em;
+}
+.tt-concept-card .sub { font-size: .72rem; color: #8A91AD; text-align: center; line-height: 1.25; }
+
+/* ---- logo mark + wordmark (bottom-left furniture) ---------- */
+.tt-logo { display: inline-flex; align-items: center; gap: .5rem; }
+.tt-logo .mark { width: 30px; height: 30px; display: block; }
+.tt-wordmark {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 1rem; letter-spacing: .2em; text-transform: uppercase;
+}
+.tt-wordmark .teal { color: #14B8A6; }
+.tt-wordmark .navy { color: #1B1F3B; }
+
+/* ---- duration badge (bottom-right furniture) ---------------- */
+.tt-duration {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: #1B1F3B; color: #FFFFFF; border-radius: 7px;
+  padding: .3rem .65rem; font-family: 'JetBrains Mono', monospace;
+  font-weight: 600; font-size: .8rem; letter-spacing: .02em;
+}
+.tt-duration .tri {
+  width: 0; height: 0; border-left: 8px solid #FFFFFF;
+  border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+}
+
+/* ---- presenter photo placeholder (bleeds off right edge) ---- */
+/* Swap the inner SVG for <img src="..."> to use a real headshot. */
+.tt-presenter {
+  position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+  width: 300px; height: 360px; border-radius: 22px 0 0 22px;
+  background: linear-gradient(160deg, #EAF4F2 0%, #F4F8F7 70%, #FFFFFF 100%);
+  border: 1px solid #DDE6E4; border-right: none;
+  box-shadow: -10px 8px 30px rgba(27,31,59,.08);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .6rem; overflow: hidden;
+}
+
+/* ---- existing component classes, restyled to new palette ---- */
+/* panel / card — white with thin teal-tinted border (calm surface) */
+.tt-box {
+  background: #FFFFFF; border: 1.5px solid #DDE6E4; border-radius: 16px;
+  padding: 1rem 1.3rem;
+}
+.tt-box.active {
+  border: 2px solid #14B8A6; box-shadow: 0 6px 22px rgba(20,184,166,.14);
+}
+/* raised card variant — soft shadow on white */
+.tt-card {
+  background: #FFFFFF; border: 1px solid rgba(27,31,59,.08);
+  border-radius: 16px; padding: 1.1rem 1.5rem;
+  box-shadow: 0 8px 26px rgba(27,31,59,.06);
+}
+.tt-card.tint { background: #F4F8F7; border-color: #DDE6E4; }
+/* inline pill / tag */
+.tt-chip {
+  display: inline-block; font-family: 'JetBrains Mono', monospace;
+  font-weight: 600; font-size: .85rem; background: #EAF4F2;
+  border: 1.5px solid #DDE6E4; color: #14B8A6; border-radius: 999px;
+  padding: .3rem .85rem;
+}
+.tt-chip.solid   { background: #14B8A6; border-color: #14B8A6; color: #FFFFFF; }
+.tt-chip.seafoam { background: #02C39A; border-color: #02C39A; color: #1B1F3B; }
+/* flow arrow with a triangular head — teal on the active path */
+.tt-arrow {
+  position: relative; width: 38px; height: 2px; background: #8A91AD; flex-shrink: 0;
+}
+.tt-arrow::after {
+  content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 8px solid #8A91AD; border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+}
+.tt-arrow.hot { background: #14B8A6; }
+.tt-arrow.hot::after { border-left-color: #14B8A6; }
+/* solid numbered / seafoam badge */
+.tt-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.1rem; height: 2.1rem; flex-shrink: 0; border-radius: 50%;
+  background: #14B8A6; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: .95rem;
+}
+.tt-badge.seafoam { background: #02C39A; color: #1B1F3B; }
+/* hero stat — huge teal display number */
+.tt-stat {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 4.2rem; color: #14B8A6; line-height: 1.05; letter-spacing: -.02em;
+}
+/* inline icon helper — aligns Iconify svgs with surrounding text */
+.teal-trust-deck .pi { display: inline-block; vertical-align: -0.18em; }

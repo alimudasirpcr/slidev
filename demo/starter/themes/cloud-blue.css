@@ -1,0 +1,151 @@
+/* ===========================================================
+   CLOUD BLUE theme (.cloud-blue-deck) — light ice-white bg
+   (#F4F8FB), cloud-blue primary (#2563EB) (AWS/Azure-adjacent),
+   slate-navy ink (#0F172A). Architecture-diagram-first layout:
+   boxes-and-arrows service diagrams dominate each slide; rounded
+   "service cards" mimic cloud-console UI cards. Orange #F97316 is
+   a CALLOUT-ONLY accent — reserved for cost/risk/limitation boxes,
+   never decorative. Fonts: 'Space Grotesk' (headings) + 'Inter'
+   (body) + 'JetBrains Mono' (mono) — load via deck frontmatter.
+   =========================================================== */
+.slidev-layout.cloud-blue-deck {
+  /* element library mapping */
+  --el-bg:       #F4F8FB;
+  --el-panel:    #FFFFFF;
+  --el-raised:   #EDF4FB;
+  --el-ink:      #0F172A;
+  --el-ink-2:    #475569;
+  --el-ink-3:    #94A3B8;
+  --el-accent:   #2563EB;
+  --el-accent-2: #38BDF8;
+  --el-good:     #2563EB;
+  --el-bad:      #F97316;
+  --el-dim:      #94A3B8;
+  --el-line:     rgba(15,23,42,.10);
+  --el-line-2:   #DCE7F4;
+  --el-radius:   12px;
+  /* theme-only tokens */
+  --cb-blue:     #2563EB;
+  --cb-sky:      #38BDF8;
+  --cb-navy:     #0F172A;
+  --cb-orange:   #F97316;
+  --cb-ice:      #F4F8FB;
+  background:    #F4F8FB;
+  color:         #0F172A;
+  font-family:   'Inter', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+  padding:       2.4rem 3rem;
+  position:      relative;
+}
+.cloud-blue-deck h1 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size:   2.6rem;
+  font-weight: 700;
+  color:       #0F172A;
+  border:      none;
+  margin-bottom: .25rem;
+  letter-spacing: -.01em;
+}
+.cloud-blue-deck b {
+  color:       #2563EB;
+  font-weight: 700;
+}
+
+/* ---- color helpers ----------------------------------------- */
+.cb-accent { color: #2563EB; font-weight: 700; }
+.cb-sky    { color: #38BDF8; font-weight: 700; }
+.cb-navy   { color: #0F172A; font-weight: 600; }
+.cb-orange { color: #F97316; font-weight: 700; }
+.cb-dim     { color: #94A3B8; }
+
+/* ---- cloud-console service card (rounded-rect, thin blue border) -- */
+.cb-service {
+  background: #FFFFFF;
+  border: 1.5px solid #DCE7F4;
+  border-radius: 12px;
+  padding: .8rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  box-shadow: 0 4px 14px rgba(15,23,42,.05);
+  min-width: 168px;
+}
+.cb-service .slot {
+  width: 34px; height: 34px; flex: none;
+  border-radius: 9px;
+  background: #EDF4FB;
+  border: 1px solid #DCE7F4;
+  display: flex; align-items: center; justify-content: center;
+  color: #2563EB;
+}
+.cb-service .lab {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 1rem; color: #0F172A; letter-spacing: -.01em; line-height: 1.1;
+}
+.cb-service .sub {
+  font-family: 'JetBrains Mono', monospace; font-size: .68rem;
+  color: #94A3B8; letter-spacing: .04em;
+}
+.cb-service.active {
+  border-color: #2563EB;
+  box-shadow: 0 6px 20px rgba(37,99,235,.16);
+}
+
+/* ---- connector arrow (blue) with triangular head -------------- */
+.cb-arrow {
+  position: relative; height: 2px; background: #2563EB; flex-shrink: 0;
+  align-self: center;
+}
+.cb-arrow::after {
+  content: ""; position: absolute; right: -1px; top: 50%;
+  transform: translateY(-50%);
+  border-left: 9px solid #2563EB;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.cb-arrow.dim  { background: #94A3B8; }
+.cb-arrow.dim::after { border-left-color: #94A3B8; }
+
+/* ---- orange warning / cost / risk callout (ONLY place orange appears) -- */
+.cb-callout {
+  display: flex; gap: .8rem; align-items: flex-start;
+  background: rgba(249,115,22,.08);
+  border: 1.5px solid rgba(249,115,22,.45);
+  border-radius: 12px;
+  padding: .85rem 1.1rem;
+}
+.cb-callout .flag {
+  width: 30px; height: 30px; flex: none; border-radius: 8px;
+  background: #F97316; color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem;
+}
+.cb-callout .body { font-size: 1rem; line-height: 1.35; color: #0F172A; }
+.cb-callout .body b { color: #F97316; font-weight: 700; }
+
+/* ---- chip / pill (blue), with .solid variant ------------------ */
+.cb-chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: 'JetBrains Mono', monospace; font-weight: 600;
+  font-size: .82rem; background: #EDF4FB; border: 1.5px solid #DCE7F4;
+  color: #2563EB; border-radius: 999px; padding: .3rem .85rem;
+}
+.cb-chip.solid { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+.cb-chip.sky    { background: #38BDF8; border-color: #38BDF8; color: #0F172A; }
+
+/* ---- solid numbered badge (blue) ----------------------------- */
+.cb-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.1rem; height: 2.1rem; flex-shrink: 0; border-radius: 50%;
+  background: #2563EB; color: #FFFFFF;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: .95rem;
+}
+.cb-badge.sky { background: #38BDF8; color: #0F172A; }
+
+/* ---- hero stat (huge blue display number) -------------------- */
+.cb-stat {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 3.4rem; color: #2563EB; line-height: 1.05; letter-spacing: -.02em;
+}
+
+/* ---- inline icon helper (aligns Iconify svgs with text) -------- */
+.cloud-blue-deck .pi { display: inline-block; vertical-align: -0.18em; }

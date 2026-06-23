@@ -1,0 +1,31 @@
+@import '../style.css';
+
+/* =====================================================================
+   ReAct — Detective analogy deck. SLATE (chalkboard) theme — the same
+   theme vector-operations uses. Two chalk-drawn mascots: the Einstein
+   professor (the guide) and a detective (the ReAct agent who walks the
+   Thought → Action → Observation loop). Scoped via this style.css shim.
+   ===================================================================== */
+
+/* mascots — chalk line art, soft glow off the slate board */
+.det-prof,
+.det-figure { filter: drop-shadow(0 0 10px rgba(245, 210, 122, .14)); }
+
+/* the looping badge — "repeat until solved" */
+.det-loop {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1rem; font-weight: 400;
+  color: #E8A98F;
+  border: 2px dashed #E8A98F;
+  border-radius: 999px;
+  padding: .25rem 1rem;
+}
+
+/* a step label + evidence line inside the case dossier */
+.det-step {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  color: #F5D27A; min-width: 104px; display: inline-block;
+}
+.det-hit { color: #E8A98F; }

@@ -1,0 +1,169 @@
+/* ===========================================================
+   CHALKDUST ORANGE theme (.chalkdust-orange-deck) — near-black
+   workshop board with green chalk + a single warm-orange
+   highlight. Informal, hands-on tutorial vibe: chalk-dusted
+   slate cards with a green chalk border, mono git commands.
+   Fonts: 'Space Grotesk' (headings) + 'Inter' (body) +
+   'JetBrains Mono' (code/commands) — load via deck
+   frontmatter fonts: serif/sans/mono.
+   =========================================================== */
+.slidev-layout.chalkdust-orange-deck {
+  /* element library mapping */
+  --el-bg:       #191A19;
+  --el-panel:    #1E5128;
+  --el-raised:   #243026;
+  --el-ink:      #FFFFFF;
+  --el-ink-2:    #C9D6C9;
+  --el-ink-3:    #8FA591;
+  --el-accent:   #4E9F3D;
+  --el-accent-2: #9FE07F;
+  --el-good:     #4E9F3D;
+  --el-bad:      #E06C5C;
+  --el-dim:      #8FA591;
+  --el-line:     rgba(255,255,255,.10);
+  --el-line-2:   rgba(255,255,255,.18);
+  --el-radius:   12px;
+
+  background:
+    radial-gradient(ellipse at 20% 18%, rgba(78,159,61,.10), transparent 55%),
+    radial-gradient(ellipse at 82% 80%, rgba(159,224,127,.05), transparent 50%),
+    #191A19;
+  color: #FFFFFF;
+  font-family: 'Inter', ui-sans-serif, sans-serif;
+  font-size: 1.1rem;
+  padding: 2.6rem 3.2rem;
+  position: relative;
+}
+
+/* faint chalk-dust noise over the board */
+.slidev-layout.chalkdust-orange-deck::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .05;
+  mix-blend-mode: screen;
+}
+.slidev-layout.chalkdust-orange-deck > * { position: relative; z-index: 2; }
+
+/* headings — Space Grotesk, green-chalk, soft glow */
+.chalkdust-orange-deck h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.7rem;
+  font-weight: 700;
+  color: #9FE07F;
+  border: none;
+  margin-bottom: .25rem;
+  text-shadow: 0 0 14px rgba(78,159,61,.22);
+  letter-spacing: -.01em;
+}
+.chalkdust-orange-deck b { color: #9FE07F; font-weight: 700; }
+
+/* color helpers */
+.cd-green  { color: #4E9F3D; font-weight: 700; }
+.cd-lime   { color: #9FE07F; font-weight: 700; }
+.cd-orange { color: #E8861B; font-weight: 700; }  /* the one warm highlight */
+.cd-dim    { color: #8FA591; }
+.cd-mono   { font-family: 'JetBrains Mono', monospace; }
+
+/* chalk-dusted slate card — green chalk border, soft inner glow */
+.cd-box {
+  background: #1E5128;
+  border: 2px solid #4E9F3D;
+  border-radius: 12px;
+  padding: 1rem 1.3rem;
+  box-shadow: 0 0 16px rgba(78,159,61,.08) inset, 0 8px 24px rgba(0,0,0,.3);
+}
+.cd-box.dashed { border-style: dashed; }
+.cd-box.hot {
+  border-color: #9FE07F;
+  box-shadow: 0 0 22px rgba(159,224,127,.22) inset, 0 0 24px rgba(78,159,61,.25);
+}
+
+/* raised card variant — slightly lifted, chalkier */
+.cd-card {
+  background: #243026;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 14px;
+  padding: 1.1rem 1.5rem;
+  box-shadow: 0 10px 28px rgba(0,0,0,.32);
+}
+.cd-card.lime { border-color: #9FE07F; box-shadow: 0 10px 28px rgba(0,0,0,.32), 0 0 18px rgba(159,224,127,.18); }
+
+/* inline pill / tag — dashed chalk */
+.cd-chip {
+  display: inline-flex; align-items: center; gap: .45rem;
+  border: 1.5px dashed #8FA591;
+  border-radius: 999px;
+  padding: .28rem .85rem;
+  font-size: .92rem;
+  color: #C9D6C9;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: .03em;
+}
+.cd-chip.solid {
+  border-style: solid; border-color: #4E9F3D;
+  background: rgba(78,159,61,.16); color: #9FE07F;
+}
+.cd-chip.warm { border-color: #E8861B; color: #E8861B; }
+
+/* flow arrow with a chalk head — green on the active path */
+.cd-arrow {
+  position: relative;
+  width: 46px; height: 2px;
+  background: #8FA591;
+  flex-shrink: 0;
+}
+.cd-arrow::after {
+  content: "";
+  position: absolute; right: -2px; top: 50%;
+  transform: translateY(-50%);
+  border-left: 8px solid #8FA591;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.cd-arrow.hot { background: #4E9F3D; }
+.cd-arrow.hot::after { border-left-color: #4E9F3D; }
+.cd-arrow.lime { background: #9FE07F; }
+.cd-arrow.lime::after { border-left-color: #9FE07F; }
+
+/* solid green numbered badge */
+.cd-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.1rem; height: 2.1rem; flex-shrink: 0;
+  border-radius: 50%;
+  background: #4E9F3D; color: #191A19;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 1rem;
+  box-shadow: 0 0 16px rgba(78,159,61,.35);
+}
+.cd-badge.lime { background: #9FE07F; }
+
+/* hero stat — huge lime mono number */
+.cd-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 4.2rem;
+  color: #9FE07F;
+  line-height: 1.05;
+  text-shadow: 0 0 18px rgba(159,224,127,.22);
+}
+
+/* highlight color helper span */
+.cd-accent { color: #9FE07F; font-weight: 700; }
+.cd-accent.orange { color: #E8861B; }
+
+/* the command slate — a mono code line on a darker chalk block */
+.cd-cmd {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.15rem;
+  color: #9FE07F;
+  background: #191A19;
+  border: 1px solid rgba(159,224,127,.25);
+  border-radius: 8px;
+  padding: .5rem .9rem;
+  letter-spacing: .02em;
+}
+.cd-cmd .prompt { color: #8FA591; }
+.cd-cmd .flag   { color: #E8861B; }

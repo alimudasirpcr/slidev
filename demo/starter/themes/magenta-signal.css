@@ -1,0 +1,128 @@
+/* ===========================================================
+   MAGENTA SIGNAL theme (.magenta-signal-deck) — near-black
+   #0B0F1A bg, magenta #FF2D78 primary, cyan #00E5FF secondary
+   (used sparingly), white text + #9CA3AF captions. DARK mode.
+
+   This is a HOOK theme, not a content theme. Hot-sauce discipline:
+   magenta has the highest scroll-stopping power but fatigues fast,
+   so it is used only because exposure is SHORT. Every hook slide is
+   intentionally near-empty and high-impact — ONE huge bold word +
+   ONE bold magenta shape, nothing else competing. Do NOT extend this
+   palette into dense content; it is a thumbnail/Hook-frame tool.
+
+   Fonts: 'Space Grotesk' (display/headings) + 'Inter' (body) +
+   'JetBrains Mono' (mono) — load via deck frontmatter.
+   =========================================================== */
+.slidev-layout.magenta-signal-deck {
+  /* element library mapping */
+  --el-bg:       #0B0F1A;
+  --el-panel:    #141A2E;
+  --el-raised:   #1B2238;
+  --el-ink:      #FFFFFF;
+  --el-ink-2:    #C7CFE0;
+  --el-ink-3:    #9CA3AF;
+  --el-accent:   #FF2D78;
+  --el-accent-2: #00E5FF;
+  --el-good:     #FF2D78;
+  --el-bad:      #FF2D78;
+  --el-dim:      #9CA3AF;
+  --el-line:     rgba(255,255,255,.10);
+  --el-line-2:   #1B2238;
+  --el-radius:   20px;
+  /* theme-only tokens */
+  --ms-magenta: #FF2D78;
+  --ms-cyan:    #00E5FF;
+  background:    #0B0F1A;
+  color:         #FFFFFF;
+  font-family:   'Inter', 'Space Grotesk', ui-sans-serif, sans-serif;
+  padding:       2.4rem 3rem;
+  position:      relative;
+}
+.magenta-signal-deck h1 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size:   2.6rem;
+  font-weight: 700;
+  color:       #FFFFFF;
+  border:      none;
+  margin-bottom: .25rem;
+  letter-spacing: -.02em;
+}
+.magenta-signal-deck b {
+  color:       #FF2D78;
+  font-weight: 700;
+}
+
+/* ---- color helpers ----------------------------------------- */
+.ms-magenta { color: #FF2D78; font-weight: 700; }
+.ms-cyan    { color: #00E5FF; font-weight: 600; }
+.ms-white   { color: #FFFFFF; font-weight: 600; }
+.ms-dim     { color: #9CA3AF; }
+
+/* ---- ms-hook: huge bold display word (the signature element) --- */
+.ms-hook {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 7rem;
+  line-height: .92;
+  letter-spacing: -.04em;
+  color: #FF2D78;
+  text-wrap: balance;
+}
+.ms-hook.huge { font-size: 8.5rem; }
+
+/* ---- ms-shape: one bold magenta shape (circle/rect/line) ------- */
+.ms-shape {
+  display: block;
+  background: #FF2D78;
+}
+.ms-shape.circle {
+  width: 140px; height: 140px; border-radius: 50%;
+  box-shadow: 0 0 0 12px rgba(255,45,120,.16), 0 18px 60px rgba(255,45,120,.30);
+}
+.ms-shape.underline {
+  height: 10px; width: 220px; border-radius: 999px;
+}
+.ms-shape.rect {
+  width: 180px; height: 18px; border-radius: 6px;
+}
+.ms-shape.hollow {
+  background: transparent;
+  border: 6px solid #FF2D78;
+}
+
+/* ---- ms-sub: small cyan/white supporting line ----------------- */
+.ms-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.15rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #C7CFE0;
+}
+.ms-sub.cyan { color: #00E5FF; }
+
+/* ---- ms-chip: pill (+.solid magenta) ------------------------- */
+.ms-chip {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .85rem; letter-spacing: .08em;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16);
+  color: #C7CFE0; border-radius: 999px; padding: .35rem .9rem;
+}
+.ms-chip.solid {
+  background: #FF2D78; border-color: #FF2D78; color: #0B0F1A;
+  font-weight: 700;
+}
+.ms-chip .tri {
+  width: 0; height: 0; border-left: 8px solid currentColor;
+  border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+}
+
+/* ---- ms-cyan: cyan text helper (used sparingly) -------------- */
+.ms-cyan-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .9rem; letter-spacing: .18em; text-transform: uppercase;
+  color: #00E5FF;
+}
+
+/* ---- inline icon helper (aligns SVG with text) --------------- */
+.magenta-signal-deck .pi { display: inline-block; vertical-align: -0.18em; }

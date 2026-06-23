@@ -1,0 +1,73 @@
+/* ===========================================================
+   Motion primitives beyond flow.css — so different slides get
+   DIFFERENT animations that match their idea (not all packets).
+   Pure CSS (runs in Slidev's Vue/Chromium render).
+   =========================================================== */
+
+/* ── typewriter: a line types itself out, monospace ──────────
+   <div class="type-line" style="--n:26; --d:0s">$ docker run …</div>
+   --n = character count of the line, --d = start delay        */
+.type-line {
+  display: inline-block; overflow: hidden; white-space: nowrap;
+  width: 0; vertical-align: bottom;
+  animation: typeChars 1.1s steps(var(--n, 24)) var(--d, 0s) forwards;
+}
+@keyframes typeChars { to { width: calc(var(--n, 24) * 1ch); } }
+/* add .caret to a single line for a blinking terminal cursor */
+.type-line.caret { border-right: 2px solid currentColor; animation: typeChars 1.1s steps(var(--n, 24)) var(--d, 0s) forwards, typeCaret 0.7s step-end infinite; }
+@keyframes typeCaret { 50% { border-color: transparent; } }
+
+/* ── stamp-press: a press dips down, a box ejects beneath it ──
+   put .stamp-press on the press block and .stamp-eject on the
+   box; give both the same duration for a synced stamping loop. */
+@keyframes stampPress {
+  0%, 100% { transform: translateY(0); }
+  32%      { transform: translateY(16px); }
+  50%      { transform: translateY(0); }
+}
+.stamp-press { animation: stampPress var(--stamp-dur, 2.2s) ease-in-out infinite; transform-origin: center; }
+@keyframes stampEject {
+  0%, 28%  { opacity: 0; transform: scale(.5) translateY(-12px); }
+  42%      { opacity: 1; transform: scale(1.06) translateY(0); }
+  58%, 100%{ opacity: 1; transform: scale(1) translateY(0); }
+}
+.stamp-eject { animation: stampEject var(--stamp-dur, 2.2s) ease-out infinite; transform-origin: center top; }
+
+/* ── draw-on: an SVG stroke draws itself in (handwriting feel) ─
+   <path class="draw-on" style="--len:380; --d:.3s" .../>
+   --len = path length (>= actual), --d = delay                */
+.draw-on {
+  stroke-dasharray: var(--len, 400);
+  stroke-dashoffset: var(--len, 400);
+  animation: drawOn 1.3s ease-in-out var(--d, 0s) forwards;
+}
+@keyframes drawOn { to { stroke-dashoffset: 0; } }
+
+/* ── round-trip letter: an envelope flies out, then one flies back ─
+   .letter = envelope shape (with flap); .letter-out rides a
+   Client→Server path, .letter-back rides a Server→Client path and
+   leaves only after the request has arrived (one shared cycle).      */
+.letter { position: absolute; left: 0; top: 0; width: 30px; height: 20px; border-radius: 4px; offset-rotate: 0deg; }
+.letter::before { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 0;
+  border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 10px solid rgba(0,0,0,.28); }
+@keyframes letterOut {
+  0%   { offset-distance: 0%;   opacity: 0; }
+  6%   { opacity: 1; }
+  44%  { offset-distance: 100%; opacity: 1; }
+  50%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes letterBack {
+  0%, 50% { offset-distance: 0%; opacity: 0; }
+  56%  { opacity: 1; }
+  94%  { offset-distance: 100%; opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+.letter-out  { animation: letterOut  var(--rt-dur, 3.6s) ease-in-out infinite; }
+.letter-back { animation: letterBack var(--rt-dur, 3.6s) ease-in-out infinite; }
+
+/* ── pop-in: element scales/fades in (use stagger via --d) ──── */
+.pop-in { opacity: 0; animation: popIn .5s cubic-bezier(.2,.8,.2,1) var(--d, 0s) forwards; }
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.6) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}

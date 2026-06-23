@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:1920px; height:1080px; overflow:hidden; font-family:system-ui,sans-serif; background:#0e1722; color:#eef3f7; }
+  .wrap { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:46px; }
+  .panel { display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .cap { color:#f2b807; font-size:22px; letter-spacing:.06em; text-transform:uppercase; }
+  .term { width:760px; background:#0b1119; border:1px solid rgba(238,243,247,.12); border-radius:14px; padding:18px 24px; font-family:'JetBrains Mono',monospace; font-size:24px; line-height:1.9; text-align:left; }
+  .dim{color:#8a97a6} .good{color:#3fb96a} .teal{color:#2fb3a3}
+  .container-box{ background:rgba(47,179,163,.12); border:2px solid #2fb3a3; border-radius:12px; padding:10px 26px; text-align:center; }
+  .container-box .id{font-size:13px;color:#8a97a6} .container-box .ttl{font-size:24px;font-weight:700}
+  .chip{ background:rgba(242,184,7,.14); border:1px solid #f2b807; color:#f2b807; border-radius:999px; padding:5px 16px; font-size:18px; }
+  /* ---- the three motion primitives ---- */
+  .type-line { display:inline-block; overflow:hidden; white-space:nowrap; width:0; vertical-align:bottom; animation: typeChars 1.1s steps(var(--n,24)) var(--d,0s) forwards; }
+  @keyframes typeChars { to { width: calc(var(--n,24) * 1ch); } }
+  .type-line.caret { border-right:2px solid currentColor; animation: typeChars 1.1s steps(var(--n,24)) var(--d,0s) forwards, typeCaret .7s step-end infinite; }
+  @keyframes typeCaret { 50% { border-color: transparent; } }
+  @keyframes stampPress { 0%,100%{transform:translateY(0)} 32%{transform:translateY(16px)} 50%{transform:translateY(0)} }
+  .stamp-press { animation: stampPress 2.2s ease-in-out infinite; }
+  @keyframes stampEject { 0%,28%{opacity:0;transform:scale(.5) translateY(-12px)} 42%{opacity:1;transform:scale(1.06) translateY(0)} 58%,100%{opacity:1;transform:scale(1) translateY(0)} }
+  .stamp-eject { animation: stampEject 2.2s ease-out infinite; transform-origin:center top; }
+  .draw-on { stroke-dasharray:var(--len,400); stroke-dashoffset:var(--len,400); animation: drawOn 1.3s ease-in-out var(--d,0s) forwards; }
+  @keyframes drawOn { to { stroke-dashoffset:0; } }
+  .press { width:128px;height:66px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(242,184,7,.12);border:2px solid #f2b807;color:#f2b807;font-size:34px;font-weight:700; }
+</style></head>
+<body>
+<div class="wrap">
+
+<div class="panel">
+<div class="cap">slide 1 · typewriter</div>
+<div class="term">
+<div><span class="type-line" style="--n:26;--d:0.2s"><span class="dim">$</span> docker run <span class="good">myapp</span> <span class="dim">→</span> box A</span></div>
+<div><span class="type-line" style="--n:26;--d:1.4s"><span class="dim">$</span> docker run <span class="good">myapp</span> <span class="dim">→</span> box B</span></div>
+<div><span class="type-line caret teal" style="--n:26;--d:2.6s"><span class="dim">$</span> docker run <span class="good">myapp</span> <span class="dim">→</span> box C</span></div>
+</div>
+</div>
+
+<div style="display:flex;gap:120px;align-items:flex-start">
+
+<div class="panel">
+<div class="cap">slide 5 · stamp-press</div>
+<div class="press stamp-press">▼</div>
+<div class="chip">docker run</div>
+<div class="container-box stamp-eject"><div class="id">stamped · alive</div><div class="ttl">a box</div></div>
+</div>
+
+<div class="panel">
+<div class="cap">slide 8 · draw-on scribble</div>
+<svg width="760" height="140" viewBox="0 0 760 140">
+<rect x="30" y="22" width="210" height="96" rx="12" fill="rgba(215,89,63,0.12)" stroke="#d7593f" stroke-width="2.5"/>
+<text x="135" y="48" text-anchor="middle" fill="#eef3f7" font-size="8" font-weight="700">box A</text>
+<path class="draw-on" style="--len:260;--d:0.4s" d="M58 86 q18 -22 36 0 t36 0 t36 0 t34 0" fill="none" stroke="#d7593f" stroke-width="3" stroke-linecap="round"/>
+<rect x="275" y="22" width="210" height="96" rx="12" fill="rgba(47,179,163,0.10)" stroke="#2fb3a3" stroke-width="2.5"/>
+<text x="380" y="48" text-anchor="middle" fill="#eef3f7" font-size="8" font-weight="700">box B</text>
+<text x="380" y="92" text-anchor="middle" fill="#8a97a6" font-size="6">untouched</text>
+<rect x="520" y="22" width="210" height="96" rx="12" fill="rgba(74,134,216,0.10)" stroke="#4a86d8" stroke-width="2.5"/>
+<text x="625" y="48" text-anchor="middle" fill="#eef3f7" font-size="8" font-weight="700">box C</text>
+<text x="625" y="92" text-anchor="middle" fill="#8a97a6" font-size="6">untouched</text>
+</svg>
+</div>
+
+</div>
+</div>
+</body></html>

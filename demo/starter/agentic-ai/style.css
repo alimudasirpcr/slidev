@@ -1,0 +1,32 @@
+@import '../style.css';
+
+/* =====================================================================
+   "What is X? — explained with an analogy" — agentic AI slate series.
+   SLATE (chalkboard) theme — the same theme react-detective & vectors use.
+   The Einstein professor (chalk line art) is the shared guide across the
+   series. Each deck adds only its own small chalk vocabulary here; the
+   shared slate classes (.sl-box / .note-card / .sl-yellow / .sl-rose /
+   .sl-dim / .el-kicker) come from ../styles/slate.css + elements.css.
+   ===================================================================== */
+
+/* shared guide mascot — soft chalk glow off the slate board */
+.aa-prof { filter: drop-shadow(0 0 10px rgba(245, 210, 122, .14)); }
+
+/* the kitchen vignette beside the professor on the title slide */
+.aa-kitchen { filter: drop-shadow(0 0 10px rgba(232, 169, 143, .12)); }
+
+/* a small "beat" label (monospace, yellow) used inside step rows */
+.aa-step {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  color: #F5D27A; min-width: 108px; display: inline-block;
+}
+.aa-hit { color: #E8A98F; }
+
+/* the looping / "repeat" badge (dashed rose pill) */
+.aa-loop {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1rem; font-weight: 400; color: #E8A98F;
+  border: 2px dashed #E8A98F; border-radius: 999px; padding: .25rem 1rem;
+}

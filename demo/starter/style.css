@@ -20,3 +20,7 @@
 @import './styles/frontech.css';   /* .frontech-deck — navy + cyan corporate brand    */
 @import './styles/port.css';       /* .port-deck — harbor-night cargo-port (Docker)    */
 @import './styles/elements.css';   /* .el-* — theme-agnostic reusable components       */
+@import './styles/flow.css';       /* .flow-packet / .flow-edge — CSS data-flow toolkit */
+@import './styles/anim.css';       /* typewriter / stamp-press / draw-on / pop-in motions */
+@import './styles/race.css';       /* .race-deck — pit-lane racing theme (Harness Engineering) */
+@import './styles/workbench.css';  /* .wb-deck — n8n-canvas workbench theme (Invoice-to-Pay agent) */

@@ -1,0 +1,36 @@
+/* ===========================================================
+   Reusable data-flow animation toolkit (theme-agnostic, GLOBAL).
+   Pure CSS so it runs reliably in Slidev's Vue/Chromium render
+   (SVG SMIL <animateMotion> does NOT reliably run there).
+
+   Usage:
+     <div class="stage"> ... position children in this px box ... </div>
+     <svg ...><path class="flow-edge" d="..."/></svg>   // animated dashed connector
+     <div class="flow-packet" style="offset-path:path('M.. C..'); background:#fff"></div>
+   Per-packet knobs via inline style:
+     offset-path: path('...')   (required — the route the packet rides)
+     --flow-dur:   1.9s         (speed)         --flow-delay: .6s  (stagger)
+     background / box-shadow    (the dot's look)
+   =========================================================== */
+
+/* a packet/dot that rides along its offset-path, looping forever */
+@keyframes flowMove { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.flow-packet {
+  position: absolute; left: 0; top: 0;
+  width: 18px; height: 18px; border-radius: 50%;
+  offset-rotate: 0deg;            /* keep the dot upright, don't rotate along the path */
+  animation: flowMove var(--flow-dur, 1.9s) linear infinite;
+  animation-delay: var(--flow-delay, 0s);
+  will-change: offset-distance;
+}
+
+/* an animated dashed connector line (shows direction of flow) */
+@keyframes flowDash { to { stroke-dashoffset: -40; } }
+.flow-edge {
+  stroke-dasharray: 9 11;
+  animation: flowDash 0.9s linear infinite;
+}
+
+/* a soft pulsing node/indicator */
+@keyframes flowPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.82); } }
+.flow-pulse { animation: flowPulse 1.4s ease-in-out infinite; transform-origin: center; }

@@ -1,0 +1,136 @@
+/* ===========================================================
+   AMBER CONSOLE theme (.amber-console-deck) — dark VS Code
+   #1E1E1E bg, light-gray #D4D4D4 body, dim gray #6A6A6A for
+   disabled/grid/background. STRICTLY monochrome + ONE accent —
+   amber #FFB000 is the only hue, used boldly on numbers, data,
+   and the active path; everything else stays grayscale. Negatives
+   / wrong states are GRAYED OUT (dim #6A6A6A), never a second hue.
+   A subtle 1px amber-tinted grid texture sits behind every slide
+   (repeating-linear-gradient at 5% opacity) — the phosphor /
+   "low-level / under-the-hood" feel.
+   Fonts: 'JetBrains Mono' (mono primary, also sans) + 'Inter'
+   (body fallback) — load via deck frontmatter.
+   =========================================================== */
+.slidev-layout.amber-console-deck {
+  /* element library mapping */
+  --el-bg:       #1E1E1E;
+  --el-panel:    #252525;
+  --el-raised:   #2D2D2D;
+  --el-ink:      #D4D4D4;            /* light gray — primary text */
+  --el-ink-2:    #A8A8A8;            /* mid gray — body */
+  --el-ink-3:    #6A6A6A;            /* dim gray — captions / disabled */
+  --el-accent:   #FFB000;            /* amber — the ONE accent */
+  --el-accent-2: #CC8C00;            /* deeper amber — secondary */
+  --el-good:     #FFB000;
+  --el-bad:      #6A6A6A;            /* gray — wrong/negative, NEVER a second hue */
+  --el-dim:      #6A6A6A;
+  --el-line:     rgba(212,212,212,.12);
+  --el-line-2:   #3A3A3A;
+  --el-radius:   8px;
+  /* theme-only tokens */
+  --ac-amber:    #FFB000;
+  --ac-amber-2:  #CC8C00;
+  --ac-ink:      #D4D4D4;
+  --ac-dim:      #6A6A6A;
+  background:    #1E1E1E;
+  color:         #D4D4D4;
+  font-family:   'JetBrains Mono', 'Inter', ui-monospace, monospace;
+  padding:       2.4rem 3rem;
+  position:      relative;
+}
+.amber-console-deck h1 {
+  font-family:   'JetBrains Mono', 'Inter', monospace;
+  font-size:     2.6rem;
+  font-weight:   700;
+  color:         #D4D4D4;
+  border:        none;
+  margin-bottom: .25rem;
+  letter-spacing: -.01em;
+}
+.amber-console-deck b {
+  color:         #FFB000;
+  font-weight:   700;
+}
+
+/* ---- color helpers ----------------------------------------- */
+.ac-amber { color: #FFB000; font-weight: 700; }
+.ac-amber-2 { color: #CC8C00; font-weight: 700; }
+.ac-ink    { color: #D4D4D4; font-weight: 600; }
+.ac-dim    { color: #6A6A6A; }
+
+/* ---- grid-texture background helper ------------------------- */
+/* Subtle 1px amber-tinted grid at very low opacity — phosphor/scan feel. */
+.ac-grid {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    repeating-linear-gradient(to right,  rgba(255,176,0,.05) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(to bottom, rgba(255,176,0,.05) 0 1px, transparent 1px 40px);
+}
+/* faint scan-line veil, optional */
+.ac-grid::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,.18) 3px 4px);
+  opacity: .35;
+}
+
+/* ---- panel / block ----------------------------------------- */
+/* .ac-block — a dark raised panel with a thin gray border. */
+.ac-block {
+  background: #252525; border: 1px solid #3A3A3A; border-radius: 8px;
+  padding: 1rem 1.3rem; position: relative;
+}
+.ac-block.raised { background: #2D2D2D; }
+.ac-block.hot {
+  border-color: rgba(255,176,0,.55);
+  box-shadow: 0 0 0 1px rgba(255,176,0,.12), 0 18px 44px rgba(0,0,0,.5);
+}
+.ac-block .hd {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  font-size: .95rem; letter-spacing: .16em; text-transform: uppercase;
+  color: #FFB000; margin-bottom: .55rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+
+/* ---- inline chip / pill ------------------------------------- */
+.ac-chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: 'JetBrains Mono', monospace; font-size: .8rem;
+  background: #2D2D2D; border: 1px solid #3A3A3A; color: #A8A8A8;
+  border-radius: 4px; padding: .28rem .7rem; letter-spacing: .04em;
+}
+.ac-chip.solid { background: #FFB000; border-color: #FFB000; color: #1E1E1E; font-weight: 700; }
+.ac-chip.dim   { color: #6A6A6A; border-color: #3A3A3A; }
+
+/* ---- right-angle connector ---------------------------------- */
+/* Gray by default; amber when .hot (the active path). */
+.ac-arrow {
+  position: relative; width: 54px; height: 2px; background: #6A6A6A; flex-shrink: 0;
+}
+.ac-arrow::after {
+  content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 9px solid #6A6A6A;
+  border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+}
+.ac-arrow.hot { background: #FFB000; }
+.ac-arrow.hot::after { border-left-color: #FFB000; }
+
+/* ---- numbered badge ----------------------------------------- */
+.ac-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 4px;
+  background: #FFB000; color: #1E1E1E;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .9rem;
+}
+.ac-badge.ghost {
+  background: #2D2D2D; color: #FFB000; border: 1px solid rgba(255,176,0,.5);
+}
+
+/* ---- amber stat (amber number on dark) ---------------------- */
+.ac-stat {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  font-size: 3.6rem; color: #FFB000; line-height: 1.02; letter-spacing: -.02em;
+}
+.ac-stat.dim { color: #6A6A6A; }
+
+/* ---- inline icon helper — aligns Iconify svgs with text ----- */
+.amber-console-deck .pi { display: inline-block; vertical-align: -0.18em; }

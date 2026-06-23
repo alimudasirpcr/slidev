@@ -1,0 +1,33 @@
+@import '../style.css';
+
+/* =====================================================================
+   Backpropagation deck — "explained by following one example".
+   SLATE (chalkboard) theme — the same theme react-detective & the
+   agentic-ai series use. The Einstein professor (chalk line art) is
+   the shared guide; the little neural-network vignette is the subject.
+   Only this deck's own small chalk vocabulary lives here; the shared
+   slate classes (.sl-box / .note-card / .sl-yellow / .sl-rose / .sl-dim
+   / .el-kicker) come from ../styles/slate.css + elements.css.
+   ===================================================================== */
+
+/* shared guide mascot — soft chalk glow off the slate board */
+.bp-prof { filter: drop-shadow(0 0 10px rgba(245, 210, 122, .14)); }
+
+/* the neural-network vignette beside the professor on the title slide */
+.bp-net  { filter: drop-shadow(0 0 10px rgba(232, 169, 143, .12)); }
+
+/* a small "beat" label (monospace, yellow) used inside step rows */
+.bp-step {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  color: #F5D27A; min-width: 116px; display: inline-block;
+}
+.bp-hit { color: #E8A98F; }
+
+/* the looping / "repeat for every example" badge (dashed rose pill) */
+.bp-loop {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1rem; font-weight: 400; color: #E8A98F;
+  border: 2px dashed #E8A98F; border-radius: 999px; padding: .25rem 1rem;
+}

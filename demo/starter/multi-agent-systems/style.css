@@ -1,0 +1,62 @@
+@import '../style.css';
+@import '../themes/teal-trust.css';
+
+/* =====================================================================
+   MULTI-AGENT SYSTEMS deck — "How AI Agents & LLMs Work Together"
+   Uses the TEAL TRUST theme (.teal-trust-deck): white bg, seafoam-teal
+   dominant (#14B8A6–#02C39A) + navy text (#1B1F3B), single coral accent
+   (#FF7A59) used sparingly (agent dots, hazard markers, one concept icon).
+   Reuses shared .el-* components + theme .tt-* helpers.
+
+   Deck-local helpers (mas-*): agent node glyphs for the topology diagrams
+   + a few layout niceties. Keep diagrams as inline SVG (teal line-art,
+   coral accents) so v-clicks can reveal pieces. NO inline <!-- --> comments
+   inside <svg> (the narration-extraction gotcha).
+   ===================================================================== */
+
+/* an "agent node" used in topology diagrams — teal ring, navy letter */
+.mas-node {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 2px solid #14B8A6; background: #FFFFFF; color: #1B1F3B;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: .9rem;
+  flex-shrink: 0;
+}
+.mas-node.hub   { background: #14B8A6; color: #FFFFFF; border-color: #14B8A6; }
+.mas-node.coral { border-color: #FF7A59; }
+
+/* dotted "speaking" connector (used in the comms slide) */
+.mas-spoke { border-top: 2px dashed #8A91AD; }
+
+/* a small role label under an agent node */
+.mas-role {
+  font-family: 'JetBrains Mono', monospace; font-size: .62rem; font-weight: 600;
+  letter-spacing: .1em; color: #4A5275; text-transform: uppercase; text-align: center;
+}
+
+/* code-ish inline token for tool / message names */
+.mas-tok {
+  font-family: 'JetBrains Mono', monospace; font-size: .82rem;
+  background: #EAF4F2; color: #14B8A6; border: 1px solid #DDE6E4;
+  border-radius: 6px; padding: .05rem .4rem;
+}
+
+/* a compact 2-col "property" row used on framework / guardrail slides */
+.mas-prop {
+  display: flex; align-items: flex-start; gap: .6rem;
+  padding: .5rem 0; border-bottom: 1px solid rgba(27,31,59,.07);
+}
+.mas-prop:last-child { border-bottom: none; }
+.mas-prop .k {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #1B1F3B;
+  font-size: .95rem; min-width: 8.5rem; flex-shrink: 0;
+}
+.mas-prop .v { font-size: .9rem; color: #4A5275; line-height: 1.4; }
+
+/* hazard / pitfall marker (coral) */
+.mas-haz {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6rem; height: 1.6rem; border-radius: 6px; flex-shrink: 0;
+  background: rgba(255,122,89,.12); color: #FF7A59; font-weight: 800;
+  font-family: 'Space Grotesk', sans-serif; font-size: .85rem;
+}

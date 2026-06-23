@@ -1,0 +1,71 @@
+{
+  "title": "Agentic AI Interview Questions · Part 8 — Production & Reliability",
+  "note": "One entry per slide (NO v-clicks, frames == slides). index 0-based matches slide order. Question slide then answer slide, escalating difficulty, with a checkpoint after Q3. 13 slides total = 13 slides + 0 v-clicks. Part 8 of 10 of the Agentic AI interview series.",
+  "slides": [
+    {
+      "index": 0,
+      "label": "S1 — Title: Part 8, Production & Reliability",
+      "narration_text": "Part eight: production and reliability — taking an agent from demo to dependable. Five questions, very easy to very hard. Pause and answer each out loud before the reveal."
+    },
+    {
+      "index": 1,
+      "label": "S2 — Q1 (veasy): A model returns one answer · an agent ru",
+      "narration_text": "Question one, very easy. Why are agents hard to put in production? Pause and answer."
+    },
+    {
+      "index": 2,
+      "label": "S3 — A1: A model returns one answer · an agent runs a program",
+      "narration_text": "The answer. The reasons: non-determinism, long-running loops, tool failures, cost and latency variance, state management, safety, and hard debugging and evaluation. The shift: a model is a function; an agent is a running program with state, side effects, and a trajectory. A model is a call; an agent is a whole running program."
+    },
+    {
+      "index": 3,
+      "label": "S4 — Q2 (easy): The kitchen ledger — trace every step",
+      "narration_text": "Question two, easy. What is observability and tracing for agents? Pause and answer."
+    },
+    {
+      "index": 4,
+      "label": "S5 — A2: The kitchen ledger — trace every step",
+      "narration_text": "The answer. You log every step: the input, the LLM call and prompt, the tool call with arguments and result, the output, latency, and cost — a full trajectory you can replay. The tools: LangSmith, Langfuse, or OpenTelemetry, which turn each run into an inspectable, replayable trace. If you can't replay the run, you can't debug the agent."
+    },
+    {
+      "index": 5,
+      "label": "S6 — Q3 (medium): Don't swallow errors — teach the agent f",
+      "narration_text": "Question three, medium. How do you handle tool failures and retries? Pause and answer."
+    },
+    {
+      "index": 6,
+      "label": "S7 — A3: Don't swallow errors — teach the agent from them",
+      "narration_text": "The answer. The pattern: catch the tool error, feed the error message back to the agent so it can self-correct, retry with backoff for transient errors, and fall back to an alternate tool. The rule: never swallow an error silently. Either the agent learns from it or you fail loudly with a clear message. Catch, feed back, retry, fall back — never swallow."
+    },
+    {
+      "index": 7,
+      "label": "S8 — Checkpoint: pros answer the last two",
+      "narration_text": "Checkpoint. Those were the warm-ups. If you call yourself an agentic AI engineer, you should answer the last two — and question five is the full production-readiness answer. Difficulty's jumping now."
+    },
+    {
+      "index": 8,
+      "label": "S9 — Q4 (hard): Right-size the model · cache · cap · par",
+      "narration_text": "Question four, hard. How do you control cost and latency? Pause and answer."
+    },
+    {
+      "index": 9,
+      "label": "S10 — A4: Right-size the model · cache · cap · parallelize",
+      "narration_text": "The answer. The levers: smaller models for easy steps and routing, cache tool results and embeddings, limit iterations, parallelize independent calls, and summarize context. Use tiered models — a cheap planner plus a strong executor — routing easy work down and hard work up; guardrails that stop early save the most. The biggest win: most cost is wasted loops. The iteration cap is a cost control, not just a safety one."
+    },
+    {
+      "index": 10,
+      "label": "S11 — Q5 (vhard): Constrain the degrees of freedom · then ",
+      "narration_text": "Question five, very hard. How do you make an agent reliable enough for production? Pause and give it your best shot."
+    },
+    {
+      "index": 11,
+      "label": "S12 — A5: Constrain the degrees of freedom · then test the rest",
+      "narration_text": "The expert answer. Constrain: structured or JSON outputs, fixed seeds where useful, minimize free-form branching, deterministic tools, and checkpoints for replay. Harden: retries with backoff, explicit fallback paths, and thorough evals plus regression suites run on every change. The principle: you can't make a model deterministic. You constrain the parts you can and test the parts you can't — then canary and monitor. Constrain the degrees of freedom; then test the rest."
+    },
+    {
+      "index": 12,
+      "label": "S13 — Outro: score + subscribe + Part 9 tease",
+      "narration_text": "How many did you get? One or two is a solid start, three good, four strong, five — hire this person. Drop your Part 8 score, and the production agent bug that kept you up. Every concept here has a full episode in the Agentic AI Explained series. Subscribe. Next up is Part 9 — RAG and Knowledge."
+    }
+  ]
+}

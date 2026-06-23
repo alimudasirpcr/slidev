@@ -1,0 +1,194 @@
+/* ===========================================================
+   TERMINAL GREEN theme (.terminal-green-deck) — GitHub-dark
+   #0D1117 bg, terminal/matrix green #39D353 primary (command
+   output, success, key terms), GitHub-blue #58A6FF secondary
+   (links, secondary labels), gray #8B949E muted (comments),
+   off-white #E6EDF3 body.
+   Layout intent: monospace EVERYWHERE — even headlines — so
+   slides read like a continuation of the viewer's terminal/IDE.
+   Slides are framed as a terminal window: a thin top bar with
+   three dots (red/amber/green) + a mono title caption, rounded
+   corners on content panels. Diagrams use RIGHT-ANGLE connector
+   lines (border-based L-shapes, NOT curves) to mimic CLI/flowchart
+   tooling. Green is the single hot accent (used for prompts,
+   command output, success); red #F85149 reserved for the window
+   close dot + error/bad only.
+   Fonts: 'JetBrains Mono' (body + headings, mono-everywhere) +
+   'Inter' (serif fallback for the deck frontmatter).
+   =========================================================== */
+.slidev-layout.terminal-green-deck {
+  /* element library mapping */
+  --el-bg:       #0D1117;
+  --el-panel:    #161B22;
+  --el-raised:  #1F2630;
+  --el-ink:      #E6EDF3;
+  --el-ink-2:    #B1BAC4;
+  --el-ink-3:    #8B949E;
+  --el-accent:   #39D353;
+  --el-accent-2: #58A6FF;
+  --el-good:     #39D353;
+  --el-bad:      #F85149;
+  --el-dim:      #8B949E;
+  --el-line:     rgba(139,148,158,.18);
+  --el-line-2:   #30363D;
+  --el-radius:   10px;
+  /* theme-only tokens */
+  --tg-green:    #39D353;
+  --tg-blue:      #58A6FF;
+  --tg-red:       #F85149;
+  --tg-amber:     #D29922;
+  --tg-ink:       #E6EDF3;
+  --tg-dim:       #8B949E;
+  --tg-line:      #30363D;
+  background:     #0D1117;
+  color:          #E6EDF3;
+  font-family:   'JetBrains Mono', ui-monospace, monospace;
+  padding:        2.4rem 3rem;
+  position:       relative;
+}
+.terminal-green-deck h1 {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:   2.6rem;
+  font-weight: 700;
+  color:       #E6EDF3;
+  border:      none;
+  margin-bottom: .25rem;
+  letter-spacing: -.01em;
+}
+.terminal-green-deck b {
+  color:       #39D353;
+  font-weight: 700;
+}
+
+/* ---- color helpers ----------------------------------------- */
+.tg-green { color: #39D353; font-weight: 700; }
+.tg-blue   { color: #58A6FF; font-weight: 600; }
+.tg-red     { color: #F85149; font-weight: 700; }
+.tg-dim     { color: #8B949E; }
+.tg-ink      { color: #E6EDF3; }
+
+/* ---- terminal window: rounded panel + top bar + caption ---- */
+.tg-term {
+  background: #161B22;
+  border: 1px solid #30363D;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0,0,0,.45);
+}
+.tg-bar {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .55rem .9rem;
+  background: #1F2630;
+  border-bottom: 1px solid #30363D;
+}
+.tg-bar .dot {
+  width: 12px; height: 12px; border-radius: 50%; flex: none;
+}
+.tg-bar .dot.r { background: #F85149; }
+.tg-bar .dot.a { background: #D29922; }
+.tg-bar .dot.g { background: #39D353; }
+.tg-bar .tg-title {
+  margin-left: .6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8rem; color: #8B949E; letter-spacing: .04em;
+}
+.tg-body { padding: 1rem 1.3rem; }
+
+/* ---- prompt line: "$ " in green ---------------------------- */
+.tg-prompt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.15rem; line-height: 1.5;
+  color: #E6EDF3;
+  white-space: pre-wrap;
+}
+.tg-prompt::before {
+  content: "$ "; color: #39D353; font-weight: 700;
+}
+
+/* ---- green command-output block ---------------------------- */
+.tg-out {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem; line-height: 1.5;
+  color: #39D353;
+  padding: .35rem 0 .35rem 1rem;
+  white-space: pre-wrap;
+}
+
+/* ---- gray mono comment ------------------------------------- */
+.tg-cmt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .9rem; line-height: 1.5;
+  color: #8B949E;
+  white-space: pre-wrap;
+}
+
+/* ---- node box (right-angle flow) --------------------------- */
+.tg-node {
+  background: #161B22;
+  border: 1px solid #30363D;
+  border-radius: 8px;
+  padding: .55rem .9rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .9rem; color: #E6EDF3;
+  display: inline-flex; align-items: center; gap: .5rem;
+}
+.tg-node .step { color: #39D353; font-weight: 700; }
+
+/* ---- right-angle connector (border-based L-shape) -------- */
+/* .tg-edge goes right then down: a horizontal segment + a vertical
+   segment, drawn with borders so it stays crisp at any zoom. */
+.tg-edge {
+  position: relative; flex: none;
+  width: 28px; height: 2px; background: #39D353;
+}
+.tg-edge.down::after {
+  content: ""; position: absolute; left: 100%; top: 0;
+  width: 2px; height: 40px; background: #39D353;
+}
+.tg-edge::before {
+  content: ""; position: absolute; right: -1px; top: -4px;
+  width: 0; height: 0;
+  border-left: 7px solid #39D353;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+/* ---- chip / pill (green-tinted) --------------------------- */
+.tg-chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem; font-weight: 600;
+  background: rgba(57,211,83,.10);
+  border: 1px solid rgba(57,211,83,.45);
+  color: #39D353;
+  border-radius: 999px; padding: .28rem .8rem;
+}
+.tg-chip.solid {
+  background: #39D353; border-color: #39D353; color: #0D1117;
+}
+.tg-chip.blue {
+  color: #58A6FF; border-color: rgba(88,166,255,.5);
+  background: rgba(88,166,255,.10);
+}
+
+/* ---- solid green badge (numbered step) -------------------- */
+.tg-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.9rem; height: 1.9rem; flex-shrink: 0; border-radius: 8px;
+  background: #39D353; color: #0D1117;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700; font-size: .9rem;
+}
+.tg-badge.ghost {
+  background: transparent; color: #39D353;
+  border: 1px solid rgba(57,211,83,.5);
+}
+
+/* ---- hero stat (green display number) -------------------- */
+.tg-stat {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  font-size: 3.6rem; color: #39D353; line-height: 1.05; letter-spacing: -.01em;
+}
+
+/* ---- inline icon helper — aligns svgs with mono text ------- */
+.terminal-green-deck .pi { display: inline-block; vertical-align: -0.18em; }

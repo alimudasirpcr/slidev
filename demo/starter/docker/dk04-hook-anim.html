@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:1920px; height:1080px; overflow:hidden; font-family:system-ui,sans-serif; background:#0e1722; }
+  .wrap { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .term { width:820px; background:#0b1119; border:1px solid rgba(238,243,247,.12); border-radius:14px; padding:22px 26px; color:#cdd6df; font-family:'JetBrains Mono',monospace; font-size:22px; line-height:1.7; text-align:left; margin-bottom:14px; }
+  .dim{color:#8a97a6} .good{color:#3fb96a} .teal{color:#2fb3a3}
+  .h1 { color:#eef3f7; font-size:54px; font-weight:700; margin-top:18px; text-align:center; }
+  .h1 .y{color:#f2b807}
+  @keyframes flowMove { from { offset-distance:0%; } to { offset-distance:100%; } }
+  .flow-packet { position:absolute; left:0; top:0; border-radius:50%; offset-rotate:0deg; animation:flowMove var(--flow-dur,1.9s) linear infinite; animation-delay:var(--flow-delay,0s); }
+  @keyframes flowDash { to { stroke-dashoffset:-40; } }
+  .flow-edge { stroke-dasharray:9 11; animation:flowDash 0.9s linear infinite; }
+</style></head>
+<body>
+<div class="wrap">
+<div class="term">
+<div><span class="dim">$</span> docker run <span class="good">myapp</span> <span class="dim">→</span> box A</div>
+<div><span class="dim">$</span> docker run <span class="good">myapp</span> <span class="dim">→</span> box B</div>
+<div><span class="dim">$</span> docker run <span class="good">myapp</span> <span class="dim">→</span> box C</div>
+<div><span class="teal">edit a file in box A — B and C don't change.</span></div>
+</div>
+<div style="position:relative;width:980px;height:150px">
+<svg viewBox="0 0 980 150" style="position:absolute;inset:0;width:100%;height:100%">
+<defs><marker id="dk4hook" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#f2b807"/></marker></defs>
+<path class="flow-edge" d="M210 75 C470 75 540 28 720 28" fill="none" stroke="#f2b807" stroke-width="2.5" opacity="0.5" marker-end="url(#dk4hook)"/>
+<path class="flow-edge" d="M210 75 L720 75" fill="none" stroke="#f2b807" stroke-width="2.5" opacity="0.5" marker-end="url(#dk4hook)"/>
+<path class="flow-edge" d="M210 75 C470 75 540 122 720 122" fill="none" stroke="#f2b807" stroke-width="2.5" opacity="0.5" marker-end="url(#dk4hook)"/>
+<rect x="40" y="49" width="170" height="52" rx="12" fill="rgba(242,184,7,0.12)" stroke="#f2b807" stroke-width="2.5"/>
+<text x="125" y="79" text-anchor="middle" fill="#f2b807" font-size="9" font-weight="700">myapp image</text>
+<rect x="720" y="9" width="200" height="38" rx="10" fill="rgba(74,134,216,0.14)" stroke="#4a86d8" stroke-width="2"/>
+<text x="820" y="33" text-anchor="middle" fill="#eef3f7" font-size="9" font-weight="700">box A</text>
+<rect x="720" y="56" width="200" height="38" rx="10" fill="rgba(215,89,63,0.14)" stroke="#d7593f" stroke-width="2"/>
+<text x="820" y="80" text-anchor="middle" fill="#eef3f7" font-size="9" font-weight="700">box B</text>
+<rect x="720" y="103" width="200" height="38" rx="10" fill="rgba(47,179,163,0.14)" stroke="#2fb3a3" stroke-width="2"/>
+<text x="820" y="127" text-anchor="middle" fill="#eef3f7" font-size="9" font-weight="700">box C</text>
+</svg>
+<div class="flow-packet" style="width:14px;height:14px;offset-path:path('M210 75 C470 75 540 28 720 28');background:#f2b807;box-shadow:0 0 10px rgba(242,184,7,0.7);--flow-dur:2s"></div>
+<div class="flow-packet" style="width:14px;height:14px;offset-path:path('M210 75 L720 75');background:#f2b807;box-shadow:0 0 10px rgba(242,184,7,0.7);--flow-dur:2s;--flow-delay:0.5s"></div>
+<div class="flow-packet" style="width:14px;height:14px;offset-path:path('M210 75 C470 75 540 122 720 122');background:#f2b807;box-shadow:0 0 10px rgba(242,184,7,0.7);--flow-dur:2s;--flow-delay:1s"></div>
+</div>
+<div class="h1">One <span class="y">mold</span>. Three stamped <span class="y">boxes</span>.</div>
+</div>
+</body></html>

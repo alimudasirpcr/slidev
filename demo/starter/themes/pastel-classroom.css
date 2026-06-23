@@ -1,0 +1,122 @@
+/* ===========================================================
+   SOFT PASTEL CLASSROOM theme (.pastel-classroom-deck)
+   powder-blue + peach pastels, navy text — beginner/intro,
+   friendly without being childish. Rounded (20px), soft
+   shadows, Quicksand headings + Inter body.
+   =========================================================== */
+.slidev-layout.pastel-classroom-deck {
+  /* element library mapping */
+  --el-bg:       #EAF4FF;
+  --el-panel:    #FFE5D9;
+  --el-raised:   #F4F9FF;
+  --el-ink:      #2F3C7E;
+  --el-ink-2:    #5A6BAE;
+  --el-ink-3:    #9AA3C9;
+  --el-accent:   #2F3C7E;
+  --el-accent-2: #F4A261;
+  --el-good:     #5BBA86;
+  --el-bad:      #E06C5C;
+  --el-dim:      #9AA3C9;
+  --el-line:     rgba(47,60,126,.12);
+  --el-line-2:   #D9E4F7;
+  --el-radius:   20px;
+  background: #EAF4FF;
+  color: #2F3C7E;
+  font-family: 'Inter', ui-sans-serif, sans-serif;
+  font-size: 1.1rem;
+  padding: 2.4rem 3rem;
+}
+.pastel-classroom-deck h1 {
+  font-family: 'Quicksand', 'Inter', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #2F3C7E;
+  border: none;
+  margin-bottom: .25rem;
+  letter-spacing: -.01em;
+}
+.pastel-classroom-deck b { color: #F4A261; font-weight: 700; }
+
+/* ---- theme-specific component classes (prefix: pc-) ---- */
+
+/* soft panel / card — powder-blue or peach, rounded 20px, gentle shadow */
+.pc-box {
+  background: #F4F9FF;
+  border: 1.5px solid #D9E4F7;
+  border-radius: 20px;
+  padding: 1.1rem 1.5rem;
+  box-shadow: 0 8px 22px rgba(47, 60, 126, .08);
+}
+.pc-box.peach {
+  background: #FFE5D9;
+  border-color: rgba(244, 162, 97, .35);
+  box-shadow: 0 8px 22px rgba(244, 162, 97, .12);
+}
+.pc-box.hot {
+  border-color: rgba(244, 162, 97, .55);
+  box-shadow: 0 0 0 3px rgba(244, 162, 97, .12), 0 10px 26px rgba(244, 162, 97, .16);
+}
+
+/* raised card variant — brighter raised surface, soft shadow */
+.pc-card {
+  background: #F4F9FF;
+  border: 1.5px solid #D9E4F7;
+  border-radius: 20px;
+  padding: 1.3rem 1.6rem;
+  box-shadow: 0 14px 34px rgba(47, 60, 126, .10);
+  text-align: left;
+}
+.pc-card.accent { border-color: rgba(47, 60, 126, .30); }
+.pc-card.warm   { border-color: rgba(244, 162, 97, .45); }
+
+/* inline pill / tag — friendly rounded chip */
+.pc-chip {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .85rem; font-weight: 500;
+  background: #EAF4FF; border: 1.5px solid #D9E4F7;
+  color: #5A6BAE; border-radius: 999px;
+  padding: .3rem .85rem;
+}
+.pc-chip.hot  { background: rgba(244, 162, 97, .14); border-color: rgba(244, 162, 97, .5); color: #C8762A; }
+.pc-chip.navy { background: rgba(47, 60, 126, .08); border-color: rgba(47, 60, 126, .35); color: #2F3C7E; }
+
+/* flow arrow with a head — navy on the active path, peach variant */
+.pc-arrow { position: relative; width: 38px; height: 2px; background: #9AA3C9; flex-shrink: 0; }
+.pc-arrow::after {
+  content: "";
+  position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  border-left: 8px solid #9AA3C9;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.pc-arrow.hot { background: #F4A261; }
+.pc-arrow.hot::after { border-left-color: #F4A261; }
+
+/* numbered / solid badge — navy circle or peach rounded square */
+.pc-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.4rem; height: 2.4rem; flex-shrink: 0;
+  border-radius: 50%;
+  background: #2F3C7E; color: #EAF4FF;
+  font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(47, 60, 126, .22);
+}
+.pc-badge.warm {
+  background: #F4A261; color: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(244, 162, 97, .28);
+}
+
+/* hero number — big peach display figure */
+.pc-stat {
+  font-family: 'Quicksand', sans-serif; font-weight: 700;
+  font-size: 4rem; line-height: 1; color: #F4A261;
+  letter-spacing: -.02em;
+}
+.pc-stat.navy { color: #2F3C7E; }
+
+/* highlight color helper span */
+.pc-accent { color: #F4A261; font-weight: 700; }
+.pc-navy   { color: #2F3C7E; font-weight: 700; }
+.pc-dim     { color: #9AA3C9; }

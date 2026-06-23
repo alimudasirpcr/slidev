@@ -1,0 +1,59 @@
+{
+  "title": "LangChain, Explained Like a LEGO Set",
+  "note": "44 frames, 10 slides, slate (chalkboard) theme — same as react-detective & vectors. Includes a 'Common Pitfall' slide (slide 9: brick sprawl / abstraction leaks / version churn → bridge to a LangSmith/LangGraph follow-up). LangChain via the LEGO analogy: standard snap-together bricks — model, prompt, memory, tool, retriever, output parser — joined by the LCEL | pipe; bend the chain into a loop and you have an agent. The baseplate + chain diagram lands on slide 2 (each brick snaps in, then the loop), then the contrast (hand-wired vs snap-together), the six bricks as cards, a worked PDF-Q&A build across two slides (snap model/prompt/retriever, then memory/tool/parser → chain → agent → swap the model), the compose-don't-replumb payoff, why it wins, three pitfalls, and a recap + CTA. Einstein professor (aa-prof) = shared guide. One frame per reveal.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title + mascot", "narration_text": "Here's another way to understand LangChain — the LEGO analogy." },
+    { "index": 1, "label": "S1 — one idea card", "narration_text": "The single idea to hold onto: LangChain is a LEGO set. It gives you standard snap-together bricks — model, prompt, memory, tool, retriever, parser — that you snap into any AI app or agent you want to build. Let me show you the baseplate." },
+
+    { "index": 2, "label": "S2 — baseplate + chain", "narration_text": "Here's the whole set on one baseplate. The chain is just bricks snapped in a row with the LCEL pipe — that vertical bar is the | operator. Watch each brick snap in." },
+    { "index": 3, "label": "S2 — snap Model", "narration_text": "First, the Model brick — it wraps any LLM behind one interface." },
+    { "index": 4, "label": "S2 — snap Prompt", "narration_text": "The Prompt brick holds your template, with variables." },
+    { "index": 5, "label": "S2 — snap Retriever", "narration_text": "The Retriever brick fetches relevant context for RAG." },
+    { "index": 6, "label": "S2 — snap Memory", "narration_text": "The Memory brick keeps conversation state across turns." },
+    { "index": 7, "label": "S2 — snap Tool", "narration_text": "The Tool brick calls external functions and APIs." },
+    { "index": 8, "label": "S2 — snap Parser + loop → Agent", "narration_text": "The OutputParser brick shapes the reply — and here's the magic: bend that chain into a loop and you've got an Agent, a chain that decides its own next step." },
+
+    { "index": 9, "label": "S3 — two ways intro", "narration_text": "So why does this matter? Because there are really two ways to build an LLM app." },
+    { "index": 10, "label": "S3 — hand-wired", "narration_text": "Without LangChain, every app is hand-wired — you write bespoke glue to connect a model to prompts, data, tools, and memory, and nothing is reusable." },
+    { "index": 11, "label": "S3 — snap-together", "narration_text": "With LangChain, that glue becomes standard snap-together bricks — you snap them once and reuse them everywhere." },
+    { "index": 12, "label": "S3 — takeaway", "narration_text": "That's the shift: from custom plumbing per app, to reusable bricks on a shelf." },
+
+    { "index": 13, "label": "S4 — bricks intro", "narration_text": "Let's meet the bricks — six you'll reach for constantly. Every brick speaks the same Runnable interface, so they all snap together." },
+    { "index": 14, "label": "S4 — Model card", "narration_text": "The Model brick wraps any of eighty-plus LLM providers behind one Runnable interface — swap it freely." },
+    { "index": 15, "label": "S4 — Prompt card", "narration_text": "The Prompt brick is a ChatPromptTemplate — parameterize your prompt with variables." },
+    { "index": 16, "label": "S4 — Retriever card", "narration_text": "The Retriever brick fetches relevant chunks from a vector store for RAG." },
+    { "index": 17, "label": "S4 — Memory card", "narration_text": "The Memory brick keeps conversation or agent state across turns." },
+    { "index": 18, "label": "S4 — Tool card", "narration_text": "The Tool brick is an external function the agent can call — web search, an API, a calculator." },
+    { "index": 19, "label": "S4 — Parser card", "narration_text": "And the OutputParser brick shapes raw output into strings, JSON, or typed objects." },
+
+    { "index": 20, "label": "S5 — the case", "narration_text": "Let's build something real: a PDF Q&A agent, one brick at a time. The case: answer questions over a PDF." },
+    { "index": 21, "label": "S5 — snap Model", "narration_text": "Snap the Model brick — llm equals ChatOpenAI." },
+    { "index": 22, "label": "S5 — snap Prompt", "narration_text": "Snap the Prompt brick — 'answer ONLY from this context.'" },
+    { "index": 23, "label": "S5 — snap Retriever", "narration_text": "Snap the Retriever brick — load the PDF, split it, embed it into a vector store, and retrieve the relevant chunks. Three bricks snapped, two to go." },
+
+    { "index": 24, "label": "S6 — finish intro", "narration_text": "Now finish it — snap the last bricks and turn the chain into an agent." },
+    { "index": 25, "label": "S6 — snap Memory", "narration_text": "Snap the Memory brick so follow-up questions keep their context." },
+    { "index": 26, "label": "S6 — snap Tool + Parser", "narration_text": "Snap the Tool brick — a web-search fallback for questions not in the PDF — and the OutputParser brick to shape the reply." },
+    { "index": 27, "label": "S6 — chain → agent", "narration_text": "Snap the row into a chain with the pipe, then bend it into an Agent with create_agent — the chain becomes a loop that decides PDF versus web per question." },
+    { "index": 28, "label": "S6 — swap the model", "narration_text": "And the payoff of standard interfaces: swap the Model brick — GPT for Claude — and nothing else changes." },
+
+    { "index": 29, "label": "S7 — your agent", "narration_text": "And there's your PDF Q&A agent — assembled entirely from reusable parts. A chatbot, a RAG bot, and an agent are all just different arrangements of the same bricks." },
+    { "index": 30, "label": "S7 — old way", "narration_text": "The old way: you rewrite the plumbing for every new app — model glue, prompt glue, retrieval glue, all bespoke." },
+    { "index": 31, "label": "S7 — LangChain way", "narration_text": "The LangChain way: compose any LLM app from reusable parts — and swap a brick while keeping the rest." },
+
+    { "index": 32, "label": "S8 — why intro", "narration_text": "So why does the LEGO set win? Four reasons." },
+    { "index": 33, "label": "S8 — reusable", "narration_text": "One: reusable — snap a brick once, reuse it across every app." },
+    { "index": 34, "label": "S8 — swappable", "narration_text": "Two: swappable — swap the model, or any brick, without touching the rest, because the interface is standard." },
+    { "index": 35, "label": "S8 — fast", "narration_text": "Three: fast to prototype — a working RAG chain in a few lines of pipe." },
+    { "index": 36, "label": "S8 — ecosystem", "narration_text": "And four: huge ecosystem — eighty-plus model providers, fifty-plus vector stores and tools, all prebuilt. That's the power of standard parts." },
+
+    { "index": 37, "label": "S9 — pitfall intro", "narration_text": "LangChain is powerful — but the LEGO set has three sharp edges." },
+    { "index": 38, "label": "S9 — brick sprawl", "narration_text": "First, brick sprawl: snap too many pieces together and you get a fragile spaghetti chain, hard to debug when one brick's output shape doesn't match the next." },
+    { "index": 39, "label": "S9 — abstraction leaks", "narration_text": "Second, abstraction leaks: the bricks hide details you sometimes need to reach past — token limits, retries, provider quirks — so you often drop a layer to debug." },
+    { "index": 40, "label": "S9 — version churn", "narration_text": "Third, version churn: the set changes fast; bricks get renamed and deprecated, like LLMChain giving way to LCEL and then 1.0, breaking your build. Pin your versions." },
+    { "index": 41, "label": "S9 — bridge", "narration_text": "Navigating long chains — LangSmith tracing, LangGraph, and when to drop a layer — is a whole video of its own. That's next." },
+
+    { "index": 42, "label": "S10 — recap card", "narration_text": "Here's the whole framework on one card. LangChain is a LEGO set: standard bricks — model, prompt, memory, tool, retriever, parser — that you snap into any LLM app or agent, joined by the | pipe." },
+    { "index": 43, "label": "S10 — CTA", "narration_text": "Quick question for you: what would you build first with these bricks? Drop it in the comments — and if this made LangChain click, like and subscribe for more AI ideas explained with a good analogy." }
+  ]
+}

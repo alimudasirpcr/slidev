@@ -1,0 +1,58 @@
+{
+  "title": "Agentic Automation, Explained Like a Self-Driving Fleet",
+  "note": "43 frames, 10 slides, slate (chalkboard) theme — same as react-detective. Agentic automation via the self-driving-fleet analogy: traditional RPA is a conveyor belt (fixed script) that jams the instant a step changes; agentic automation is a fleet of self-driving delivery cars — you give the goal, the agents route themselves, reroute around exceptions (closed road = missing PO / changed format), use tools (GPS, phone = APIs, inbox, ERP), and finish the job end-to-end. The conveyor-jam vs fleet-reroute diagram lands on slide 2 immediately, then the contrast, the four parts, the invoice worked example (conveyor breaks / fleet adapts), the payoff, why it wins, the pitfalls (risky route / over-automating / no telemetry), and recap. Einstein professor = shared guide. One frame per reveal.",
+  "slides": [
+    { "index": 0, "label": "S1 — Title + mascots", "narration_text": "Here's another way to understand agentic automation — the self-driving-fleet analogy." },
+    { "index": 1, "label": "S1 — one idea card", "narration_text": "The single idea to hold onto: agentic automation swaps the conveyor belt for a self-driving fleet. You stop programming every step, and instead you give a goal — and let the agents reroute and handle the exceptions themselves." },
+
+    { "index": 2, "label": "S2 — diagram intro", "narration_text": "Here is that whole analogy in one picture — and we'll reveal it piece by piece. On the left, the conveyor belt: a fixed script running identical steps every time, boxes flowing down the line. On the right, the self-driving fleet, with a goal flag up top." },
+    { "index": 3, "label": "S2 — changed step", "narration_text": "Now watch. A step changes on the conveyor — a renamed field, a new template." },
+    { "index": 4, "label": "S2 — the jam", "narration_text": "And the whole line jams. The boxes pile up, the belt halts; someone has to come reprogram it." },
+    { "index": 5, "label": "S2 — closed road", "narration_text": "But over on the right, the fleet meets a closed road too." },
+    { "index": 6, "label": "S2 — reroute", "narration_text": "And instead of jamming, the cars simply reroute around it, and still reach the goal. That bend-instead-of-break difference is the whole story." },
+
+    { "index": 7, "label": "S3 — two kinds intro", "narration_text": "So why does the fleet matter? Because there are really two kinds of automation." },
+    { "index": 8, "label": "S3 — conveyor breaks", "narration_text": "On the left, traditional RPA — a fixed script. Every step is hard-coded: connect here, click this, read that field. It's fast and reliable while nothing changes, but the moment a button moves, a field is renamed, or a template changes, it jams, and someone has to reprogram it." },
+    { "index": 9, "label": "S3 — fleet adapts", "narration_text": "On the right, an agentic system. You give it the goal plus a set of tools, and the agent picks its own path per case and reroutes around surprises." },
+    { "index": 10, "label": "S3 — takeaway", "narration_text": "That's the whole shift — from programming every step, to declaring a goal and letting the agents figure out the steps." },
+
+    { "index": 11, "label": "S4 — intro", "narration_text": "What actually makes a system agentic? Four parts." },
+    { "index": 12, "label": "S4 — goal", "narration_text": "First, a goal, not steps: you declare the outcome — 'process today's invoices' — and the agent plans its own route there." },
+    { "index": 13, "label": "S4 — tools", "narration_text": "Second, tools: APIs, an inbox, an ERP, a vector store. These are the fleet's GPS and phone, the things it uses to act on the world rather than follow one scripted path." },
+    { "index": 14, "label": "S4 — adapts", "narration_text": "Third, it adapts: a new format or a moved field doesn't crash it — the agent reasons and picks a different path." },
+    { "index": 15, "label": "S4 — self-heals", "narration_text": "And fourth, it self-heals: when something's missing — say, a purchase order — it handles the exception, emailing the requester and parking the invoice, instead of failing the job." },
+    { "index": 16, "label": "S4 — the loop", "narration_text": "Underneath all four runs the same loop: perceive, reason, act, observe — then route again." },
+
+    { "index": 17, "label": "S5 — the task", "narration_text": "Let's walk a real case — processing the morning's inbound invoices — and watch the conveyor belt try it first." },
+    { "index": 18, "label": "S5 — step 1", "narration_text": "Step one: connect the inbox, download every attachment whose name matches invoice-dot-pdf." },
+    { "index": 19, "label": "S5 — step 2", "narration_text": "Step two: OCR three fields — vendor, invoice number, total — at fixed screen coordinates." },
+    { "index": 20, "label": "S5 — step 3", "narration_text": "Step three: post those three fields into the ERP by clicking the exact same buttons, and mark the email read. It runs identically every time — until it doesn't." },
+    { "index": 21, "label": "S5 — the jam", "narration_text": "A supplier renames 'Invoice Number' to 'Inv number-sign' and sends a docx instead of a pdf. The script can't find its fields. It halts. The whole line jams, and someone has to go in and reprogram it." },
+
+    { "index": 22, "label": "S6 — same goal", "narration_text": "Now the same goal, but handed to the fleet — an agent with tools." },
+    { "index": 23, "label": "S6 — read", "narration_text": "First it reads the inbox and picks up whatever arrived, in any format: PDF, image, docx, even a plain email body." },
+    { "index": 24, "label": "S6 — understand", "narration_text": "Then it understands the invoice regardless of layout — vendor, number, line items, total — no fixed coordinates involved." },
+    { "index": 25, "label": "S6 — exception", "narration_text": "Now the exception: a purchase order is missing. The agent doesn't crash. It emails the requester asking for the PO, and parks the invoice until it arrives." },
+    { "index": 26, "label": "S6 — post + log", "narration_text": "For the complete ones, it posts them through the ERP API and logs every case to an audit trail. And here's the punch — next week a supplier sends a brand-new format, and the agent still handles it. No reprogramming. That bend-instead-of-break behaviour is the whole point." },
+
+    { "index": 27, "label": "S7 — title", "narration_text": "So what's the payoff, stated plainly?" },
+    { "index": 28, "label": "S7 — two ways", "narration_text": "The old way breaks the moment a step changes — then someone reprograms the conveyor, again and again. The agentic way bends around the change, handles the exception, and keeps the job running end-to-end." },
+    { "index": 29, "label": "S7 — payoff", "narration_text": "Practically, you stop re-scripting bots every time a UI moves, and start declaring goals the fleet can reach on its own. That's the shift from programming every step to declaring an outcome." },
+
+    { "index": 30, "label": "S8 — why intro", "narration_text": "So why does the fleet win? Four reasons." },
+    { "index": 31, "label": "S8 — variety", "narration_text": "One: it handles variety — mixed formats, unstructured emails, PDFs of every layout — one agent covers what would need one bot per template." },
+    { "index": 32, "label": "S8 — self-heals", "narration_text": "Two: it self-heals on exceptions — a missing field triggers a recovery action, not a production halt." },
+    { "index": 33, "label": "S8 — end-to-end", "narration_text": "Three: it's end-to-end — one goal can span the inbox, the ERP, and email, across systems, instead of one isolated click." },
+    { "index": 34, "label": "S8 — less maintenance", "narration_text": "And four: less maintenance — you stop re-scripting every time a UI or template drifts, because the agent just reroutes." },
+    { "index": 35, "label": "S8 — caveat", "narration_text": "The honest caveat, though: agents are non-deterministic and they cost more per run, because every loop is LLM inference. So the win is real but selective — not a wholesale replacement for your scripts." },
+
+    { "index": 36, "label": "S9 — pitfall intro", "narration_text": "Agentic automation is powerful — but a self-driving fleet with no map will crash. So before we wrap, a common pitfall: what if you send the fleet with no map? Here are three ways it goes wrong." },
+    { "index": 37, "label": "S9 — risky route", "narration_text": "First, full autonomy on a risky route — agents that can post to the ERP or make payments with no approval gate. That's a car with no map driving into a river; it's the highest-risk deployment there is." },
+    { "index": 38, "label": "S9 — over-automating", "narration_text": "Second, over-automating — sending a whole fleet where one careful driver would do. You throw an LLM agent at a stable, repetitive task, pay for flexibility nobody needs, and inherit non-determinism you didn't have to." },
+    { "index": 39, "label": "S9 — no telemetry", "narration_text": "Third, no telemetry — no trajectory logging of reasoning, tool calls, and privilege use. You have no map of where the fleet went, so you can't debug or trust it." },
+    { "index": 40, "label": "S9 — bridge", "narration_text": "Keeping the fleet safe — guardrails, approval gates, and observability — is a whole route of its own. That's the next video." },
+
+    { "index": 41, "label": "S10 — recap card", "narration_text": "Here's the whole idea on a single card. Agentic automation equals swapping the conveyor belt for a self-driving fleet: you give a goal and the tools, and you let the agents route, reroute, and handle exceptions end-to-end." },
+    { "index": 42, "label": "S10 — CTA", "narration_text": "Quick question for you: which conveyor-belt workflow would you hand to a fleet? Drop it in the comments — and if this made agentic automation click, like and subscribe for more AI ideas explained with a good analogy." }
+  ]
+}
